@@ -5,7 +5,7 @@ import { fieldName } from '../definition/schema-fields.js';
 import type { Condition, ConditionValue, Definition, Diagnostic, Json, ParameterIssue, Path, Success, UpdateStage } from '../types.js';
 export const COPY = {
     ...UPDATE_BUTTONS,
-    title: '变量 3.0', author: '制作规则', play: '当前聊天', close: '关闭',
+    title: '变量 3.0', author: '制作规则', play: '当前聊天', close: 'Закрыть',
     noRules: '还没有变量规则', fields: '记录什么', actions: '可以做什么', editSource: '编辑规则源码', sharing: '规则包分享',
     packageHelp: '规则包包含这张卡的变量规则、工具和脚本。导出的是已存入角色卡的版本。',
     file: '文件',
@@ -17,7 +17,7 @@ export const COPY = {
     importConfirm: '将完整替换当前角色卡的规则与扩展源码。聊天变量、回滚记录及未保存的草稿不变。继续吗？',
     importedRules: '卡上规则已替换，之后的更新直接使用新规则。已有草稿已保留。', exportedRules: '规则已导出',
     notEnabled: '此聊天还没有启用 3.0 规则。卡上有规则时，点下面的按钮按规则开局；还没有规则，请先到「制作规则」。',
-    details: '详细信息', parameterName: '参数',
+    details: '详细信息', parameterName: 'Параметры',
     parameterTypes: { string: '文字', number: '数字', integer: '整数', boolean: '是或否', array: '列表', object: '对象', null: '空值' } as Record<string, string>,
     parameterErrors: {
         maximum: (name: string, p: Record<string, unknown>) => `${name}最多 ${p.limit}`,
@@ -70,7 +70,7 @@ export const COPY = {
     undoReply: '撤销结算',
     recomputeConfirm: '重新结算将撤销本条及之后的全部变量变化，旧 AI 结算结果不再保留。继续吗？',
     undoConfirm: '将撤销本条及之后的全部变量变化。继续吗？',
-    added: '新增', removed: '删除', annotation: '提交说明',
+    added: '新增', removed: 'Удалить', annotation: '提交说明',
     previewTitle: '试算结果', empty: '变量没有变化', success: '结算成功', previewLabel: '已试算', previewed: '执行后变量会这样变化：',
     noResult: '还没有结算结果', floorResult: (index: number) => `第 ${index + 1} 楼`,
     failed: '本次未生效', unconfirmed: '结果已生效，但未确认保存。请重试保存，不要重复执行动作。',
@@ -84,7 +84,7 @@ export const COPY = {
     missingValue: '不存在',
     refreshing: '正在读取…', newFunction: '让助手添加计算函数',
     functionRequest: '请按我需要的玩法添加自定义计算函数。先和我确认计算用途，再将函数源码及其声明写入当前规则草稿，检查并试算。',
-    phases: { ready: '', preparing: '正在读取资料', requesting: '正在更新', tool: '正在执行工具', calculating: '正在结算', correcting: '正在重试', saving: '正在保存', success: '已更新', unsaved: '尚未保存', failed: '更新失败', cancelled: '已取消' } as Record<string, string>,
+    phases: { ready: '', preparing: '正在读取资料', requesting: '正在更新', tool: '正在执行工具', calculating: '正在结算', correcting: '正在重试', saving: '正在保存', success: '已更新', unsaved: '尚未保存', failed: '更新失败', cancelled: 'Отменено' } as Record<string, string>,
     reasons: { input: '直接修改', action: '动作', derive: '关联计算', correct: '规则修正', trigger: '状态触发', script: '计算脚本' },
     modelErrors: {
         AGENT_PROVIDER_ERROR: '模型服务返回错误，请检查供应商或中转服务。',

@@ -22,7 +22,7 @@ const VECTOR_RECOVERY_FAILURES = Object.freeze({
 });
 
 export const SUMMARY_FEEDBACK_COPY = Object.freeze({
-    title: '剧情总结',
+    title: 'Сводка сюжета',
     summaryStopped: '已停止',
     summaryFailed: '总结失败',
     summaryFailureReasons: Object.freeze({
@@ -37,7 +37,7 @@ export const SUMMARY_FEEDBACK_COPY = Object.freeze({
     summaryControls: Object.freeze({
         generate: '总结',
         stop: '停止',
-        dismiss: '关闭提示',
+        dismiss: 'Скрыть подсказку',
         noChat: '请先打开一个聊天',
         changing: '正在同步当前聊天状态',
         disabled: '请先启用当前聊天的剧情总结',
@@ -75,7 +75,7 @@ export const SUMMARY_FEEDBACK_COPY = Object.freeze({
         failed: '读取配置失败，请重试。',
         interrupted: '读取被新的配置操作中止。',
         waiting: '等待配置…',
-        retry: '重新读取',
+        retry: 'Прочитать заново',
     }),
     statsRefreshFailed: '向量统计刷新失败。',
     embeddingRecall: detail => `记忆召回失败，本次生成已停止。${detail}`,

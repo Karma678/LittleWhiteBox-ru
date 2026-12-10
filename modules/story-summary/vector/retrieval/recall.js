@@ -757,8 +757,8 @@ async function locateAndPullEvidence(anchorHits, queryVector, rerankQuery, lexic
         });
 
         const parts = [];
-        const userName = chat?.[userFloor]?.name || name1 || '用户';
-        const aiName = chat?.[aiFloor]?.name || name2 || '角色';
+        const userName = chat?.[userFloor]?.name || name1 || 'Пользователь';
+        const aiName = chat?.[aiFloor]?.name || name2 || 'Персонаж';
 
         if (userChunks.length > 0) {
             parts.push(`${userName}：${userChunks.map(c => c.text).join(' ')}`);

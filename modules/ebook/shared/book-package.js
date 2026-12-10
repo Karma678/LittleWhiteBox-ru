@@ -32,7 +32,7 @@ export function buildEbookPackage({ book = {}, files = [], images = null } = {})
         version: EBOOK_PACKAGE_VERSION,
         exportedAt: Date.now(),
         book: {
-            title: String(book?.title || '未命名书稿'),
+            title: String(book?.title || 'Рукопись без названия'),
             createdAt: Number(book?.createdAt) || 0,
             updatedAt: Number(book?.updatedAt) || 0,
         },

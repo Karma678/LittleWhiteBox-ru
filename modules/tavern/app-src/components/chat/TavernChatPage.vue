@@ -144,8 +144,8 @@ const authorNoteRoleOptions = [
 ];
 const chatAppMenuItems: Array<{ key: ChatQuickWorkspace; label: string; mobileLabel: string }> = [
     { key: 'chatPreset', label: '聊天预设', mobileLabel: '聊天预设' },
-    { key: 'api', label: 'API 配置', mobileLabel: 'API 配置' },
-    { key: 'worldbooks', label: '世界书', mobileLabel: '世界书' },
+    { key: 'api', label: 'Настройки API', mobileLabel: 'Настройки API' },
+    { key: 'worldbooks', label: 'Лорбук', mobileLabel: 'Лорбук' },
     { key: 'regex', label: '正则', mobileLabel: '正则' },
     { key: 'characters', label: '角色卡', mobileLabel: '角色卡' },
     { key: 'assistantPreset', label: '助手预设', mobileLabel: '助手预设' },
@@ -192,12 +192,12 @@ function closeContractModal() {
 
 const quickSettingsTitle = computed(() => {
     if (quickSettingsOpen.value === 'characters') {return '角色卡';}
-    if (quickSettingsOpen.value === 'worldbooks') {return '世界书';}
+    if (quickSettingsOpen.value === 'worldbooks') {return 'Лорбук';}
     if (quickSettingsOpen.value === 'chatPreset') {return '聊天预设';}
     if (quickSettingsOpen.value === 'assistantPreset') {return '助手预设';}
     if (quickSettingsOpen.value === 'regex') {return '正则';}
     if (quickSettingsOpen.value === 'base') {return '基础设置';}
-    return 'API 配置';
+    return 'Настройки API';
 });
 
 const quickSettingsLayoutClass = computed(() => (
@@ -271,9 +271,9 @@ async function saveAuthorNoteDraft() {
         const normalized = normalizeXbTavernAuthorNote(authorNoteDraft.value);
         await saveCurrentAuthorNote(normalized);
         authorNoteDraft.value = normalized;
-        authorNoteStatus.value = '已保存';
+        authorNoteStatus.value = 'Сохранено';
     } catch (error) {
-        authorNoteStatus.value = error instanceof Error ? error.message : String(error || '保存失败');
+        authorNoteStatus.value = error instanceof Error ? error.message : String(error || 'Не удалось сохранить');
     } finally {
         authorNoteSaving.value = false;
     }
@@ -545,7 +545,7 @@ onUnmounted(() => {
             :class="{ active: chatFocus === 'chat' }"
             @click="chatFocus = 'chat'; closeMobileChatPanel()"
           >
-            角色
+            Персонаж
           </button>
           <button
             type="button"
@@ -922,8 +922,8 @@ onUnmounted(() => {
           <button
             type="button"
             class="chat-quick-settings-close"
-            title="关闭"
-            aria-label="关闭"
+            title="Закрыть"
+            aria-label="Закрыть"
             @click="closeQuickSettingsModal"
           >
             ×

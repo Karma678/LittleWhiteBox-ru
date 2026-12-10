@@ -2,10 +2,10 @@ import { COC7_DIFFICULTIES, type Coc7Difficulty } from '../domain/coc7-request.j
 import type { Coc7Resolution } from '../domain/coc7-record.js';
 
 const difficulties: Record<Coc7Difficulty, string> = { easy: '简单', regular: '普通', hard: '困难', extreme: '极难' };
-const levels = { critical: '大成功', extreme: '极难成功', hard: '困难成功', regular: '普通成功', easy: '简单成功', failure: '失败', fumble: '大失败' };
+const levels = { critical: '大成功', extreme: '极难成功', hard: '困难成功', regular: '普通成功', easy: '简单成功', failure: 'Сбой', fumble: '大失败' };
 export const COC7_RESULT_COPY = {
     levels,
-    verdicts: { achieved: '成功', not_achieved: '失败' },
+    verdicts: { achieved: 'Успешно', not_achieved: 'Сбой' },
     roll: '掷出', ceiling: '需不超过',
     identity: (stat: string, value: number, resolution?: Coc7Resolution) => resolution?.kind === 'mapped'
         ? `${resolution.input} → ${stat} · ${value}` : resolution?.kind === 'untrained' ? `${stat} · 未受训 ${value}` : `${stat} ${value}`,

@@ -9,7 +9,7 @@ export const WORKSPACE_COPY = Object.freeze({
     back: '返回首页',
     backParent: '返回上一层',
     agentApi: '助手 · 共享 Agent API',
-    retry: '重新读取',
+    retry: 'Прочитать заново',
     loading: '正在读取',
     timeout: '请求超时，请重试',
 });

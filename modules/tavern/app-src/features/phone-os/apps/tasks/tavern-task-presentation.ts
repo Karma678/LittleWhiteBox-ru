@@ -11,7 +11,7 @@ export const TAVERN_TASK_GRADE_ORDER: readonly TavernTaskGrade[] = ['E', 'D', 'C
 
 export function tavernTaskStatusLabel(status: TavernTaskStatus): string {
     if (status === 'recruiting') {return '招募中';}
-    if (status === 'active') {return '进行中';}
+    if (status === 'active') {return 'Выполняется';}
     if (status === 'completed') {return '已完成';}
     if (status === 'failed') {return '已失败';}
     return '已撤回';

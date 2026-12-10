@@ -182,8 +182,8 @@ function stripSpeakerPrefixes(text: string, names: string[] = []): string {
         ...names,
         'user',
         'assistant',
-        '用户',
-        '角色',
+        'Пользователь',
+        'Персонаж',
         '玩家',
         '旁白',
     ].map((name) => String(name || '').trim()).filter(Boolean);

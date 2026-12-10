@@ -84,7 +84,7 @@ function isJsonFieldExpanded(scope: string, field: RequestLogPreviewField, messa
 }
 
 function jsonToggleLabel(scope: string, field: RequestLogPreviewField, messageIndex?: number): string {
-    return isFieldExpanded(fieldExpansionKey(scope, field, messageIndex)) ? '收起' : field.summary;
+    return isFieldExpanded(fieldExpansionKey(scope, field, messageIndex)) ? 'Свернуть' : field.summary;
 }
 
 function clearSearchMarks(root = bodyRef.value) {
@@ -204,7 +204,7 @@ onBeforeUnmount(() => clearSearchMarks());
           aria-label="关闭日志"
           @click="$emit('close')"
         >
-          关闭
+          Закрыть
         </button>
       </header>
 

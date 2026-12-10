@@ -3,7 +3,7 @@
 
 /** “动态标签”：角色 dynamicStates 列表在界面上的名字。 */
 export const EXTRA_TAGS_COPY = Object.freeze({
-    title: '动态标签',
+    title: 'Динамические теги',
     addAction: '添加动态标签',
     nameLabel: '动态标签名称',
     nameHint: '点击修改名称，如：草帽、脸红',

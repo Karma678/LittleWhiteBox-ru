@@ -3474,7 +3474,7 @@ async function handleIframeMessage(event) {
                     type: CONFIG_SAVE_ERROR,
                     payload: {
                         requestId,
-                        error: result.error || '保存失败',
+                        error: result.error || 'Не удалось сохранить',
                     },
                 });
             }

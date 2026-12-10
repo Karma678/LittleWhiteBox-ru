@@ -19,7 +19,7 @@ function setApiSettingsRootRef(element: unknown) {
   >
     <div class="panel-head">
       <div>
-        <h2>API 配置</h2>
+        <h2>Настройки API</h2>
       </div>
     </div>
     <div

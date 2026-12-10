@@ -1,7 +1,7 @@
 export const REASONING_MODE_OPTIONS = Object.freeze([
     Object.freeze({ value: 'inherit', label: '跟随模型默认' }),
-    Object.freeze({ value: 'on', label: '开启' }),
-    Object.freeze({ value: 'off', label: '关闭' }),
+    Object.freeze({ value: 'on', label: 'Включено' }),
+    Object.freeze({ value: 'off', label: 'Закрыть' }),
 ]);
 
 export function normalizeReasoningMode(value = '') {

@@ -1076,9 +1076,9 @@
 		invalidIdentity: "世界书条目的 id 需要是非负整数；正则和循环任务的 id 需要是非空字符串。",
 		documentSettings: "名称填写在 name，正文或脚本放在设置块后面；settings 只填写其他设置。",
 		duplicateIdentity: "有多个工作区文件指向同一个条目，请先合并编辑内容。",
-		unnamed: "未命名",
+		unnamed: "Без названия",
 		body: "正文",
-		settings: "设置",
+		settings: "Настроить",
 		script: "执行脚本",
 		replacement: "替换内容",
 		source: "完整文件",
@@ -1104,9 +1104,9 @@
 		folders: {
 			cards: "角色卡",
 			assets: "角色卡图片",
-			world_book: "世界书",
+			world_book: "Лорбук",
 			regex: "正则",
-			tasks: "循环任务",
+			tasks: "Регулярные задачи",
 			message: "开场白"
 		},
 		fields: {
@@ -1114,7 +1114,7 @@
 			"card.json": "角色资料",
 			"description.md": "角色描述",
 			"personality.md": "性格",
-			"scenario.md": "场景",
+			"scenario.md": "Сцена",
 			"mes_example.md": "对话示例",
 			"system_prompt.md": "系统提示",
 			"post_history_instructions.md": "历史后提示",
@@ -1140,8 +1140,8 @@
 		restoreConfirm: "用酒馆存档替换这台设备的小白助手聊天记录和工作区。这台设备独有的内容会被覆盖，酒馆存档保留。",
 		save: "保存到酒馆",
 		replace: "替换本地内容",
-		cancel: "取消",
-		close: "关闭",
+		cancel: "Отмена",
+		close: "Закрыть",
 		stopWaiting: "停止等待",
 		saving: "正在保存到酒馆…",
 		restoring: "正在下载存档…",
@@ -1165,7 +1165,7 @@
 		http: (e) => `酒馆文件请求失败（${e}）。`
 	}, nr = Object.freeze({
 		pending: "待办",
-		in_progress: "进行中",
+		in_progress: "Выполняется",
 		completed: "已完成"
 	}), ar = 12, ir = 160;
 	function sr(e) {

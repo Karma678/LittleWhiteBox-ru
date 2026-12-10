@@ -26,7 +26,7 @@ function splitSentences(text) {
 export function chunkMessage(floor, message, maxTokens = CHUNK_MAX_TOKENS) {
     if (isUserHidden(message)) return [];
     const text = message.mes || '';
-    const speaker = message.name || (message.is_user ? '用户' : '角色');
+    const speaker = message.name || (message.is_user ? 'Пользователь' : 'Персонаж');
     const isUser = !!message.is_user;
 
     const cleanText = cleanRecallMessageText(text);

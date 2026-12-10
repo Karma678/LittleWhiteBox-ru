@@ -66,7 +66,7 @@ export function createFourthWallImageProtocol({
     async function check({ tags }: { tags: unknown }) {
         const prompt = normalizeTags(tags);
         if (!prompt) {
-            throw new Error('无效的图片标签');
+            throw new Error('Недопустимый тег картинки');
         }
         const facade = getFacade();
         if (!getAvailability(facade)) {

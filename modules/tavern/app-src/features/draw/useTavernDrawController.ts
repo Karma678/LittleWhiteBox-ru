@@ -263,7 +263,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
             const job = drawJobs.value[key];
             if (!job || job.status !== 'queued') {return;}
             setDrawJob(key, {
-                progressText: index > 0 ? `排队中，前方 ${index} 个任务` : '排队中',
+                progressText: index > 0 ? `排队中，前方 ${index} 个任务` : 'В очереди',
                 statusKind: 'running',
             });
         });
@@ -577,7 +577,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
                 role: message.role,
                 status: 'queued',
                 statusKind: 'running',
-                progressText: '排队中',
+                progressText: 'В очереди',
                 requestId: '',
                 sourceTextHash: '',
                 queuedAt: now,

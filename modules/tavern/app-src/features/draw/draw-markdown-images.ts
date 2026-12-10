@@ -62,14 +62,14 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
     function renderTavernImageEditFields(editScroll: HTMLElement, result: Record<string, unknown>): HTMLTextAreaElement {
         editScroll.replaceChildren();
         const sceneInput = appendTavernImageEditGroup(editScroll, {
-            label: '场景',
+            label: 'Сцена',
             value: String(result.tags || ''),
             type: 'scene',
         });
 
         getTavernImageCharacterPrompts(result).forEach((character, index) => {
             appendTavernImageEditGroup(editScroll, {
-                label: String(character.name || `角色 ${index + 1}`),
+                label: String(character.name || `Персонаж ${index + 1}`),
                 value: String(character.prompt || ''),
                 type: 'char',
                 index,
@@ -103,7 +103,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
         editActions.className = 'xb-tavern-image-edit-actions';
         [
             { action: 'save-tags', label: panelOptions.saveLabel || '保存 TAG' },
-            { action: 'cancel-edit', label: '取消' },
+            { action: 'cancel-edit', label: 'Отмена' },
         ].forEach((item) => {
             const button = document.createElement('button');
             button.type = 'button';
@@ -278,7 +278,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
         image.className = 'xb-tavern-image-gallery-img';
         const savedBadge = document.createElement('div');
         savedBadge.className = 'xb-tavern-image-gallery-saved-badge';
-        savedBadge.textContent = '已保存';
+        savedBadge.textContent = 'Сохранено';
         imageWrap.append(image, savedBadge);
         const nextButton = document.createElement('button');
         nextButton.type = 'button';
@@ -293,14 +293,14 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
         const useButton = document.createElement('button');
         useButton.type = 'button';
         useButton.className = 'xb-tavern-image-gallery-btn primary';
-        useButton.textContent = '使用此图';
+        useButton.textContent = 'Использовать эту картинку';
         const saveButton = document.createElement('button');
         saveButton.type = 'button';
         saveButton.className = 'xb-tavern-image-gallery-btn';
         const deleteButton = document.createElement('button');
         deleteButton.type = 'button';
         deleteButton.className = 'xb-tavern-image-gallery-btn danger';
-        deleteButton.textContent = '删除';
+        deleteButton.textContent = 'Удалить';
         actions.append(useButton, saveButton, deleteButton);
         const info = document.createElement('div');
         info.className = 'xb-tavern-image-gallery-info';
@@ -313,7 +313,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
             savedBadge.style.display = current.saved ? 'block' : 'none';
             prevButton.disabled = currentIndex >= previews.length - 1;
             nextButton.disabled = currentIndex <= 0;
-            saveButton.textContent = current.saved ? '✓ 已保存' : '保存到服务器';
+            saveButton.textContent = current.saved ? '✓ 已保存' : 'Сохранить на сервер';
             saveButton.disabled = !!current.saved;
             info.textContent = `版本 ${previews.length - currentIndex} / ${previews.length}${current.timestamp ? ` · ${new Date(Number(current.timestamp)).toLocaleString()}` : ''}`;
             thumbs.querySelectorAll<HTMLImageElement>('.xb-tavern-image-gallery-thumb').forEach((thumb) => {
@@ -369,8 +369,8 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
             observeBackgroundTask((async () => {
                 if (!await options.confirmDialog({
                     title: '删除图片',
-                    message: '确定删除这张图片吗？',
-                    confirmText: '删除',
+                    message: 'Удалить эту картинку?',
+                    confirmText: 'Удалить',
                     tone: 'danger',
                 })) {return;}
                 const current = previews[currentIndex] || previews[0];
@@ -520,7 +520,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
         olderButton.type = 'button';
         olderButton.className = 'xb-tavern-image-nav-button';
         olderButton.dataset.action = 'older';
-        olderButton.title = '上一版本';
+        olderButton.title = 'Предыдущая версия';
         olderButton.textContent = '‹';
         olderButton.disabled = currentIndex >= historyCount - 1;
         olderButton.dataset.navDisabled = olderButton.disabled ? 'true' : 'false';
@@ -533,7 +533,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
         newerButton.type = 'button';
         newerButton.className = 'xb-tavern-image-nav-button';
         newerButton.dataset.action = 'newer';
-        newerButton.title = currentIndex === 0 ? '重新生成' : '下一版本';
+        newerButton.title = currentIndex === 0 ? 'Сгенерировать заново' : 'Следующая версия';
         newerButton.textContent = '›';
         newerButton.disabled = false;
         newerButton.dataset.navDisabled = 'false';
@@ -545,15 +545,15 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
         const trigger = document.createElement('button');
         trigger.type = 'button';
         trigger.className = 'xb-tavern-image-menu-trigger';
-        trigger.title = '操作';
+        trigger.title = 'Действия';
         trigger.textContent = '⋮';
         const dropdown = document.createElement('span');
         dropdown.className = 'xb-tavern-image-dropdown';
         const menuItems = [
-            ...(!result.saved ? [{ action: 'save-image', title: '保存到服务器', label: '⬇' }] : []),
-            { action: 'refresh-image', title: '重新生成', label: '⟳' },
-            { action: 'edit-tags', title: '编辑TAG', label: '✐' },
-            { action: 'delete-image', title: '删除', label: '✕' },
+            ...(!result.saved ? [{ action: 'save-image', title: 'Сохранить на сервер', label: '⬇' }] : []),
+            { action: 'refresh-image', title: 'Сгенерировать заново', label: '⟳' },
+            { action: 'edit-tags', title: 'Изменить теги', label: '✐' },
+            { action: 'delete-image', title: 'Удалить', label: '✕' },
         ];
         menuItems.forEach((item) => {
             const button = document.createElement('button');
@@ -642,8 +642,8 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
                 observeBackgroundTask((async () => {
                     if (!await options.confirmDialog({
                         title: '删除图片',
-                        message: '确定删除这张图片吗？',
-                        confirmText: '删除',
+                        message: 'Удалить эту картинку?',
+                        confirmText: 'Удалить',
                         tone: 'danger',
                     })) {return;}
                     setTavernImageBusy(figure, true);

@@ -96,7 +96,7 @@ const EMBEDDED_CSS = `
 const EMBEDDED_HTML = `
 <div id="vm-container" class="vm-container" style="display:none">
   <div class="vm-header">
-    <div class="vm-title">变量面板</div>
+    <div class="vm-title">Панель переменных</div>
     <button id="vm-close" class="vm-close"><i class="fa-solid fa-times"></i></button>
   </div>
   <div class="vm-content">
@@ -115,8 +115,8 @@ const EMBEDDED_HTML = `
           <div class="vm-form-row"><label class="vm-form-label">名称:</label><input type="text" class="vm-input vm-form-input" id="${t}-vm-name" placeholder="变量名称"></div>
           <div class="vm-form-row"><label class="vm-form-label">值:</label><textarea class="vm-textarea vm-form-input" id="${t}-vm-value" placeholder="变量值 (支持JSON格式)"></textarea></div>
           <div class="vm-form-buttons">
-            <button class="vm-btn" data-type="${t}" data-act="save-add"><i class="fa-solid fa-floppy-disk"></i>保存</button>
-            <button class="vm-btn" data-type="${t}" data-act="cancel-add">取消</button>
+            <button class="vm-btn" data-type="${t}" data-act="save-add"><i class="fa-solid fa-floppy-disk"></i>Сохранить</button>
+            <button class="vm-btn" data-type="${t}" data-act="cancel-add">Отмена</button>
           </div>
         </div>
       </div>`).join('')}
@@ -381,10 +381,10 @@ class VariablesPanel {
 
   createButtons(){
     return [
-      ['edit','fa-edit','编辑'],
+      ['edit','fa-edit','Изменить'],
       ['add-child','fa-plus-circle','添加子变量'],
       ['copy','fa-eye-dropper','复制（长按: 宏，单击: 变量路径）'],
-      ['delete','fa-trash','删除'],
+      ['delete','fa-trash','Удалить'],
     ].map(([act,ic,ti])=>`<button class="vm-btn" data-act="${act}" title="${ti}"><i class="fa-solid ${ic}"></i></button>`).join('');
   }
 
@@ -395,8 +395,8 @@ class VariablesPanel {
       <div class="vm-form-row"><label class="vm-form-label">名称:</label><input type="text" class="vm-input vm-form-input inline-name" placeholder="变量名称"></div>
       <div class="vm-form-row"><label class="vm-form-label">值:</label><textarea class="vm-textarea vm-form-input inline-value" placeholder="变量值 (支持JSON格式)"></textarea></div>
       <div class="vm-form-buttons">
-        <button class="vm-btn" data-act="inline-save"><i class="fa-solid fa-floppy-disk"></i>保存</button>
-        <button class="vm-btn" data-act="inline-cancel">取消</button>
+        <button class="vm-btn" data-act="inline-save"><i class="fa-solid fa-floppy-disk"></i>Сохранить</button>
+        <button class="vm-btn" data-act="inline-cancel">Отмена</button>
       </div>
     </div>`);
     this.state.currentInlineForm?.remove();
@@ -644,7 +644,7 @@ class VariablesPanel {
   createPerMessageBtn(messageId){
     const btn=document.createElement('div');
     btn.className='mes_btn mes_variables_panel';
-    btn.title='变量面板';
+    btn.title='Панель переменных';
     btn.dataset.mid=messageId;
     btn.innerHTML='<i class="fa-solid fa-database"></i>';
     btn.addEventListener('click',(e)=>{ e.preventDefault(); e.stopPropagation(); this.open(); });
@@ -716,7 +716,7 @@ export function mountVariablesButton(message, messageId) {
   if (!extension_settings[EXT_ID]?.variablesPanel?.enabled || message.querySelector('.mes_variables_panel')) return;
   const button=document.createElement('div');
   button.className='mes_btn mes_variables_panel';
-  button.title='变量面板';
+  button.title='Панель переменных';
   button.dataset.mid=messageId;
   const icon=document.createElement('i');
   icon.className='fa-solid fa-database';

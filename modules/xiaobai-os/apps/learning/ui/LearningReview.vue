@@ -83,7 +83,7 @@ const item = (id?: string) => [...props.state.books.grammar, ...props.state.book
                         <p v-if="assessment.guidance">{{ assessment.guidance }}</p>
                     </template>
                     <small v-else>{{ copy.saved }}</small>
-                    <button v-if="answered < review.exercises.length" type="button" class="learning-primary" @click="next">下一张</button>
+                    <button v-if="answered < review.exercises.length" type="button" class="learning-primary" @click="next">Следующая</button>
                 </template>
                 <button v-if="attempt" type="button" :disabled="disabled || !learningActionAvailable('submit', state)" @click="retry">{{ retrying ? copy.cancelRetry : copy.retry }}</button>
                 <button type="button" class="learning-review-ask" data-action="ask" :disabled="pending || !learningActionAvailable('talk', state)" @click="emit('ask', exercise.id, review.id)">{{ copy.ask }}</button>

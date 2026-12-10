@@ -198,8 +198,8 @@ function buildMessageEntry(message, context) {
     if (!message?.mes) return null;
 
     const speaker = message.is_user
-        ? (context.name1 || '用户')
-        : (message.name || context.name2 || '角色');
+        ? (context.name1 || 'Пользователь')
+        : (message.name || context.name2 || 'Персонаж');
 
     const clean = cleanMessageText(message.mes);
     if (!clean) return null;

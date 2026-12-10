@@ -653,7 +653,7 @@ function createPanel() {
         <div class="left"><span>小白X 监控台</span></div>
         <div class="right">
             <button class="xbdbg-btn" id="xbdbg-min" title="最小化" type="button">—</button>
-            <button class="xbdbg-btn" id="xbdbg-close" title="关闭" type="button">×</button>
+            <button class="xbdbg-btn" id="xbdbg-close" title="Закрыть" type="button">×</button>
         </div>
     `;
     iframeEl = document.createElement("iframe");

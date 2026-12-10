@@ -14,7 +14,7 @@ export const VERTEX_COPY = Object.freeze({
     invalidModel: '请填写模型名称。',
     missingRelayUrl: '请填写中转地址。', invalidRelayUrl: '中转地址必须是 HTTP 或 HTTPS 地址，不能包含账号、查询参数或片段。',
     missingRelayKey: '请填写中转 API Key。',
-    streamArguments: '流式工具参数', streamOn: '开启', streamOff: '关闭',
+    streamArguments: '流式工具参数', streamOn: 'Включено', streamOff: 'Закрыть',
     missingKey: '请填写 Vertex Express API Key。',
     invalidMode: 'Vertex 认证方式无效。',
     secureContext: '服务账号认证需要 HTTPS 或 localhost，以及支持 Web Crypto 的浏览器。',

@@ -5,7 +5,7 @@ export function recordKey(node: Element): string {
 }
 
 export function messageText(node: Element): string {
-    const type = node.getAttribute('类型');
+    const type = node.getAttribute('Тип');
     return (type === 'image' ? '［图片］' : type === 'voice' ? '［语音］' : '') + (node.textContent ?? '');
 }
 
@@ -20,9 +20,9 @@ function renderBubble(node: Element, doc: Document): HTMLElement {
     bubble.setAttribute('aria-label', `${node.getAttribute('发送者') ?? ''}发给${node.getAttribute('接收者') ?? ''}`);
     const content = doc.createElement('div');
     content.textContent = messageText(node);
-    if (node.getAttribute('类型') === 'image' && node.hasAttribute('附件')) {
+    if (node.getAttribute('Тип') === 'image' && node.hasAttribute('附件')) {
         try {
-            const attachment = parseImageAttachment({ path: node.getAttribute('附件'), name: '图片' });
+            const attachment = parseImageAttachment({ path: node.getAttribute('附件'), name: 'Картинка' });
             const image = doc.createElement('img');
             image.src = attachment.path;
             image.alt = outgoing ? '发送的图片' : '收到的图片';

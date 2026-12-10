@@ -28,14 +28,14 @@ const emit = defineEmits<{
         class="tavern-task-refresh-button"
         :class="{ 'is-refreshing': refreshing }"
         :disabled="refreshing || loading"
-        :aria-label="refreshing ? '刷新中' : '刷新委托板'"
+        :aria-label="refreshing ? 'Обновление…' : '刷新委托板'"
         @click="emit('refresh')"
       >
         <svg
           viewBox="0 0 24 24"
           aria-hidden="true"
         ><path d="M19 8a8 8 0 1 0 1 7M19 4v4h-4" /></svg>
-        <span class="tavern-task-refresh-label">刷新</span>
+        <span class="tavern-task-refresh-label">Обновить</span>
       </button>
     </div>
     <div
@@ -79,7 +79,7 @@ const emit = defineEmits<{
         class="tavern-task-refresh-button"
         :class="{ 'is-refreshing': refreshing }"
         :disabled="refreshing || loading"
-        :aria-label="refreshing ? '刷新中' : '刷新委托'"
+        :aria-label="refreshing ? 'Обновление…' : '刷新委托'"
         @click="emit('refresh')"
       >
         <svg

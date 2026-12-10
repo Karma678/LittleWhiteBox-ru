@@ -118,7 +118,7 @@ ${danbooru ? `                        <div class="card">
                                 <input type="checkbox" id="sd-danbooru-local">
                                 <span>启用本地角色库</span>
                             </label>
-                            <div id="sd-danbooru-local-status" class="status-text">未加载</div>
+                            <div id="sd-danbooru-local-status" class="status-text">Не загружено</div>
                             <p class="form-hint">启用后可离线搜索角色官方 tag，并自动填入固定外貌。</p>
                         </div>
 ` : ''}

@@ -1,5 +1,8 @@
 {
 "3647@novel-draw.html": "Выключено",
 "3473@novel-draw.html": "Отключить",
-"4360@novel-draw.html": "Отправлять ИИ"
+"4360@novel-draw.html": "Отправлять ИИ",
+"4133@modules/draw/shared/scene-planner.js": "=",
+"13567@modules/draw/shared/continuity-memory-panel.js": "(пусто = без одежды)",
+"8961@map-presentation": "Этаж"
 }

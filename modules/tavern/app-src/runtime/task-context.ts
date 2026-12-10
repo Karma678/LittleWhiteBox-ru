@@ -29,7 +29,7 @@ function partyLabel(party: TavernTaskParty | undefined): string {
 
 function statusLabel(status: TavernTaskStatus): string {
     if (status === 'recruiting') {return '招募中';}
-    if (status === 'active') {return '进行中';}
+    if (status === 'active') {return 'Выполняется';}
     if (status === 'completed') {return '已完成';}
     if (status === 'failed') {return '已失败';}
     return '已撤回';

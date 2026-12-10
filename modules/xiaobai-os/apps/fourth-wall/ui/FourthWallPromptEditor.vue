@@ -25,7 +25,7 @@ function save(): void {
 <template>
     <div ref="layer" class="fourth-wall-modal-backdrop" @click.self="emit('close')">
         <section class="fourth-wall-modal" role="dialog" aria-label="四次元壁提示词">
-            <header><strong>提示词模板</strong><button type="button" @click="emit('close')">关闭</button></header>
+            <header><strong>Шаблоны промптов</strong><button type="button" @click="emit('close')">Закрыть</button></header>
             <div class="fourth-wall-prompt-fields">
                 <label>Top User<textarea v-model="draft.topuser" rows="5" /></label>
                 <label>Confirm<textarea v-model="draft.confirm" rows="3" /></label>
@@ -33,8 +33,8 @@ function save(): void {
                 <label>Bottom<textarea v-model="draft.bottom" rows="5" /></label>
             </div>
             <footer>
-                <button type="button" class="is-danger" @click="emit('restore')">恢复默认</button>
-                <button type="button" class="is-primary" @click="save">保存</button>
+                <button type="button" class="is-danger" @click="emit('restore')">Вернуть по умолчанию</button>
+                <button type="button" class="is-primary" @click="save">Сохранить</button>
             </footer>
         </section>
     </div>

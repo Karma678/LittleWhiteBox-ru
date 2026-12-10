@@ -234,8 +234,8 @@ function deleteMessage() {
       <button
         type="button"
         :class="message ? actionFeedback('copy') : ''"
-        title="复制"
-        aria-label="复制"
+        title="Создать копию"
+        aria-label="Создать копию"
         @click="copyMessage"
       >
         {{ message && actionFeedback('copy') === 'success' ? '✓' : message && actionFeedback('copy') === 'error' ? '!' : '⧉' }}
@@ -244,8 +244,8 @@ function deleteMessage() {
         type="button"
         :disabled="!canEdit()"
         :class="message ? actionFeedback('edit') : ''"
-        title="编辑"
-        aria-label="编辑"
+        title="Изменить"
+        aria-label="Изменить"
         @click="startEdit"
       >
         <svg

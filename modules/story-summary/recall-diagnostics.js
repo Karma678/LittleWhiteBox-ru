@@ -76,7 +76,7 @@ export function recordRecallFallback(diagnostics, stage, error) {
 export function formatRecallDiagnostics(diagnostics, { status, reason = '', error = null }) {
     const d = diagnostics;
     const outcome = status === 'success' && d.fallbacks.length ? 'degraded' : status;
-    const labels = { success: '成功', degraded: '降级完成', empty: '空结果', failed: '失败', cancelled: '已取消' };
+    const labels = { success: 'Успешно', degraded: '降级完成', empty: '空结果', failed: 'Сбой', cancelled: 'Отменено' };
     const lines = [
         '[Recall Result] 本轮召回',
         `status: ${outcome} (${labels[outcome] || outcome})`,

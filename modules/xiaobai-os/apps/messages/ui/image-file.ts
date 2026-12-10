@@ -13,5 +13,5 @@ export async function readMessageImage(file: File): Promise<ImageUpload> {
     });
     const image = new Image(); image.src = dataUrl;
     try {await image.decode();} catch {throw new Error('这张图片无法打开，请换一张。');}
-    return { dataUrl, name: file.name.replace(/[\u0000-\u001f\u007f]/gu, '').trim().slice(0, 120) || '图片' };
+    return { dataUrl, name: file.name.replace(/[\u0000-\u001f\u007f]/gu, '').trim().slice(0, 120) || 'Картинка' };
 }

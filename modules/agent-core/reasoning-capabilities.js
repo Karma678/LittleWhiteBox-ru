@@ -181,8 +181,8 @@ export function getReasoningModeOptions(capability = INHERIT_ONLY) {
     const supportedModes = new Set(capability.modes || ['inherit']);
     return [
         { value: 'inherit', label: '跟随模型默认', disabled: false },
-        { value: 'on', label: '开启', disabled: !supportedModes.has('on') },
-        { value: 'off', label: '关闭', disabled: !supportedModes.has('off') },
+        { value: 'on', label: 'Включено', disabled: !supportedModes.has('on') },
+        { value: 'off', label: 'Закрыть', disabled: !supportedModes.has('off') },
     ];
 }
 

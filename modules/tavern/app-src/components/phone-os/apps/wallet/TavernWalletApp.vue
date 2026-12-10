@@ -33,7 +33,7 @@ const phone = useTavernPhoneContext();
             type="button"
             @click="phone.wallet.refreshWallet"
           >
-            重新读取
+            Прочитать заново
           </button>
         </div>
         <TavernWalletTransactionList

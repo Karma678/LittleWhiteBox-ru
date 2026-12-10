@@ -21,7 +21,7 @@ export interface FourthWallContextService {
 }
 
 function checkSignal(signal: AbortSignal): void {
-    if (signal.aborted) { throw new DOMException('已取消', 'AbortError'); }
+    if (signal.aborted) { throw new DOMException('Отменено', 'AbortError'); }
 }
 
 function safeEnd(text: string, end: number): number {

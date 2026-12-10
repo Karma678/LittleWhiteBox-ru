@@ -288,7 +288,7 @@ export function buildRequestLogPreview(rawJson = '', meta: RequestLogSnapshotMet
         return {
             rawJson: raw,
             parseError: error instanceof Error ? error.message : String(error || 'json_parse_failed'),
-            chips: ['解析失败'],
+            chips: ['Ошибка разбора'],
             outerFields: [],
             requestFieldsBeforeMessages: [fieldFromEntry('raw', raw)],
             messages: [],

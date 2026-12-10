@@ -172,10 +172,10 @@ function buildToolDisplayFromTrace(entry = {}) {
 function buildDelegateProgressLabel(event = {}) {
     if (event.type === 'started') return '启动';
     if (event.type === 'round_start') return `第 ${Number(event.round) || 1} 轮`;
-    if (event.type === 'model_result') return '模型';
+    if (event.type === 'model_result') return 'Модель';
     if (event.type === 'tool_start') return '工具';
-    if (event.type === 'tool_result') return event.ok === false ? '失败' : '返回';
-    if (event.type === 'completed') return '完成';
+    if (event.type === 'tool_result') return event.ok === false ? 'Сбой' : '返回';
+    if (event.type === 'completed') return 'Готово';
     return '进度';
 }
 

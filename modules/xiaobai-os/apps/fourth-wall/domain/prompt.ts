@@ -33,7 +33,7 @@ const COMMENTARY_PROTOCOL = `
 - 不重复之前说过的话，不使用文学创作腔
 # 输出格式：
 <msg>
-内容
+Содержимое
 </msg>
 只输出一个<msg>...</msg>块。
 </meta_protocol>`;
@@ -155,8 +155,8 @@ export function buildFourthWallCommentaryPrompt(input: FourthWallCommentaryPromp
     // This becomes the final USER turn: 我 is the player, 你 is the Fourth Wall partner.
     const prompts: Record<FourthWallCommentaryPromptInput['type'], string> = {
         ai_message: '你刚在主剧情里说完最后一轮RP。请以皮下身份吐槽一句自己的RP，直接输出<msg>内容</msg>：',
-        edit_own: `我刚修改了自己在主剧情里的台词：「${targetText}」。请以皮下身份吐槽一句，直接输出<msg>内容</msg>：`,
-        edit_ai: `我刚修改了你在主剧情里的台词：「${targetText}」。请以皮下身份吐槽一句，直接输出<msg>内容</msg>：`,
+        edit_own: `我刚修改了自己在主剧情里的台词：「${targetText}」。请以皮下身份吐槽一句，直接输出<msg>Содержимое</msg>：`,
+        edit_ai: `我刚修改了你在主剧情里的台词：「${targetText}」。请以皮下身份吐槽一句，直接输出<msg>Содержимое</msg>：`,
     };
     const msg4 = prompts[input.type];
     return msg4 ? { ...built, msg4 } : null;

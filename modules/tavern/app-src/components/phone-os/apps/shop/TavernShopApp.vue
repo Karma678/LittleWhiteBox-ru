@@ -38,7 +38,7 @@ const knownRoute = computed(() => [SHOP_SHELF_PATH, SHOP_INVENTORY_PATH].include
 const inventoryCount = computed(() => phone.shop.heldItems.value.reduce((sum, row) => sum + row.quantity, 0));
 const balanceLabel = computed(() => {
     if (phone.wallet.balanceLoading.value && !phone.wallet.balanceReady.value) {return '清点中';}
-    if (!phone.wallet.balanceReady.value) {return '不可用';}
+    if (!phone.wallet.balanceReady.value) {return 'Недоступен';}
     return String(phone.wallet.balance.value);
 });
 const dialogBlockedReason = computed(() => {

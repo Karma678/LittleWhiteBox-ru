@@ -36,7 +36,7 @@ function now() {
     return Date.now();
 }
 
-function normalizeTitle(value = '', fallback = '未命名书稿') {
+function normalizeTitle(value = '', fallback = 'Рукопись без названия') {
     const normalized = String(value || '').trim();
     return normalized.slice(0, 120) || fallback;
 }
@@ -142,7 +142,7 @@ export async function getBook(bookId = '') {
 export async function renameBook(bookId = '', title = '') {
     const id = String(bookId || '').trim();
     if (!id) throw new Error('book_required');
-    const nextTitle = normalizeTitle(title, '未命名书稿');
+    const nextTitle = normalizeTitle(title, 'Рукопись без названия');
     const updatedAt = now();
     const changed = await booksTable.update(id, {
         title: nextTitle,

@@ -51,7 +51,7 @@ export function createEbookHostBridge(options = {}) {
             };
             const abortRequest = () => {
                 postToHost('xb-ebook:cancel-request', { requestId });
-                settle(reject, new Error('已取消'));
+                settle(reject, new Error('Отменено'));
             };
             pendingRequests.set(requestId, {
                 resolve: (value) => settle(resolve, value),

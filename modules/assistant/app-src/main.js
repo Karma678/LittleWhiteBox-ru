@@ -944,7 +944,7 @@ function completeConfigSave(requestId, { ok, error = '' } = {}) {
     state.configSave = {
         status: ok ? 'success' : 'error',
         requestId: requestId || state.configSave.requestId || '',
-        error: ok ? '' : String(error || '保存失败'),
+        error: ok ? '' : String(error || 'Не удалось сохранить'),
     };
     render();
     scheduleConfigSaveReset();
@@ -2036,7 +2036,7 @@ window.addEventListener('message', (event) => {
             applyConfig(data.payload?.config || {});
         }
         completeConfigSave(data.payload?.requestId || '', { ok: true });
-        showToast('配置已保存');
+        showToast('Настройки сохранены');
         return;
     }
 

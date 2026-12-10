@@ -20,7 +20,7 @@ defineEmits<{
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 11 7.5-6 7.5 6v8h-5v-5h-5v5h-5z" /></svg>
             <i v-if="isHome" aria-hidden="true" />
         </button>
-        <button type="button" class="xiaobai-os-nav-button xiaobai-os-close-button" aria-label="关闭" @click="$emit('close')">
+        <button type="button" class="xiaobai-os-nav-button xiaobai-os-close-button" aria-label="Закрыть" @click="$emit('close')">
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9.5 5 5 5-5" /></svg></span>
         </button>
     </nav>

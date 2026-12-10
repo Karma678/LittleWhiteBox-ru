@@ -1,9 +1,9 @@
 export const TASK_SAVE_COPY = Object.freeze({
-    save: '保存',
-    cancel: '取消',
-    saving: '保存中…',
+    save: 'Сохранить',
+    cancel: 'Отмена',
+    saving: 'Сохранение…',
     failed: '保存失败。请重试。',
-    saved: '已保存',
+    saved: 'Сохранено',
     nameRequired: '请输入任务名称。',
     commandsRequired: '请输入脚本命令。',
     characterRequired: '请先打开要保存任务的角色卡。',

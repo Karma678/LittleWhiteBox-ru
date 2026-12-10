@@ -18,7 +18,7 @@ const visible = computed(() =>
 <template>
     <section class="game-lobby">
         <button v-if="activeGame" type="button" class="game-continue" @click="$emit('open', activeGame.kind)">
-            <img :src="gameRoom(activeGame.kind).artwork" alt=""><span><small>进行中</small><strong>{{ gameRoom(activeGame.kind).name }}</strong></span><b>继续 →</b>
+            <img :src="gameRoom(activeGame.kind).artwork" alt=""><span><small>Выполняется</small><strong>{{ gameRoom(activeGame.kind).name }}</strong></span><b>继续 →</b>
         </button>
         <label class="game-search"><svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="10.5" cy="10.5" r="6.5" />

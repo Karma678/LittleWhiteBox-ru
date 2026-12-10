@@ -1045,7 +1045,7 @@ function updateStatus() {
     const $status = $('#template_character_status');
     if (!$status.length) return;
     if (this_chid === undefined || !characters[this_chid]) {
-        $status.removeClass('has-settings').addClass('no-character').text('请选择一个角色');
+        $status.removeClass('has-settings').addClass('no-character').text('Выберите персонажа');
         return;
     }
     const name = characters[this_chid].name;
@@ -1109,7 +1109,7 @@ async function openEditor() {
         if (e.target) e.target.value = '';
     });
     
-    const result = await callGenericPopup($html, POPUP_TYPE.CONFIRM, '', { okButton: '保存', cancelButton: '取消' });
+    const result = await callGenericPopup($html, POPUP_TYPE.CONFIRM, '', { okButton: 'Сохранить', cancelButton: 'Отмена' });
     if (result) {
         await TemplateSettings.saveCurrentChar({
             enabled: true,

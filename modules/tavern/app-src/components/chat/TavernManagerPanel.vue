@@ -419,7 +419,7 @@ watch(session.selectedSessionId, () => {
           aria-label="角色聊天"
           @click="chatFocus = 'chat'"
         >
-          角色
+          Персонаж
         </button>
       </div>
     </header>
@@ -659,7 +659,7 @@ watch(session.selectedSessionId, () => {
                     type="button"
                     @click="cancelEditMessage"
                   >
-                    取消
+                    Отмена
                   </button>
                 </div>
               </div>
@@ -703,8 +703,8 @@ watch(session.selectedSessionId, () => {
                 <button
                   type="button"
                   :class="managerActionFeedback(item, 'copy')"
-                  title="复制"
-                  aria-label="复制"
+                  title="Создать копию"
+                  aria-label="Создать копию"
                   @click="copyManagerMessage(item)"
                 >
                   {{ managerActionFeedback(item, 'copy') === 'success' ? '✓' : managerActionFeedback(item, 'copy') === 'error' ? '!' : '⧉' }}
@@ -713,8 +713,8 @@ watch(session.selectedSessionId, () => {
                   type="button"
                   :disabled="!canEditManagerMessage(item)"
                   :class="managerActionFeedback(item, 'edit')"
-                  title="编辑"
-                  aria-label="编辑"
+                  title="Изменить"
+                  aria-label="Изменить"
                   @click="startEditManagerMessage(item)"
                 >
                   ✎
@@ -733,8 +733,8 @@ watch(session.selectedSessionId, () => {
                   type="button"
                   :disabled="isManagerAssistantRunning"
                   :class="managerActionFeedback(item, 'delete')"
-                  title="删除"
-                  aria-label="删除"
+                  title="Удалить"
+                  aria-label="Удалить"
                   @click="deleteManagerMessageTurn(item)"
                 >
                   ⌫

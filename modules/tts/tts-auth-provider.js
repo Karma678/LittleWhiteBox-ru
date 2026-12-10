@@ -117,7 +117,7 @@ export async function speakSegmentAuth(messageId, segment, segmentIndex, batchId
             await playWithoutStreaming(messageId, segment, segmentIndex, batchId, params, headers, ctx);
         }
     } catch (err) {
-        updateState({ status: 'error', error: err?.message || '请求失败' });
+        updateState({ status: 'error', error: err?.message || 'Запрос не удался' });
     }
 }
 
@@ -194,7 +194,7 @@ async function playWithStreaming(messageId, segment, segmentIndex, batchId, para
         });
     }).catch((err) => {
         if (err?.name === 'AbortError' || /aborted/i.test(err?.message || '')) return;
-        updateState({ status: 'error', error: err?.message || '请求失败' });
+        updateState({ status: 'error', error: err?.message || 'Запрос не удался' });
     });
 
     updateState({ status: 'queued' });

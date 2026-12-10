@@ -419,7 +419,7 @@ function installDrawFacade() {
                 if (provider === 'novelai') {
                     const novelDraw = window.xiaobaixNovelDraw;
                     if (!novelDraw?.generateNovelImage) throw new Error('NovelAI 画图模块未初始化');
-                    if (!promptData.hasParamsPreset) throw new Error('无可用的 NovelAI 参数预设');
+                    if (!promptData.hasParamsPreset) throw new Error('Нет доступного пресета параметров NovelAI');
                     return novelDraw.generateNovelImage({
                         scene: promptData.positive || promptData.tags || '',
                         characterPrompts: promptData.characterPrompts || [],

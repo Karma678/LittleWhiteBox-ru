@@ -175,7 +175,7 @@ export function createChatUi(deps) {
             if (value === 'inspect') return '探索只读';
             if (value === 'read') return '精确只读';
             if (value === 'effect') return '执行操作';
-            return '未知';
+            return 'Неизвестно';
         };
 
         const panel = document.createElement('div');

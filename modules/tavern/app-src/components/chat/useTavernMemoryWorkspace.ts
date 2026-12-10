@@ -31,7 +31,7 @@ export function useTavernMemoryWorkspace(options: TavernMemoryWorkspaceOptions) 
     let memoryFileLoadToken = 0;
 
     function memoryFileStatusLabel(status = '') {
-        return status === 'stale' ? '过期' : '可用';
+        return status === 'stale' ? '过期' : 'Доступен';
     }
 
     function memoryFileContentLength(file: TavernMemoryFileListEntry | TavernMemoryFileRecord | null | undefined): number {
@@ -109,7 +109,7 @@ export function useTavernMemoryWorkspace(options: TavernMemoryWorkspaceOptions) 
             options.memoryEditorMode.value = 'preview';
             options.memoryEditorStatus.value = '';
         } catch (error) {
-            options.memoryEditorStatus.value = error instanceof Error ? error.message : String(error || '保存失败');
+            options.memoryEditorStatus.value = error instanceof Error ? error.message : String(error || 'Не удалось сохранить');
         }
     }
 

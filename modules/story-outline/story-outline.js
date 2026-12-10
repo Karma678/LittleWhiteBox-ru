@@ -631,7 +631,7 @@ function getCommonPromptVars(extra = {}) {
     const store = getOutlineStore();
     const comm = getCommSettings();
     const mode = getGlobalSettings().mode || 'story';
-    const playerLocation = store?.playerLocation || store?.outlineData?.playerLocation || '未知';
+    const playerLocation = store?.playerLocation || store?.outlineData?.playerLocation || 'Неизвестно';
     return {
         storyOutline: formatOutlinePrompt(),
         historyCount: comm.historyCount || 50,
@@ -725,7 +725,7 @@ async function handleCheckUid({ uid, requestId }) {
 
 async function handleSendSms({ requestId, contactName, worldbookUid, userMessage, chatHistory, summarizedCount }) {
     try {
-        const ctx = getContext(), userName = name1 || ctx.name1 || '用户';
+        const ctx = getContext(), userName = name1 || ctx.name1 || 'Пользователь';
         let charContent = '', existSum = {}, sc = summarizedCount || 0;
 
         if (worldbookUid === CHAR_CARD_UID) {
@@ -764,7 +764,7 @@ async function handleLoadSmsHistory({ worldbookUid }) {
 async function handleSaveSmsHistory({ worldbookUid, messages, contactName, summarizedCount }) {
     if (worldbookUid === CHAR_CARD_UID) { const h = getCharSmsHistory(); if (!h) return; h.messages = Array.isArray(messages) ? messages : []; h.summarizedCount = summarizedCount || 0; if (!h.messages.length) { h.summarizedCount = 0; h.summaries = {}; } saveMetadataDebounced?.(); return; }
     const e = await findEntry(worldbookUid); if (!e) return;
-    const { bookName, entry: en, worldData } = e; let c = en.content || ''; const cn = contactName || en.key?.[0] || '角色'; let existSum = '';
+    const { bookName, entry: en, worldData } = e; let c = en.content || ''; const cn = contactName || en.key?.[0] || 'Персонаж'; let existSum = '';
     const [s, ed] = [c.indexOf('[SMS_HISTORY_START]'), c.indexOf('[SMS_HISTORY_END]')];
     if (s !== -1 && ed !== -1) { const p = safe(() => JSON.parse(c.substring(s + 19, ed).trim())); existSum = p?.find?.(i => typeof i === 'string' && i.startsWith('SMS_summary:')) || ''; c = c.substring(0, s).trimEnd() + c.substring(ed + 17); }
     if (messages?.length) { const sc = summarizedCount || 0, simp = messages.slice(sc).map(m => `${m.type === 'sent' ? '{{user}}' : cn}:${m.text}`); const arr = existSum ? [existSum, ...simp] : simp; c = c.trimEnd() + `\n\n[SMS_HISTORY_START]\n${JSON.stringify(arr)}\n[SMS_HISTORY_END]`; }
@@ -774,7 +774,7 @@ async function handleSaveSmsHistory({ worldbookUid, messages, contactName, summa
 async function handleCompressSms({ requestId, worldbookUid, messages, contactName, summarizedCount }) {
     const sc = summarizedCount || 0;
     try {
-        const ctx = getContext(), userName = name1 || ctx.name1 || '用户';
+        const ctx = getContext(), userName = name1 || ctx.name1 || 'Пользователь';
         let e = null, existSum = {};
 
         if (worldbookUid === CHAR_CARD_UID) {
@@ -807,7 +807,7 @@ async function handleCompressSms({ requestId, worldbookUid, messages, contactNam
         const newSc = toEnd;
 
         if (e) {
-            const { bookName, entry: en, worldData } = e; let c = en.content || ''; const cn = contactName || en.key?.[0] || '角色';
+            const { bookName, entry: en, worldData } = e; let c = en.content || ''; const cn = contactName || en.key?.[0] || 'Персонаж';
             const [s, ed] = [c.indexOf('[SMS_HISTORY_START]'), c.indexOf('[SMS_HISTORY_END]')]; if (s !== -1 && ed !== -1) c = c.substring(0, s).trimEnd() + c.substring(ed + 17);
             const nextK = Math.max(0, ...Object.keys(existSum).filter(k => k !== '_count').map(k => parseInt(k, 10)).filter(n => !isNaN(n))) + 1;
             existSum[String(nextK)] = sum;
@@ -852,7 +852,7 @@ async function handleExtractStrangers({ requestId, existingContacts, existingStr
         const msgs = buildExtractStrangersMessages(getCommonPromptVars({ existingContacts: existingContacts || [], existingStrangers: existingStrangers || [] }));
         const data = await callLLMJson({ messages: msgs, isArray: true, validate: V.arr });
         if (!Array.isArray(data)) return replyErr('EXTRACT_STRANGERS_RESULT', requestId, '提取失败：无法解析 JSON 数据');
-        const strangers = data.filter(s => s?.name).map(s => ({ name: s.name, avatar: s.name[0] || '?', color: '#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0'), location: s.location || '未知', info: s.info || '' }));
+        const strangers = data.filter(s => s?.name).map(s => ({ name: s.name, avatar: s.name[0] || '?', color: '#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0'), location: s.location || 'Неизвестно', info: s.info || '' }));
         reply('EXTRACT_STRANGERS_RESULT', requestId, { success: true, strangers });
     } catch (e) { replyErr('EXTRACT_STRANGERS_RESULT', requestId, `提取失败: ${e.message}`); }
 }
@@ -1280,7 +1280,7 @@ export function mountStoryOutlineButton(msg, mesId) {
     if (!msg || msg.querySelector('.xiaobaix-story-outline-btn')) return;
     const btn = document.createElement('div');
     btn.className = 'mes_btn xiaobaix-story-outline-btn';
-    btn.title = '小白板';
+    btn.title = 'Доска 小白X';
     btn.dataset.mesid = mesId;
     btn.innerHTML = '<i class="fa-regular fa-map"></i>';
     btn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (!getSettings().storyOutline?.enabled) return; showOverlay(); loadAndSend(); });

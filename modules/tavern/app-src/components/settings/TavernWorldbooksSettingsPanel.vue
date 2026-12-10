@@ -64,13 +64,13 @@ const worldbookMatchSourceOptions: Array<{ key: keyof TavernWorldbookEntryDraft;
     { key: 'matchCharacterDescription', label: '角色描述' },
     { key: 'matchCharacterPersonality', label: '角色人格' },
     { key: 'matchCharacterDepthPrompt', label: '角色深度提示' },
-    { key: 'matchScenario', label: '场景' },
+    { key: 'matchScenario', label: 'Сцена' },
     { key: 'matchCreatorNotes', label: '作者备注' },
 ];
 
 const globalWorldbookSummary = computed(() => {
     const count = globalWorldbookSelected.value.length;
-    if (!count) {return '未启用';}
+    if (!count) {return 'Выключено';}
     if (count === 1) {return globalWorldbookSelected.value[0] || '1 本';}
     return `${count} 本`;
 });
@@ -196,8 +196,8 @@ function worldbookEntryStateLabel(entry: { enabled?: boolean; constant?: boolean
 }
 
 function worldbookEntryStateTitle(entry: { enabled?: boolean; constant?: boolean; vectorized?: boolean }) {
-    if (entry.enabled === false) {return '关闭';}
-    if (entry.constant) {return '常驻';}
+    if (entry.enabled === false) {return 'Закрыть';}
+    if (entry.constant) {return 'Постоянная';}
     if (entry.vectorized) {return '向量化';}
     return '普通';
 }
@@ -290,7 +290,7 @@ watch(() => {
   >
     <div class="panel-head preset-page-head">
       <div>
-        <h2>世界书</h2>
+        <h2>Лорбук</h2>
       </div>
       <div class="panel-pills panel-head-actions">
         <span class="pill">{{ worldbookOptions.length }} 本</span>
@@ -356,7 +356,7 @@ watch(() => {
             @change="selectedWorldbookName = ($event.target as HTMLSelectElement).value"
           >
             <option value="">
-              未选择
+              не выбран
             </option>
             <option
               v-if="!worldbookOptions.length"
@@ -395,11 +395,11 @@ watch(() => {
                 </span>
                 <span>
                   <strong>{{ worldbookPreview.enabledCount }}</strong>
-                  <small>启用</small>
+                  <small>Включить</small>
                 </span>
                 <span>
                   <strong>{{ worldbookPreview.constantCount }}</strong>
-                  <small>常驻</small>
+                  <small>Постоянная</small>
                 </span>
                 <span>
                   <strong>{{ worldbookPreview.keywordCount }}</strong>
@@ -452,7 +452,7 @@ watch(() => {
                               :disabled="worldbookEntrySaving"
                               @click="cancelWorldbookEntryEdit"
                             >
-                              取消
+                              Отмена
                             </button>
                             <TavernSaveStatusIconButton
                               type="submit"
@@ -479,7 +479,7 @@ watch(() => {
                                 :checked="!worldbookEntryDraft.disable"
                                 @change="updateWorldbookEntryDraftPatch({ disable: !($event.target as HTMLInputElement).checked, enabled: ($event.target as HTMLInputElement).checked })"
                               >
-                              <span>启用</span>
+                              <span>Включить</span>
                             </label>
                           </div>
                           <label class="worldbook-entry-state-field">
@@ -578,7 +578,7 @@ watch(() => {
                                 @change="updateWorldbookFilterLogic"
                               >
                                 <option value="off">
-                                  关闭
+                                  Закрыть
                                 </option>
                                 <option
                                   v-for="item in worldbookLogicOptions"
@@ -600,7 +600,7 @@ watch(() => {
                           </label>
                         </div>
                         <label class="worldbook-entry-editor-lines worldbook-entry-content-field">
-                          <span>内容</span>
+                          <span>Содержимое</span>
                           <textarea
                             :value="worldbookEntryDraft.content"
                             rows="9"
@@ -808,7 +808,7 @@ watch(() => {
                           class="worldbook-row-open"
                           @click="startWorldbookEntryEdit(entry)"
                         >
-                          编辑
+                          Изменить
                         </button>
                         <span v-if="worldbookEntryStatus && isEditingWorldbookEntry(entry)">{{ worldbookEntryStatus }}</span>
                       </div>

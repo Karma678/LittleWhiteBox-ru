@@ -1224,7 +1224,7 @@ async function handleIframeMessage(ev) {
                 updateSpeedAll();
                 updateVoiceAll();
             } else {
-                postToIframe(iframe, { type: 'xb-tts:config-save-error', payload: { message: '保存失败', requestId, config } });
+                postToIframe(iframe, { type: 'xb-tts:config-save-error', payload: { message: 'Не удалось сохранить', requestId, config } });
             }
             break;
         }

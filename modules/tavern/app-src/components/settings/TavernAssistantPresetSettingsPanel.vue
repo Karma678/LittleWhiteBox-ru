@@ -44,7 +44,7 @@ async function renameCurrentPreset() {
         title: '重命名助手预设',
         message: '输入预设名称：',
         defaultValue: currentName,
-        confirmText: '保存',
+        confirmText: 'Сохранить',
     });
     if (nextName === null) {return;}
     const normalized = String(nextName || '').trim();
@@ -117,7 +117,7 @@ function exportCurrentPreset() {
         <span
           v-if="assistantPresetDirty"
           class="pill warning"
-        >未保存</span>
+        >Не сохранено</span>
       </div>
     </div>
     <div class="preset-command-bar assistant-preset-command-bar">
@@ -168,8 +168,8 @@ function exportCurrentPreset() {
         <button
           type="button"
           class="assistant-preset-tool icon-button"
-          title="删除"
-          aria-label="删除"
+          title="Удалить"
+          aria-label="Удалить"
           :disabled="!currentAssistantPresetRecord || currentAssistantPresetRecord.id === DEFAULT_TAVERN_ASSISTANT_PRESET_ID"
           @click="deleteCurrentAssistantPreset"
         >
@@ -202,8 +202,8 @@ function exportCurrentPreset() {
         <button
           type="button"
           class="assistant-preset-tool icon-button"
-          title="导入"
-          aria-label="导入"
+          title="Импортировать"
+          aria-label="Импортировать"
           @click="triggerImportPreset"
         >
           <svg
@@ -218,8 +218,8 @@ function exportCurrentPreset() {
         <button
           type="button"
           class="assistant-preset-tool icon-button"
-          title="导出"
-          aria-label="导出"
+          title="Экспортировать"
+          aria-label="Экспортировать"
           :disabled="!selectedAssistantPresetId"
           @click="exportCurrentPreset"
         >
@@ -326,8 +326,8 @@ function exportCurrentPreset() {
           <button
             type="button"
             class="assistant-preset-help-close icon-button"
-            title="关闭"
-            aria-label="关闭"
+            title="Закрыть"
+            aria-label="Закрыть"
             @click="closeStatusPanelHelp"
           >
             <svg

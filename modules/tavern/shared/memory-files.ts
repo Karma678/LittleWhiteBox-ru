@@ -190,7 +190,7 @@ export function isReservedUserMemoryCharacterName(value: unknown = ''): boolean 
         'narrator',
         'operator',
         'protagonist',
-        '用户',
+        'Пользователь',
         '玩家',
         '主控',
         '我',

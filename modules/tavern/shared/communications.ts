@@ -803,7 +803,7 @@ function buildCommunicationTimelineEventContent(input: {
     contactName: string;
     messages: TavernCommunicationMessageRecord[];
 }): string {
-    const playerName = normalizeInlineText(input.playerName, 120) || '用户';
+    const playerName = normalizeInlineText(input.playerName, 120) || 'Пользователь';
     const contactName = normalizeInlineText(input.contactName, 120) || '联系人';
     const lines = input.messages.map((message) => (
         `${message.role === 'user' ? playerName : contactName}（${tavernCommunicationPayloadTypeLabel(message.payload)}）：${escapeCommunicationEvidence(tavernCommunicationPayloadText(message.payload))}`

@@ -163,9 +163,9 @@ export async function buildImportMaterial(kind = '') {
         case 'character':
             return { path: 'book/sources/character.md', label: '角色信息', content: formatCharacterSource() };
         case 'summary':
-            return { path: 'book/sources/story-summary.md', label: '剧情总结', content: await formatSummarySource() };
+            return { path: 'book/sources/story-summary.md', label: 'Сводка сюжета', content: await formatSummarySource() };
         case 'worldbook':
-            return { path: 'book/sources/worldbook.md', label: '世界书', content: await formatWorldbookSource() };
+            return { path: 'book/sources/worldbook.md', label: 'Лорбук', content: await formatWorldbookSource() };
         default:
             throw new Error('unknown_import_kind');
     }

@@ -2,7 +2,7 @@ import type { D20CheckRecord } from '../domain/check-records.js';
 import { createD20 } from './d20.js';
 import { diceSpan } from './card-elements.js';
 
-const OUTCOMES = { critical_failure: '大失败', failure: '失败', success: '成功', critical_success: '大成功' };
+const OUTCOMES = { critical_failure: '大失败', failure: 'Сбой', success: 'Успешно', critical_success: '大成功' };
 
 export function createD20Result(record: D20CheckRecord) {
     const element = diceSpan('xb-dice-hero');

@@ -244,7 +244,7 @@ onBeforeUnmount(() => {
         type="button"
         class="tavern-phone-image-cancel"
         @click="emit('cancel-image', message)"
-      >取消</button>
+      >Отмена</button>
     </span>
     <span
       v-else
@@ -255,7 +255,7 @@ onBeforeUnmount(() => {
       <button
         type="button"
         @click="emit('retry-image', message)"
-      >重试</button>
+      >Повторить</button>
     </span>
     <span class="tavern-phone-image-description">{{ message.payload.description }}</span>
   </span>

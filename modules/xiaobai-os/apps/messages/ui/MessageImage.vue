@@ -69,13 +69,13 @@ onBeforeUnmount(() => {observer?.disconnect(); unsubscribe(); cancel();});
 </script>
 <template>
     <div ref="root">
-        <button v-if="source && !imageFailed" class="messages-image-open" aria-label="放大图片" @click="viewerOpen = true"><img :src="source" :alt="description || attachment?.name || '图片'" @load="emit('resize')" @error="imageFailed = true"></button>
+        <button v-if="source && !imageFailed" class="messages-image-open" aria-label="放大图片" @click="viewerOpen = true"><img :src="source" :alt="description || attachment?.name || 'Картинка'" @load="emit('resize')" @error="imageFailed = true"></button>
         <button v-else-if="imageFailed" class="messages-image-placeholder" @click="load"><MessageIcon name="image" /><span>图片暂时无法显示</span><small>点击重新加载</small></button>
         <div v-else-if="activeRequest" class="messages-image-placeholder" role="status" aria-live="polite"><MessageIcon name="image" /><span>{{ progress }}</span></div>
         <button v-else-if="available" class="messages-image-placeholder" @click="load"><MessageIcon name="image" /><span>{{ error ? '重试加载图片' : '图片' }}</span></button>
         <div v-else class="messages-image-placeholder messages-media-unavailable"><MessageIcon name="image" /><span>图片描述</span><small>开启画图后自动加载</small></div>
         <p v-if="description" class="messages-image-caption">{{ description }}</p>
         <small v-if="error" class="messages-media-error" role="status">{{ error }}</small>
-        <AppDialog v-if="viewerOpen" class="messages-image-viewer" aria-label="查看图片" @close="viewerOpen = false"><button aria-label="关闭图片" @click="viewerOpen = false"><MessageIcon name="close" /></button><img v-if="source" :src="source" :alt="description || attachment?.name || '图片'"></AppDialog>
+        <AppDialog v-if="viewerOpen" class="messages-image-viewer" aria-label="查看图片" @close="viewerOpen = false"><button aria-label="关闭图片" @click="viewerOpen = false"><MessageIcon name="close" /></button><img v-if="source" :src="source" :alt="description || attachment?.name || 'Картинка'"></AppDialog>
     </div>
 </template>

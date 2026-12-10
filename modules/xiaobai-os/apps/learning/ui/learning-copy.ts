@@ -19,7 +19,7 @@ export const LEARNING_TEACHER_STORAGE_COPY = {
 export const LEARNING_PROCESS_COPY = {
     title: '学习动态', unknownTool: '准备下一步', stop: '停止本次操作', round: (count: number) => `第 ${count} 轮`,
     history: (count: number) => `${count} 个步骤`, received: (count: number) => `已收到 ${count} 字，正在整理`,
-    preparing: '准备中', running: '进行中', done: '完成', failed: '未完成', cancelled: '已停止', 'not-run': '未执行', thinking: '正在思考…',
+    preparing: '准备中', running: 'Выполняется', done: 'Готово', failed: '未完成', cancelled: '已停止', 'not-run': '未执行', thinking: '正在思考…',
     results: (count: number) => `找到 ${count} 个候选网页`, extracted: (count: number) => `取回 ${count} 个网页的文字，待选材`,
     paragraphs: (count: number) => `读到 ${count} 段文字`,
     entries: (count: number) => `读到 ${count} 条记录`, sourcesFailed: (count: number) => `${count} 个网页未能用于本次取材`,
@@ -65,7 +65,7 @@ export const LEARNING_CONFIRM_COPY: Record<string, { title: string; accept: stri
     'delete-language': { title: '删除这门语言的学习数据？', accept: '删除学习数据' },
     clear: { title: '清空所有学习数据？', accept: '清空学习数据' },
     'reset-learning': { title: '重置学习数据？', accept: '重置学习数据' },
-    'delete-item': { title: '删除这条学习记录？', accept: '删除记录' },
+    'delete-item': { title: '删除这条学习记录？', accept: 'Удалить записи' },
     'delete-attempt': { title: '删除这次作答？', accept: '删除作答' },
 };
 

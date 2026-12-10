@@ -681,7 +681,7 @@ function formatDelegateToolResult(message, parsed = {}) {
     ].filter(Boolean);
     const traceLines = trace.map((item) => [
         `- ${item.name || 'tool'}`,
-        item.ok === false ? '失败' : '成功',
+        item.ok === false ? 'Сбой' : 'Успешно',
         item.args ? `参数：${item.args}` : '',
         item.error ? `错误：${item.error}` : '',
         item.summary ? `摘要：${item.summary}` : '',
@@ -1031,7 +1031,7 @@ export function formatToolResultDisplay(message) {
             Number.isFinite(parsed.deletedCount) && parsed.deletedCount > 0 ? `删除：${parsed.deletedCount}` : '',
             Number.isFinite(parsed.movedCount) && parsed.movedCount > 0 ? `移动：${parsed.movedCount}` : '',
         ].filter(Boolean);
-        const labels = { add: '新增', update: '更新', delete: '删除' };
+        const labels = { add: '新增', update: '更新', delete: 'Удалить' };
         const detailLines = changes.map((change) => {
             if (change.action === 'move') return `- 移动 ${change.fromPath} → ${change.toPath}`;
             const editCount = change.edits?.length;
@@ -1076,8 +1076,8 @@ export function formatToolResultDisplay(message) {
             : execution.isAborted === true
                 ? '已中止'
                 : parsed.ok === false
-                    ? '失败'
-                    : '成功';
+                    ? 'Сбой'
+                    : 'Успешно';
         const lines = [
             `已执行斜杠命令：${parsed.command || ''}`,
             `状态：${status}`,
@@ -1114,15 +1114,15 @@ export function formatToolResultDisplay(message) {
             : execution.isAborted === true
                 ? ACTIVITY_COPY.statuses.unconfirmed
                 : parsed.ok === false
-                    ? '失败'
-                    : '成功';
+                    ? 'Сбой'
+                    : 'Успешно';
         const requestKind = parsed.requestKind === 'inspect'
             ? '探索只读'
             : parsed.requestKind === 'read'
                 ? '精确只读'
                 : parsed.requestKind === 'effect'
                     ? '执行操作'
-                    : '未知';
+                    : 'Неизвестно';
         const lines = [
             parsed.code ? `JS API 请求：${parsed.code}` : '',
             `请求性质：${requestKind}`,

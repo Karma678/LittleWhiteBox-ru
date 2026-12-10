@@ -100,8 +100,8 @@ function createLauncherButton(documentTarget: Document): HTMLButtonElement {
     button.id = BUTTON_ID;
     button.type = 'button';
     button.className = 'xiaobaix-os-button interactable';
-    button.title = '小白 OS';
-    button.setAttribute('aria-label', '小白 OS');
+    button.title = '小白OS';
+    button.setAttribute('aria-label', '小白OS');
     button.setAttribute('aria-haspopup', 'dialog');
     button.setAttribute('aria-controls', OVERLAY_ID);
     button.append(createLauncherIcon(documentTarget));
@@ -615,7 +615,7 @@ export function createXiaobaiOsLifecycle({
         iframe.id = IFRAME_ID;
         iframe.className = 'xiaobaix-os-frame';
         iframe.src = resolvedFrameSrc;
-        iframe.title = '小白 OS';
+        iframe.title = '小白OS';
         iframe.setAttribute('allow', 'clipboard-read; clipboard-write');
         overlay.append(iframe);
         documentTarget.body.append(overlay);

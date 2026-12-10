@@ -35,7 +35,7 @@ function rewrite() { text.value = draftText.value; rewriting.value = true; }
             <textarea v-model="text" v-remember-editor="editor" :aria-label="label" :placeholder="placeholder" maxlength="4000" :rows="tone === 'essay' ? 8 : 3" @keydown.ctrl.enter.prevent="submit" @keydown.meta.enter.prevent="submit" />
             <div class="learning-write-foot">
                 <small aria-live="polite">{{ count.count }} {{ count.unit }}</small>
-                <button v-if="rewriting" type="button" @click="rewriting = false; text = ''">取消</button>
+                <button v-if="rewriting" type="button" @click="rewriting = false; text = ''">Отмена</button>
                 <button type="submit" class="learning-primary" :disabled="disabled || !text.trim()">{{ draft ? '保存新稿' : '提交' }}</button>
             </div>
         </form>

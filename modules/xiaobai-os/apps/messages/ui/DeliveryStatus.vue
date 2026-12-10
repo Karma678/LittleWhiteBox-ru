@@ -8,7 +8,7 @@ defineEmits<{ retry: []; discard: [] }>();
         <template v-else>
             <span>{{ error || (pendingSave ? '还不确定是否保存成功' : '尚未收到回复') }}</span>
             <button :disabled="disabled" @click="$emit('retry')">{{ pendingSave ? '检查并重试' : '重试' }}</button>
-            <button v-if="discard && !pendingSave" :disabled="disabled" @click="$emit('discard')">删除</button>
+            <button v-if="discard && !pendingSave" :disabled="disabled" @click="$emit('discard')">Удалить</button>
         </template>
     </div>
 </template>

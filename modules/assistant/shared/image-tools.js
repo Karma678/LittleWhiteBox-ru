@@ -13,7 +13,7 @@ export const IMAGE_ERRORS = Object.freeze({
     unsupported_text_file: '此操作用于文本文件；图片请导入工作区，或用绘图工具创建。',
 });
 export const IMAGE_COPY = Object.freeze({ read: '查看图片', unavailable, open: '在工作区打开',
-    result: count => `已查看 ${count} 张图片`, preview: '图片预览', download: '下载图片' });
+    result: count => `已查看 ${count} 张图片`, preview: '图片预览', download: 'Скачать картинку' });
 
 export function imageResultFiles(result) {
     return (Array.isArray(result?.images) ? result.images : []).filter(file => file?.kind === 'image'

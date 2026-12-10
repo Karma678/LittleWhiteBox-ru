@@ -76,7 +76,7 @@ export const MAP_CATEGORY_LABELS: Readonly<Record<MapElementCategory, string>> =
     label: '标注',
     grid: '网格',
     magic: '魔法',
-    secret: '未知',
+    secret: 'Неизвестно',
     light: '光源',
 });
 
@@ -214,7 +214,7 @@ export const MAP_SCALE_LABELS: Readonly<Record<MapLocationScale, string>> = Obje
     city: '城市',
     district: '街区',
     building: '建筑',
-    floor: '楼层',
+    floor: 'Этаж',
     room: '房间',
     outdoor: '户外',
 });

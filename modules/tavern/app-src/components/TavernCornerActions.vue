@@ -52,8 +52,8 @@ const emit = defineEmits<{
       v-if="includeApi"
       type="button"
       class="home-icon-button page-api-button"
-      title="API 配置"
-      aria-label="API 配置"
+      title="Настройки API"
+      aria-label="Настройки API"
       @click="emit('api')"
     >
       <svg
@@ -75,8 +75,8 @@ const emit = defineEmits<{
       v-if="includeWorldbooks"
       type="button"
       class="home-icon-button page-worldbooks-button"
-      title="世界书"
-      aria-label="世界书"
+      title="Лорбук"
+      aria-label="Лорбук"
       @click="emit('worldbooks')"
     >
       <svg

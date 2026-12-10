@@ -849,7 +849,7 @@ function renderAutoLearnGroupOptions() {
     if (!select) return;
     const groups = state.characterGroups || [];
     select.innerHTML = DOMPurify.sanitize(`<option value="">Без группы</option>${groups.map(group =>
-        `<option value="${escapeHtml(group.id)}">${escapeHtml(group.name)}${group.enabled === false ? '（已关闭）' : ''}</option>`).join('')}`);
+        `<option value="${escapeHtml(group.id)}">${escapeHtml(group.name)}${group.enabled === false ? ' (отключено)' : ''}</option>`).join('')}`);
     // 分组被删除后回落到未分组（宿主在学习时也会做同样的回落）。
     select.value = groups.some(group => group.id === state.autoLearnGroupId) ? state.autoLearnGroupId : '';
 }
@@ -932,7 +932,7 @@ function renderGroupedCharacterSections(filteredChars, renderCard) {
                 <button type="button" class="char-group-collapse" data-group-action="collapse" data-group-id="${gid}" title="${collapsed ? 'Развернуть' : 'Свернуть'}" aria-expanded="${!collapsed}" aria-label="${collapsed ? 'Развернуть' : 'Свернуть'} группу ${gname}"><i class="fa-solid ${collapsed ? 'fa-chevron-right' : 'fa-chevron-down'}"></i></button>
                 ${charSelectMode ? `<input type="checkbox" class="char-group-select" aria-label="选择分组 ${gname} 的全部角色">` : ''}
                 ${!group.virtual && !filtering ? `<span class="char-drag-handle" role="button" tabindex="0" data-drag-group="${gid}" title="拖动调整分组顺序，也可聚焦后按 ↑ / ↓" aria-label="拖动调整分组 ${gname} 的顺序">⋮⋮</span>` : ''}
-                ${group.virtual ? `<span class="char-group-name" title="${gname}">${gname}</span>` : `<input type="text" class="char-group-name inline-name" data-group-id="${gid}" value="${gname}" placeholder="分组名称" title="点一下改名（Enter 确认，Esc 还原）" aria-label="分组名称 ${gname}" autocomplete="off">`}
+                ${group.virtual ? `<span class="char-group-name" title="${gname}">${gname}</span>` : `<input type="text" class="char-group-name inline-name" data-group-id="${gid}" value="${gname}" placeholder="分组名称" title="Нажмите, чтобы переименовать (Enter — подтвердить, Esc — вернуть)" aria-label="分组名称 ${gname}" autocomplete="off">`}
                 <span class="char-group-count" title="${header.countTitle}">${header.countText}</span>
                 <div class="char-group-actions">
 ${groupSwitch}
@@ -1539,14 +1539,14 @@ function renderCharacterReference(char) {
         <img ${file ? `src="${escapeHtml(characterReferenceUrl(file))}"` : 'hidden'} alt="${REF_COPY.label}">
         <button type="button" class="btn btn-sm" data-action="pick-reference"${disabled}>${file ? REF_COPY.replace : REF_COPY.add}</button>
         <button type="button" class="btn btn-sm" data-action="remove-reference"${disabled}${file ? '' : ' hidden'}>${REF_COPY.remove}</button>
-        <input  (отключено)лючено)лючено)лючено)"file" class="nd-character-reference-input" accept="${CHARACTER_REFERENCE_FORMATS}" hidden>
-        <small class (отключено)m-hint">${REF_COPY.cost}</small>
+        <input type="file" class="nd-character-reference-input" accept="${CHARACTER_REFERENCE_FORMATS}" hidden>
+        <small class="form-hint">${REF_COPY.cost}</small>
         <span class="status-text ${save?.pending ? '' : 'error'}" role="status">${escapeHtml(save?.text || '')}</span>`;
 }
 
 function refreshCharacterReference(id) {
     const char = state.characterTags.find(item => item.id === id);
-    cons (отключено) = editingCardOf(id)?.querySelector('.nd-character-reference');
+    const row = editingCardOf(id)?.querySelector('.nd-character-reference');
     if (!char || !row) return;
     const file = char.novelReferenceFile;
     const save = referenceSaves.get(id);

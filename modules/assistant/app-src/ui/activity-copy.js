@@ -2,14 +2,14 @@ import { ASSISTANT_WINDOW_COPY } from '../../shared/window-layout.js';
 
 export const ACTIVITY_COPY = {
     planUpdated: '更新任务计划',
-    author: { user: '你', assistant: '小白助手' },
+    author: { user: '你', assistant: 'Помощник 小白X' },
     statuses: {
         queued: '等待中',
         preparing: '准备中',
         approval: '待确认',
-        running: '进行中',
-        succeeded: '成功',
-        failed: '失败',
+        running: 'Выполняется',
+        succeeded: 'Успешно',
+        failed: 'Сбой',
         partial: '部分完成',
         skipped: '已跳过',
         stopped: '已停止',
@@ -73,7 +73,7 @@ export const ACTIVITY_COPY = {
     restoreFailed: '存档读取失败，已停止加载。请重新打开助手。',
     configLoadFailed: reason => `配置读取失败，请重新打开助手：${reason}`,
     sidebarToggle: collapsed => collapsed ? '打开文件目录' : '收起文件目录',
-    apiSettings: 'API 配置',
+    apiSettings: 'Настройки API',
     apiSummary: (preset, model) => `${preset} · ${model}`,
     modelMissing: '未设置模型',
     closeAssistant: ASSISTANT_WINDOW_COPY.close,

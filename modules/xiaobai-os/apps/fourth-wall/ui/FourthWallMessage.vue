@@ -282,12 +282,12 @@ onBeforeUnmount(() => {
                 </FourthWallContent>
                 <div class="fourth-wall-message-actions">
                     <template v-if="editing">
-                        <button type="button" :disabled="!editable" @click="saveEdit">保存</button>
-                        <button type="button" @click="emit('editCancel')">取消</button>
+                        <button type="button" :disabled="!editable" @click="saveEdit">Сохранить</button>
+                        <button type="button" @click="emit('editCancel')">Отмена</button>
                     </template>
                     <template v-else>
-                        <button type="button" :disabled="!editable" @click="beginEdit">编辑</button>
-                        <button type="button" :disabled="!editable" @click="emit('delete', messageIndex)">删除</button>
+                        <button type="button" :disabled="!editable" @click="beginEdit">Изменить</button>
+                        <button type="button" :disabled="!editable" @click="emit('delete', messageIndex)">Удалить</button>
                     </template>
                 </div>
             </div>

@@ -190,7 +190,7 @@ function formatBookDate(timestamp = 0) {
 export function renderProviderReadiness(providerConfig = {}) {
     const provider = String(providerConfig.provider || '');
     const missing = [];
-    if (!String(providerConfig.model || '').trim()) missing.push('模型');
+    if (!String(providerConfig.model || '').trim()) missing.push('Модель');
     if (provider === 'openai-compatible' && !String(providerConfig.baseUrl || '').trim()) missing.push('URL');
     if (missing.length) {
         return {
@@ -330,10 +330,10 @@ export function estimateConversationContextTokens(state = {}, providerConfig = {
     (state.messages || []).forEach((message) => {
         if (!message || !['user', 'assistant', 'tool'].includes(message.role)) return;
         const roleLabel = message.role === 'user'
-            ? '用户'
+            ? 'Пользователь'
             : message.role === 'tool'
                 ? `工具:${message.toolName || message.toolCallId || ''}`
-                : '电纸书';
+                : 'Электронная книга';
         const toolCalls = message.role === 'assistant' && Array.isArray(message.toolCalls) && message.toolCalls.length
             ? message.toolCalls.map((toolCall) => `${toolCall.name} ${toolCall.arguments || '{}'}`).join('\n')
             : '';
@@ -507,17 +507,17 @@ function formatPlanStatusLabel(status = '') {
         case 'pending':
             return '待办';
         case 'in_progress':
-            return '进行中';
+            return 'Выполняется';
         case 'blocked':
             return '阻塞';
         case 'completed':
             return '已完成';
         case 'failed':
-            return '失败';
+            return 'Сбой';
         case 'cancelled':
-            return '已取消';
+            return 'Отменено';
         default:
-            return status || '未知';
+            return status || 'Неизвестно';
     }
 }
 
@@ -667,7 +667,7 @@ function renderLiveToolTraceItem(item = {}) {
         ? ''
         : isRunning
         ? '运行中'
-        : (item.ok === false ? '失败' : '已返回');
+        : (item.ok === false ? 'Сбой' : '已返回');
     const elapsed = hasStatus && !isRunning ? formatElapsedMs(item.elapsedMs) : '';
     const statusSuffix = elapsed ? ` · ${elapsed}` : '';
     const summary = trimInlineText(item.summary, 220) || (isRunning ? '工具已发起，等待返回。' : '工具已返回结果。');
@@ -798,7 +798,7 @@ function renderBookCards(state = {}) {
             <button class="xb-library-book${active}${modeClass}" ${dataAttr} ${state.isBusy || state.isShelfLoading || state.shelfLoadError ? 'disabled' : ''}>
                 <span class="xb-book-spine"></span>
                 <span class="xb-library-book-main">
-                    <strong>${escapeHtml(book.title || '未命名书稿')}</strong>
+                    <strong>${escapeHtml(book.title || 'Рукопись без названия')}</strong>
                     <small>${deleteMode ? '点击删除这本书' : `已创作 ${chapterCount} 章`}</small>
                 </span>
                 <span class="xb-library-book-foot">
@@ -924,7 +924,7 @@ function renderBookTransferMenuDialog(state = {}) {
                     <div>
                         <h2 id="xb-book-transfer-menu-title">书籍传输</h2>
                     </div>
-                    <button id="xb-book-transfer-menu-close" class="xb-icon-button" type="button" title="关闭" aria-label="关闭">×</button>
+                    <button id="xb-book-transfer-menu-close" class="xb-icon-button" type="button" title="Закрыть" aria-label="Закрыть">×</button>
                 </div>
                 <div class="xb-book-transfer-menu-list">
                     <button class="xb-book-transfer-menu-choice" type="button" id="xb-book-transfer-download" ${disabled || !bookCount ? 'disabled' : ''}>
@@ -949,10 +949,10 @@ function renderBookExportDialog(state = {}) {
         ? books.map((book) => `
             <button class="xb-ebook-export-book" type="button" data-export-book-id="${escapeHtml(book.id)}" ${state.isBusy || transferActive ? 'disabled' : ''}>
                 <span>
-                    <strong>${escapeHtml(book.title || '未命名书稿')}</strong>
+                    <strong>${escapeHtml(book.title || 'Рукопись без названия')}</strong>
                     <small>${escapeHtml(formatBookDate(book.updatedAt))}</small>
                 </span>
-                <em>导出</em>
+                <em>Экспортировать</em>
             </button>
         `).join('')
         : '<div class="xb-ebook-delete-note">书架上还没有可导出的书。</div>';
@@ -964,7 +964,7 @@ function renderBookExportDialog(state = {}) {
                         <h2 id="xb-book-export-title">导出作品包</h2>
                         <p class="xb-ebook-export-note">选择一本书，导出书稿文件和已引用的阅读器配图。</p>
                     </div>
-                    <button id="xb-book-export-close" class="xb-icon-button" type="button" title="关闭" aria-label="关闭">×</button>
+                    <button id="xb-book-export-close" class="xb-icon-button" type="button" title="Закрыть" aria-label="Закрыть">×</button>
                 </div>
                 <div class="xb-ebook-delete-list xb-ebook-export-list">
                     ${list}
@@ -1132,8 +1132,8 @@ function renderImportActions(disabledAttr = '') {
         <div class="xb-imports">
             <button data-import="chat" title="导入当前聊天的全部楼层" ${disabledAttr}>聊天记录</button>
             <button data-import="character" ${disabledAttr}>角色信息</button>
-            <button data-import="summary" title="导入小白X剧情总结模块里的当前总结" ${disabledAttr}>剧情总结</button>
-            <button data-import="worldbook" title="导入当前角色/聊天关联世界书的启用条目" ${disabledAttr}>世界书</button>
+            <button data-import="summary" title="导入小白X剧情总结模块里的当前总结" ${disabledAttr}>Сводка сюжета</button>
+            <button data-import="worldbook" title="导入当前角色/聊天关联世界书的启用条目" ${disabledAttr}>Лорбук</button>
         </div>
     `;
 }
@@ -1452,7 +1452,7 @@ export function collectAgentRenderUnits(state = {}) {
         return `
             <div class="xb-msg xb-msg-${escapeHtml(message.role)}${message.error ? ' is-error' : ''}${message.streaming ? ' is-streaming' : ''}${isEditing ? ' is-editing' : ''}" data-message-index="${messageIndex}">
                 <div class="xb-msg-head">
-                    <div class="xb-msg-role">${message.role === 'user' ? '你' : '电纸书'}</div>
+                    <div class="xb-msg-role">${message.role === 'user' ? '你' : 'Электронная книга'}</div>
                     ${renderMessageActions(message, messageIndex)}
                 </div>
                 ${isEditing ? '' : renderThoughtDetails(message, {
@@ -1519,7 +1519,7 @@ export function renderSettingsDialog(state = {}) {
                         <h2 id="xb-agent-settings-title">API配置</h2>
                         <p>在这里填写 API 和模型。</p>
                     </div>
-                    <button id="xb-agent-settings-close" type="button" title="关闭配置" aria-label="关闭配置">关闭</button>
+                    <button id="xb-agent-settings-close" type="button" title="关闭配置" aria-label="关闭配置">Закрыть</button>
                 </div>
                 <div class="xb-ebook-settings-body">
                     ${buildAgentSettingsPanelMarkup({
@@ -1583,7 +1583,7 @@ function renderStudioShell(options = {}) {
             <header class="xb-mobile-studio-topbar">
                 <div class="xb-mobile-segment" aria-label="工作台视图">
                     <span class="xb-mobile-segment-slider"></span>
-                    <button type="button" class="xb-mobile-segment-button${layoutClass !== 'focus-agent' ? ' is-active' : ''}" data-studio-layout="focus-editor">编辑</button>
+                    <button type="button" class="xb-mobile-segment-button${layoutClass !== 'focus-agent' ? ' is-active' : ''}" data-studio-layout="focus-editor">Изменить</button>
                     <button type="button" class="xb-mobile-segment-button${layoutClass === 'focus-agent' ? ' is-active' : ''}" data-studio-layout="focus-agent">助手</button>
                 </div>
                 <div class="xb-mobile-agent-actions">
@@ -1597,11 +1597,11 @@ function renderStudioShell(options = {}) {
                 <button class="xb-mobile-drawer-handle" type="button" data-mobile-file-drawer-close title="收起目录" aria-label="收起目录"></button>
                 <div class="xb-brand">
                     <div class="xb-title-row">
-                        <h1>${escapeHtml(state.book?.title || '未命名书稿')}</h1>
+                        <h1>${escapeHtml(state.book?.title || 'Рукопись без названия')}</h1>
                         <button class="xb-icon-button" data-book-rename title="修改书名" aria-label="修改书名" ${state.isBusy ? 'disabled' : ''}>✎</button>
                     </div>
                     <div class="xb-workspace-controller">
-                        <button type="button" class="xb-layout-button${layoutClass === 'focus-editor' ? ' is-active' : ''}" data-studio-layout="focus-editor">编辑</button>
+                        <button type="button" class="xb-layout-button${layoutClass === 'focus-editor' ? ' is-active' : ''}" data-studio-layout="focus-editor">Изменить</button>
                         <button type="button" class="xb-layout-button${layoutClass === 'balanced' ? ' is-active' : ''}" data-studio-layout="balanced">平衡</button>
                         <button type="button" class="xb-layout-button${layoutClass === 'focus-agent' ? ' is-active' : ''}" data-studio-layout="focus-agent">助手</button>
                     </div>
@@ -1623,7 +1623,7 @@ function renderStudioShell(options = {}) {
                             <button id="xb-reader-link">阅读器</button>
                             <button id="xb-library-link">书架</button>
                             <button id="xb-draw-chapter" title="${escapeHtml(drawTitle)}" ${drawDisabledAttr}>${escapeHtml(drawButtonText)}</button>
-                            <button id="xb-save" ${dirty && !state.isBusy ? '' : 'disabled'}>保存</button>
+                            <button id="xb-save" ${dirty && !state.isBusy ? '' : 'disabled'}>Сохранить</button>
                         </div>
                     </header>
                     <div class="xb-editor-body">
@@ -1804,7 +1804,7 @@ function renderReaderShell(options = {}) {
                     ${hasChapters ? `
                         <header class="xb-reader-head">
                             <div>
-                                <div class="xb-kicker">${escapeHtml(state.book?.title || '未命名书稿')} · ${escapeHtml(progress)}</div>
+                                <div class="xb-kicker">${escapeHtml(state.book?.title || 'Рукопись без названия')} · ${escapeHtml(progress)}</div>
                                 <h2>${escapeHtml(formatFileTitle(activePath))}</h2>
                                 <p>${escapeHtml(formatTextMetrics(content))}</p>
                             </div>

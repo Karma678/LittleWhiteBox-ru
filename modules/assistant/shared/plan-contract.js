@@ -3,7 +3,7 @@ export const DELEGATE_RUN = 'DelegateRun';
 
 export const PLAN_STATUS = Object.freeze({
     pending: '待办',
-    in_progress: '进行中',
+    in_progress: 'Выполняется',
     completed: '已完成',
 });
 const MAX_STEPS = 12;

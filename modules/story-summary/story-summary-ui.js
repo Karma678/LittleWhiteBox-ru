@@ -690,7 +690,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
                 pendingConfigSaveRequests.set(requestId, {
                     resolve,
                     statusId,
-                    successMessage: options.successMessage || '配置已保存',
+                    successMessage: options.successMessage || 'Настройки сохранены',
                     errorPrefix: options.errorPrefix || '保存失败：',
                     timeoutId,
                 });
@@ -894,9 +894,9 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
         setHtml(list, items.map((r, i) => `
             <div class="filter-rule-item" data-idx="${i}">
                 <div class="filter-rule-inputs">
-                    <input type="text" class="filter-rule-start" placeholder="起始（可空）" value="${h(r.start || '')}">
+                    <input type="text" class="filter-rule-start" placeholder="Начало (можно оставить пустым)" value="${h(r.start || '')}">
                     <span class="rule-arrow">⬇</span>
-                    <input type="text" class="filter-rule-end" placeholder="结束（可空）" value="${h(r.end || '')}">
+                    <input type="text" class="filter-rule-end" placeholder="Конец (можно оставить пустым)" value="${h(r.end || '')}">
                 </div>
                 <button class="btn-del-rule">✕</button>
             </div>
@@ -939,9 +939,9 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
         div.dataset.idx = idx;
         setHtml(div, `
             <div class="filter-rule-inputs">
-                <input type="text" class="filter-rule-start" placeholder="起始（可空）" value="">
+                <input type="text" class="filter-rule-start" placeholder="Начало (можно оставить пустым)" value="">
                 <span class="rule-arrow">⬇</span>
-                <input type="text" class="filter-rule-end" placeholder="结束（可空）" value="">
+                <input type="text" class="filter-rule-end" placeholder="Конец (можно оставить пустым)" value="">
             </div>
             <button class="btn-del-rule">✕</button>
         `);
@@ -1027,7 +1027,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
             btnCancel.classList.add('hidden');
             anchorGenerating = false;
             btnCancel.disabled = false;
-            btnCancel.textContent = '取消';
+            btnCancel.textContent = 'Отмена';
         } else {
             anchorGenerating = true;
             progress.classList.remove('hidden');
@@ -1060,7 +1060,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
         cancel.classList.toggle('hidden', !vectorGenerating);
         if (!vectorGenerating) {
             cancel.disabled = false;
-            cancel.textContent = '取消';
+            cancel.textContent = 'Отмена';
         } else {
             progress.querySelector('.progress-inner').style.width = (total > 0 ? Math.round(current / total * 100) : 0) + '%';
             progress.querySelector('.progress-text').textContent = message || `${phase || ''}: ${current}/${total}`;
@@ -1398,7 +1398,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
         const savePromise = saveConfig({
             statusId: 'api-connect-status',
             loadingMessage: '保存中...',
-            successMessage: '配置已保存',
+            successMessage: 'Настройки сохранены',
             timeoutMs: 5000,
         });
         const saved = await savePromise;
@@ -1830,7 +1830,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
      * 显示通用确认弹窗
      * @returns {Promise<boolean>}
      */
-    function showConfirm(title, message, okText = '执行', cancelText = '取消') {
+    function showConfirm(title, message, okText = '执行', cancelText = 'Отмена') {
         return new Promise(resolve => {
             const modal = $('confirm-modal');
             const titleEl = $('confirm-title');
@@ -1910,7 +1910,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'btn btn-sm btn-del';
-        b.textContent = '删除';
+        b.textContent = 'Удалить';
         return b;
     }
 
@@ -1996,7 +1996,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
             <div class="struct-item">
                 <div class="struct-row"><strong>主要人物资料</strong></div>
                 <div id="char-main-list">
-                    ${(main.length ? main : ['']).map(n => `<div class="struct-row char-main-item"><input type="text" class="char-main-name" placeholder="角色名" value="${h(n || '')}"></div>`).join('')}
+                    ${(main.length ? main : ['']).map(n => `<div class="struct-row char-main-item"><input type="text" class="char-main-name" placeholder="Имя персонажа" value="${h(n || '')}"></div>`).join('')}
                 </div>
                 <div style="margin-top:8px"><button type="button" class="btn btn-sm" id="char-main-add">＋ 新增角色</button></div>
             </div>
@@ -2411,7 +2411,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
                 if (d.success) {
                     $('vector-io-status').textContent = `导出成功: ${d.filename} (${(d.size / 1024 / 1024).toFixed(2)}MB)`;
                 } else {
-                    $('vector-io-status').textContent = '导出失败: ' + (d.error || '未知错误');
+                    $('vector-io-status').textContent = '导出失败: ' + (d.error || 'Неизвестная ошибка');
                 }
                 break;
 
@@ -2446,7 +2446,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
                     // 刷新统计
                     postMsg('REQUEST_VECTOR_STATS');
                 } else {
-                    $('vector-io-status').textContent = '导入失败: ' + (d.error || '未知错误');
+                    $('vector-io-status').textContent = 'Не удалось импортировать: ' + (d.error || 'Неизвестная ошибка');
                 }
                 break;
             case 'VECTOR_BACKUP_RESULT':
@@ -2454,7 +2454,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
                 if (d.success) {
                     $('server-io-status').textContent = `☁️ 备份成功: ${(d.size / 1024 / 1024).toFixed(2)}MB (${formatVectorPackageCounts(d)})`;
                 } else {
-                    $('server-io-status').textContent = '备份失败: ' + (d.error || '未知错误');
+                    $('server-io-status').textContent = '备份失败: ' + (d.error || 'Неизвестная ошибка');
                 }
                 break;
 
@@ -2468,7 +2468,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
                     $('server-io-status').textContent = msg;
                     postMsg('REQUEST_VECTOR_STATS');
                 } else {
-                    $('server-io-status').textContent = '恢复失败: ' + (d.error || '未知错误');
+                    $('server-io-status').textContent = '恢复失败: ' + (d.error || 'Неизвестная ошибка');
                 }
                 break;
 
@@ -2569,11 +2569,11 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
                 const rollbackMessage = cleanActionState.rollbackWillResetBoundary
                     ? '确定回退首次总结吗？首次总结生成的内容会被撤销；人工修改不会被覆盖，存在冲突时将拒绝回退。聊天记录不会删除。'
                     : `确定回退上一次总结吗？将把已总结楼层从 ${currentUpTo} 回退到 ${cleanActionState.rollbackTargetSummarizedUpTo}。聊天记录不会删除。`;
-                if (await showConfirm('回退一次', rollbackMessage, '回退', '取消')) {
+                if (await showConfirm('回退一次', rollbackMessage, '回退', 'Отмена')) {
                     postMsg('REQUEST_ROLLBACK_ONCE');
                 }
             } else if (action === 'clear') {
-                if (await showConfirm('清空全部', '确定要清空本聊天的所有总结、关键词及人物关系数据吗？聊天记录不会删除。此操作不可撤销。', '清空', '取消')) {
+                if (await showConfirm('Очистить всё', '确定要清空本聊天的所有总结、关键词及人物关系数据吗？聊天记录不会删除。此操作不可撤销。', '清空', 'Отмена')) {
                     postMsg('REQUEST_CLEAR');
                 }
             }

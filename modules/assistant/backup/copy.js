@@ -4,7 +4,7 @@ export const BACKUP_COPY = {
     title: '酒馆存档', upload: '将本地保存到酒馆', restore: '从酒馆同步到本地',
     uploadConfirm: '将这台设备的小白助手聊天记录和工作区保存到酒馆。如果已有存档，会替换那一份。这台设备的内容保留。',
     restoreConfirm: '用酒馆存档替换这台设备的小白助手聊天记录和工作区。这台设备独有的内容会被覆盖，酒馆存档保留。',
-    save: '保存到酒馆', replace: '替换本地内容', cancel: '取消', close: '关闭',
+    save: '保存到酒馆', replace: '替换本地内容', cancel: 'Отмена', close: 'Закрыть',
     stopWaiting: '停止等待',
     saving: '正在保存到酒馆…', restoring: '正在下载存档…', unpacking: '正在解压并检查存档…', applying: '正在恢复聊天记录和工作区…',
     downloadProgress(received, total, percent) {

@@ -117,7 +117,7 @@ async function skipMoment(): Promise<void> {
           type="button"
           @click="pet.preparePet"
         >
-          重新读取
+          Прочитать заново
         </button>
       </div>
 

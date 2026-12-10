@@ -75,8 +75,8 @@ export async function getAnchorStats() {
 
 function buildL0InputText(userMessage, aiMessage) {
     const parts = [];
-    const userName = userMessage?.name || '用户';
-    const aiName = aiMessage?.name || '角色';
+    const userName = userMessage?.name || 'Пользователь';
+    const aiName = aiMessage?.name || 'Персонаж';
 
     if (!isUserHidden(userMessage) && userMessage?.mes?.trim()) {
         parts.push(`【用户：${userName}】\n${filterText(userMessage.mes).trim()}`);

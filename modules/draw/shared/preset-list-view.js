@@ -129,7 +129,7 @@ export function createPresetListView({
         }
         return `
         <div class="preset-row${selected ? ' selected' : ''}" role="listitem" tabindex="0" data-preset-id="${pid}"${selected ? ' aria-current="true"' : ''}>
-            ${withHandle ? `<span class="char-drag-handle" role="button" tabindex="0" data-preset-drag="${pid}" title="拖动调整顺序，也可聚焦后按 ↑ / ↓" aria-label="拖动调整${escapeHtml(noun)} ${pname} 的顺序">⋮⋮</span>` : ''}
+            ${withHandle ? `<span class="char-drag-handle" role="button" tabindex="0" data-preset-drag="${pid}" title="Перетащите, чтобы изменить порядок, или выберите элемент и нажимайте ↑ / ↓" aria-label="Перетащите, чтобы изменить порядок: ${escapeHtml(noun)} ${pname}">⋮⋮</span>` : ''}
             <input type="text" class="preset-row-name inline-name" value="${pname}" placeholder="Название (${escapeHtml(noun)})" title="Нажмите, чтобы переименовать (Enter — подтвердить, Esc — вернуть)" aria-label="Название (${escapeHtml(noun)})" autocomplete="off">
             <span class="char-menu-wrap" data-card-menu>
                 <button type="button" class="char-action-button char-menu-button" data-preset-action="menu" data-preset-id="${pid}" title="Другие действия" aria-label="Другие действия: ${pname}" aria-haspopup="menu" aria-expanded="false"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button>

@@ -42,7 +42,7 @@ function save() {
                 <label>讲解语言<select v-model="form.explanationLanguage"><option v-for="code in languageOptions" :key="code" :value="code">{{ languageName(code) }}</option></select></label>
                 <label>感兴趣的话题<input v-model="form.interests" type="text" maxlength="200" placeholder="不限"></label>
             </details>
-            <div class="learning-row"><button v-if="!onboarding" type="button" @click="open = false; session.submitted = null">取消</button><button type="submit" class="learning-primary" :disabled="disabled">{{ onboarding ? copy.setupFinish : copy.saveSettings }}</button></div>
+            <div class="learning-row"><button v-if="!onboarding" type="button" @click="open = false; session.submitted = null">Отмена</button><button type="submit" class="learning-primary" :disabled="disabled">{{ onboarding ? copy.setupFinish : copy.saveSettings }}</button></div>
         </form>
     </section>
 </template>

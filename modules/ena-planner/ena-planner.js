@@ -635,7 +635,7 @@ async function handleIframeMessage(ev) {
                 postToIframe(iframe, {
                     type: 'xb-ena:config-save-error',
                     payload: {
-                        message: '保存失败',
+                        message: 'Не удалось сохранить',
                         requestId,
                         config: getIframeConfigPayload(),
                     }

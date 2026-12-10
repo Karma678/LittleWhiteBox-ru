@@ -12,7 +12,7 @@ import { learningRevisionWork } from './revision-work.js';
 type Unit = NonNullable<LearningClientState['unit']>;
 const props = defineProps<{ state: LearningClientState; unit: Unit; disabled: boolean; pending: boolean; view: 'feedback' | 'model' }>();
 const emit = defineEmits<{ action: [name: string, input?: Record<string, unknown>]; confirm: [name: string, input: Record<string, unknown>, text: string]; record: [id: string]; ask: [exerciseId: string] }>();
-const categories = { content: '内容', grammar: '语法', vocabulary: '词汇', cohesion: '衔接' };
+const categories = { content: 'Содержимое', grammar: '语法', vocabulary: '词汇', cohesion: '衔接' };
 const severities = { error: '需要改', improve: '可以更好', alternative: '另一种说法' };
 const books = { grammar: '语法本', vocabulary: '生词本' };
 const copy = { title: '看看哪里能写得更好', unplaced: '这处改动还没写进作文。请调整后再提交，或跳过修改。' };

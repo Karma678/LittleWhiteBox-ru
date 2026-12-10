@@ -2,7 +2,7 @@ import { DEFAULT_REQUIREMENTS, supportsResponseDelivery } from './protocol.js';
 import { SETTINGS_COPY as S } from '../../app-src/ui/settings-menu.js';
 
 const COPY = {
-    off: '已关闭', standard: '已开启', custom: '已开启 · 自定义要求',
+    off: 'Выключено', standard: 'Включено', custom: '已开启 · 自定义要求',
     unsupported: '当前预设不支持交付',
     unsaved: '有未保存的修改', saved: '已保存，下轮生效', unavailable: '设置不可用',
     loadError: reason => `无法读取设置：${reason}。可恢复默认后保存。`,
@@ -21,11 +21,11 @@ export function deliveryPanelMarkup() {
                 <label><input type="checkbox" data-delivery-enabled> 启用答复交付</label>
                 <p>实验性功能。你可以在这里为小白助手添加额外的工作要求，调整它最终给出的答复。</p>
                 <p data-delivery-availability role="status" hidden></p>
-                <label for="xb-assistant-delivery-requirements">工作要求</label>
+                <label for="xb-assistant-delivery-requirements">Требования к работе</label>
                 <textarea id="xb-assistant-delivery-requirements" rows="6"></textarea>
                 <button data-delivery-default type="button">恢复默认要求</button>
                 <p>开启或关闭此功能、修改工作要求，都会改变发给模型的开头提示，影响缓存复用。建议在同一个任务中保持设置不变。</p>
-                <div class="xb-assistant-delivery-actions"><button data-delivery-save type="button">保存</button><button data-delivery-discard type="button">放弃修改</button></div>
+                <div class="xb-assistant-delivery-actions"><button data-delivery-save type="button">Сохранить</button><button data-delivery-discard type="button">放弃修改</button></div>
                 <small data-delivery-note role="status" aria-live="polite"></small>
             </div>
         </section>

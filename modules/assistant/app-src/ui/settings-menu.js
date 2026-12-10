@@ -1,6 +1,6 @@
 import { createSettingsPopoverGroup } from './settings-popover-group.js';
 
-export const SETTINGS_COPY = Object.freeze({ settings: '设置', close: '关闭设置', back: '返回设置' });
+export const SETTINGS_COPY = Object.freeze({ settings: 'Настроить', close: '关闭设置', back: '返回设置' });
 
 // Mount each form once; navigation only changes visibility, preserving drafts.
 export function bindSettingsMenu(root) {

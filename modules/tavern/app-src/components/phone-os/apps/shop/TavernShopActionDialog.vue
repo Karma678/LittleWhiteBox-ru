@@ -180,7 +180,7 @@ onBeforeUnmount(() => {
             :disabled="busy"
             @click="emit('cancel')"
           >
-            取消
+            Отмена
           </button>
           <button
             type="submit"

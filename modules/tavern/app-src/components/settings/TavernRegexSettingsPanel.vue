@@ -128,7 +128,7 @@ watch(activeSettingsWorkspace, (workspace) => {
         <span
           v-if="regexDirty"
           class="pill warning"
-        >未保存</span>
+        >Не сохранено</span>
         <span class="pill">{{ regexScriptRows.length }} 条</span>
       </div>
     </div>
@@ -229,8 +229,8 @@ watch(activeSettingsWorkspace, (workspace) => {
               <button
                 type="button"
                 class="regex-row-icon regex-row-edit-icon"
-                title="编辑"
-                aria-label="编辑"
+                title="Изменить"
+                aria-label="Изменить"
                 @click.stop="openRegexEditor(row)"
               >
                 <svg
@@ -244,8 +244,8 @@ watch(activeSettingsWorkspace, (workspace) => {
               <button
                 type="button"
                 class="regex-row-icon regex-row-delete-icon"
-                title="删除"
-                aria-label="删除"
+                title="Удалить"
+                aria-label="Удалить"
                 @click.stop="deleteRegexScript(row)"
               >
                 <svg
@@ -293,7 +293,7 @@ watch(activeSettingsWorkspace, (workspace) => {
                 :disabled="regexSaveFeedback.status === 'saving'"
                 @click="cancelRegexEdit"
               >
-                取消
+                Отмена
               </button>
               <TavernSaveStatusIconButton
                 type="button"
@@ -312,7 +312,7 @@ watch(activeSettingsWorkspace, (workspace) => {
               </div>
               <div class="native-form-grid regex-editor-meta">
                 <label>
-                  <span>名称</span>
+                  <span>Название</span>
                   <input
                     :value="regexDraft.scriptName || ''"
                     @input="updateRegexPatch({ scriptName: ($event.target as HTMLInputElement).value })"
@@ -402,7 +402,7 @@ watch(activeSettingsWorkspace, (workspace) => {
                     :checked="regexDraft.disabled === true"
                     @change="updateRegexPatch({ disabled: ($event.target as HTMLInputElement).checked })"
                   >
-                  <span>停用</span>
+                  <span>Отключён</span>
                 </label>
                 <label class="inline-check">
                   <input

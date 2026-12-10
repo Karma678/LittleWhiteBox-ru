@@ -722,7 +722,7 @@ function createCapsuleElement(mode) {
 
     const expandBtn = document.createElement('button');
     expandBtn.className = 'xb-tts-btn expand-btn';
-    expandBtn.title = '设置';
+    expandBtn.title = 'Настроить';
     expandBtn.textContent = mode === 'floating' ? '▲' : '▼';
     capsule.appendChild(expandBtn);
 
@@ -1158,7 +1158,7 @@ function updatePanelStateCore($cache, el, state) {
             break;
         case 'sending':
         case 'queued':
-            statusText = hasQueue ? `${current}/${total}` : '准备';
+            statusText = hasQueue ? `${current}/${total}` : 'Подготовка';
             playIcon = '■';
             showStop = true;
             break;
@@ -1175,14 +1175,14 @@ function updatePanelStateCore($cache, el, state) {
             showStop = true;
             break;
         case 'ended':
-            statusText = '完成';
+            statusText = 'Готово';
             playIcon = '↻';
             break;
         case 'blocked':
             statusText = '受阻';
             break;
         case 'error':
-            statusText = (state.error || '失败').slice(0, 8);
+            statusText = (state.error || 'Сбой').slice(0, 8);
             playIcon = '↻';
             break;
     }

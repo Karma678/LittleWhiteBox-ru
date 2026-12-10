@@ -165,7 +165,7 @@ export async function extractAtomsForRound(userMessage, aiMessage, aiFloor, opti
     if (!aiMessage?.mes?.trim() || isUserHidden(aiMessage)) return [];
 
     const parts = [];
-    const userName = userMessage?.name || '用户';
+    const userName = userMessage?.name || 'Пользователь';
 
     if (!isUserHidden(userMessage) && userMessage?.mes?.trim()) {
         const userText = filterText(userMessage.mes);

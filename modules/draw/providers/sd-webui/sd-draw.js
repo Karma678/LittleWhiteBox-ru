@@ -2959,7 +2959,7 @@ function buildTextSourceGalleryMeta(options = {}) {
         return {
             source,
             chatId: sessionId || 'tavern',
-            characterName: String(options.characterName || 'Таверна 小白X').trim() || 'Таверна 小白X',
+            characterName: String(options.characterName || '小白酒馆').trim() || '小白酒馆',
             messageId: sessionId
                 ? `tavern:${sessionId}:${messageOrder ?? role}`
                 : `tavern:${messageOrder ?? role}`,

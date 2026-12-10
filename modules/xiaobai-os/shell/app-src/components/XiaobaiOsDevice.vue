@@ -64,7 +64,7 @@ defineExpose({
                         <h1>{{ activeApp?.name }}暂时无法打开</h1>
                         <p>{{ appFailure.message }}</p>
                         <div class="xiaobai-os-app-failure-actions">
-                            <button v-if="appFailure.retryable" type="button" @click="$emit('retry')">重试</button>
+                            <button v-if="appFailure.retryable" type="button" @click="$emit('retry')">Повторить</button>
                             <button type="button" @click="$emit('reload')">重新打开 OS</button>
                         </div>
                     </section>

@@ -1719,15 +1719,15 @@ function getTasksHash() {
 function createTaskItemSimple(task, scope = 'global') {
     if (!task.id && scope !== 'character') task.id = `task_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
     const taskType = scope || 'global';
-    const floorTypeText = { user: '用户楼层', llm: 'LLM楼层' }[task.floorType] || '全部楼层';
+    const floorTypeText = { user: 'Сообщения пользователя', llm: 'Сообщения LLM' }[task.floorType] || 'Все сообщения';
     const triggerTimingText = {
         before_user: '用户前',
-        any_message: '任意对话',
-        initialization: '角色卡初始化',
-        character_init: '角色卡初始化',
-        plugin_init: '插件初始化',
+        any_message: 'При любом сообщении',
+        initialization: 'При инициализации карточки персонажа',
+        character_init: 'При инициализации карточки персонажа',
+        plugin_init: 'При запуске плагина',
         only_this_floor: '仅该楼层',
-        chat_changed: '切换聊天后'
+        chat_changed: 'После переключения чата'
     }[task.triggerTiming] || 'AI后';
 
     let displayName;
@@ -1849,7 +1849,7 @@ function updatePresetTaskHint() {
     const presetName = PresetTasksStore.currentName();
     state.lastPresetName = presetName || '';
     if (!presetName) {
-        hint.textContent = '未选择';
+        hint.textContent = 'не выбран';
         hint.classList.add('no-preset');
         hint.title = '请在OpenAI设置中选择预设';
     } else {
@@ -2235,7 +2235,7 @@ async function fetchCloudTasks() {
             headers: { 'Accept': 'application/json', 'X-Plugin-Key': 'xbaix', 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' },
             cache: 'no-store'
         });
-        if (!response.ok) throw new Error(`HTTP错误: ${response.status}`);
+        if (!response.ok) throw new Error(`Ошибка HTTP: ${response.status}`);
         const data = await response.json();
         return data.items || [];
     } catch (error) {
@@ -2247,7 +2247,7 @@ async function fetchCloudTasks() {
 async function downloadAndImportCloudTask(taskUrl, taskType) {
     try {
         const response = await fetch(taskUrl);
-        if (!response.ok) throw new Error(`下载失败: ${response.status}`);
+        if (!response.ok) throw new Error(`Ошибка скачивания: ${response.status}`);
         const taskData = await response.json();
         const jsonString = JSON.stringify(taskData);
         const blob = new Blob([jsonString], { type: 'application/json' });
@@ -2266,7 +2266,7 @@ async function showCloudTasksModal() {
     const errorEl = modalTemplate.find('.cloud-tasks-error');
 
     // The popup promise settles when the user closes it, not when it becomes visible.
-    observeBackgroundTask(callGenericPopup(modalTemplate, POPUP_TYPE.TEXT, '', { okButton: '关闭' }), {
+    observeBackgroundTask(callGenericPopup(modalTemplate, POPUP_TYPE.TEXT, '', { okButton: 'Закрыть' }), {
         source: import.meta.url, operation: 'showCloudTasksModal',
     });
 
@@ -2310,7 +2310,7 @@ function createCloudTaskItem(taskInfo) {
             $(this).find('small').text('已导入');
             setTimeout(() => {
                 $(this).find('i').removeClass('fa-check').addClass('fa-download');
-                $(this).find('small').text('导入');
+                $(this).find('small').text('Импортировать');
                 $(this).prop('disabled', false);
             }, 2000);
         } catch (error) {
@@ -2820,10 +2820,10 @@ function registerSlashCommands() {
             namedArgumentList: [
                 SlashCommandNamedArgument.fromProps({ name: 'status', description: '启用/禁用', typeList: [ARGUMENT_TYPE.STRING], enumList: ['on', 'off'] }),
                 SlashCommandNamedArgument.fromProps({ name: 'interval', description: '楼层间隔(0=手动)', typeList: [ARGUMENT_TYPE.NUMBER] }),
-                SlashCommandNamedArgument.fromProps({ name: 'timing', description: '触发时机', typeList: [ARGUMENT_TYPE.STRING], enumList: ['after_ai', 'before_user', 'any_message', 'initialization', 'character_init', 'plugin_init', 'only_this_floor', 'chat_changed'] }),
-                SlashCommandNamedArgument.fromProps({ name: 'floorType', description: '楼层类型', typeList: [ARGUMENT_TYPE.STRING], enumList: ['all', 'user', 'llm'] }),
+                SlashCommandNamedArgument.fromProps({ name: 'timing', description: 'Момент запуска', typeList: [ARGUMENT_TYPE.STRING], enumList: ['after_ai', 'before_user', 'any_message', 'initialization', 'character_init', 'plugin_init', 'only_this_floor', 'chat_changed'] }),
+                SlashCommandNamedArgument.fromProps({ name: 'floorType', description: 'Тип сообщений', typeList: [ARGUMENT_TYPE.STRING], enumList: ['all', 'user', 'llm'] }),
             ],
-            unnamedArgumentList: [SlashCommandArgument.fromProps({ description: '任务名称', typeList: [ARGUMENT_TYPE.STRING], isRequired: true, enumProvider: getAllTaskNames })],
+            unnamedArgumentList: [SlashCommandArgument.fromProps({ description: 'Название задачи', typeList: [ARGUMENT_TYPE.STRING], isRequired: true, enumProvider: getAllTaskNames })],
             helpString: `设置任务属性。用法: /xbset status=on/off interval=数字 timing=时机 floorType=类型 任务名`
         }));
         slashCommandsRegistered = true;

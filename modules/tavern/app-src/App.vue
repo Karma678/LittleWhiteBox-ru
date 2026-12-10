@@ -523,12 +523,12 @@ function normalizeTavernDialogOptions(
     kind: TavernDialogState['kind'],
 ): Omit<TavernDialogState, 'kind' | 'resolve'> {
     const source = typeof options === 'string' ? { message: options } : (options || {});
-    const title = String(source.title || (kind === 'alert' ? '提示' : kind === 'prompt' ? '输入' : '确认操作')).trim();
+    const title = String(source.title || (kind === 'alert' ? 'Примечание' : kind === 'prompt' ? '输入' : '确认操作')).trim();
     return {
         title,
         message: String(source.message || '').trim(),
-        confirmText: String(source.confirmText || (kind === 'alert' ? '知道了' : '确认')).trim(),
-        cancelText: String(source.cancelText || '取消').trim(),
+        confirmText: String(source.confirmText || (kind === 'alert' ? '知道了' : 'Подтверждение')).trim(),
+        cancelText: String(source.cancelText || 'Отмена').trim(),
         placeholder: String(source.placeholder || '').trim(),
         inputValue: String(source.defaultValue || ''),
         tone: source.tone === 'danger' || source.tone === 'warning' ? source.tone : 'default',
@@ -627,7 +627,7 @@ function confirmOpenTavernDialog() {
     closeTavernDialog(dialog.kind === 'prompt' ? dialog.inputValue : true);
 }
 
-const tavernDialogPrimaryText = computed(() => tavernDialog.value?.confirmText || '确认');
+const tavernDialogPrimaryText = computed(() => tavernDialog.value?.confirmText || 'Подтверждение');
 
 function canCloseTavernDialogFromBackdrop(dialog: TavernDialogState | null) {
     if (!dialog) {return false;}
@@ -891,7 +891,7 @@ const sessionController = useTavernSessionController(sessionState, {
     confirmDeleteSession: (title) => confirmTavernDialog({
         title: '删除会话',
         message: `删除「${title}」？`,
-        confirmText: '删除',
+        confirmText: 'Удалить',
         tone: 'danger',
     }),
     describeSessionTitle: sessionDisplayTitle,
@@ -2595,7 +2595,7 @@ function failCharacterArchiveSync(error: unknown) {
     characterArchiveSyncState.value = {
         ...current,
         busy: false,
-        phase: missingBackup ? '未找到备份' : '失败',
+        phase: missingBackup ? '未找到备份' : 'Сбой',
         percent: missingBackup ? 0 : current.percent,
         partIndex: missingBackup ? 0 : current.partIndex,
         partCount: missingBackup ? 0 : current.partCount,
@@ -2741,7 +2741,7 @@ async function backupSelectedCharacterArchive() {
         });
         updateCharacterArchiveSyncState({
             busy: false,
-            phase: '完成',
+            phase: 'Готово',
             percent: 100,
             message: `已备份：${summarizeArchiveCounts(summary.counts)}。`,
             error: '',
@@ -2795,7 +2795,7 @@ async function restoreSelectedCharacterArchive() {
             title: '确认恢复会话档案',
             message: `将从酒馆服务器恢复「${character.name}」的会话档案，并覆盖当前本地档案。其他角色不会受影响。`,
             confirmText: '覆盖恢复',
-            cancelText: '取消',
+            cancelText: 'Отмена',
             tone: 'warning',
         });
         if (!confirmed) {
@@ -2880,7 +2880,7 @@ async function restoreSelectedCharacterArchive() {
         await refreshSessions();
         updateCharacterArchiveSyncState({
             busy: false,
-            phase: '完成',
+            phase: 'Готово',
             percent: 100,
             message: `已恢复：${summarizeArchiveCounts(restoreSummary.counts)}。`,
             error: '',
@@ -3459,7 +3459,7 @@ async function branchCurrentChatSession() {
     const confirmed = await confirmTavernDialog({
         title: '开启对话分支',
         message: '会复制当前会话档案，生成一份独立分支。当前聊天不会切换，你可以稍后在会话档案中打开它。',
-        cancelText: '取消',
+        cancelText: 'Отмена',
         confirmText: '开启分支',
     });
     if (!confirmed) {return;}
@@ -3710,7 +3710,7 @@ function isManagerRunRetrying(run: TavernManagerRunRecord | null | undefined) {
 
 function roleLabel(role = '') {
     if (role === 'assistant') {
-        return displayableTavernName(selectedSession.value?.characterName || effectiveCharacter.value.name || '', '角色');
+        return displayableTavernName(selectedSession.value?.characterName || effectiveCharacter.value.name || '', 'Персонаж');
     }
     if (role === 'user') {
         return displayableTavernName(userName.value || '', 'User');
@@ -3719,7 +3719,7 @@ function roleLabel(role = '') {
         system: '规则',
         tool: '工具结果',
     };
-    return labels[role] || role || '未知';
+    return labels[role] || role || 'Неизвестно';
 }
 
 function thoughtBlocks(messageOrThoughts: TavernMessageRecord | Array<{ label?: string; text?: string }> | null | undefined) {
@@ -4147,7 +4147,7 @@ async function deleteMessageTurn(message: TavernMessageRecord) {
     if (!await confirmTavernDialog({
         title: '删除剧情楼层',
         message: confirmLines.filter(Boolean).join('\n\n'),
-        confirmText: '删除',
+        confirmText: 'Удалить',
         tone: 'danger',
     })) {return;}
     let boundaryState: Awaited<ReturnType<typeof resolveTavernHistoryBoundaryState>>;
@@ -4219,7 +4219,7 @@ async function deleteManagerMessageTurn(message: TavernAssistantChatMessageUnit)
     if (!await confirmTavernDialog({
         title: '删除助手记录',
         message: confirmText,
-        confirmText: '删除',
+        confirmText: 'Удалить',
         tone: 'danger',
     })) {return;}
     const deleted = await deleteTavernAssistantChatMessages(message.sessionId, ordersToDelete);
@@ -4757,7 +4757,7 @@ async function runManagerQuestion(
                 });
             }
         } else if (ownsManagerUi()) {
-            managerInputStatus.value = result.ok || controller.signal.aborted ? '' : '失败';
+            managerInputStatus.value = result.ok || controller.signal.aborted ? '' : 'Сбой';
         }
         return true;
     } catch (error) {
@@ -4772,7 +4772,7 @@ async function runManagerQuestion(
             observeBackgroundTask(nextTick(() => resizeManagerComposeTextarea()), { source: import.meta.url, operation: "runManagerQuestion" });
         }
         if (!userMessageAppended) {
-            if (ownsManagerUi()) {managerInputStatus.value = controller.signal.aborted ? '' : '失败';}
+            if (ownsManagerUi()) {managerInputStatus.value = controller.signal.aborted ? '' : 'Сбой';}
             return false;
         }
         try {
@@ -4799,7 +4799,7 @@ async function runManagerQuestion(
                     appendAssistantChatMessageProjection(failedMessage);
                     refreshAssistantChatProjectionNonFatal(managerSessionId, '失败记录已保存');
                 }
-                if (ownsManagerUi()) {managerInputStatus.value = '失败';}
+                if (ownsManagerUi()) {managerInputStatus.value = 'Сбой';}
             }
         } catch (persistenceError) {
             console.error('[小白酒馆] 助手失败终态记录保存失败', persistenceError);
@@ -5522,7 +5522,7 @@ onUnmounted(() => {
           <button
             type="button"
             class="worldbook-picker-close"
-            aria-label="关闭"
+            aria-label="Закрыть"
             @click="closeCharacterWorldbookSelection"
           />
         </header>
@@ -5572,7 +5572,7 @@ onUnmounted(() => {
             <button
               type="button"
               class="tavern-dialog-close"
-              aria-label="关闭"
+              aria-label="Закрыть"
               @click="closeTavernDialog()"
             />
           </header>

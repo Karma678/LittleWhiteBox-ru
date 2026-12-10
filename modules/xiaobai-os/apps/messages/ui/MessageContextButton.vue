@@ -58,7 +58,7 @@ const format = (value: number) => `${(value / 1000).toFixed(1)}k`;
                 </dl>
             </template>
             <p v-if="loading" role="status">{{ state.busy?.stage === 'summarizing' ? '正在总结较早通讯…' : state.busy || state.generationActive ? '本轮结束后更新用量。' : '正在读取…' }}</p>
-            <template v-else-if="failed"><p role="status">用量暂时无法读取。</p><button type="button" class="messages-secondary" @click="retry++">重试</button></template>
+            <template v-else-if="failed"><p role="status">用量暂时无法读取。</p><button type="button" class="messages-secondary" @click="retry++">Повторить</button></template>
             <p>128k 时在下次回复前自动总结，保留近期原文。</p>
             <small v-if="imageTokens">图片按每张 6k 预留，实际用量由模型决定。</small>
         </section>

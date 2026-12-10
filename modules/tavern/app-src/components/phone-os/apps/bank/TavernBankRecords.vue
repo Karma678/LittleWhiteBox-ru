@@ -26,7 +26,7 @@ watch(session.selectedSessionId, recordDisclosure.reset);
         type="button"
         @click="phone.bank.refreshBank"
       >
-        重试
+        Повторить
       </button>
     </div>
 

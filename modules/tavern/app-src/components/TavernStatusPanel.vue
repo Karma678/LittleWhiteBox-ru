@@ -474,8 +474,8 @@ function closeItem() {
         <button
           type="button"
           class="tavern-status-drawer-close"
-          title="关闭"
-          aria-label="关闭"
+          title="Закрыть"
+          aria-label="Закрыть"
           @click="closeItem"
         >
           <span class="material-symbols-rounded">{{ iconText('close', 'ui') }}</span>

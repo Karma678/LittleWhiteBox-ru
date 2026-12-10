@@ -36,7 +36,7 @@ function upgradePresetV1(preset = {}, fallbackProvider = 'openai-compatible') {
 
 function upgradeSettingsV1(value) {
     const { modelConfigs, ...rest } = value;
-    const name = value.currentPresetName || value.presetName || '默认';
+    const name = value.currentPresetName || value.presetName || 'По умолчанию';
     const presets = value.presets || (modelConfigs ? { [name]: value } : {});
     return {
         ...rest,

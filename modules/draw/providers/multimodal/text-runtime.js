@@ -21,7 +21,7 @@ function textGalleryMeta(options) {
         const order = Number.isFinite(Number(options.messageOrder)) ? Math.max(0, Math.floor(Number(options.messageOrder))) : null;
         const role = String(options.role || options.title || 'assistant').trim();
         return { source: 'tavern', chatId: sessionId || 'tavern',
-            characterName: String(options.characterName || 'Таверна 小白X').trim(),
+            characterName: String(options.characterName || '小白酒馆').trim(),
             messageId: sessionId ? `tavern:${sessionId}:${order ?? role}` : `tavern:${order ?? role}` };
     }
     return {};

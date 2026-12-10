@@ -37,7 +37,7 @@ function handleDraftInput(event: Event) {
           :disabled="!documentAvailable || readOnly"
           @click="$emit('enter-edit')"
         >
-          编辑
+          Изменить
         </button>
         <button
           type="button"
@@ -64,7 +64,7 @@ function handleDraftInput(event: Event) {
           :disabled="!hasSelectedFile || !dirty || readOnly"
           @click="$emit('save')"
         >
-          保存
+          Сохранить
         </button>
       </div>
     </header>

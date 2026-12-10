@@ -18,12 +18,12 @@ function clear() {
 
 <template>
     <AppDialog class="fourth-wall-memory fourth-wall-dialog" aria-label="皮下记忆" :busy="busy" @close="close">
-        <header><strong>皮下记忆</strong><button type="button" :disabled="busy" @click="close">关闭</button></header>
+        <header><strong>皮下记忆</strong><button type="button" :disabled="busy" @click="close">Закрыть</button></header>
         <textarea v-model="draft" aria-label="皮下记忆正文" :disabled="busy" placeholder="总结后的皮下人设与长期记忆，也可以直接填写。" />
         <p v-if="error" class="fourth-wall-dialog-error" role="alert">{{ error }}</p>
         <footer>
             <button type="button" class="is-danger" :disabled="busy || !content" @click="clear">清空记忆</button>
-            <button type="button" class="is-primary" :disabled="busy" @click="emit('save', draft)">保存</button>
+            <button type="button" class="is-primary" :disabled="busy" @click="emit('save', draft)">Сохранить</button>
         </footer>
     </AppDialog>
 </template>

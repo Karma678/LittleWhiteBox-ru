@@ -4,7 +4,7 @@ import { SERVER_PLUGIN_COPY } from './copy.js';
 
 export const SERVER_PLUGIN_INSTALLATION = Object.freeze({
     open: '安装指引',
-    close: '关闭',
+    close: 'Закрыть',
     title: `${SERVER_PLUGIN_ID} 安装指引`,
     steps: [
         { text: '等正在运行的任务完成并保存结果，然后关闭酒馆。' },

@@ -101,7 +101,7 @@ export async function loadSharedAgentSettingsResult(options = {}) {
         return {
             ok: false,
             config: null,
-            error: `共享 Agent API 配置读取失败：${describeError(error)}`,
+            error: `Не удалось прочитать общие настройки API агента: ${describeError(error)}`,
         };
     }
 }
@@ -120,7 +120,7 @@ export async function saveSharedAgentSettings(patch = {}, options = {}) {
                 options.permissionStorage ?? (await import('../../core/server-storage.js')).AssistantPermissionStorage);
             record[SHARED_AGENT_SETTINGS_KEY] = config.next;
         }, { silent: options.silent !== false });
-        if (saved !== true) throw new Error('共享 Agent API 配置保存失败');
+        if (saved !== true) throw new Error('Не удалось сохранить общие настройки API агента');
         receipts.dispatchEvent(new CustomEvent('saved', { detail: { config: config.next, source: options.source } }));
         return { ok: true, config: config.next };
     } catch (error) {

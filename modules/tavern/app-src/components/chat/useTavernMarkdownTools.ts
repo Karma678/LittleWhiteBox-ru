@@ -41,7 +41,7 @@ function normalizeDisplayName(value = '', fallback = '') {
 
 function replaceRoleplayMacros(text = '', options: TavernRoleplayMarkdownOptions = {}) {
     const userName = normalizeDisplayName(options.userName, 'User');
-    const characterName = normalizeDisplayName(options.characterName, '角色');
+    const characterName = normalizeDisplayName(options.characterName, 'Персонаж');
     return String(text || '')
         .replace(/<\s*user\s*>/gi, userName)
         .replace(/<\s*(?:char|bot)\s*>/gi, characterName)
@@ -833,7 +833,7 @@ export function useTavernMarkdownTools(options: TavernMarkdownToolsOptions) {
             label.textContent = error instanceof Error ? error.message : String(error || '生成失败');
             const retry = document.createElement('button');
             retry.type = 'button';
-            retry.textContent = '重试';
+            retry.textContent = 'Повторить';
             retry.addEventListener('click', (event) => {
                 event.stopPropagation();
                 slot.dataset.loaded = '';
@@ -848,7 +848,7 @@ export function useTavernMarkdownTools(options: TavernMarkdownToolsOptions) {
         const ahead = Math.max(0, Math.floor(Number(payload.ahead) || 0));
         const cooldownSeconds = Math.max(0, Math.floor(Number(payload.delay) || 0));
         if (status === 'queued') {
-            return ahead > 0 ? `排队中，前面还有 ${ahead} 张` : '排队中';
+            return ahead > 0 ? `排队中，前面还有 ${ahead} 张` : 'В очереди';
         }
         if (status === 'generating') {
             return '正在生成';

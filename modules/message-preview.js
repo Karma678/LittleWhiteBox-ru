@@ -167,7 +167,7 @@ function createMovableModal(title, content) {
     <button class="mp-btn mp-search-btn" id="mp-search-next">↓</button>
     <span class="mp-search-info" id="mp-search-info"></span>
     <button class="mp-btn" id="mp-focus-search">搜索</button>
-    <button class="mp-btn" id="mp-close">关闭</button>
+    <button class="mp-btn" id="mp-close">Закрыть</button>
   `;
   modal.appendChild(header);
   modal.appendChild(body);

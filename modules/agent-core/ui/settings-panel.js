@@ -684,7 +684,7 @@ export function createAgentSettingsPanel(deps = {}) {
     function renamePreset(root, name, nextName = promptForPresetName('输入预设名称：', name)) {
         if (guardPresetBusy()) return false;
         if (!nextName) {
-            showToast?.('预设名称不能为空');
+            showToast?.('Название пресета не может быть пустым');
             return false;
         }
         if (nextName === name) return false;
@@ -730,8 +730,8 @@ export function createAgentSettingsPanel(deps = {}) {
             noun: '场景 Agent 预设',
             listId: 'agent-presets',
             menuItems: [
-                { action: 'duplicate', label: '复制', icon: 'fa-clone' },
-                { action: 'delete', label: '删除', icon: 'fa-trash', danger: true },
+                { action: 'duplicate', label: 'Создать копию', icon: 'fa-clone' },
+                { action: 'delete', label: 'Удалить', icon: 'fa-trash', danger: true },
             ],
             onSelect: (name) => {
                 // 再点已选中的一行不重填表单，免得冲掉未保存的编辑
@@ -920,9 +920,9 @@ export function createAgentSettingsPanel(deps = {}) {
         if (guardPresetBusy()) return;
         if (!validChatSampling(root)) return;
         const draft = syncConfigDraft(root);
-        const nextPresetName = promptForPresetName('输入新预设名称：', `${draft.currentPresetName || DEFAULT_PRESET_NAME} 副本`);
+        const nextPresetName = promptForPresetName('Введите название нового пресета:', `${draft.currentPresetName || DEFAULT_PRESET_NAME} 副本`);
         if (!nextPresetName) {
-            showToast?.('预设名称不能为空');
+            showToast?.('Название пресета не может быть пустым');
             return;
         }
         if (rejectExistingPresetName(nextPresetName)) return;

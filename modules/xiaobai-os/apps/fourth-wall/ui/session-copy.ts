@@ -5,6 +5,6 @@ export const FOURTH_WALL_SESSION_COPY = Object.freeze({
     namePrompt: '新记录名称',
     rename: '重命名',
     renamePrompt: '重命名记录',
-    remove: '删除记录',
+    remove: 'Удалить записи',
     removePrompt: '确定删除当前记录及其皮下记忆吗？',
 });

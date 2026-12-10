@@ -97,7 +97,7 @@ export function createHistoryCompactionController(deps) {
 
     function messageLabel(message) {
         return message.role === 'user'
-            ? '用户'
+            ? 'Пользователь'
             : message.role === 'assistant'
                 ? '助手'
                 : `工具${message.toolName ? `(${message.toolName})` : ''}`;

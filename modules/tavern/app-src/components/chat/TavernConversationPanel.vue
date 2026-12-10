@@ -453,8 +453,8 @@ watch(isMobileActionTrayViewport, (isMobile) => {
                     <button
                       type="button"
                       :class="actionFeedback(message, 'copy')"
-                      title="复制"
-                      aria-label="复制"
+                      title="Создать копию"
+                      aria-label="Создать копию"
                       @click="copyMessage(message)"
                     >
                       {{ actionFeedback(message, 'copy') === 'success' ? '✓' : actionFeedback(message, 'copy') === 'error' ? '!' : '⧉' }}
@@ -463,8 +463,8 @@ watch(isMobileActionTrayViewport, (isMobile) => {
                       type="button"
                       :disabled="!canEditMessage(message)"
                       :class="actionFeedback(message, 'edit')"
-                      title="编辑"
-                      aria-label="编辑"
+                      title="Изменить"
+                      aria-label="Изменить"
                       @click="startEditMessage(message)"
                     >
                       <svg

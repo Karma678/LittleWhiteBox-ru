@@ -69,7 +69,7 @@ export async function testOnlineService(_provider, config = {}, { signal } = {})
     }
 
     try {
-        const [vec] = await sfEmbed(['测试连接'], { apiConfig: config, signal });
+        const [vec] = await sfEmbed(['Проверить соединение'], { apiConfig: config, signal });
         return { success: true, dims: vec?.length || 0 };
     } catch (e) {
         throw new Error(`连接失败: ${e.message}`, { cause: e });

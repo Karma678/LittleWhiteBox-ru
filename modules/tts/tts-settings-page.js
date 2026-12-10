@@ -267,7 +267,7 @@ function updateCurrentVoiceDisplay() {
     const sourceEl = $('currentVoiceSource');
     
     if (!selectedVoiceValue) {
-        nameEl.innerHTML = '未选择';
+        nameEl.innerHTML = 'не выбран';
         sourceEl.textContent = '请在下方选择音色';
         return;
     }
@@ -339,7 +339,7 @@ function renderMyVoiceList() {
                 <button class="btn btn-xs voice-rename-btn" data-value="${escapeHtml(s.value)}" title="改名">
                     <i class="fa-solid fa-pen"></i>
                 </button>
-                <button class="btn btn-xs btn-danger voice-delete-btn" data-value="${escapeHtml(s.value)}" title="删除">
+                <button class="btn btn-xs btn-danger voice-delete-btn" data-value="${escapeHtml(s.value)}" title="Удалить">
                     <i class="fa-solid fa-trash"></i>
                 </button>
             </div>
@@ -633,7 +633,7 @@ window.addEventListener('message', ev => {
             pendingSaveRequest = null;
             fillForm(payload);
             handleSaveResult(true);
-            post('xb-tts:toast', { type: 'success', message: '配置已保存' });
+            post('xb-tts:toast', { type: 'success', message: 'Настройки сохранены' });
             break;
         case 'xb-tts:config-save-error':
             if (pendingSaveRequest?.requestId && payload?.requestId && pendingSaveRequest.requestId !== payload.requestId) break;
@@ -641,7 +641,7 @@ window.addEventListener('message', ev => {
             pendingSaveRequest = null;
             if (payload?.config) fillForm(payload.config);
             handleSaveResult(false);
-            post('xb-tts:toast', { type: 'error', message: payload?.message || '保存失败' });
+            post('xb-tts:toast', { type: 'error', message: payload?.message || 'Не удалось сохранить' });
             break;
         case 'xb-tts:button-mode-saved':
             $('showFloorButton').checked = payload?.showFloorButton !== false;
@@ -657,7 +657,7 @@ window.addEventListener('message', ev => {
             setTimeout(() => ['testMyStatus', 'testTrialStatus', 'testAuthStatus'].forEach(id => setTestStatus(id, '', '')), 3000);
             break;
         case 'xb-tts:test-error': {
-            const errMsg = '失败: ' + (payload || '未知错误');
+            const errMsg = '失败: ' + (payload || 'Неизвестная ошибка');
             ['testMyStatus', 'testTrialStatus', 'testAuthStatus'].forEach(id => setTestStatus(id, 'error', errMsg));
             break;
         }

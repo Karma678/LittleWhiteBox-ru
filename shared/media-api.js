@@ -9,7 +9,7 @@ const COPY = Object.freeze({
     partial_result: '部分结果未能取得，已取得的结果保留在 partialResult 中',
     collection_failed: '图片已生成，但保存到图库失败；已取得的图片保留在 partialResult 中',
     provider_error: '生成请求失败',
-    aborted: '请求已取消',
+    aborted: 'Запрос отменён',
 });
 
 export class MediaApiError extends Error {

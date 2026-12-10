@@ -460,7 +460,7 @@ export function migrateToFacts(json) {
             id: allocateFactId(),
             s: r.from,
             p: `对${r.to}的看法`,
-            o: r.label || '未知',
+            o: r.label || 'Неизвестно',
             trend: r.trend,
             since: r._addedAt ?? 0,
             _addedAt: r._addedAt ?? 0,

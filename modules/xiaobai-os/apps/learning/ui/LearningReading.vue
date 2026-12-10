@@ -36,7 +36,7 @@ async function show(value: typeof views[number]) {
     await nextTick();
     if (scroller) { scroller.scrollTop = session.value.reading.scrolls[value] ?? 0; }
 }
-const steps = [['writing', '阅读与写作'], ['grading', '统一批改'], ['revising', '修改'], ['model', '范文'], ['complete', '完成']] as const;
+const steps = [['writing', '阅读与写作'], ['grading', '统一批改'], ['revising', '修改'], ['model', '范文'], ['complete', 'Готово']] as const;
 const stepIndex = computed(() => ({ writing: 0, grading: 1, revising: 2, reviewing: 3, model: 3, complete: 4 } as Record<string, number>)[stage.value] ?? 0);
 const essays = computed(() => props.unit.exercises.filter(entry => !entry.paragraphId && entry.skill === 'writing' && entry.response.kind === 'text'));
 const extras = computed(() => props.unit.exercises.filter(entry => !entry.paragraphId && !essays.value.includes(entry)));

@@ -7,10 +7,10 @@ export const PLANNER_COPY = Object.freeze({
     noContext: '本聊天尚无实际规划上下文。发送一条消息完成上下文准备后，可在这里查看。',
     test: '请用一句话提出一个剧情发展方向。',
     preview: {
-        title: '剧情规划',
+        title: 'Планирование сюжета',
         actions: { stop: '停止规划', replan: '重新规划', send: '发送', discard: '不操作' },
         status: { preparing: '正在准备规划…', ready: '正在准备规划…', planning: '正在规划…',
-            preview: '剧情规划', stopped: '剧情规划', error: '剧情规划', sending: '正在发送…' },
+            preview: 'Планирование сюжета', stopped: 'Планирование сюжета', error: 'Планирование сюжета', sending: '正在发送…' },
         failed: '操作失败，请重试。',
     },
 });

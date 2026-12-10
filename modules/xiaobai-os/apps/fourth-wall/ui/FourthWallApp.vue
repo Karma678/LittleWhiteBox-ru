@@ -293,7 +293,7 @@ onBeforeUnmount(() => { unsubscribe(); clearTimeout(previewTimer); });
                         <path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5" />
                     </svg>
                 </button>
-                <button type="button" title="设置" aria-label="设置" @click="settingsOpen = true">
+                <button type="button" title="Настроить" aria-label="Настроить" @click="settingsOpen = true">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3-.6 2.2-1.5.9-2.2-.6-2 3.5 1.6 1.6v1.8L3.7 14l2 3.5 2.2-.6 1.5.9.6 2.2h4l.6-2.2 1.5-.9 2.2.6 2-3.5-1.6-1.6v-1.8L20.3 9l-2-3.5-2.2.6-1.5-.9L14 3Z" /><circle cx="12" cy="11.5" r="3" /></svg>
                 </button>
             </div>
@@ -376,7 +376,7 @@ onBeforeUnmount(() => { unsubscribe(); clearTimeout(previewTimer); });
             <label class="fourth-wall-clear-choice"><input v-model="clearMemory" type="checkbox">同时清空皮下记忆</label>
             <p v-if="errorMessage" class="fourth-wall-dialog-error" role="alert">{{ errorMessage }}</p>
             <footer>
-                <button type="button" :disabled="saving" @click="clearOpen = false">取消</button>
+                <button type="button" :disabled="saving" @click="clearOpen = false">Отмена</button>
                 <button type="button" class="is-danger" :disabled="saving" @click="clearHistory">清空聊天</button>
             </footer>
         </AppDialog>

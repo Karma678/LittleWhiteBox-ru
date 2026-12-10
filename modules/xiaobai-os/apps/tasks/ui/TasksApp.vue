@@ -478,7 +478,7 @@ onBeforeUnmount(() => {
         <div class="tasks-notices" aria-live="polite">
             <aside v-if="state.writeState !== 'unconfirmed' && (state.message || (errorMessage && !confirmation) || actionMessage)" class="tasks-notice" :class="{ 'is-error': Boolean(errorMessage) || state.status === 'conflict' || state.status === 'blocked' || state.writeState === 'failed' }" role="status">
                 <div><p>{{ (confirmation ? '' : errorMessage) || state.message || actionMessage }}</p><button v-if="requiresConfirmation" type="button" :disabled="saveBusy" @click="confirmSave">{{ saveBusy ? '正在保存…' : '重试保存' }}</button><button v-else-if="state.status === 'conflict'" type="button" :disabled="saveBusy" @click="adoptServer">{{ saveBusy ? '正在加载…' : '使用已保存版本' }}</button><button v-else-if="state.status === 'blocked'" type="button" :disabled="saveBusy" @click="retryRead">{{ saveBusy ? '正在读取…' : '重新加载' }}</button></div>
-                <button v-if="!state.message" type="button" class="tasks-icon-button" aria-label="关闭提示" @click="errorMessage = ''; actionMessage = ''"><TaskIcon name="close" /></button>
+                <button v-if="!state.message" type="button" class="tasks-icon-button" aria-label="Скрыть подсказку" @click="errorMessage = ''; actionMessage = ''"><TaskIcon name="close" /></button>
             </aside>
             <aside v-if="!requiresConfirmation && state.generation.message && !state.message" class="tasks-notice" role="status"><p>{{ state.generation.message }}</p></aside>
         </div>

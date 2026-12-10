@@ -148,12 +148,12 @@ watch(() => props.apps.map(app => app.id).sort().join(','), () => {
         <div class="xiaobai-os-desktop-toolbar">
             <img v-if="!editing" class="xiaobai-os-mobile-brand" :src="MASCOT_MARK_URL" alt="" aria-hidden="true">
             <template v-if="editing">
-                <button type="button" :disabled="saving || !!error" @click="reset">恢复默认</button>
-                <button class="xiaobai-os-desktop-done" type="button" :disabled="saving" @click="finishEditing">完成</button>
+                <button type="button" :disabled="saving || !!error" @click="reset">Вернуть по умолчанию</button>
+                <button class="xiaobai-os-desktop-done" type="button" :disabled="saving" @click="finishEditing">Готово</button>
             </template>
         </div>
         <div v-if="error" class="xiaobai-os-order-error" role="alert">
-            <span>{{ error }}</span><button type="button" :disabled="saving" @click="save(failedOrder)">重试</button>
+            <span>{{ error }}</span><button type="button" :disabled="saving" @click="save(failedOrder)">Повторить</button>
         </div>
         <TransitionGroup tag="section" name="xiaobai-os-sort" class="xiaobai-os-app-grid" aria-label="应用">
             <button

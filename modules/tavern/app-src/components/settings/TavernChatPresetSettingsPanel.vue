@@ -90,7 +90,7 @@ watch(activeSettingsWorkspace, (workspace) => {
         <span
           v-if="presetDirty"
           class="pill warning"
-        >未保存</span>
+        >Не сохранено</span>
         <span class="pill">{{ presetRows.length }} 条 · {{ presetTotalChars }} 字</span>
       </div>
     </div>
@@ -217,8 +217,8 @@ watch(activeSettingsWorkspace, (workspace) => {
               <button
                 type="button"
                 class="prompt-edit-button"
-                title="编辑"
-                aria-label="编辑"
+                title="Изменить"
+                aria-label="Изменить"
                 @click.stop="openPromptEditor(row.identifier)"
               >
                 <svg
@@ -249,7 +249,7 @@ watch(activeSettingsWorkspace, (workspace) => {
               </button>
               <label
                 class="prompt-toggle"
-                title="启用"
+                title="Включить"
                 @click.stop
               >
                 <input
@@ -283,8 +283,8 @@ watch(activeSettingsWorkspace, (workspace) => {
             v-if="isMobileSettingsViewport"
             type="button"
             class="prompt-editor-close"
-            title="关闭"
-            aria-label="关闭"
+            title="Закрыть"
+            aria-label="Закрыть"
             @click="closePromptEditor"
           >
             <svg
@@ -301,7 +301,7 @@ watch(activeSettingsWorkspace, (workspace) => {
           class="prompt-detail-form prompt-editor-form"
         >
           <label>
-            <span>名称</span>
+            <span>Название</span>
             <input
               :value="selectedPromptRow.name"
               @input="updatePromptByIdentifier(selectedPromptRow.identifier, { name: ($event.target as HTMLInputElement).value })"
@@ -313,13 +313,13 @@ watch(activeSettingsWorkspace, (workspace) => {
               :value="selectedPromptRow.role"
               @change="updatePromptByIdentifier(selectedPromptRow.identifier, { role: ($event.target as HTMLSelectElement).value })"
             >
-              <option value="system">系统</option>
-              <option value="user">用户</option>
+              <option value="system">Система</option>
+              <option value="user">Пользователь</option>
               <option value="assistant">助手</option>
             </select>
           </label>
           <label class="preset-text-field">
-            <span>内容</span>
+            <span>Содержимое</span>
             <textarea
               :value="selectedPromptRow.content"
               rows="16"

@@ -206,7 +206,7 @@ export function createAttachmentsManager(deps) {
             } else {
                 const placeholder = document.createElement('div');
                 placeholder.className = 'xb-assistant-attachment-placeholder';
-                placeholder.textContent = '图片';
+                placeholder.textContent = 'Картинка';
                 card.appendChild(placeholder);
             }
 

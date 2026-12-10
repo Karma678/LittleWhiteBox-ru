@@ -1242,11 +1242,11 @@ select.input { cursor: pointer; }
         <div class="header-toggles">
             <label class="header-toggle" title="消息楼层内显示播放器">
                 <input type="checkbox" id="showFloorButton" checked>
-                <span>楼层</span>
+                <span>У сообщений</span>
             </label>
             <label class="header-toggle" title="屏幕固定位置显示播放器">
                 <input type="checkbox" id="showFloatingButton">
-                <span>悬浮</span>
+                <span>Плавающая кнопка</span>
             </label>
         </div>
         <button id="tts_close" class="header-close">✕</button>
@@ -1348,7 +1348,7 @@ select.input { cursor: pointer; }
                     </div>
                 </div>
 
-                <button id="saveConfigBtn" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> 保存配置</button>
+                <button id="saveConfigBtn" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Сохранить настройки</button>
             </div>
 
             <!-- 音色管理 -->
@@ -1363,7 +1363,7 @@ select.input { cursor: pointer; }
                     <div class="current-voice-display">
                         <div class="current-voice-icon"><i class="fa-solid fa-microphone-lines"></i></div>
                         <div class="current-voice-info">
-                            <div class="current-voice-name" id="currentVoiceName">未选择</div>
+                            <div class="current-voice-name" id="currentVoiceName">не выбран</div>
                             <div class="current-voice-source" id="currentVoiceSource">请在下方选择音色</div>
                         </div>
                     </div>
@@ -1410,7 +1410,7 @@ select.input { cursor: pointer; }
                                     <input type="text" id="newVoiceId" class="input" placeholder="如 S_xxx">
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label">名称</label>
+                                    <label class="form-label">Название</label>
                                     <input type="text" id="newVoiceName" class="input" placeholder="显示名称">
                                 </div>
                                 <div class="form-group">
@@ -1573,7 +1573,7 @@ select.input { cursor: pointer; }
                             </div>
                             <div class="stats-item">
                                 <div class="stats-value" id="cacheSize">0 MB</div>
-                                <div class="stats-label">占用空间</div>
+                                <div class="stats-label">Занято места</div>
                             </div>
                             <div class="stats-item">
                                 <div class="stats-value" id="cacheHits">0</div>
@@ -1606,10 +1606,10 @@ select.input { cursor: pointer; }
                 </div>
 
                 <div class="btn-group">
-                    <button class="btn btn-primary" id="saveCacheBtn"><i class="fa-solid fa-floppy-disk"></i> 保存</button>
-                    <button class="btn" id="cacheRefreshBtn"><i class="fa-solid fa-arrows-rotate"></i> 刷新</button>
-                    <button class="btn" id="cacheClearExpiredBtn"><i class="fa-solid fa-broom"></i> 清理过期</button>
-                    <button class="btn btn-danger" id="cacheClearAllBtn"><i class="fa-solid fa-trash"></i> 清空全部</button>
+                    <button class="btn btn-primary" id="saveCacheBtn"><i class="fa-solid fa-floppy-disk"></i> Сохранить</button>
+                    <button class="btn" id="cacheRefreshBtn"><i class="fa-solid fa-arrows-rotate"></i> Обновить</button>
+                    <button class="btn" id="cacheClearExpiredBtn"><i class="fa-solid fa-broom"></i> Удалить старые</button>
+                    <button class="btn btn-danger" id="cacheClearAllBtn"><i class="fa-solid fa-trash"></i> Очистить всё</button>
                 </div>
             </div>
 

@@ -16,7 +16,7 @@ function escapeHtml(text = '') {
 export const MANUAL_MODEL_LABEL = '手动填写';
 export const CONNECTION_METHOD_LABEL = '连接方式';
 
-export function getProviderOptionGroups(directLabel = '前端直连') {
+export function getProviderOptionGroups(directLabel = 'Напрямую из браузера') {
     return [
         { label: directLabel, options: PROVIDER_OPTIONS.filter(item => !item.directProvider) },
         { label: '酒馆后端', options: PROVIDER_OPTIONS.filter(item => item.directProvider) },
@@ -132,12 +132,12 @@ function buildPresetListSectionMarkup({ isBusy, saveButton, saveIcon, saveDisabl
     return `<div class="xb-assistant-preset-row is-list">
                 <div class="preset-list-header">
                     <div class="preset-list-title">
-                        <button id="xb-assistant-preset-collapse" type="button" class="preset-list-toggle" title="折叠 / 展开" aria-label="折叠预设列表" aria-expanded="true" aria-controls="xb-assistant-preset-list"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                        <button id="xb-assistant-preset-collapse" type="button" class="preset-list-toggle" title="Свернуть / развернуть" aria-label="折叠预设列表" aria-expanded="true" aria-controls="xb-assistant-preset-list"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
                         <span class="xb-assistant-preset-title" id="xb-assistant-preset-title">已存预设</span>
                     </div>
                     <input id="xb-assistant-preset-name" type="hidden" />
                     <div class="xb-assistant-preset-tools" aria-label="API 预设操作">
-                        <button id="xb-assistant-new-preset" type="button" class="xb-assistant-text-button" title="新增预设" aria-label="新增预设" ${isBusy ? 'disabled' : ''}>${buildPresetActionIcon('add')}<span>新建</span></button>
+                        <button id="xb-assistant-new-preset" type="button" class="xb-assistant-text-button" title="新增预设" aria-label="新增预设" ${isBusy ? 'disabled' : ''}>${buildPresetActionIcon('add')}<span>Создать</span></button>
                         <button id="xb-assistant-save" type="button" class="xb-assistant-icon-button ${saveButton.className}" title="${saveButton.title}" aria-label="${saveButton.title}" ${saveDisabled}>${buildPresetActionIcon(saveIcon)}</button>
                     </div>
                 </div>
@@ -164,18 +164,18 @@ export function getAgentConfigSaveButtonState(configSave = {}) {
     if (status === 'success') {
         return {
             className: 'xb-assistant-save-button is-success',
-            title: '配置已保存',
+            title: 'Настройки сохранены',
         };
     }
     if (status === 'error') {
         return {
             className: 'xb-assistant-save-button is-error',
-            title: escapeHtml(configSave?.error || '保存失败'),
+            title: escapeHtml(configSave?.error || 'Не удалось сохранить'),
         };
     }
     return {
         className: 'xb-assistant-save-button',
-        title: '保存配置',
+        title: 'Сохранить настройки',
     };
 }
 
@@ -331,7 +331,7 @@ export function buildAgentSettingsPanelMarkup(options = {}) {
                     <button id="xb-assistant-new-preset" type="button" class="xb-assistant-icon-button" title="新增预设" aria-label="新增预设" ${isBusy ? 'disabled' : ''}>${buildPresetActionIcon('add')}</button>
                     <button id="xb-assistant-rename-preset" type="button" class="xb-assistant-icon-button" title="重命名预设" aria-label="重命名预设" ${isBusy ? 'disabled' : ''}>${buildPresetActionIcon('rename')}</button>
                     <button id="xb-assistant-save" type="button" class="xb-assistant-icon-button ${saveButton.className}" title="${saveButton.title}" aria-label="${saveButton.title}" ${saveDisabled}>${buildPresetActionIcon(saveIcon)}</button>
-                    <button id="xb-assistant-delete-preset" type="button" class="xb-assistant-icon-button" title="删除预设" aria-label="删除预设" ${deleteDisabled}>${buildPresetActionIcon('delete')}</button>
+                    <button id="xb-assistant-delete-preset" type="button" class="xb-assistant-icon-button" title="Удалить пресет" aria-label="Удалить пресет" ${deleteDisabled}>${buildPresetActionIcon('delete')}</button>
                 </div>
             </div>`;
 

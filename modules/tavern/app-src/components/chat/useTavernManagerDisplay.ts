@@ -97,15 +97,15 @@ export function useTavernManagerDisplay(options: TavernManagerDisplayOptions) {
             ? runOrStatus
             : managerRunDisplayStatus(runOrStatus);
         const labels: Record<string, string> = {
-            queued: '排队中',
+            queued: 'В очереди',
             running: '运行中',
             interrupted: '维护已中断',
-            completed: '完成',
-            failed: '失败',
-            cancelled: '已取消',
+            completed: 'Готово',
+            failed: 'Сбой',
+            cancelled: 'Отменено',
             superseded: '已作废',
         };
-        return labels[status] || status || '未知';
+        return labels[status] || status || 'Неизвестно';
     }
 
     function managerRunTone(runOrStatus: TavernManagerRunRecord | string = '') {
@@ -287,7 +287,7 @@ export function useTavernManagerDisplay(options: TavernManagerDisplayOptions) {
     function managerToolStatusLabel(item: { status?: string; ok?: boolean }, run?: TavernManagerRunRecord) {
         if (run && managerRunDisplayStatus(run) === 'interrupted' && item.status === 'running') {return '已中断';}
         if (item.status === 'running') {return '运行中';}
-        if (item.ok === false) {return '失败';}
+        if (item.ok === false) {return 'Сбой';}
         return '已返回';
     }
 

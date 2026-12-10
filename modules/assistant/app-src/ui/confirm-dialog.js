@@ -1,4 +1,4 @@
-const CANCEL = '取消';
+const CANCEL = 'Отмена';
 
 export function confirmDialogMarkup() {
     return `<dialog id="xb-assistant-confirm-dialog" class="xb-assistant-confirm-dialog" aria-labelledby="xb-assistant-confirm-title">

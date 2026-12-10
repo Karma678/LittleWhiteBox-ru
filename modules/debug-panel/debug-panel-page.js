@@ -248,7 +248,7 @@ const PARENT_ORIGIN = (() => {
       for (const c of caches) {
         const mid = escapeHtml(c.moduleId);
         const isOpen = state.openCacheDetail === c.moduleId;
-        const detailBtn = c.hasDetail ? `<button data-act="detail" data-mid="${mid}">${isOpen ? '收起' : '详情'}</button>` : '';
+        const detailBtn = c.hasDetail ? `<button data-act="detail" data-mid="${mid}">${isOpen ? 'Свернуть' : '详情'}</button>` : '';
         html += `<tr>
           <td>${escapeHtml(c.name || c.moduleId)}<div class="muted mono">${mid}</div></td>
           <td>${c.size == null ? '-' : c.size}</td>
@@ -323,7 +323,7 @@ const PARENT_ORIGIN = (() => {
       const tasks = perf.longTasks || [];
       taskContainer.innerHTML = DOMPurify.sanitize(tasks.length ? tasks.slice().reverse().map(t => {
         const durClass = t.duration >= 200 ? 'very-slow' : t.duration >= 100 ? 'slow' : '';
-        return `<div class="perf-item"><div class="top"><span class="time">${fmtTime(t.timestamp)}</span><span class="duration ${durClass}">${t.duration}ms</span><span class="muted">${escapeHtml(t.source || '未知')}</span></div></div>`;
+        return `<div class="perf-item"><div class="top"><span class="time">${fmtTime(t.timestamp)}</span><span class="duration ${durClass}">${t.duration}ms</span><span class="muted">${escapeHtml(t.source || 'Неизвестно')}</span></div></div>`;
       }).join('') : `<div class="empty-hint">暂无长任务</div>`);
     }
 

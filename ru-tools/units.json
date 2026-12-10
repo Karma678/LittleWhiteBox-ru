@@ -9933,10 +9933,6 @@
   ],
   "files": [
    "modules/assistant/app-src/ui/activity-copy.js",
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
    "modules/ena-planner/ena-planner.html",
    "modules/tavern/app-src/components/TavernCornerActions.vue",
    "modules/tavern/app-src/components/TavernHomePage.vue",
@@ -9944,7 +9940,7 @@
    "modules/tavern/app-src/components/settings/TavernApiSettingsPanel.vue",
    "modules/tavern/app-src/components/settings/useTavernSettingsController.ts"
   ],
-  "n": 17
+  "n": 10
  },
  {
   "id": 1087,
@@ -10491,9 +10487,10 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html"
+   "modules/draw/providers/comfyui/comfy-draw.html",
+   "modules/draw/shared/provider-settings-markup.js"
   ],
-  "n": 1
+  "n": 2
  },
  {
   "id": 1136,
@@ -11450,10 +11447,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/cloud-presets.js",
    "modules/scheduled-tasks/scheduled-tasks.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 1223,
@@ -12045,14 +12041,12 @@
   "id": 1276,
   "key": "LLM楼层",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/scheduled-tasks/scheduled-tasks.js",
-   "settings.html"
+   "modules/scheduled-tasks/scheduled-tasks.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 1277,
@@ -24956,14 +24950,12 @@
   "id": 2460,
   "key": "上一版本",
   "kinds": [
-   "attr",
    "js"
   ],
   "files": [
-   "modules/draw/shared/draw-common.js",
    "modules/tavern/app-src/features/draw/draw-markdown-images.ts"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 2461,
@@ -25073,14 +25065,12 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/novelai/cloud-presets.js",
-   "modules/draw/providers/novelai/quick-test-session.js",
    "modules/story-summary/maintenance/copy.js",
    "modules/story-summary/story-summary.html",
    "modules/xiaobai-os/apps/learning/ui/LearningApp.vue",
    "modules/xiaobai-os/apps/learning/ui/LearningRecords.vue"
   ],
-  "n": 6
+  "n": 4
  },
  {
   "id": 2471,
@@ -25662,14 +25652,12 @@
   "id": 2522,
   "key": "下一张",
   "kinds": [
-   "attr",
    "text"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw.html",
    "modules/xiaobai-os/apps/learning/ui/LearningReview.vue"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 2523,
@@ -25733,13 +25721,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/novelai/novel-draw.js",
-   "modules/draw/providers/sd-webui/sd-draw.js",
-   "modules/draw/shared/draw-common.js",
    "modules/tavern/app-src/features/draw/draw-markdown-images.ts"
   ],
-  "n": 5
+  "n": 1
  },
  {
   "id": 2529,
@@ -25750,14 +25734,12 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/novelai/cloud-presets.js",
-   "modules/draw/providers/novelai/quick-test-session.js",
    "modules/story-summary/maintenance/copy.js",
    "modules/story-summary/story-summary.html",
    "modules/xiaobai-os/apps/learning/ui/LearningApp.vue",
    "modules/xiaobai-os/apps/learning/ui/LearningRecords.vue"
   ],
-  "n": 6
+  "n": 4
  },
  {
   "id": 2530,
@@ -25876,11 +25858,9 @@
    "js"
   ],
   "files": [
-   "modules/assistant/shared/image-tools.js",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/quick-test-session.js"
+   "modules/assistant/shared/image-tools.js"
   ],
-  "n": 3
+  "n": 1
  },
  {
   "id": 2541,
@@ -25889,10 +25869,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/cloud-presets.js",
    "modules/scheduled-tasks/scheduled-tasks.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 2542,
@@ -26125,11 +26104,10 @@
    "js"
   ],
   "files": [
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/tavern/app-src/components/phone-os/apps/bank/TavernBankApp.vue",
    "modules/tavern/app-src/components/phone-os/apps/shop/TavernShopApp.vue"
   ],
-  "n": 3
+  "n": 2
  },
  {
   "id": 2563,
@@ -26983,13 +26961,6 @@
   ],
   "files": [
    "modules/card-workspace/copy.js",
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
-   "modules/draw/shared/provider-settings-markup.js",
-   "modules/draw/shared/scene-planner-frame.js",
-   "modules/draw/shared/scene-planner-layout.js",
    "modules/ebook/app-src/renderer.js",
    "modules/ebook/host/import-materials.js",
    "modules/ena-planner/ena-planner.html",
@@ -26999,7 +26970,7 @@
    "modules/tavern/app-src/components/settings/TavernWorldbooksSettingsPanel.vue",
    "modules/tavern/app-src/components/settings/useTavernSettingsController.ts"
   ],
-  "n": 26
+  "n": 14
  },
  {
   "id": 2639,
@@ -30766,14 +30737,12 @@
   "id": 2977,
   "key": "任务名称",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/scheduled-tasks/scheduled-tasks.js",
-   "settings.html"
+   "modules/scheduled-tasks/scheduled-tasks.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 2978,
@@ -31390,14 +31359,12 @@
   "id": 3033,
   "key": "任意对话",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/scheduled-tasks/scheduled-tasks.js",
-   "settings.html"
+   "modules/scheduled-tasks/scheduled-tasks.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 3034,
@@ -33836,15 +33803,12 @@
   "id": 3258,
   "key": "使用此图",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/shared/gallery-cache.js",
    "modules/tavern/app-src/features/draw/draw-markdown-images.ts"
   ],
-  "n": 3
+  "n": 1
  },
  {
   "id": 3259,
@@ -34324,7 +34288,6 @@
   "id": 3301,
   "key": "保存",
   "kinds": [
-   "attr",
    "js",
    "text"
   ],
@@ -34332,11 +34295,6 @@
    "modules/assistant/app-src/ui/message-actions.js",
    "modules/assistant/app-src/workspace/workspace-copy.js",
    "modules/assistant/plugins/delivery/panel.js",
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
-   "modules/draw/shared/character-group-presets-ui.js",
    "modules/ebook/app-src/renderer.js",
    "modules/ena-planner/ena-planner.html",
    "modules/scheduled-tasks/task-save-copy.js",
@@ -34356,7 +34314,7 @@
    "modules/xiaobai-os/apps/fourth-wall/ui/FourthWallMessage.vue",
    "modules/xiaobai-os/apps/fourth-wall/ui/FourthWallPromptEditor.vue"
   ],
-  "n": 34
+  "n": 22
  },
  {
   "id": 3302,
@@ -34414,9 +34372,6 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/character-reference-files.js",
-   "modules/draw/shared/auto-save.js",
    "modules/ena-planner/ena-planner-page.js",
    "modules/scheduled-tasks/task-save-copy.js",
    "modules/story-summary/dossier-copy.js",
@@ -34427,7 +34382,7 @@
    "modules/xiaobai-os/apps/administrator/ui/copy.ts",
    "modules/xiaobai-os/apps/dice/ui/coc7-copy.ts"
   ],
-  "n": 12
+  "n": 9
  },
  {
   "id": 3307,
@@ -34467,15 +34422,12 @@
   "id": 3310,
   "key": "保存到服务器",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/shared/image-save-ui.js",
    "modules/tavern/app-src/features/draw/draw-markdown-images.ts"
   ],
-  "n": 4
+  "n": 2
  },
  {
   "id": 3311,
@@ -34631,13 +34583,6 @@
    "modules/assistant/app-src/main.js",
    "modules/assistant/app-src/ui/app-chrome.js",
    "modules/assistant/assistant.js",
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/providers/novelai/novel-draw.js",
-   "modules/draw/providers/sd-webui/sd-draw.js",
-   "modules/draw/shared/agent-settings-surface.js",
-   "modules/draw/shared/auto-save.js",
-   "modules/draw/shared/draw-settings.js",
    "modules/ebook/app-src/ebook-app.js",
    "modules/ena-planner/ena-planner-page.js",
    "modules/ena-planner/ena-planner.js",
@@ -34649,7 +34594,7 @@
    "modules/tts/tts-settings-page.js",
    "modules/tts/tts.js"
   ],
-  "n": 49
+  "n": 23
  },
  {
   "id": 3325,
@@ -35231,12 +35176,9 @@
   "files": [
    "modules/agent-core/ui/settings-markup.js",
    "modules/assistant/app-src/ui/app-chrome.js",
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/shared/provider-settings-markup.js",
    "modules/tts/tts-overlay.html"
   ],
-  "n": 7
+  "n": 4
  },
  {
   "id": 3376,
@@ -36330,18 +36272,12 @@
   "id": 3473,
   "key": "停用",
   "kinds": [
-   "js",
    "text"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/shared/character-editor-copy.js",
-   "modules/draw/shared/character-library-ui.js",
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/tavern/app-src/components/settings/TavernRegexSettingsPanel.vue"
   ],
-  "n": 7
+  "n": 1
  },
  {
   "id": 3474,
@@ -37443,14 +37379,12 @@
   "id": 3572,
   "key": "全部楼层",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/scheduled-tasks/scheduled-tasks.js",
-   "settings.html"
+   "modules/scheduled-tasks/scheduled-tasks.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 3573,
@@ -37836,10 +37770,9 @@
    "js"
   ],
   "files": [
-   "modules/agent-core/settings-repository.js",
-   "modules/draw/shared/agent-settings-surface.js"
+   "modules/agent-core/settings-repository.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 3608,
@@ -37859,10 +37792,9 @@
    "js"
   ],
   "files": [
-   "modules/agent-core/settings-repository.js",
-   "modules/draw/shared/agent-settings-surface.js"
+   "modules/agent-core/settings-repository.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 3610,
@@ -38122,7 +38054,7 @@
    "modules/story-summary/maintenance/copy.js",
    "modules/story-summary/story-summary-ui.js"
   ],
-  "n": 3
+  "n": 4
  },
  {
   "id": 3633,
@@ -38298,9 +38230,6 @@
    "modules/agent-core/vertex-config.js",
    "modules/assistant/backup/copy.js",
    "modules/debug-panel/debug-panel.js",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/providers/novelai/novel-draw.html",
    "modules/ebook/app-src/renderer.js",
    "modules/ena-planner/ena-planner.html",
    "modules/message-preview.js",
@@ -38324,10 +38253,9 @@
    "modules/xiaobai-os/apps/game/expedition/copy.ts",
    "modules/xiaobai-os/apps/messages/ui/MessagesApp.vue",
    "modules/xiaobai-os/shell/app-src/components/XiaobaiOsNavigation.vue",
-   "settings.html",
    "shared/server-plugin/installation.js"
   ],
-  "n": 48
+  "n": 41
  },
  {
   "id": 3648,
@@ -38616,11 +38544,10 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/gallery-feedback.js",
    "modules/story-summary/feedback-copy.js",
    "modules/xiaobai-os/apps/tasks/ui/TasksApp.vue"
   ],
-  "n": 3
+  "n": 2
  },
  {
   "id": 3674,
@@ -39024,7 +38951,6 @@
    "text"
   ],
   "files": [
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/story-summary/dossier-copy.js",
    "modules/story-summary/maintenance/copy.js",
    "modules/story-summary/story-summary.html",
@@ -39033,7 +38959,7 @@
    "modules/xiaobai-os/apps/fourth-wall/domain/prompt.ts",
    "modules/xiaobai-os/apps/learning/ui/LearningGrading.vue"
   ],
-  "n": 11
+  "n": 10
  },
  {
   "id": 3710,
@@ -39726,11 +39652,10 @@
    "js"
   ],
   "files": [
-   "modules/draw/shared/draw-capsule-copy.js",
    "modules/tavern/app-src/components/chat/TavernDrawCapsule.vue",
    "modules/tts/tts-panel.js"
   ],
-  "n": 3
+  "n": 2
  },
  {
   "id": 3773,
@@ -40550,10 +40475,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/shared/draw-capsule-copy.js",
    "modules/tavern/app-src/components/chat/TavernDrawCapsule.vue"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 3847,
@@ -40626,12 +40550,14 @@
   "id": 3853,
   "key": "分组名称",
   "kinds": [
+   "attr",
    "js"
   ],
   "files": [
+   "modules/draw/providers/novelai/novel-draw-page.js",
    "modules/draw/shared/character-library-ui.js"
   ],
-  "n": 1
+  "n": 2
  },
  {
   "id": 3854,
@@ -41154,14 +41080,12 @@
   "id": 3900,
   "key": "切换聊天后",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/scheduled-tasks/scheduled-tasks.js",
-   "settings.html"
+   "modules/scheduled-tasks/scheduled-tasks.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 3901,
@@ -41385,19 +41309,6 @@
    "modules/assistant/app-src/tooling.js",
    "modules/assistant/app-src/ui/message-actions.js",
    "modules/assistant/app-src/workspace/workspace-copy.js",
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
-   "modules/draw/shared/api-presets-ui.js",
-   "modules/draw/shared/character-editor-copy.js",
-   "modules/draw/shared/character-group-presets-ui.js",
-   "modules/draw/shared/character-library-ui.js",
-   "modules/draw/shared/draw-common.js",
-   "modules/draw/shared/preset-list-view.js",
-   "modules/draw/shared/prompt-layout-editor.js",
-   "modules/draw/shared/provider-settings-sections.js",
    "modules/ena-planner/ena-planner-page.js",
    "modules/story-summary/dossier-copy.js",
    "modules/story-summary/story-summary-ui.js",
@@ -41418,7 +41329,7 @@
    "modules/xiaobai-os/apps/messages/ui/DeliveryStatus.vue",
    "modules/xiaobai-os/apps/messages/ui/MessageBubble.vue"
   ],
-  "n": 57
+  "n": 36
  },
  {
   "id": 3921,
@@ -41946,16 +41857,14 @@
   "id": 3968,
   "key": "删除记录",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw.html",
    "modules/xiaobai-os/apps/fourth-wall/ui/session-copy.ts",
    "modules/xiaobai-os/apps/learning/ui/LearningRecords.vue",
    "modules/xiaobai-os/apps/learning/ui/learning-copy.ts"
   ],
-  "n": 4
+  "n": 3
  },
  {
   "id": 3969,
@@ -42121,11 +42030,9 @@
   ],
   "files": [
    "modules/agent-core/ui/settings-markup.js",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/shared/api-presets-copy.js",
    "modules/text-api/copy.js"
   ],
-  "n": 5
+  "n": 3
  },
  {
   "id": 3984,
@@ -42670,11 +42577,6 @@
   ],
   "files": [
    "modules/debug-panel/debug-panel.html",
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/gallery-feedback.js",
-   "modules/draw/shared/continuity-memory-panel.js",
-   "modules/draw/shared/provider-settings-markup.js",
    "modules/ena-planner/ena-planner.html",
    "modules/story-outline/story-outline.html",
    "modules/story-summary/story-summary.js",
@@ -42682,7 +42584,7 @@
    "modules/tavern/app-src/components/settings/useTavernSettingsController.ts",
    "modules/tts/tts-overlay.html"
   ],
-  "n": 13
+  "n": 8
  },
  {
   "id": 4033,
@@ -42691,11 +42593,10 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/gallery-feedback.js",
    "modules/story-outline/story-outline-page.js",
    "modules/tavern/app-src/components/phone-os/apps/tasks/TavernTaskBoardView.vue"
   ],
-  "n": 4
+  "n": 3
  },
  {
   "id": 4034,
@@ -42986,15 +42887,12 @@
   "id": 4059,
   "key": "前端直连",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/agent-core/ui/settings-markup.js",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw.html"
+   "modules/agent-core/ui/settings-markup.js"
   ],
-  "n": 3
+  "n": 1
  },
  {
   "id": 4060,
@@ -43130,10 +43028,9 @@
    "modules/story-summary/feedback-copy.js",
    "modules/story-summary/story-summary.html",
    "modules/story-summary/story-summary.js",
-   "modules/text-api/copy.js",
-   "settings.html"
+   "modules/text-api/copy.js"
   ],
-  "n": 9
+  "n": 8
  },
  {
   "id": 4072,
@@ -43315,15 +43212,13 @@
   "id": 4088,
   "key": "剧情规划",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
    "modules/ena-planner/ena-planner-copy.js",
-   "modules/text-api/copy.js",
-   "settings.html"
+   "modules/text-api/copy.js"
   ],
-  "n": 6
+  "n": 5
  },
  {
   "id": 4089,
@@ -43612,13 +43507,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/providers/sd-webui/sd-draw.js",
-   "modules/draw/shared/provider-settings-sections.js",
    "modules/story-summary/story-summary.js"
   ],
-  "n": 8
+  "n": 1
  },
  {
   "id": 4115,
@@ -43627,10 +43518,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw-page.js",
    "modules/text-api/copy.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 4116,
@@ -43663,10 +43553,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/cloud-presets.js",
    "modules/story-summary/story-summary.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 4119,
@@ -44711,16 +44600,12 @@
   "id": 4211,
   "key": "占用空间",
   "kinds": [
-   "attr",
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/shared/provider-settings-markup.js",
    "modules/tts/tts-overlay.html"
   ],
-  "n": 4
+  "n": 1
  },
  {
   "id": 4212,
@@ -45868,17 +45753,12 @@
   "id": 4315,
   "key": "参数",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
    "modules/variables/state3/ui/copy.ts"
   ],
-  "n": 5
+  "n": 1
  },
  {
   "id": 4316,
@@ -46694,10 +46574,6 @@
    "modules/assistant/app-src/ui/confirm-dialog.js",
    "modules/assistant/app-src/ui/message-actions.js",
    "modules/assistant/backup/copy.js",
-   "modules/draw/shared/character-group-presets-ui.js",
-   "modules/draw/shared/character-library-dialog.js",
-   "modules/draw/shared/draw-capsule-copy.js",
-   "modules/draw/shared/image-record.js",
    "modules/live-page-inspection/page-view-copy.js",
    "modules/scheduled-tasks/task-save-copy.js",
    "modules/story-outline/story-outline.html",
@@ -46735,7 +46611,7 @@
    "modules/xiaobai-os/apps/messages/ui/MessagesApp.vue",
    "modules/xiaobai-os/apps/wallet/copy.ts"
   ],
-  "n": 61
+  "n": 56
  },
  {
   "id": 4386,
@@ -47105,7 +46981,7 @@
   "files": [
    "modules/variables/variables-panel.js"
   ],
-  "n": 2
+  "n": 3
  },
  {
   "id": 4420,
@@ -47118,7 +46994,7 @@
    "modules/variables/varevent-editor.js",
    "modules/variables/variables-panel.js"
   ],
-  "n": 3
+  "n": 4
  },
  {
   "id": 4421,
@@ -47403,10 +47279,9 @@
    "text"
   ],
   "files": [
-   "modules/variables/variables-panel.js",
-   "settings.html"
+   "modules/variables/variables-panel.js"
   ],
-  "n": 4
+  "n": 3
  },
  {
   "id": 4447,
@@ -48389,10 +48264,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/tavern/app-src/components/chat/useTavernMemoryWorkspace.ts"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 4536,
@@ -49100,15 +48974,13 @@
    "text"
   ],
   "files": [
-   "modules/draw/shared/character-group-presets-ui.js",
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/story-summary/maintenance/copy.js",
    "modules/tavern/app-src/components/settings/TavernChatPresetSettingsPanel.vue",
    "modules/tavern/app-src/components/settings/TavernRegexSettingsPanel.vue",
    "modules/tts/tts-overlay.html",
    "modules/xiaobai-os/apps/map/ui/map-copy.ts"
   ],
-  "n": 7
+  "n": 5
  },
  {
   "id": 4599,
@@ -50307,15 +50179,11 @@
   ],
   "files": [
    "modules/agent-core/ui/sampling-settings.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/shared/character-editor-copy.js",
-   "modules/draw/shared/character-library-ui.js",
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/tavern/app-src/components/settings/TavernChatPresetSettingsPanel.vue",
    "modules/tavern/app-src/components/settings/TavernWorldbooksSettingsPanel.vue",
    "modules/variables/state3/extensions/copy.ts"
   ],
-  "n": 9
+  "n": 5
  },
  {
   "id": 4707,
@@ -50490,9 +50358,10 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html"
+   "modules/draw/providers/comfyui/comfy-draw.html",
+   "modules/draw/shared/provider-settings-markup.js"
   ],
-  "n": 1
+  "n": 2
  },
  {
   "id": 4723,
@@ -50545,9 +50414,10 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html"
+   "modules/draw/providers/comfyui/comfy-draw.html",
+   "modules/draw/shared/provider-settings-markup.js"
   ],
-  "n": 1
+  "n": 2
  },
  {
   "id": 4728,
@@ -52703,16 +52573,13 @@
   "files": [
    "modules/assistant/app-src/attachments.js",
    "modules/debug-panel/debug-panel.html",
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
    "modules/tavern/shared/communication-message.ts",
    "modules/xiaobai-os/apps/messages/host/message-record-content.ts",
    "modules/xiaobai-os/apps/messages/ui/MessageImage.vue",
    "modules/xiaobai-os/apps/messages/ui/conversation-copy.ts",
    "modules/xiaobai-os/apps/messages/ui/image-file.ts"
   ],
-  "n": 12
+  "n": 9
  },
  {
   "id": 4919,
@@ -54692,15 +54559,12 @@
   ],
   "files": [
    "modules/card-workspace/copy.js",
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/novelai/novel-draw.js",
-   "modules/draw/providers/sd-webui/sd-draw.js",
    "modules/tavern/app-src/components/settings/TavernWorldbooksSettingsPanel.vue",
    "modules/tavern/app-src/features/draw/draw-markdown-images.ts",
    "modules/xiaobai-os/apps/map/ui/map-copy.ts",
    "modules/xiaobai-os/apps/shop/host/presentation.ts"
   ],
-  "n": 9
+  "n": 6
  },
  {
   "id": 5095,
@@ -55999,18 +55863,12 @@
   "files": [
    "modules/agent-core/ui/settings-panel.js",
    "modules/assistant/app-src/ui/message-actions.js",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/shared/character-editor-copy.js",
-   "modules/draw/shared/character-group-presets-ui.js",
-   "modules/draw/shared/preset-list-view.js",
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/tavern/app-src/components/chat/TavernAssistantBubble.vue",
    "modules/tavern/app-src/components/chat/TavernConversationPanel.vue",
    "modules/tavern/app-src/components/chat/TavernManagerPanel.vue",
    "modules/xiaobai-os/apps/administrator/ui/copy.ts"
   ],
-  "n": 16
+  "n": 9
  },
  {
   "id": 5212,
@@ -56902,8 +56760,6 @@
   "files": [
    "modules/assistant/app-src/tooling.js",
    "modules/assistant/app-src/ui/activity-copy.js",
-   "modules/draw/shared/draw-capsule-copy.js",
-   "modules/draw/shared/llm-records-view.js",
    "modules/ebook/app-src/agent-runner.js",
    "modules/ebook/app-src/renderer.js",
    "modules/ena-planner/ena-planner-page.js",
@@ -56917,7 +56773,7 @@
    "modules/xiaobai-os/apps/dice/ui/d20-result.ts",
    "modules/xiaobai-os/apps/dice/ui/session-copy.ts"
   ],
-  "n": 26
+  "n": 23
  },
  {
   "id": 5291,
@@ -59797,8 +59653,6 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/shared/character-library-ui.js",
    "modules/ebook/app-src/agent-runner.js",
    "modules/story-summary/maintenance/chat-copy.js",
    "modules/tavern/app-src/App.vue",
@@ -59809,7 +59663,7 @@
    "modules/xiaobai-os/apps/learning/ui/learning-copy.ts",
    "modules/xiaobai-os/shell/app-src/components/XiaobaiOsHome.vue"
   ],
-  "n": 14
+  "n": 11
  },
  {
   "id": 5549,
@@ -61147,20 +61001,14 @@
   "key": "导入",
   "kinds": [
    "attr",
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/shared/character-library-dialog.js",
-   "modules/draw/shared/provider-settings-markup.js",
    "modules/scheduled-tasks/scheduled-tasks.js",
    "modules/tavern/app-src/components/settings/TavernAssistantPresetSettingsPanel.vue",
-   "modules/tavern/app-src/components/settings/useTavernSettingsController.ts",
-   "settings.html"
+   "modules/tavern/app-src/components/settings/useTavernSettingsController.ts"
   ],
-  "n": 11
+  "n": 4
  },
  {
   "id": 5669,
@@ -61213,12 +61061,9 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/shared/provider-settings-markup.js",
    "modules/story-summary/story-summary.html"
   ],
-  "n": 4
+  "n": 1
  },
  {
   "id": 5674,
@@ -61389,10 +61234,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw-page.js",
    "modules/story-summary/story-summary-ui.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 5689,
@@ -61701,20 +61545,13 @@
   "key": "导出",
   "kinds": [
    "attr",
-   "js",
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/shared/character-library-dialog.js",
-   "modules/draw/shared/preset-list-view.js",
-   "modules/draw/shared/provider-settings-markup.js",
    "modules/ebook/app-src/renderer.js",
    "modules/tavern/app-src/components/settings/TavernAssistantPresetSettingsPanel.vue"
   ],
-  "n": 10
+  "n": 3
  },
  {
   "id": 5717,
@@ -62379,10 +62216,9 @@
    "modules/xiaobai-os/host/lifecycle.ts",
    "modules/xiaobai-os/shell/app-src/App.vue",
    "modules/xiaobai-os/shell/app-src/components/XiaobaiOsSystemBar.vue",
-   "modules/xiaobai-os/shell/xiaobai-os.html",
-   "settings.html"
+   "modules/xiaobai-os/shell/xiaobai-os.html"
   ],
-  "n": 8
+  "n": 7
  },
  {
   "id": 5776,
@@ -62969,10 +62805,9 @@
   ],
   "files": [
    "modules/assistant/app-src/ui/activity-copy.js",
-   "modules/assistant/assistant-overlay.html",
-   "settings.html"
+   "modules/assistant/assistant-overlay.html"
   ],
-  "n": 3
+  "n": 2
  },
  {
   "id": 5829,
@@ -63337,10 +63172,9 @@
   "files": [
    "modules/story-outline/story-outline.html",
    "modules/story-outline/story-outline.js",
-   "modules/text-api/copy.js",
-   "settings.html"
+   "modules/text-api/copy.js"
   ],
-  "n": 5
+  "n": 4
  },
  {
   "id": 5860,
@@ -63501,19 +63335,13 @@
   "id": 5874,
   "key": "小白酒馆",
   "kinds": [
-   "js",
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/multimodal/text-runtime.js",
-   "modules/draw/providers/novelai/novel-draw.js",
-   "modules/draw/providers/sd-webui/sd-draw.js",
    "modules/tavern/app-src/components/TavernAboutPage.vue",
-   "modules/tavern/tavern.html",
-   "settings.html"
+   "modules/tavern/tavern.html"
   ],
-  "n": 10
+  "n": 2
  },
  {
   "id": 5875,
@@ -63895,15 +63723,12 @@
   "id": 5908,
   "key": "尺寸",
   "kinds": [
-   "js",
    "text"
   ],
   "files": [
-   "modules/draw/providers/novelai/floating-panel.js",
-   "modules/draw/shared/provider-floating-panel.js",
    "modules/tavern/app-src/components/chat/TavernDrawCapsule.vue"
   ],
-  "n": 3
+  "n": 1
  },
  {
   "id": 5909,
@@ -64864,15 +64689,12 @@
   "id": 5994,
   "key": "工作要求",
   "kinds": [
-   "js",
    "text"
   ],
   "files": [
-   "modules/assistant/plugins/delivery/panel.js",
-   "modules/draw/shared/prompt-layout-editor.js",
-   "modules/draw/shared/scene-planner-frame.js"
+   "modules/assistant/plugins/delivery/panel.js"
   ],
-  "n": 3
+  "n": 1
  },
  {
   "id": 5995,
@@ -65331,10 +65153,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/xiaobai-os/apps/administrator/ui/copy.ts"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 6036,
@@ -65885,22 +65706,9 @@
   "id": 6085,
   "key": "已保存",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw.js",
-   "modules/draw/providers/sd-webui/sd-draw.js",
-   "modules/draw/shared/api-presets-copy.js",
-   "modules/draw/shared/auto-save.js",
-   "modules/draw/shared/character-editor-autosave.js",
-   "modules/draw/shared/draw-settings.js",
-   "modules/draw/shared/gallery-cache.js",
-   "modules/draw/shared/gallery-image-codec.js",
-   "modules/draw/shared/image-save-core.js",
-   "modules/draw/shared/provider-settings-sections.js",
    "modules/ebook/app-src/book-controller.js",
    "modules/ena-planner/ena-planner-page.js",
    "modules/scheduled-tasks/task-save-copy.js",
@@ -65914,7 +65722,7 @@
    "modules/xiaobai-os/apps/game/expedition/copy.ts",
    "modules/xiaobai-os/apps/game/moving/copy.ts"
   ],
-  "n": 51
+  "n": 12
  },
  {
   "id": 6086,
@@ -66340,11 +66148,9 @@
   ],
   "files": [
    "modules/assistant/plugins/delivery/panel.js",
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/shared/character-library-ui.js",
    "modules/xiaobai-os/apps/shop/host/presentation.ts"
   ],
-  "n": 4
+  "n": 2
  },
  {
   "id": 6124,
@@ -66589,11 +66395,10 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw.js",
    "modules/ena-planner/ena-planner.html",
    "modules/story-summary/story-summary.js"
   ],
-  "n": 7
+  "n": 2
  },
  {
   "id": 6146,
@@ -66892,18 +66697,6 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw.js",
-   "modules/draw/providers/novelai/novel-image-response.js",
-   "modules/draw/providers/sd-webui/sd-draw.js",
-   "modules/draw/shared/backend-image-jobs.js",
-   "modules/draw/shared/custom-tool-sandbox.js",
-   "modules/draw/shared/draw-common.js",
-   "modules/draw/shared/draw-run-coordinator.js",
-   "modules/draw/shared/draw-run-production.js",
-   "modules/draw/shared/planner-retry.js",
-   "modules/draw/shared/serial-image-request-queue.js",
    "modules/ebook/app-src/host-bridge.js",
    "modules/ebook/app-src/renderer.js",
    "modules/story-summary/recall-diagnostics.js",
@@ -66914,7 +66707,7 @@
    "modules/xiaobai-os/apps/fourth-wall/host/controller.ts",
    "modules/xiaobai-os/apps/tasks/ui/task-display.ts"
   ],
-  "n": 45
+  "n": 10
  },
  {
   "id": 6173,
@@ -67131,19 +66924,12 @@
   "id": 6192,
   "key": "已启用",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/agent-core/ui/sampling-settings.js",
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
-   "modules/draw/shared/character-enabled-control.js"
+   "modules/agent-core/ui/sampling-settings.js"
   ],
-  "n": 7
+  "n": 1
  },
  {
   "id": 6193,
@@ -67331,10 +67117,9 @@
   "files": [
    "modules/agent-core/ui/message-markdown.js",
    "modules/assistant/app-src/ui/message-actions.js",
-   "modules/draw/shared/llm-records-view.js",
    "modules/xiaobai-os/apps/administrator/ui/copy.ts"
   ],
-  "n": 5
+  "n": 4
  },
  {
   "id": 6210,
@@ -67715,11 +67500,9 @@
    "js"
   ],
   "files": [
-   "modules/assistant/plugins/delivery/panel.js",
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/shared/character-library-ui.js"
+   "modules/assistant/plugins/delivery/panel.js"
   ],
-  "n": 3
+  "n": 1
  },
  {
   "id": 6244,
@@ -70244,12 +70027,9 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/shared/provider-settings-sections.js",
    "modules/tavern/app-src/components/settings/TavernWorldbooksSettingsPanel.vue"
   ],
-  "n": 5
+  "n": 2
  },
  {
   "id": 6471,
@@ -71112,10 +70892,9 @@
    "modules/agent-core/reasoning-capabilities.js",
    "modules/agent-core/reasoning-config.js",
    "modules/agent-core/vertex-config.js",
-   "modules/draw/providers/novelai/novel-draw.html",
    "modules/ena-planner/ena-planner.html"
   ],
-  "n": 7
+  "n": 5
  },
  {
   "id": 6548,
@@ -74683,14 +74462,12 @@
   "id": 6869,
   "key": "循环任务",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/card-workspace/copy.js",
-   "settings.html"
+   "modules/card-workspace/copy.js"
   ],
-  "n": 3
+  "n": 1
  },
  {
   "id": 6870,
@@ -75064,12 +74841,9 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
    "modules/ena-planner/ena-planner.html"
   ],
-  "n": 7
+  "n": 1
  },
  {
   "id": 6904,
@@ -76054,21 +75828,15 @@
   "id": 6991,
   "key": "恢复默认",
   "kinds": [
-   "js",
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
-   "modules/draw/shared/provider-settings-markup.js",
    "modules/ena-planner/ena-planner.html",
    "modules/story-summary/story-summary.html",
    "modules/xiaobai-os/apps/fourth-wall/ui/FourthWallPromptEditor.vue",
    "modules/xiaobai-os/shell/app-src/components/XiaobaiOsHome.vue"
   ],
-  "n": 17
+  "n": 5
  },
  {
   "id": 6992,
@@ -76120,17 +75888,12 @@
   "id": 6996,
   "key": "悬浮",
   "kinds": [
-   "js",
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
    "modules/tts/tts-overlay.html"
   ],
-  "n": 5
+  "n": 1
  },
  {
   "id": 6997,
@@ -76451,14 +76214,13 @@
   "files": [
    "modules/assistant/app-src/tooling.js",
    "modules/assistant/app-src/ui/activity-copy.js",
-   "modules/draw/shared/llm-records-view.js",
    "modules/ena-planner/ena-planner-page.js",
    "modules/story-summary/recall-diagnostics.js",
    "modules/xiaobai-os/apps/dice/ui/coc7-result-copy.ts",
    "modules/xiaobai-os/apps/dice/ui/d20-result.ts",
    "modules/xiaobai-os/apps/dice/ui/session-copy.ts"
   ],
-  "n": 10
+  "n": 9
  },
  {
   "id": 7026,
@@ -80021,17 +79783,12 @@
   "id": 7348,
   "key": "折叠 / 展开",
   "kinds": [
-   "attr",
-   "js"
+   "attr"
   ],
   "files": [
-   "modules/agent-core/ui/settings-markup.js",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/shared/api-presets-ui.js",
-   "modules/draw/shared/prompt-layout-editor.js"
+   "modules/agent-core/ui/settings-markup.js"
   ],
-  "n": 6
+  "n": 1
  },
  {
   "id": 7349,
@@ -80538,12 +80295,14 @@
   "id": 7394,
   "key": "拖动排序，也可聚焦后按 ↑ / ↓",
   "kinds": [
+   "attr",
    "js"
   ],
   "files": [
+   "modules/draw/providers/novelai/novel-draw-page.js",
    "modules/draw/shared/character-library-ui.js"
   ],
-  "n": 1
+  "n": 2
  },
  {
   "id": 7395,
@@ -80627,12 +80386,14 @@
   "id": 7402,
   "key": "拖动调整分组顺序，也可聚焦后按 ↑ / ↓",
   "kinds": [
+   "attr",
    "js"
   ],
   "files": [
+   "modules/draw/providers/novelai/novel-draw-page.js",
    "modules/draw/shared/character-library-ui.js"
   ],
-  "n": 1
+  "n": 2
  },
  {
   "id": 7403,
@@ -80672,16 +80433,12 @@
   "id": 7406,
   "key": "拖动调整顺序，也可聚焦后按 ↑ / ↓",
   "kinds": [
-   "attr",
-   "js"
+   "attr"
   ],
   "files": [
-   "modules/draw/shared/character-edit-form.js",
-   "modules/draw/shared/continuity-memory-panel.js",
-   "modules/draw/shared/filter-rule-sort.js",
-   "modules/draw/shared/prompt-layout-editor.js"
+   "modules/draw/shared/preset-list-view.js"
   ],
-  "n": 5
+  "n": 1
  },
  {
   "id": 7407,
@@ -81477,10 +81234,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/shared/draw-capsule-copy.js",
    "modules/tavern/app-src/components/chat/TavernDrawCapsule.vue"
   ],
-  "n": 3
+  "n": 2
  },
  {
   "id": 7479,
@@ -81500,12 +81256,11 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw.js",
    "modules/tavern/app-src/components/chat/useTavernManagerDisplay.ts",
    "modules/tavern/app-src/components/chat/useTavernMarkdownTools.ts",
    "modules/tavern/app-src/features/draw/useTavernDrawController.ts"
   ],
-  "n": 5
+  "n": 4
  },
  {
   "id": 7481,
@@ -82601,29 +82356,23 @@
    "text"
   ],
   "files": [
-   "modules/draw/shared/llm-records-view.js",
    "modules/story-outline/story-outline-page.js",
    "modules/tavern/app-src/App.vue",
    "modules/xiaobai-os/apps/learning/ui/LearningActivity.vue"
   ],
-  "n": 7
+  "n": 5
  },
  {
   "id": 7579,
   "key": "提示词",
   "kinds": [
-   "js",
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
    "modules/ena-planner/ena-planner.html",
    "modules/story-summary/story-summary.html"
   ],
-  "n": 7
+  "n": 3
  },
  {
   "id": 7580,
@@ -82722,13 +82471,10 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
    "modules/xiaobai-os/apps/fourth-wall/ui/FourthWallPromptEditor.vue",
    "modules/xiaobai-os/apps/fourth-wall/ui/FourthWallSettings.vue"
   ],
-  "n": 8
+  "n": 2
  },
  {
   "id": 7589,
@@ -82946,14 +82692,12 @@
   "id": 7607,
   "key": "插件初始化",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/scheduled-tasks/scheduled-tasks.js",
-   "settings.html"
+   "modules/scheduled-tasks/scheduled-tasks.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 7608,
@@ -83659,12 +83403,10 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/ena-planner/ena-planner.html",
    "modules/xiaobai-os/apps/game/building/copy.ts"
   ],
-  "n": 4
+  "n": 2
  },
  {
   "id": 7671,
@@ -83826,19 +83568,17 @@
   "id": 7685,
   "key": "操作",
   "kinds": [
-   "attr",
    "js",
    "text"
   ],
   "files": [
    "modules/assistant/app-src/ui/composer-copy.js",
    "modules/debug-panel/debug-panel.html",
-   "modules/draw/shared/draw-common.js",
    "modules/tavern/app-src/features/draw/draw-markdown-images.ts",
    "modules/xiaobai-os/apps/game/expedition/content/journey-copy.ts",
    "modules/xiaobai-os/apps/game/expedition/copy.ts"
   ],
-  "n": 6
+  "n": 5
  },
  {
   "id": 7686,
@@ -84291,14 +84031,11 @@
   ],
   "files": [
    "modules/debug-panel/debug-panel-page.js",
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/shared/character-group-presets-ui.js",
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/tavern/app-src/components/TavernRequestLogModal.vue",
    "modules/xiaobai-os/apps/game/moving/copy.ts",
    "modules/xiaobai-os/apps/learning/ui/LearningActivity.vue"
   ],
-  "n": 10
+  "n": 4
  },
  {
   "id": 7726,
@@ -84731,11 +84468,10 @@
    "js"
   ],
   "files": [
-   "modules/draw/shared/draw-common.js",
    "modules/xiaobai-os/apps/game/building/copy.ts",
    "modules/xiaobai-os/docs/prototypes/xiaobai-space-2d.html"
   ],
-  "n": 4
+  "n": 3
  },
  {
   "id": 7765,
@@ -86516,21 +86252,15 @@
   "id": 7924,
   "key": "新建",
   "kinds": [
-   "attr",
    "js",
    "text"
   ],
   "files": [
    "modules/agent-core/ui/settings-markup.js",
    "modules/assistant/app-src/workspace/workspace-copy.js",
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
-   "modules/draw/shared/api-presets-ui.js",
    "modules/tavern/app-src/components/settings/useTavernSettingsController.ts"
   ],
-  "n": 13
+  "n": 4
  },
  {
   "id": 7925,
@@ -87487,10 +87217,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw.js",
    "plugin-entry.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 8011,
@@ -87543,11 +87272,10 @@
    "js"
   ],
   "files": [
-   "modules/draw/shared/generated-image-runtime.js",
    "modules/tavern/tavern.ts",
    "modules/xiaobai-os/apps/fourth-wall/host/image-protocol.ts"
   ],
-  "n": 3
+  "n": 2
  },
  {
   "id": 8016,
@@ -90749,18 +90477,12 @@
   "id": 8302,
   "key": "更多操作",
   "kinds": [
-   "attr",
    "js"
   ],
   "files": [
-   "modules/assistant/app-src/workspace/workspace-copy.js",
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/shared/character-editor-copy.js",
-   "modules/draw/shared/character-library-ui.js",
-   "modules/draw/shared/image-record.js",
-   "modules/draw/shared/preset-list-view.js"
+   "modules/assistant/app-src/workspace/workspace-copy.js"
   ],
-  "n": 8
+  "n": 1
  },
  {
   "id": 8303,
@@ -92665,7 +92387,6 @@
    "text"
   ],
   "files": [
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/tavern/app-src/components/settings/TavernAssistantPresetSettingsPanel.vue",
    "modules/tavern/app-src/components/settings/TavernChatPresetSettingsPanel.vue",
    "modules/tavern/app-src/components/settings/TavernRegexSettingsPanel.vue",
@@ -92673,7 +92394,7 @@
    "modules/xiaobai-os/apps/dice/ui/coc7-copy.ts",
    "modules/xiaobai-os/apps/fourth-wall/ui/FourthWallConversation.vue"
   ],
-  "n": 9
+  "n": 8
  },
  {
   "id": 8474,
@@ -92791,17 +92512,12 @@
   "id": 8484,
   "key": "未加载",
   "kinds": [
-   "js",
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.js"
+   "modules/draw/shared/provider-settings-markup.js"
   ],
-  "n": 11
+  "n": 1
  },
  {
   "id": 8485,
@@ -92856,12 +92572,10 @@
   ],
   "files": [
    "modules/agent-core/ui/sampling-settings.js",
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/providers/novelai/novel-draw.html",
    "modules/ena-planner/ena-planner.html",
    "modules/tavern/app-src/components/settings/TavernWorldbooksSettingsPanel.vue"
   ],
-  "n": 5
+  "n": 3
  },
  {
   "id": 8490,
@@ -92892,16 +92606,9 @@
    "js"
   ],
   "files": [
-   "modules/card-workspace/copy.js",
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/novelai/cloud-presets.js",
-   "modules/draw/providers/novelai/novel-draw.js",
-   "modules/draw/providers/novelai/preset-gallery.js",
-   "modules/draw/providers/novelai/vibe.js",
-   "modules/draw/providers/sd-webui/sd-draw.js",
-   "modules/draw/shared/provider-floating-panel.js"
+   "modules/card-workspace/copy.js"
   ],
-  "n": 8
+  "n": 1
  },
  {
   "id": 8493,
@@ -92921,17 +92628,13 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/multimodal/text-runtime.js",
-   "modules/draw/providers/novelai/novel-draw.js",
-   "modules/draw/providers/sd-webui/sd-draw.js",
    "modules/ebook/app-src/book-controller.js",
    "modules/ebook/app-src/ebook-app.js",
    "modules/ebook/app-src/renderer.js",
    "modules/ebook/shared/book-package.js",
    "modules/ebook/shared/ebook-db.js"
   ],
-  "n": 21
+  "n": 14
  },
  {
   "id": 8495,
@@ -93458,8 +93161,6 @@
    "modules/assistant/app-src/tooling.js",
    "modules/assistant/app-src/ui/chat-ui.js",
    "modules/debug-panel/debug-panel-page.js",
-   "modules/draw/shared/draw-backend-copy.js",
-   "modules/draw/shared/draw-capsule-copy.js",
    "modules/ebook/app-src/renderer.js",
    "modules/story-outline/story-outline-page.js",
    "modules/story-outline/story-outline-prompt.js",
@@ -93470,7 +93171,7 @@
    "modules/tavern/app-src/components/chat/useTavernManagerDisplay.ts",
    "modules/xiaobai-os/apps/map/ui/map-presentation.ts"
   ],
-  "n": 22
+  "n": 20
  },
  {
   "id": 8542,
@@ -93677,16 +93378,11 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/cloud-presets.js",
-   "modules/draw/providers/novelai/floating-panel.js",
-   "modules/draw/providers/novelai/novel-draw.js",
-   "modules/draw/shared/draw-common.js",
-   "modules/draw/shared/provider-floating-panel.js",
    "modules/story-summary/story-summary-ui.js",
    "modules/story-summary/transfer-copy.js",
    "modules/tts/tts-settings-page.js"
   ],
-  "n": 16
+  "n": 6
  },
  {
   "id": 8561,
@@ -93976,10 +93672,9 @@
    "modules/scheduled-tasks/scheduled-tasks.js",
    "modules/tavern/app-src/components/settings/TavernWorldbooksSettingsPanel.vue",
    "modules/tts/tts-overlay.html",
-   "modules/tts/tts-settings-page.js",
-   "settings.html"
+   "modules/tts/tts-settings-page.js"
   ],
-  "n": 5
+  "n": 4
  },
  {
   "id": 8587,
@@ -96327,16 +96022,13 @@
   "id": 8799,
   "key": "查看",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/xiaobai-os/apps/game/expedition/content/world-copy.ts",
    "modules/xiaobai-os/apps/messages/sync-copy.ts"
   ],
-  "n": 4
+  "n": 2
  },
  {
   "id": 8800,
@@ -98138,14 +97830,10 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
    "modules/tts/tts-overlay.html",
    "modules/xiaobai-os/apps/map/ui/map-presentation.ts"
   ],
-  "n": 6
+  "n": 2
  },
  {
   "id": 8962,
@@ -98174,14 +97862,12 @@
   "id": 8964,
   "key": "楼层类型",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/scheduled-tasks/scheduled-tasks.js",
-   "settings.html"
+   "modules/scheduled-tasks/scheduled-tasks.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 8965,
@@ -98332,22 +98018,15 @@
   "id": 8978,
   "key": "模型",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
    "modules/assistant/app-src/ui/composer-copy.js",
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/ebook/app-src/agent-runner.js",
    "modules/ebook/app-src/renderer.js",
    "modules/tavern/app-src/runtime/provider.ts"
   ],
-  "n": 10
+  "n": 4
  },
  {
   "id": 8979,
@@ -99514,12 +99193,11 @@
    "js"
   ],
   "files": [
-   "modules/draw/shared/api-presets-copy.js",
    "modules/xiaobai-os/apps/fourth-wall/ui/FourthWallConversation.vue",
    "modules/xiaobai-os/apps/game/building/copy.ts",
    "modules/xiaobai-os/apps/game/moving/copy.ts"
   ],
-  "n": 4
+  "n": 3
  },
  {
   "id": 9082,
@@ -104957,12 +104635,9 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
    "modules/story-summary/story-summary.html"
   ],
-  "n": 6
+  "n": 3
  },
  {
   "id": 9571,
@@ -105126,17 +104801,13 @@
   "id": 9585,
   "key": "测试连接",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
    "modules/story-summary/vector/utils/embedder.js",
    "modules/text-api/copy.js"
   ],
-  "n": 5
+  "n": 2
  },
  {
   "id": 9586,
@@ -105373,14 +105044,12 @@
   "id": 9606,
   "key": "消息内容",
   "kinds": [
-   "attr",
-   "js"
+   "attr"
   ],
   "files": [
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/xiaobai-os/apps/messages/ui/MessageComposer.vue"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 9607,
@@ -106569,12 +106238,9 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/shared/provider-settings-markup.js",
    "modules/tts/tts-overlay.html"
   ],
-  "n": 4
+  "n": 1
  },
  {
   "id": 9713,
@@ -106655,13 +106321,10 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/shared/provider-settings-markup.js",
    "modules/story-summary/story-summary-ui.js",
    "modules/tts/tts-overlay.html"
   ],
-  "n": 5
+  "n": 2
  },
  {
   "id": 9720,
@@ -108191,14 +107854,12 @@
   "id": 9857,
   "key": "点一下改名（Enter 确认，Esc 还原）",
   "kinds": [
-   "attr",
-   "js"
+   "attr"
   ],
   "files": [
-   "modules/draw/shared/character-library-ui.js",
-   "modules/draw/shared/preset-list-view.js"
+   "modules/draw/providers/novelai/novel-draw-page.js"
   ],
-  "n": 3
+  "n": 1
  },
  {
   "id": 9858,
@@ -110310,15 +109971,10 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
-   "modules/draw/shared/draw-capsule-copy.js",
-   "modules/draw/shared/image-record.js",
    "modules/story-outline/story-outline.html",
    "modules/variables/varevent-editor.js"
   ],
-  "n": 7
+  "n": 2
  },
  {
   "id": 10046,
@@ -110789,7 +110445,6 @@
   ],
   "files": [
    "modules/assistant/app-src/runtime/history-compaction.js",
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/ebook/app-src/renderer.js",
    "modules/story-outline/story-outline.js",
    "modules/story-summary/generate/generator.js",
@@ -110810,7 +110465,7 @@
    "modules/tavern/shared/memory-retrieval.ts",
    "modules/tavern/shared/structured-state.ts"
   ],
-  "n": 25
+  "n": 24
  },
  {
   "id": 10087,
@@ -110915,14 +110570,12 @@
   "id": 10096,
   "key": "用户楼层",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/scheduled-tasks/scheduled-tasks.js",
-   "settings.html"
+   "modules/scheduled-tasks/scheduled-tasks.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 10097,
@@ -111216,14 +110869,12 @@
   "id": 10124,
   "key": "电纸书",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/ebook/app-src/renderer.js",
-   "settings.html"
+   "modules/ebook/app-src/renderer.js"
   ],
-  "n": 3
+  "n": 2
  },
  {
   "id": 10125,
@@ -111662,14 +111313,12 @@
   "id": 10163,
   "key": "画图设置",
   "kinds": [
-   "attr",
-   "text"
+   "attr"
   ],
   "files": [
-   "modules/tavern/app-src/components/chat/TavernDrawCapsule.vue",
-   "settings.html"
+   "modules/tavern/app-src/components/chat/TavernDrawCapsule.vue"
   ],
-  "n": 3
+  "n": 2
  },
  {
   "id": 10164,
@@ -113990,12 +113639,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/shared/gallery-cache.js",
-   "modules/draw/shared/image-record.js",
    "modules/tavern/app-src/features/draw/draw-markdown-images.ts"
   ],
-  "n": 5
+  "n": 2
  },
  {
   "id": 10372,
@@ -114306,12 +113952,11 @@
    "js"
   ],
   "files": [
-   "modules/draw/shared/draw-capsule-copy.js",
    "modules/tavern/app-src/App.vue",
    "modules/variables/varevent-editor.js",
    "modules/xiaobai-os/apps/game/expedition/copy.ts"
   ],
-  "n": 5
+  "n": 4
  },
  {
   "id": 10400,
@@ -115201,19 +114846,12 @@
   "id": 10479,
   "key": "移除",
   "kinds": [
-   "attr",
    "js"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/novelai/character-reference-files.js",
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/shared/character-group-presets-ui.js",
-   "modules/draw/shared/image-record.js",
-   "modules/draw/shared/provider-settings-sections.js",
    "modules/story-summary/maintenance/copy.js"
   ],
-  "n": 7
+  "n": 1
  },
  {
   "id": 10480,
@@ -115781,13 +115419,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/multimodal/text-runtime.js",
-   "modules/draw/providers/novelai/novel-draw.js",
-   "modules/draw/providers/sd-webui/sd-draw.js",
    "modules/ebook/app-src/book-controller.js"
   ],
-  "n": 11
+  "n": 2
  },
  {
   "id": 10531,
@@ -117380,18 +117014,13 @@
   "id": 10674,
   "key": "类型",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/shared/character-forms-dom.js",
-   "modules/draw/shared/provider-settings-sections.js",
    "modules/story-summary/maintenance/copy.js",
    "modules/xiaobai-os/apps/messages/host/message-record-content.ts"
   ],
-  "n": 7
+  "n": 3
  },
  {
   "id": 10675,
@@ -117538,13 +117167,12 @@
    "text"
   ],
   "files": [
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/story-summary/maintenance/copy.js",
    "modules/tavern/app-src/components/settings/TavernChatPresetSettingsPanel.vue",
    "modules/tavern/app-src/components/settings/useTavernSettingsController.ts",
    "modules/tavern/shared/pet/pet-copy.ts"
   ],
-  "n": 8
+  "n": 7
  },
  {
   "id": 10688,
@@ -119574,9 +119202,6 @@
   ],
   "files": [
    "modules/assistant/app-src/ui/message-actions.js",
-   "modules/draw/shared/character-group-presets-ui.js",
-   "modules/draw/shared/prompt-layout-editor.js",
-   "modules/draw/shared/scene-planner-chain-view.js",
    "modules/ebook/app-src/renderer.js",
    "modules/story-outline/story-outline-page.js",
    "modules/story-summary/dossier-copy.js",
@@ -119592,7 +119217,7 @@
    "modules/xiaobai-os/apps/administrator/ui/copy.ts",
    "modules/xiaobai-os/apps/fourth-wall/ui/FourthWallMessage.vue"
   ],
-  "n": 26
+  "n": 22
  },
  {
   "id": 10870,
@@ -119643,14 +119268,12 @@
   "id": 10874,
   "key": "编辑TAG",
   "kinds": [
-   "attr",
    "js"
   ],
   "files": [
-   "modules/draw/shared/draw-common.js",
    "modules/tavern/app-src/features/draw/draw-markdown-images.ts"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 10875,
@@ -122397,17 +122020,12 @@
   "id": 11120,
   "key": "自动",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
    "modules/text-api/copy.js"
   ],
-  "n": 6
+  "n": 1
  },
  {
   "id": 11121,
@@ -122784,15 +122402,12 @@
   "id": 11154,
   "key": "自动配图",
   "kinds": [
-   "js",
    "text"
   ],
   "files": [
-   "modules/draw/providers/novelai/floating-panel.js",
-   "modules/draw/shared/provider-floating-panel.js",
    "modules/tavern/app-src/components/chat/TavernDrawCapsule.vue"
   ],
-  "n": 3
+  "n": 1
  },
  {
   "id": 11155,
@@ -125242,12 +124857,6 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/providers/sd-webui/sd-draw.html",
-   "modules/draw/shared/character-enabled-control.js",
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/story-outline/story-outline.html",
    "modules/story-outline/story-outline.js",
    "modules/story-summary/generate/generator.js",
@@ -125263,7 +124872,7 @@
    "modules/tavern/app-src/components/chat/useTavernMarkdownTools.ts",
    "modules/tavern/shared/memory-retrieval.ts"
   ],
-  "n": 22
+  "n": 15
  },
  {
   "id": 11374,
@@ -125283,13 +124892,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/shared/card-tag-editor.js",
-   "modules/draw/shared/gallery-prompt.js",
-   "modules/draw/shared/provider-settings-sections.js",
    "modules/tavern/app-src/features/draw/draw-markdown-images.ts"
   ],
-  "n": 7
+  "n": 1
  },
  {
   "id": 11376,
@@ -125505,14 +125110,12 @@
   "id": 11394,
   "key": "角色卡初始化",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/scheduled-tasks/scheduled-tasks.js",
-   "settings.html"
+   "modules/scheduled-tasks/scheduled-tasks.js"
   ],
-  "n": 3
+  "n": 2
  },
  {
   "id": 11395,
@@ -125728,13 +125331,12 @@
   "id": 11414,
   "key": "角色名",
   "kinds": [
-   "js"
+   "attr"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/shared/provider-settings-sections.js"
+   "modules/story-summary/story-summary-ui.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 11415,
@@ -126352,11 +125954,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw.js",
-   "modules/draw/shared/draw-common.js",
    "modules/tavern/app-src/utils/request-log-preview.ts"
   ],
-  "n": 3
+  "n": 1
  },
  {
   "id": 11470,
@@ -126444,10 +126044,9 @@
   ],
   "files": [
    "modules/scheduled-tasks/scheduled-tasks.js",
-   "modules/story-summary/story-summary.html",
-   "settings.html"
+   "modules/story-summary/story-summary.html"
   ],
-  "n": 3
+  "n": 2
  },
  {
   "id": 11478,
@@ -127974,7 +127573,6 @@
   "files": [
    "modules/assistant/app-src/ui/settings-menu.js",
    "modules/card-workspace/copy.js",
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/story-outline/story-outline.html",
    "modules/story-summary/story-summary.html",
    "modules/tavern/app-src/components/TavernSettingsSidebar.vue",
@@ -127984,7 +127582,7 @@
    "modules/xiaobai-os/apps/learning/ui/LearningApp.vue",
    "modules/xiaobai-os/apps/messages/ui/ContactList.vue"
   ],
-  "n": 14
+  "n": 13
  },
  {
   "id": 11614,
@@ -130800,12 +130398,10 @@
    "js"
   ],
   "files": [
-   "modules/draw/shared/draw-agent-runtime.js",
-   "modules/draw/shared/draw-run-debug.js",
    "modules/text-api/copy.js",
    "modules/tts/tts-auth-provider.js"
   ],
-  "n": 5
+  "n": 3
  },
  {
   "id": 11867,
@@ -130859,10 +130455,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw.js",
    "shared/media-api.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 11872,
@@ -130996,12 +130591,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw.js",
-   "modules/draw/shared/backend-image-jobs.js",
-   "modules/draw/shared/draw-common.js",
    "modules/text-api/copy.js"
   ],
-  "n": 8
+  "n": 1
  },
  {
   "id": 11884,
@@ -131551,14 +131143,12 @@
   "id": 11933,
   "key": "请选择一个角色",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
-   "modules/template-editor/template-editor.js",
-   "settings.html"
+   "modules/template-editor/template-editor.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 11934,
@@ -131857,10 +131447,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/xiaobai-os/apps/messages/ui/conversation-copy.ts"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 11961,
@@ -134526,10 +134115,9 @@
    "js"
   ],
   "files": [
-   "modules/agent-core/ui/settings-panel.js",
-   "modules/draw/shared/api-presets-copy.js"
+   "modules/agent-core/ui/settings-panel.js"
   ],
-  "n": 2
+  "n": 1
  },
  {
   "id": 12200,
@@ -139167,7 +138755,6 @@
   "files": [
    "modules/assistant/app-src/ui/activity-copy.js",
    "modules/assistant/shared/plan-contract.js",
-   "modules/draw/shared/llm-records-view.js",
    "modules/ebook/app-src/renderer.js",
    "modules/story-summary/maintenance/chat-copy.js",
    "modules/tavern/app-src/components/phone-os/apps/tasks/TavernTasksApp.vue",
@@ -139177,7 +138764,7 @@
    "modules/xiaobai-os/apps/learning/ui/learning-copy.ts",
    "modules/xiaobai-os/apps/tasks/ui/task-display.ts"
   ],
-  "n": 11
+  "n": 10
  },
  {
   "id": 12617,
@@ -141744,12 +141331,11 @@
    "modules/agent-core/ui/settings-markup.js",
    "modules/assistant/app-src/main.js",
    "modules/assistant/app-src/ui/app-chrome.js",
-   "modules/draw/shared/agent-settings-surface.js",
    "modules/ebook/app-src/ebook-app.js",
    "modules/story-summary/story-summary-ui.js",
    "modules/tts/tts-settings-page.js"
   ],
-  "n": 9
+  "n": 8
  },
  {
   "id": 12847,
@@ -142904,20 +142490,14 @@
   "id": 12949,
   "key": "重新生成",
   "kinds": [
-   "attr",
    "js"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/novelai/novel-draw.js",
-   "modules/draw/providers/sd-webui/sd-draw.js",
-   "modules/draw/shared/draw-common.js",
-   "modules/draw/shared/image-record.js",
    "modules/tavern/app-src/features/draw/draw-markdown-images.ts",
    "modules/xiaobai-os/apps/administrator/ui/copy.ts",
    "modules/xiaobai-os/apps/game/expedition/content/dialogue-copy.ts"
   ],
-  "n": 10
+  "n": 4
  },
  {
   "id": 12950,
@@ -143004,7 +142584,6 @@
    "text"
   ],
   "files": [
-   "modules/draw/shared/agent-settings-surface.js",
    "modules/story-summary/feedback-copy.js",
    "modules/story-summary/workspace-copy.js",
    "modules/tavern/app-src/components/phone-os/apps/pet/TavernPetApp.vue",
@@ -143014,7 +142593,7 @@
    "modules/xiaobai-os/apps/game/expedition/copy.ts",
    "modules/xiaobai-os/apps/game/moving/copy.ts"
   ],
-  "n": 9
+  "n": 8
  },
  {
   "id": 12958,
@@ -143377,15 +142956,17 @@
   "id": 12990,
   "key": "重要",
   "kinds": [
-   "js"
+   "js",
+   "text"
   ],
   "files": [
+   "modules/story-outline/story-outline-page.js",
    "modules/story-summary/generate/summary-result.js",
    "modules/story-summary/maintenance/domain.js",
    "modules/story-summary/maintenance/tools.js",
    "modules/story-summary/story-summary-ui.js"
   ],
-  "n": 4
+  "n": 5
  },
  {
   "id": 12991,
@@ -143428,10 +143009,6 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw-page.js",
-   "modules/draw/providers/novelai/novel-draw.html",
-   "modules/draw/shared/draw-capsule-copy.js",
-   "modules/draw/shared/image-record.js",
    "modules/story-summary/maintenance/copy.js",
    "modules/tavern/app-src/components/TavernMapPanel.vue",
    "modules/tavern/app-src/components/chat/useTavernMarkdownTools.ts",
@@ -143446,7 +143023,7 @@
    "modules/xiaobai-os/shell/app-src/components/XiaobaiOsDevice.vue",
    "modules/xiaobai-os/shell/app-src/components/XiaobaiOsHome.vue"
   ],
-  "n": 17
+  "n": 13
  },
  {
   "id": 12995,
@@ -143501,12 +143078,11 @@
   ],
   "files": [
    "modules/assistant/app-src/workspace/workspace-copy.js",
-   "modules/draw/providers/novelai/quick-test-session.js",
    "modules/variables/shared/update-buttons.js",
    "modules/variables/variables-panel-copy.js",
    "modules/xiaobai-os/apps/world/ui/WorldApp.vue"
   ],
-  "n": 5
+  "n": 4
  },
  {
   "id": 13000,
@@ -144640,11 +144216,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw.js",
-   "modules/draw/shared/draw-common.js",
    "modules/tavern/app-src/components/chat/TavernDrawCapsule.vue"
   ],
-  "n": 3
+  "n": 1
  },
  {
   "id": 13101,
@@ -147828,10 +147402,9 @@
    "js"
   ],
   "files": [
-   "modules/draw/shared/prompt-layout-editor.js",
    "modules/live-page-inspection/page-view-copy.js"
   ],
-  "n": 3
+  "n": 1
  },
  {
   "id": 13387,
@@ -147907,14 +147480,10 @@
    "text"
   ],
   "files": [
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/sd-webui/sd-draw.js",
-   "modules/draw/shared/provider-floating-panel.js",
    "modules/tavern/app-src/components/chat/TavernDrawCapsule.vue",
    "modules/tavern/app-src/components/settings/useTavernSettingsController.ts"
   ],
-  "n": 7
+  "n": 3
  },
  {
   "id": 13394,
@@ -148115,10 +147684,9 @@
    "js"
   ],
   "files": [
-   "modules/agent-core/ui/settings-panel.js",
-   "modules/draw/shared/api-presets-copy.js"
+   "modules/agent-core/ui/settings-panel.js"
   ],
-  "n": 3
+  "n": 2
  },
  {
   "id": 13412,
@@ -149396,20 +148964,13 @@
   "id": 13526,
   "key": "默认",
   "kinds": [
-   "js",
-   "text"
+   "js"
   ],
   "files": [
    "modules/agent-core/config.js",
-   "modules/agent-core/settings-migration.js",
-   "modules/draw/providers/comfyui/comfy-draw.html",
-   "modules/draw/providers/comfyui/comfy-draw.js",
-   "modules/draw/providers/multimodal/copy.js",
-   "modules/draw/providers/sd-webui/sd-draw.js",
-   "modules/draw/shared/agent-settings-surface.js",
-   "modules/draw/shared/provider-settings-markup.js"
+   "modules/agent-core/settings-migration.js"
   ],
-  "n": 10
+  "n": 2
  },
  {
   "id": 13527,
@@ -151920,7 +151481,7 @@
   "files": [
    "modules/variables/variables-panel.js"
   ],
-  "n": 1
+  "n": 2
  },
  {
   "id": 13761,
@@ -152295,7 +151856,7 @@
   "files": [
    "modules/variables/variables-panel.js"
   ],
-  "n": 1
+  "n": 2
  },
  {
   "id": 13795,
@@ -153773,10 +153334,9 @@
    "attr"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw-page.js",
    "modules/story-summary/story-summary-ui.js"
   ],
-  "n": 3
+  "n": 2
  },
  {
   "id": 13929,
@@ -153798,7 +153358,7 @@
   "files": [
    "modules/story-summary/story-summary-ui.js"
   ],
-  "n": 1
+  "n": 2
  },
  {
   "id": 13931,
@@ -153809,7 +153369,7 @@
   "files": [
    "modules/story-summary/story-summary-ui.js"
   ],
-  "n": 1
+  "n": 2
  },
  {
   "id": 13932,
@@ -153962,10 +153522,9 @@
    "attr"
   ],
   "files": [
-   "modules/draw/providers/novelai/novel-draw-page.js",
    "modules/story-summary/story-summary-ui.js"
   ],
-  "n": 3
+  "n": 2
  },
  {
   "id": 13946,
@@ -154395,6 +153954,496 @@
   ],
   "files": [
    "modules/draw/shared/gallery-cache.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 13985,
+  "key": "${file.name}: это не файл Vibe 小白X",
+  "kinds": [
+   "js"
+  ],
+  "files": [
+   "modules/draw/providers/novelai/novel-draw-page.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 13986,
+  "key": "${info.count} 版",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "modules/draw/providers/novelai/novel-draw-page.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 13987,
+  "key": "Автоматически выполняет заданные команды-слэши. Введите /xbqte {{任务名称}}, чтобы запустить задачу вручную. При экспорте и импорте карточки персонажа его задачи сохраняются вместе с ней",
+  "kinds": [
+   "attr"
+  ],
+  "files": [
+   "settings.html"
+  ],
+  "n": 1
+ },
+ {
+  "id": 13988,
+  "key": "Агент 小白X",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "settings.html"
+  ],
+  "n": 1
+ },
+ {
+  "id": 13989,
+  "key": "Вернуть кнопки функций 小白X к настройкам по умолчанию",
+  "kinds": [
+   "attr"
+  ],
+  "files": [
+   "settings.html"
+  ],
+  "n": 1
+ },
+ {
+  "id": 13990,
+  "key": "Включает и выключает все функции 小白X",
+  "kinds": [
+   "attr"
+  ],
+  "files": [
+   "settings.html"
+  ],
+  "n": 1
+ },
+ {
+  "id": 13991,
+  "key": "Включить 小白X",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "settings.html"
+  ],
+  "n": 1
+ },
+ {
+  "id": 13992,
+  "key": "Выбор сервиса рисования для 小白X. При использовании SD WebUI укажите адрес подключения в настройках 小白X.",
+  "kinds": [
+   "attr"
+  ],
+  "files": [
+   "settings.html"
+  ],
+  "n": 1
+ },
+ {
+  "id": 13993,
+  "key": "Добавляет вход в 小白OS в обычной строке отправки сообщений",
+  "kinds": [
+   "attr"
+  ],
+  "files": [
+   "settings.html"
+  ],
+  "n": 1
+ },
+ {
+  "id": 13994,
+  "key": "Доска 小白X",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "settings.html"
+  ],
+  "n": 1
+ },
+ {
+  "id": 13995,
+  "key": "Использовать фоновые задачи 小白X",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "modules/draw/providers/novelai/novel-draw.html"
+  ],
+  "n": 1
+ },
+ {
+  "id": 13996,
+  "key": "Не удалось определить папку установки 小白X",
+  "kinds": [
+   "js"
+  ],
+  "files": [
+   "modules/draw/shared/drawing-runtime-client.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 13997,
+  "key": "Открыть помощника 小白X",
+  "kinds": [
+   "attr"
+  ],
+  "files": [
+   "settings.html"
+  ],
+  "n": 1
+ },
+ {
+  "id": 13998,
+  "key": "Открыть таверну 小白X",
+  "kinds": [
+   "attr"
+  ],
+  "files": [
+   "settings.html"
+  ],
+  "n": 1
+ },
+ {
+  "id": 13999,
+  "key": "Открыть электронную книгу 小白X",
+  "kinds": [
+   "attr"
+  ],
+  "files": [
+   "settings.html"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14000,
+  "key": "Помощник 小白X",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "settings.html"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14001,
+  "key": "Рисование не включено. Включите плагин в настройках 小白X и выберите сервис рисования: NovelAI, SD WebUI, ComfyUI, Gemini или GPT Image.",
+  "kinds": [
+   "js"
+  ],
+  "files": [
+   "modules/draw/assistant/contract.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14002,
+  "key": "Рисование 小白X",
+  "kinds": [
+   "js"
+  ],
+  "files": [
+   "modules/draw/shared/draw-run-recovery-runtime.js"
+  ],
+  "n": 2
+ },
+ {
+  "id": 14003,
+  "key": "Таверна 小白X",
+  "kinds": [
+   "js",
+   "text"
+  ],
+  "files": [
+   "modules/draw/providers/comfyui/comfy-draw.js",
+   "modules/draw/providers/multimodal/text-runtime.js",
+   "modules/draw/providers/novelai/novel-draw.js",
+   "modules/draw/providers/sd-webui/sd-draw.js",
+   "settings.html"
+  ],
+  "n": 8
+ },
+ {
+  "id": 14004,
+  "key": "Фоновые задачи 小白X недоступны. ${SERVER_PLUGIN_COPY.install}",
+  "kinds": [
+   "js"
+  ],
+  "files": [
+   "modules/draw/shared/backend-image-jobs.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14005,
+  "key": "Функции рисования ещё не загрузились. Проверьте в настройках 小白X, что плагин включён и выбран сервис рисования; если всё включено, обновите страницу.",
+  "kinds": [
+   "js"
+  ],
+  "files": [
+   "modules/draw/assistant/contract.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14006,
+  "key": "上一章",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "modules/ebook/app-src/renderer.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14007,
+  "key": "下一章",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "modules/ebook/app-src/renderer.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14008,
+  "key": "关键词: ${escapeHtml(keys)}",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "modules/draw/providers/novelai/novel-draw-page.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14009,
+  "key": "分组名称 ${gname}",
+  "kinds": [
+   "attr"
+  ],
+  "files": [
+   "modules/draw/providers/novelai/novel-draw-page.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14010,
+  "key": "删除书稿",
+  "kinds": [
+   "attr",
+   "text"
+  ],
+  "files": [
+   "modules/ebook/app-src/renderer.js"
+  ],
+  "n": 3
+ },
+ {
+  "id": 14011,
+  "key": "去创作台",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "modules/ebook/app-src/renderer.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14012,
+  "key": "去创作台写下第一章，再回来阅读。",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "modules/ebook/app-src/renderer.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14013,
+  "key": "小白OS",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "settings.html"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14014,
+  "key": "忽略",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "modules/story-outline/story-outline-page.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14015,
+  "key": "拖动排序 ${charName}",
+  "kinds": [
+   "attr"
+  ],
+  "files": [
+   "modules/draw/providers/novelai/novel-draw-page.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14016,
+  "key": "拖动调整分组 ${gname} 的顺序",
+  "kinds": [
+   "attr"
+  ],
+  "files": [
+   "modules/draw/providers/novelai/novel-draw-page.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14017,
+  "key": "搜索${t==='character'?'本地':'全局'}变量...",
+  "kinds": [
+   "attr"
+  ],
+  "files": [
+   "modules/variables/variables-panel.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14018,
+  "key": "每行一个模型",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "modules/agent-core/ui/settings-markup.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14019,
+  "key": "短信",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "modules/story-outline/story-outline-page.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14020,
+  "key": "编辑模型列表",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "modules/agent-core/ui/settings-markup.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14021,
+  "key": "背景板",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "modules/story-outline/story-outline-page.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14022,
+  "key": "还没有正文",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "modules/ebook/app-src/renderer.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14023,
+  "key": "退出删除",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "modules/ebook/app-src/renderer.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14024,
+  "key": "退出删除模式",
+  "kinds": [
+   "attr"
+  ],
+  "files": [
+   "modules/ebook/app-src/renderer.js"
+  ],
+  "n": 2
+ },
+ {
+  "id": 14025,
+  "key": "选择 ${charName}",
+  "kinds": [
+   "attr"
+  ],
+  "files": [
+   "modules/draw/providers/novelai/novel-draw-page.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14026,
+  "key": "选择分组 ${gname} 的全部角色",
+  "kinds": [
+   "attr"
+  ],
+  "files": [
+   "modules/draw/providers/novelai/novel-draw-page.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14027,
+  "key": "邀请",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "modules/story-outline/story-outline-page.js"
+  ],
+  "n": 1
+ },
+ {
+  "id": 14028,
+  "key": "阻塞项",
+  "kinds": [
+   "text"
+  ],
+  "files": [
+   "modules/ebook/app-src/renderer.js"
   ],
   "n": 1
  }

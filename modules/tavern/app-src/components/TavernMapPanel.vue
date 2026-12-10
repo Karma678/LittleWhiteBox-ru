@@ -1396,7 +1396,7 @@ function handleMapWheel(event: WheelEvent) {
         :disabled="timelineLoading"
         @click="replayTimeline"
       >
-        重试
+        Повторить
       </button>
     </div>
     <div

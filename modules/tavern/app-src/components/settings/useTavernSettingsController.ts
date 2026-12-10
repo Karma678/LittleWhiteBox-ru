@@ -687,29 +687,29 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         },
         {
             key: 'worldbooks',
-            label: '世界书',
-            mobileLabel: '世界书',
+            label: 'Лорбук',
+            mobileLabel: 'Лорбук',
         },
         {
             key: 'chatPreset',
             label: '聊天预设',
             mobileLabel: '聊天预设',
-            badge: presetDirty.value ? '未保存' : '',
+            badge: presetDirty.value ? 'Не сохранено' : '',
         },
         {
             key: 'assistantPreset',
             label: '助手预设',
             mobileLabel: '助手预设',
-            badge: assistantPresetDirty.value ? '未保存' : '',
+            badge: assistantPresetDirty.value ? 'Не сохранено' : '',
         },
         {
             key: 'regex',
             label: '正则',
-            badge: regexDirty.value ? '未保存' : '',
+            badge: regexDirty.value ? 'Не сохранено' : '',
         },
         {
             key: 'api',
-            label: 'API 配置',
+            label: 'Настройки API',
             mobileLabel: 'API',
         },
         {
@@ -782,14 +782,14 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
                 systemPrompt: prompt.system_prompt === true,
                 injectionPosition: Number(prompt.injection_position ?? 0),
                 injectionDepth: Number.isFinite(Number(prompt.injection_depth)) ? Number(prompt.injection_depth) : '',
-                source: prompt.extension ? '扩展' : prompt.system_prompt ? '系统' : '预设',
+                source: prompt.extension ? '扩展' : prompt.system_prompt ? 'Система' : 'Пресет',
                 orderEntry: entry,
                 prompt,
                 listed: true,
                 searchCorpus: normalizedSearchText(buildSearchCorpus([
                     prompt.name || prompt.label || identifier,
                     prompt.role || 'system',
-                    prompt.extension ? '扩展' : prompt.system_prompt ? '系统' : '预设',
+                    prompt.extension ? '扩展' : prompt.system_prompt ? 'Система' : 'Пресет',
                     identifier,
                     prompt.content || '',
                 ])),
@@ -1016,7 +1016,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         };
     }
     async function refreshPresets() {
-        if (assistantPresetDirty.value && !await confirmDiscardDraft('助手预设', '刷新')) {
+        if (assistantPresetDirty.value && !await confirmDiscardDraft('助手预设', 'Обновить')) {
             assistantPresetStatus.value = '';
             return;
         }
@@ -1106,7 +1106,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             const result = await requestChatPresetSaveFromHost(presetPayload);
             if (requestSerial !== chatPresetSaveRequestSerial) {return;}
             if (result.ok === false) {
-                completePresetSaveFeedback({ ok: false, error: String(result.error || '保存失败') });
+                completePresetSaveFeedback({ ok: false, error: String(result.error || 'Не удалось сохранить') });
                 return;
             }
             applyActiveChatPreset(result.result as Partial<TavernChatPromptPresetBundle>, {
@@ -1119,7 +1119,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             if (requestSerial !== chatPresetSaveRequestSerial) {return;}
             completePresetSaveFeedback({
                 ok: false,
-                error: error instanceof Error ? error.message : String(error || '保存失败'),
+                error: error instanceof Error ? error.message : String(error || 'Не удалось сохранить'),
             });
         }
     }
@@ -1210,7 +1210,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
                 globalWorldbookSavingRequestSerial = 0;
                 globalWorldbookSaving.value = false;
             }
-            globalWorldbookStatus.value = error instanceof Error ? error.message : String(error || '保存失败');
+            globalWorldbookStatus.value = error instanceof Error ? error.message : String(error || 'Не удалось сохранить');
             observeBackgroundTask(syncGlobalWorldbooksFromHost(), { source: import.meta.url, operation: "saveGlobalWorldbooksToHost" });
         }
     }
@@ -1347,13 +1347,13 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             refreshCurrentHostContext();
         } catch (error) {
             if (requestSerial !== worldbookEntrySaveRequestSerial) {return;}
-            const message = error instanceof Error ? error.message : String(error || '保存失败');
+            const message = error instanceof Error ? error.message : String(error || 'Не удалось сохранить');
             worldbookEntryStatus.value = message;
             completeWorldbookEntrySaveFeedback({ ok: false, error: message });
         }
     }
     async function refreshRegexFromHost() {
-        if (regexDirty.value && !await confirmDiscardDraft('正则', '刷新')) {
+        if (regexDirty.value && !await confirmDiscardDraft('正则', 'Обновить')) {
             regexStatus.value = '';
             return;
         }
@@ -1393,7 +1393,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         regexStatus.value = '';
     }
     async function createRegexScript(group: TavernRegexGroupRow) {
-        if (regexDirty.value && !await confirmDiscardDraft('正则', '新建')) {
+        if (regexDirty.value && !await confirmDiscardDraft('正则', 'Создать')) {
             return false;
         }
         regexMutationRequestSerial += 1;
@@ -1486,7 +1486,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             completeRegexSaveFeedback({ ok: true });
         } catch (error) {
             if (mutationSerial !== regexMutationRequestSerial) {return;}
-            const message = error instanceof Error ? error.message : String(error || '保存失败');
+            const message = error instanceof Error ? error.message : String(error || 'Не удалось сохранить');
             regexStatus.value = message;
             completeRegexSaveFeedback({ ok: false, error: message });
         }
@@ -1509,7 +1509,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         });
     }
     async function deleteRegexScript(row: TavernRegexScriptRow) {
-        if (regexDirty.value && selectedRegexKey.value !== row.key && !await confirmDiscardDraft('正则', '删除')) {
+        if (regexDirty.value && selectedRegexKey.value !== row.key && !await confirmDiscardDraft('正则', 'Удалить')) {
             return;
         }
         const id = String(row?.script.id || '');
@@ -1518,7 +1518,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         if (!await options.confirmDialog({
             title: '删除正则脚本',
             message: '删除这个正则脚本？',
-            confirmText: '删除',
+            confirmText: 'Удалить',
             tone: 'danger',
         })) {return;}
         regexStatus.value = '正在删除';
@@ -1568,7 +1568,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         } catch (error) {
             if (requestSerial !== baseSettingsSaveSerial) {return;}
             applyDisplaySettingsLocally(clonePromptJson(committedDisplaySettings.value) as TavernDisplaySettings);
-            baseSettingsStatus.value = error instanceof Error ? error.message : String(error || '保存失败');
+            baseSettingsStatus.value = error instanceof Error ? error.message : String(error || 'Не удалось сохранить');
         } finally {
             if (requestSerial === baseSettingsSaveSerial) {
                 baseSettingsSaving.value = false;
@@ -1758,12 +1758,12 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
     }
     function promptRoleDisplay(role = ''): string {
         const labels: Record<string, string> = {
-            system: '系统',
-            user: '用户',
+            system: 'Система',
+            user: 'Пользователь',
             assistant: '助手',
         };
         const key = String(role || 'system').trim();
-        return labels[key] || key || '系统';
+        return labels[key] || key || 'Система';
     }
     function linesFromList(value: unknown): string {
         if (Array.isArray(value)) {
@@ -1782,7 +1782,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             1: '用户输入',
             2: 'AI 回复',
             3: '斜杠命令',
-            5: '世界书',
+            5: 'Лорбук',
             6: '推理内容',
         };
         return labels[value] || String(value);
@@ -1868,7 +1868,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             if (requestSerial !== assistantPresetSaveRequestSerial) {return;}
             completeAssistantPresetSaveFeedback({
                 ok: false,
-                error: error instanceof Error ? error.message : String(error || '保存失败'),
+                error: error instanceof Error ? error.message : String(error || 'Не удалось сохранить'),
             });
         }
     }
@@ -1885,7 +1885,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         assistantPresetStatus.value = '';
     }
     async function createAssistantPreset() {
-        if (assistantPresetDirty.value && !await confirmDiscardDraft('助手预设', '新建')) {
+        if (assistantPresetDirty.value && !await confirmDiscardDraft('助手预设', 'Создать')) {
             return;
         }
         const record = await saveTavernAssistantPreset({
@@ -1901,7 +1901,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         assistantPresetStatus.value = '';
     }
     async function importAssistantPreset(payload: unknown) {
-        if (assistantPresetDirty.value && !await confirmDiscardDraft('助手预设', '导入')) {
+        if (assistantPresetDirty.value && !await confirmDiscardDraft('助手预设', 'Импортировать')) {
             return false;
         }
         const source = payload && typeof payload === 'object'
@@ -1927,13 +1927,13 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         const targetId = String(activeAssistantPresetId.value || assistantPreset.value.id || '').trim();
         const record = assistantPresets.value.find((item) => item.id === targetId) || null;
         if (!record || record.id === DEFAULT_TAVERN_ASSISTANT_PRESET_ID) {return;}
-        if (assistantPresetDirty.value && !await confirmDiscardDraft('助手预设', '删除')) {
+        if (assistantPresetDirty.value && !await confirmDiscardDraft('助手预设', 'Удалить')) {
             return;
         }
         if (!await options.confirmDialog({
             title: '删除助手预设',
             message: `删除「${record.name || '当前助手预设'}」？`,
-            confirmText: '删除',
+            confirmText: 'Удалить',
             tone: 'danger',
         })) {return;}
         await deleteTavernAssistantPreset(record.id);
@@ -2074,7 +2074,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         }
         completeApiConfigSave(String(payload.requestId || ''), {
             ok: false,
-            error: String(payload.error || '保存失败'),
+            error: String(payload.error || 'Не удалось сохранить'),
         });
     }
     function applyHostChatPreset(payload: Record<string, unknown>) {

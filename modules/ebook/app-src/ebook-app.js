@@ -387,7 +387,7 @@ export function createEbookApp(options = {}) {
         state.configSave = {
             status: ok ? 'success' : 'error',
             requestId: requestId || state.configSave.requestId || '',
-            error: ok ? '' : String(error || '保存失败'),
+            error: ok ? '' : String(error || 'Не удалось сохранить'),
         };
         if (!renderSettingsSurface()) render();
         scheduleConfigSaveReset();
@@ -419,7 +419,7 @@ export function createEbookApp(options = {}) {
                     state.configFormSyncPending = true;
                 }
                 completeConfigSave(requestId, { ok: true });
-                showToast('配置已保存');
+                showToast('Настройки сохранены');
                 if (!renderSettingsSurface()) render();
                 if (!renderAgentControlsSurface()) renderAgentSurface();
             } catch (error) {
@@ -675,7 +675,7 @@ export function createEbookApp(options = {}) {
                 }
             });
         }
-        const title = state.book?.title || '未命名书稿';
+        const title = state.book?.title || 'Рукопись без названия';
         const titleNode = root.querySelector('.xb-title-row h1');
         if (titleNode) titleNode.textContent = title;
         bumpRenderPerfCounter('filesSurface');

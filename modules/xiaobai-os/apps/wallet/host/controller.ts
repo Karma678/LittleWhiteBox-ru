@@ -21,7 +21,7 @@ import { observeBackgroundTask } from '../../../../../shared/common/async-errors
 type UnknownRecord = Record<string, unknown>;
 const WALLET_PAGE_SIZE = 18;
 const WALLET_SOURCE_LABELS: Readonly<Record<string, string>> = Object.freeze({
-    economy: '小白 OS',
+    economy: '小白OS',
     game: '游戏',
     tasks: '任务',
     bank: '银行',

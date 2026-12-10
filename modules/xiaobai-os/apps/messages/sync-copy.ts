@@ -2,7 +2,7 @@
 export const messageSyncCopy = {
     pending: (count: number) => `${count} 条消息已保留，尚未确认写入主聊天。`,
     title: '主聊天同步',
-    view: '查看',
+    view: 'Просмотр',
     dismiss: '不再提示',
     setting: '未写入主聊天时提醒',
     retry: '补到主聊天',

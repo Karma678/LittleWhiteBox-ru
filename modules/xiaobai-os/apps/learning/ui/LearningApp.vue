@@ -30,7 +30,7 @@ import { observeBackgroundTask } from '../../../../../shared/common/async-errors
 
 const props = defineProps<XiaobaiOsAppProps>();
 const copy = {
-    cancel: '取消', working: '正在准备学习内容…',
+    cancel: 'Отмена', working: '正在准备学习内容…',
     verify: '查看保存结果', retry: '重新保存', adopt: '使用已保存记录',
     adoptWarning: '这次尚未保存成功的修改将被放弃，改用已保存的学习记录。',
     replaceWarning: '新练习准备好后，会替换这次的材料、作答和笔记。学习本中的记录和已获得的奖励会保留。',
@@ -347,7 +347,7 @@ async function exportData() {
             <button type="button" class="learning-wordmark" @click="go('home')"><span class="learning-brand-mark" aria-hidden="true">a<span>あ</span></span>语伴<span v-if="workUnread && (wide || view === 'work')" class="learning-unread-dot" aria-hidden="true" /></button>
             <label v-if="wide && state.teacher" class="learning-layout-control"><LearningIcon name="workbook" /><input v-model.number="workShare" type="range" :min="shareMin" :max="shareMax" step="1" aria-label="阅读区宽度比例"><LearningIcon name="chat" /></label>
             <button ref="assistantButton" type="button" class="learning-assistant-button" :aria-label="dialogueCopy.assistant" :aria-expanded="assistantOpen" @click="assistantOpen ? closeAssistant() : openAssistant()"><LearningIcon name="chat" /><span>{{ dialogueCopy.assistant }}</span></button>
-            <details ref="menu" class="learning-menu" @toggle="menuOpen = !!menu?.open" @keydown.esc.stop.prevent="menu!.open = false"><summary aria-label="学习资料与设置"><LearningIcon name="more" /></summary><nav aria-label="学习资料与设置"><button v-for="[id, label] in ([['books', '语法本与生词本'], ['materials', '课件与笔记'], ['harvest', '我的收获'], ['settings', '设置']] as const)" :key="id" type="button" @click="go(id)">{{ label }}</button></nav></details>
+            <details ref="menu" class="learning-menu" @toggle="menuOpen = !!menu?.open" @keydown.esc.stop.prevent="menu!.open = false"><summary aria-label="学习资料与设置"><LearningIcon name="more" /></summary><nav aria-label="学习资料与设置"><button v-for="[id, label] in ([['books', '语法本与生词本'], ['materials', '课件与笔记'], ['harvest', '我的收获'], ['settings', 'Настроить']] as const)" :key="id" type="button" @click="go(id)">{{ label }}</button></nav></details>
         </header>
         <div v-if="localMessage || !state.busy && (state.message || state.storage !== 'ready')" class="learning-notice" role="status" aria-live="polite">
             {{ localMessage || state.message || (state.storage === 'unconfirmed' ? LEARNING_STORAGE_COPY.unconfirmed : state.storage === 'conflict' ? LEARNING_STORAGE_COPY.conflict : state.storage === 'invalid' ? LEARNING_STORAGE_COPY.invalid : LEARNING_STORAGE_COPY.unloaded) }}
@@ -402,7 +402,7 @@ async function exportData() {
                                 </article>
                                 <button v-if="state.walletStorage === 'unconfirmed' || state.walletStorage === 'conflict' || state.walletStorage === 'failed'" type="button" :disabled="pending || state.busy" @click="request('verify-wallet')">{{ copy.verifyWallet }}</button>
                                 <button v-if="state.walletStorage === 'conflict'" type="button" :disabled="pending || state.busy" @click="askConfirm('adopt-wallet', {}, copy.adoptWalletWarning)">{{ copy.adoptWallet }}</button>
-                                <div v-if="state.completions.length > 20" class="learning-row"><button type="button" :disabled="harvestPage === 0" @click="harvestPage--">上一页</button><button type="button" :disabled="(harvestPage + 1) * 20 >= state.completions.length" @click="harvestPage++">下一页</button></div>
+                                <div v-if="state.completions.length > 20" class="learning-row"><button type="button" :disabled="harvestPage === 0" @click="harvestPage--">Назад</button><button type="button" :disabled="(harvestPage + 1) * 20 >= state.completions.length" @click="harvestPage++">Далее</button></div>
                             </section>
                             <section v-if="page === 'settings'" class="learning-settings-page">
                                 <h1>学习设置</h1>

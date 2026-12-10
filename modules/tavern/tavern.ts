@@ -638,7 +638,7 @@ async function handleInlineImageGenerate(payload: Record<string, unknown> = {}):
         : payload;
     const tags = String(source.tags || '').trim();
     try {
-        if (!tags) {throw new Error('无效的图片标签');}
+        if (!tags) {throw new Error('Недопустимый тег картинки');}
         const status = getDrawStatus();
         if (!status.enabled || !status.ready) {
             throw new Error('请开启小白X画图模块');

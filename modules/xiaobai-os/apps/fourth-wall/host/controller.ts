@@ -407,7 +407,7 @@ export function createFourthWallController({
                         expectedSession = { ...session!, memory, archivedCount };
                     },
                 });
-                if (!isRunCurrent(run)) { throw new DOMException('已取消', 'AbortError'); }
+                if (!isRunCurrent(run)) { throw new DOMException('Отменено', 'AbortError'); }
                 if (!manual) { post('fourth-wall/generation', { requestId, sessionId, status: 'started', phase: 'replying' }); }
                 return prepared;
             },
@@ -644,7 +644,7 @@ export function createFourthWallController({
         try {
             const guard = () => {
                 assertSameActivation(current, payload, true);
-                if (signal?.aborted) { throw new DOMException('已取消', 'AbortError'); }
+                if (signal?.aborted) { throw new DOMException('Отменено', 'AbortError'); }
             };
             next = await chatRepository.mutateCurrentChatFourthWall(state => {
                 guard();

@@ -399,7 +399,7 @@ function l0EvidenceId(l0) {
  */
 function formatL1Line(chunk, isUser) {
     const { name1, name2 } = getContext();
-    const speaker = chunk.isUser ? (name1 || "用户") : (chunk.speaker || name2 || "角色");
+    const speaker = chunk.isUser ? (name1 || "Пользователь") : (chunk.speaker || name2 || "Персонаж");
     const text = String(chunk.text || "").trim();
     const symbol = isUser ? "┌" : "›";
     return `    ${symbol} #${chunk.floor + 1} [${speaker}] ${text}`;

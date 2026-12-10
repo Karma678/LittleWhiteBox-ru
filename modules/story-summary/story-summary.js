@@ -2284,7 +2284,7 @@ function hideOverlay() {
 function createSummaryBtn(mesId) {
     const btn = document.createElement("div");
     btn.className = "mes_btn xiaobaix-story-summary-btn";
-    btn.title = "剧情总结";
+    btn.title = "Сводка сюжета";
     btn.dataset.mesid = mesId;
     btn.innerHTML = '<i class="fa-solid fa-chart-line"></i>';
     btn.addEventListener("click", (e) => {
@@ -2866,7 +2866,7 @@ function mergeCharacterRelationshipsIntoFacts(existingFacts, relationships, floo
 
         const key = `${from}->${to}`;
         const oldFact = oldRelationByKey.get(key);
-        const label = String(rel?.label || "").trim() || "未知";
+        const label = String(rel?.label || "").trim() || "Неизвестно";
         const trend = String(rel?.trend || "").trim();
         const id = oldFact?.id || allocateFactId();
 
@@ -2996,7 +2996,7 @@ const hideState = createHideStateController({
             ? '读取向量隐藏边界失败，已按有效总结边界恢复原文'
             : stage === 'save' ? memorySaveError(error) : '更新楼层显隐失败';
         xbLog.error(MODULE_ID, message, error);
-        if (stage !== 'save' || shouldNotifyMemoryFailure(error, getMemoryCommitState())) window.toastr?.warning(message, '剧情总结');
+        if (stage !== 'save' || shouldNotifyMemoryFailure(error, getMemoryCommitState())) window.toastr?.warning(message, 'Сводка сюжета');
     },
 });
 
@@ -3906,7 +3906,7 @@ async function handleFrameMessage(event) {
                         type: "PANEL_CONFIG_SAVE_RESULT",
                         success: false,
                         requestId: data.requestId || "",
-                        error: e?.message || "保存失败",
+                        error: e?.message || "Не удалось сохранить",
                     });
                 }
             }
@@ -5033,7 +5033,7 @@ function showBackupManagerModal() {
 
     const btnRefresh = document.createElement('button');
     btnRefresh.className = 'btn btn-sm';
-    btnRefresh.textContent = '刷新';
+    btnRefresh.textContent = 'Обновить';
 
     const btnClose = document.createElement('button');
     btnClose.className = 'btn btn-sm';
@@ -5113,7 +5113,7 @@ function showBackupManagerModal() {
                 btnDel.disabled = true;
                 try {
                     await deleteServerBackup(f.filename, f.serverPath);
-                    setStatus('已删除');
+                    setStatus('Удалено');
                     const updated = await fetchManifest();
                     renderList(updated);
                 } catch (e) {
@@ -5124,7 +5124,7 @@ function showBackupManagerModal() {
                         // 禁用所有删除按钮
                         listEl.querySelectorAll('button').forEach(b => { b.disabled = true; });
                     } else {
-                        setStatus('删除失败: ' + (e.message || '未知'), true);
+                        setStatus('删除失败: ' + (e.message || 'Неизвестно'), true);
                         btnDel.disabled = false;
                     }
                 }
@@ -5141,13 +5141,13 @@ function showBackupManagerModal() {
     }
 
     btnRefresh.onclick = async () => {
-        setStatus('加载中...');
+        setStatus('Загрузка...');
         try {
             const files = await fetchManifest();
             renderList(files);
             setStatus('');
         } catch (e) {
-            setStatus('加载失败: ' + e.message, true);
+            setStatus('Ошибка загрузки: ' + e.message, true);
         }
     };
 

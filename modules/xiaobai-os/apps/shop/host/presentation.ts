@@ -12,7 +12,7 @@ const CATEGORY_LABELS: Readonly<Record<string, string>> = Object.freeze({
     memory: '记忆',
     information: '知悉',
     behavior: '行为',
-    scene: '场景',
+    scene: 'Сцена',
     ultimate: '至高',
     'world-cognition': '认知',
     physics: '现实',
@@ -57,7 +57,7 @@ function activationView(
         ? remaining === null
             ? item.duration.kind === 'manual' ? '持续生效中' : '永久生效'
             : `剩余 ${remaining} 条新回复`
-        : closed ? '已关闭' : '已结束';
+        : closed ? 'Выключено' : '已结束';
     return {
         activationId: activation.activationId,
         itemId: item.id,

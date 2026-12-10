@@ -38,8 +38,10 @@ PAD = re.compile(r'\s*')
 EXPRESSION = re.compile(r'\$\{[^{}]*\}')
 STRUCTURED = re.compile(r'<[a-zA-Z!]')
 STRUCTURED_LENGTH = 160
+# verify() counts every unit, translated or not; the other commands only look at Chinese text.
+EMIT_ALL = False
 # Developer-only text: console output and internal type-validation errors.
-AUTO_SKIP = re.compile(r'(console\.\w+\(|throw new TypeError\()\s*[\'"`]?$')
+AUTO_SKIP = re.compile(r'(console\.\w+\(|logger\.\w+(?:\.\w+)*\(|throw new TypeError\()\s*[\'"`]?$')
 
 # Chinese text that is data or model-facing prompt text rather than interface.
 SKIP_FILES = {
@@ -47,6 +49,8 @@ SKIP_FILES = {
     # Scene-planner protocol: instructions and tool descriptions sent to the text model.
     'modules/draw/shared/scene-plan-contract.js',
     'modules/draw/shared/scene-plan-tool.js',
+    # Parts of a regular expression that recognises generic character names.
+    'modules/draw/shared/generic-char-name.js',
 }
 KEYWORDS = {'return', 'case', 'typeof', 'instanceof', 'in', 'of', 'new', 'delete', 'void', 'do', 'else', 'yield', 'await', 'throw'}
 TAG_RE = re.compile(r'<(/?)([A-Za-z][\w:.-]*)')
@@ -149,8 +153,8 @@ def scan_js_string(text, i):
     return n
 
 
-def structured_units(full, start, end, base):
-    """Visible parts of a template literal (full[start:end]) that embeds markup or CSS."""
+def structured_units(full, start, end):
+    """Visible parts of a template literal (full[start:end], absolute offsets) that embeds markup or CSS."""
     raw = full[start:end]
     spans = template_expressions(raw)
     masked = list(raw)
@@ -163,16 +167,16 @@ def structured_units(full, start, end, base):
             masked[k] = '\x02'
     masked = ''.join(masked)
     result = []
-    for kind, s, e, _masked_raw, extra in markup_occurrences(masked, base + start):
+    for kind, s, e, _masked_raw, extra in markup_occurrences(masked, start):
         if kind != 'text':
             result.append((kind, s, e, full[s:e], extra))
             continue
         original = full[s:e]
         for m in re.finditer(r'[^\x02]+', original):
-            if CJK.search(m.group(0)):
+            if EMIT_ALL or CJK.search(m.group(0)):
                 result.append(('text', s + m.start(), s + m.end(), m.group(0), ''))
     for a, b in spans:
-        result.extend(js_occurrences(full[start + a + 2:start + b - 1], base + start + a + 2, full))
+        result.extend(js_occurrences(full[start + a + 2:start + b - 1], start + a + 2, full))
     return result
 
 
@@ -217,7 +221,7 @@ def js_occurrences(text, base=0, full=None):
             end = scan_js_string(text, i)
             raw = text[i + 1:end]
             if c == '`' and (len(raw) > STRUCTURED_LENGTH or STRUCTURED.search(raw)):
-                occ.extend(structured_units(full, base + i + 1, base + end, base))
+                occ.extend(structured_units(full, base + i + 1, base + end))
             else:
                 occ.append(('js', base + i + 1, base + end, raw, c))
             i = end + 1
@@ -233,7 +237,7 @@ def markup_occurrences(text, base=0):
         lt = text.find('<', i)
         if lt < 0:
             lt = n
-        if lt > i and CJK.search(text[i:lt]):
+        if lt > i and (EMIT_ALL or CJK.search(text[i:lt])):
             occ.append(('text', base + i, base + lt, text[i:lt], ''))
         if lt >= n:
             break
@@ -255,7 +259,7 @@ def markup_occurrences(text, base=0):
                     k = n
                 if not closing:
                     raw = text[j + 1:k]
-                    if CJK.search(raw):
+                    if EMIT_ALL or CJK.search(raw):
                         am = ATTR_NAME_RE.search(text[m.end():j].rstrip())
                         occ.append(('attr', base + j + 1, base + k, raw, d + (am.group(1) if am else '')))
                 j = k + 1
@@ -313,7 +317,10 @@ def write_text(path, text):
 
 
 def extract():
-    previous = {unit['key']: unit['id'] for unit in load_json(UNITS_FILE, [])}
+    """Refresh units.json. The registry is cumulative: units that were translated out of the
+    sources keep their id, so the catalog stays valid and the dist bundles can be patched."""
+    units = load_json(UNITS_FILE, [])
+    known = {unit['key']: unit for unit in units}
     found = {}
     for rel, path in source_files():
         text = read_text(path)
@@ -327,19 +334,18 @@ def extract():
             entry['kinds'].add(kind)
             entry['files'].add(rel)
             entry['n'] += 1
-    next_id = max(previous.values(), default=0) + 1
-    units = []
+    next_id = max((unit['id'] for unit in units), default=0) + 1
     for key in sorted(found):
         entry = found[key]
-        uid = previous.get(key)
-        if uid is None:
-            uid = next_id
+        unit = known.get(key)
+        if unit is None:
+            unit = {'id': next_id, 'key': key}
             next_id += 1
-        units.append({'id': uid, 'key': key, 'kinds': sorted(entry['kinds']),
-                      'files': sorted(entry['files']), 'n': entry['n']})
+            units.append(unit)
+        unit.update({'kinds': sorted(entry['kinds']), 'files': sorted(entry['files']), 'n': entry['n']})
     units.sort(key=lambda unit: unit['id'])
     save_json(UNITS_FILE, units)
-    print(f'{len(units)} units in {len({f for unit in units for f in unit["files"]})} files')
+    print(f'{len(units)} units in registry, {len(found)} still present in sources')
 
 
 def load_catalog():
@@ -494,12 +500,57 @@ def validate(kind, raw, new, extra):
 
 
 def load_overrides():
-    """Context-specific translations: {"id@part/of/path": "текст"} beats the shared catalog."""
+    """Context-specific translations: {"id@part/of/path": "текст"} beats the shared catalog.
+
+    The value "=" keeps the Chinese source text in that file (for strings that are
+    interface text elsewhere but data or a model-facing prompt in this file).
+    """
     result = []
     for key, value in load_json(OVERRIDE_FILE, {}).items():
         uid, _, path = str(key).partition('@')
         result.append((int(uid) if uid.isdigit() else uid, path, value))
     return result
+
+
+def override_for(overrides, uid, rel):
+    for uid_o, path_part, value in overrides:
+        if uid_o == uid and path_part in rel:
+            return value
+    return None
+
+
+def skeleton(rel, text):
+    """The file with the content of every outermost text unit removed; only literal contents
+    may differ between the original and a translated file, so these must be equal."""
+    pieces, last = [], 0
+    for kind, start, end, _raw, _extra in sorted(occurrences_for(rel, text), key=lambda o: (o[1], -(o[2] - o[1]))):
+        if start < last:
+            continue
+        pieces.append(text[last:start])
+        pieces.append('\x01')
+        last = end
+    pieces.append(text[last:])
+    return ''.join(pieces)
+
+
+def verify(base_ref):
+    """Every translated file must keep the surrounding code of the original exactly."""
+    global EMIT_ALL
+    EMIT_ALL = True
+    problems = 0
+    for rel, path in source_files():
+        current = read_text(path)
+        original = subprocess.run(['git', 'show', f'{base_ref}:{rel}'], cwd=ROOT, capture_output=True).stdout.decode('utf-8')
+        before = skeleton(rel, original)
+        after = skeleton(rel, current)
+        if before != after:
+            index = next((i for i, (a, b) in enumerate(zip(before, after)) if a != b), min(len(before), len(after)))
+            line = before.count('\n', 0, index) + 1
+            print(f'{rel}: code outside text units changed near original line {line}')
+            problems += 1
+    print(f'files with changed code structure: {problems}')
+    if problems:
+        sys.exit(1)
 
 
 def apply(filters, node_check):
@@ -524,9 +575,11 @@ def apply(filters, node_check):
             key = key_of(kind, raw)
             uid = ids.get(key)
             new = catalog.get(uid)
-            for uid_o, path_part, value in overrides:
-                if uid_o == uid and path_part in rel:
-                    new = value
+            override = override_for(overrides, uid, rel)
+            if override == '=':
+                continue
+            if override is not None:
+                new = override
             if new is None or new == key:
                 continue
             problem = validate(kind, raw, new, extra)
@@ -608,9 +661,250 @@ def merge():
         print(f'{name}: {len(keep)} new translations')
 
 
+DIST_DIR = os.path.join(ROOT, 'dist')
+JS_SIMPLE_ESCAPES = {'n': '\n', 'r': '\r', 't': '\t', 'b': '\b', 'f': '\f', 'v': '\v', '0': '\0'}
+PAD_ESCAPED = re.compile(r'(?:\\[nrt]|\s)*')
+
+
+def js_unescape(text):
+    """Decode the escape sequences of a JS string literal body."""
+    out, i, n = [], 0, len(text)
+    while i < n:
+        c = text[i]
+        if c != '\\' or i + 1 >= n:
+            out.append(c)
+            i += 1
+            continue
+        d = text[i + 1]
+        try:
+            if d == 'x' and i + 3 < n:
+                out.append(chr(int(text[i + 2:i + 4], 16)))
+                i += 4
+                continue
+            if d == 'u' and i + 5 < n:
+                if text[i + 2:i + 3] == '{':
+                    end = text.find('}', i)
+                    out.append(chr(int(text[i + 3:end], 16)))
+                    i = end + 1
+                else:
+                    out.append(chr(int(text[i + 2:i + 6], 16)))
+                    i += 6
+                continue
+        except ValueError:
+            pass
+        if d in JS_SIMPLE_ESCAPES:
+            out.append(JS_SIMPLE_ESCAPES[d])
+            i += 2
+            continue
+        if d == '\n':
+            i += 2
+            continue
+        out.append(d)
+        i += 2
+    return ''.join(out)
+
+
+def js_escape(value, quote):
+    out = []
+    for ch in value:
+        if ch == '\\':
+            out.append('\\\\')
+        elif ch == quote:
+            out.append('\\' + ch)
+        elif ch == '\n':
+            out.append('\\n')
+        elif ch == '\r':
+            out.append('\\r')
+        elif ch == '\t':
+            out.append('\\t')
+        elif ch in '\u2028\u2029':
+            out.append('\\u%04x' % ord(ch))
+        else:
+            out.append(ch)
+    return ''.join(out)
+
+
+def reencode(raw, quote):
+    """Decode a literal body written in the source convention and encode it for another quote."""
+    spans = template_expressions(raw) if '${' in raw else []
+    out, last = [], 0
+    for a, b in spans:
+        out.append(js_escape(js_unescape(raw[last:a]), quote))
+        out.append(raw[a:b])
+        last = b
+    out.append(js_escape(js_unescape(raw[last:]), quote))
+    return ''.join(out)
+
+
+def norm_js(raw):
+    """Literal body with escapes decoded and expressions replaced by a placeholder."""
+    spans = template_expressions(raw) if '${' in raw else []
+    out, last = [], 0
+    for a, b in spans:
+        out.append(js_unescape(raw[last:a]))
+        out.append('\x01')
+        last = b
+    out.append(js_unescape(raw[last:]))
+    return ''.join(out)
+
+
+def norm_markup(raw):
+    plain = raw.replace('\\n', ' ').replace('\\r', ' ').replace('\\t', ' ')
+    return WS.sub(' ', plain.strip())
+
+
+def expr_skeleton(expression):
+    """Expression text with nested string literals removed."""
+    pieces, last = [], 0
+    for _kind, s, e, _raw, _quote in js_occurrences(expression):
+        pieces.append(expression[last:s])
+        last = e
+    pieces.append(expression[last:])
+    return ''.join(pieces)
+
+
+def compose_dist(unit_key, new, raw):
+    """Translation for a dist literal whose ${...} expressions were renamed by the minifier."""
+    source = [unit_key[a:b] for a, b in template_expressions(unit_key)] if '${' in unit_key else []
+    if not source:
+        return new
+    target = [raw[a:b] for a, b in template_expressions(raw)]
+    spans = template_expressions(new)
+    if len(target) != len(source) or len(spans) != len(source):
+        return None
+    if target == source:
+        return new
+    out, last, used = [], 0, set()
+    for a, b in spans:
+        out.append(new[last:a])
+        skeleton = expr_skeleton(new[a:b])
+        found = None
+        for index, expression in enumerate(source):
+            if index not in used and expr_skeleton(expression) == skeleton:
+                found = index
+                break
+        if found is None:
+            return None
+        used.add(found)
+        out.append(target[found])
+        last = b
+    out.append(new[last:])
+    return ''.join(out)
+
+
+def dist_apply():
+    """Write the translations into the prebuilt dist/ bundles (the build itself cannot run here)."""
+    units = load_json(UNITS_FILE, [])
+    by_id = {unit['id']: unit for unit in units}
+    ids = {unit['key']: unit['id'] for unit in units}
+    norm_ids = {}
+    for unit in units:
+        if 'js' in unit['kinds']:
+            norm_ids.setdefault(norm_js(unit['key']), set()).add(unit['id'])
+        if 'text' in unit['kinds'] or 'attr' in unit['kinds']:
+            norm_ids.setdefault(norm_markup(unit['key']), set()).add(unit['id'])
+
+    def resolve(kind, raw):
+        uid = ids.get(key_of(kind, raw))
+        if uid is not None:
+            return [uid]
+        # The minifier renames variables inside ${...}: match on the static text around them.
+        return sorted(norm_ids.get(norm_js(raw) if kind == 'js' else norm_markup(raw), set()))
+
+    catalog, skip = load_catalog(), load_skip()
+    stats, unknown, errors, changed = collections.Counter(), collections.Counter(), [], []
+    for dirpath, _dirs, filenames in os.walk(DIST_DIR):
+        for name in sorted(filenames):
+            if not name.endswith('.js'):
+                continue
+            path = os.path.join(dirpath, name)
+            text = read_text(path)
+            if not CJK.search(text):
+                continue
+            rel = os.path.relpath(path, ROOT).replace('\\', '/')
+            occ = sorted(js_occurrences(text), key=lambda o: (o[1], -(o[2] - o[1])))
+            edits, taken = [], []
+            for kind, start, end, raw, extra in occ:
+                if any(start < b and end > a for a, b in taken):
+                    continue
+                if not CJK.search(raw):
+                    continue
+                candidates = resolve(kind, raw)
+                if not candidates:
+                    stats['unknown'] += 1
+                    unknown[raw] += 1
+                    continue
+                finals = []
+                for uid in candidates:
+                    new = catalog.get(uid)
+                    if not new:
+                        continue
+                    if kind == 'js':
+                        final = compose_dist(by_id[uid]['key'], new, raw)
+                        if final is not None:
+                            final = reencode(final, extra)
+                        if final is None or scan_js_string(extra + final + extra, 0) != 1 + len(final):
+                            errors.append(f'{rel}:{start}: cannot compose {json.dumps(new, ensure_ascii=False)}')
+                            continue
+                    else:
+                        pad = PAD_ESCAPED.match(raw).group(0)
+                        tail = PAD_ESCAPED.search(raw[::-1]).group(0)[::-1]
+                        final = pad + new + tail
+                    finals.append(final)
+                if not finals:
+                    stats['pending' if all(uid in skip for uid in candidates) else 'pending'] += 1
+                    continue
+                if len(set(finals)) > 1:
+                    stats['ambiguous'] += 1
+                edits.append((start, end, finals[0]))
+                taken.append((start, end))
+                stats['replaced'] += 1
+            if not edits:
+                continue
+            for start, end, new in sorted(edits, key=lambda e: e[0], reverse=True):
+                text = text[:start] + new + text[end:]
+            write_text(path, text)
+            changed.append(rel)
+    for rel in changed:
+        result = subprocess.run(['node', '--check', os.path.join(ROOT, rel)], capture_output=True, text=True)
+        if result.returncode:
+            errors.append(f'{rel}: node --check failed: {result.stderr.strip().splitlines()[-1] if result.stderr else ""}')
+    print(f'dist files changed: {len(changed)}; {dict(stats)}; errors: {len(errors)}')
+    for error in errors[:30]:
+        print('ERROR', error)
+    if unknown:
+        with open(os.path.join(ROOT, 'output', 'dist-unknown.txt'), 'w', encoding='utf-8', newline='\n') as handle:
+            for key, count in unknown.most_common():
+                handle.write(f'{count}\t{json.dumps(key, ensure_ascii=False)[:300]}\n')
+    if errors:
+        sys.exit(1)
+
+
+def verify_dist(base_ref):
+    """Patched bundles must keep the code around every string literal of the original."""
+    global EMIT_ALL
+    EMIT_ALL = True
+    problems = checked = 0
+    for dirpath, _dirs, filenames in os.walk(DIST_DIR):
+        for name in sorted(filenames):
+            if not name.endswith('.js'):
+                continue
+            rel = os.path.relpath(os.path.join(dirpath, name), ROOT).replace('\\', '/')
+            original = subprocess.run(['git', 'show', f'{base_ref}:{rel}'], cwd=ROOT, capture_output=True).stdout.decode('utf-8')
+            if not original:
+                continue
+            checked += 1
+            if skeleton(rel, original) != skeleton(rel, read_text(os.path.join(ROOT, rel))):
+                print(f'{rel}: code outside text units changed')
+                problems += 1
+    print(f'dist files checked: {checked}; with changed code structure: {problems}')
+    if problems:
+        sys.exit(1)
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('command', choices=['extract', 'status', 'report', 'apply', 'check', 'merge'])
+    parser.add_argument('command', choices=['extract', 'status', 'report', 'apply', 'check', 'merge', 'dist', 'verify', 'verify-dist'])
     parser.add_argument('filters', nargs='*')
     parser.add_argument('--all', action='store_true', help='report: do not hide developer-only units')
     parser.add_argument('--node-check', action='store_true')
@@ -643,6 +937,12 @@ def main():
         apply(args.filters, args.node_check)
     elif args.command == 'merge':
         merge()
+    elif args.command == 'dist':
+        dist_apply()
+    elif args.command == 'verify':
+        verify(args.filters[0] if args.filters else '80f483e2')
+    elif args.command == 'verify-dist':
+        verify_dist(args.filters[0] if args.filters else '80f483e2')
     else:
         check()
 

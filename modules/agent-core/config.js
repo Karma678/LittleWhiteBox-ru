@@ -7,7 +7,7 @@ import { DEFAULT_MODEL_LIST_AUTH } from './model-list-auth.js';
 import { normalizeVertexConfig } from './vertex-config.js';
 
 export const DEFAULT_PROVIDER = 'openai-compatible';
-export const DEFAULT_PRESET_NAME = '默认';
+export const DEFAULT_PRESET_NAME = 'По умолчанию';
 export const LOGISTICS_API_LABEL = '后勤 API';
 
 function logisticsSettings(settings) {

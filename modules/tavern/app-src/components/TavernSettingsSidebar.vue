@@ -19,7 +19,7 @@ const emit = defineEmits<{
 <template>
   <aside class="xb-sidebar settings-sidebar">
     <div class="panel guide-card">
-      <h2>设置</h2>
+      <h2>Настроить</h2>
       <div class="guide-steps">
         <button
           v-for="item in items"

@@ -84,7 +84,7 @@ function closeFromBackdrop(event: MouseEvent): void {
             :disabled="busy"
             @click="emit('close')"
           >
-            取消
+            Отмена
           </button>
           <button
             v-if="hasCustomName"
@@ -98,7 +98,7 @@ function closeFromBackdrop(event: MouseEvent): void {
             type="submit"
             :disabled="busy || !modelValue.trim()"
           >
-            保存
+            Сохранить
           </button>
         </div>
       </form>

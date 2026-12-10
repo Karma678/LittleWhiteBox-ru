@@ -1,7 +1,7 @@
 export const EXTENSION_COPY = {
     tabs: { rules: '规则', extensions: '扩展' },
     tools: '模型工具', scripts: '阶段脚本', addTool: '添加工具', edit: '编辑代码',
-    enabled: '启用', remove: '删除', assistant: '让助手写', modify: '让助手修改', repair: '交给助手修', again: '重新检查规则', retest: '重测失败脚本', open: '打开代码',
+    enabled: 'Включить', remove: 'Удалить', assistant: '让助手写', modify: '让助手修改', repair: '交给助手修', again: '重新检查规则', retest: '重测失败脚本', open: '打开代码',
     phases: { prepare: '准备数据', calculate: '参与计算', committed: '结算成功后' },
     removeConfirm: '删除这项扩展及其源码？存入角色卡后生效。',
     emptyTools: '还没有自定义工具',

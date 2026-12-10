@@ -15,10 +15,10 @@ const props = withDefaults(defineProps<{
     error: '',
     disabled: false,
     type: 'button',
-    idleTitle: '保存',
+    idleTitle: 'Сохранить',
     savingTitle: '正在保存',
-    successTitle: '已保存',
-    errorTitle: '保存失败',
+    successTitle: 'Сохранено',
+    errorTitle: 'Не удалось сохранить',
 });
 
 const emit = defineEmits<{

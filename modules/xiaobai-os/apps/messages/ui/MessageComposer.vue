@@ -46,7 +46,7 @@ function keydown(event: KeyboardEvent) {
         <p v-if="waitingFor" class="messages-composer-wait" role="status">正在等待 {{ waitingFor }} 的回复。可以先写好，稍后发送。</p>
         <div class="messages-composer-line">
             <button type="button" class="messages-icon-button messages-attach" aria-label="选择图片" :disabled="sending || reading" @click="fileInput?.click()"><MessageIcon name="plus" /></button>
-            <textarea v-model="text" rows="1" maxlength="4000" enterkeyhint="enter" :placeholder="draft.image ? '给图片配句话…' : '说点什么…'" aria-label="消息内容" :disabled="sending" @keydown="keydown" @compositionstart="composing = true" @compositionend="composing = false" />
+            <textarea v-model="text" rows="1" maxlength="4000" enterkeyhint="enter" :placeholder="draft.image ? '给图片配句话…' : '说点什么…'" aria-label="Содержимое сообщения" :disabled="sending" @keydown="keydown" @compositionstart="composing = true" @compositionend="composing = false" />
             <button class="messages-send" type="submit" :disabled="disabled || reading || (!text.trim() && !draft.image)" aria-label="发送"><MessageIcon name="send" /></button>
         </div>
     </form>

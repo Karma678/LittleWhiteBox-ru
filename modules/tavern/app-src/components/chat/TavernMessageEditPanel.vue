@@ -157,7 +157,7 @@ onBeforeUnmount(() => {
         type="button"
         @click="$emit('cancel')"
       >
-        取消
+        Отмена
       </button>
     </div>
   </div>

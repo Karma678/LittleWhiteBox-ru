@@ -95,17 +95,17 @@ function compactCapsuleStatusText(text = '', statusClass = '', icon = '') {
     const ratio = raw.match(/(\d+)\s*\/\s*(\d+)/);
     if (ratio) {return `${ratio[1]}/${ratio[2]}`;}
     const queueAhead = raw.match(/前方\s*(\d+)/);
-    if (queueAhead) {return Number(queueAhead[1]) > 0 ? `排队${queueAhead[1]}` : '排队';}
+    if (queueAhead) {return Number(queueAhead[1]) > 0 ? `排队${queueAhead[1]}` : 'Очередь';}
     const seconds = raw.match(/(\d+(?:\.\d+)?)\s*s/i);
     if (seconds && /冷却|等待/.test(raw)) {return `${seconds[1]}s`;}
-    if (/排队/.test(raw)) {return '排队';}
+    if (/排队/.test(raw)) {return 'Очередь';}
     if (/冷却|等待下一张/.test(raw)) {return '冷却';}
-    if (/分析/.test(raw)) {return '分析';}
-    if (/准备/.test(raw)) {return '准备';}
+    if (/分析/.test(raw)) {return 'Анализ';}
+    if (/准备/.test(raw)) {return 'Подготовка';}
     if (/生成|绘制|画图|配图/.test(raw) && icon === '■') {return '绘制';}
-    if (/取消/.test(raw)) {return '取消';}
-    if (statusClass.includes('success')) {return '完成';}
-    if (statusClass.includes('error')) {return '错误';}
+    if (/取消/.test(raw)) {return 'Отмена';}
+    if (statusClass.includes('success')) {return 'Готово';}
+    if (statusClass.includes('error')) {return 'Ошибка';}
     if (icon === '■') {return '绘制';}
     return raw || '状态';
 }
@@ -364,7 +364,7 @@ onBeforeUnmount(() => {
     >
       <div class="tavern-draw-menu-card">
         <label class="tavern-draw-menu-row">
-          <span>预设</span>
+          <span>Пресет</span>
           <select
             :value="tavernDrawQuickSettings.selectedPresetId"
             :disabled="tavernDrawQuickSettingsLoading || !quickSettingsAvailable"
@@ -386,7 +386,7 @@ onBeforeUnmount(() => {
           </select>
         </label>
         <label class="tavern-draw-menu-row">
-          <span>尺寸</span>
+          <span>Размер</span>
           <select
             class="is-size"
             :value="tavernDrawQuickSettings.selectedSize"
@@ -420,13 +420,13 @@ onBeforeUnmount(() => {
           @click="toggleAuto"
         >
           <span aria-hidden="true" />
-          <strong>自动配图</strong>
+          <strong>Автоиллюстрации</strong>
         </button>
         <button
           type="button"
           class="tavern-draw-gear"
-          title="画图设置"
-          aria-label="画图设置"
+          title="Настройки рисования"
+          aria-label="Настройки рисования"
           @click="openSettings"
         >
           ⚙

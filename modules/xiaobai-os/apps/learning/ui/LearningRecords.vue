@@ -12,7 +12,7 @@ useAppBack(() => {
     emit('action', 'records', { offset: props.state.records.offset }); return true;
 });
 const copy = {
-    deleteAnswer: '删除这次作答', deleteRecord: '删除记录',
+    deleteAnswer: '删除这次作答', deleteRecord: 'Удалить записи',
     answerWarning: '这次作答和对应的反馈会删除，相关知识点的掌握情况会更新。已到账奖励保留。',
     recordWarning: '这条学习记录会删除，仅属于它的历史作答也会删除。当前练习不受影响。',
     hidden: '听力原文暂未显示，下面是你的作答和点评。',
@@ -51,8 +51,8 @@ const copy = {
                 <span><strong>{{ item.label }}</strong><small>{{ LEARNING_EVIDENCE_LABEL(item.evidenceCount) }}<span v-if="item.nextReviewAt" :title="item.scheduleReason ?? undefined"> · {{ learningSeeAgainLabel(item.nextReviewAt) }}（{{ new Date(item.nextReviewAt).toLocaleDateString() }}）</span></small></span><em>{{ labels[item.state] }}</em>
             </button>
             <div v-if="state.records.total > 30" class="learning-row">
-                <button type="button" :disabled="state.records.offset === 0" @click="$emit('action', 'records', { offset: Math.max(0, state.records.offset - 30) })">上一页</button>
-                <span class="learning-muted">{{ state.records.total }} 项</span><button type="button" :disabled="state.records.offset + 30 >= state.records.total" @click="$emit('action', 'records', { offset: state.records.offset + 30 })">下一页</button>
+                <button type="button" :disabled="state.records.offset === 0" @click="$emit('action', 'records', { offset: Math.max(0, state.records.offset - 30) })">Назад</button>
+                <span class="learning-muted">{{ state.records.total }} 项</span><button type="button" :disabled="state.records.offset + 30 >= state.records.total" @click="$emit('action', 'records', { offset: state.records.offset + 30 })">Далее</button>
             </div>
         </template>
     </section>

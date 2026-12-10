@@ -29,7 +29,7 @@ const $ = (t) => document.getElementById(t), $$ = (t) => document.querySelectorA
 }, clear(t) {
   delete this._p[t];
 } }, openM = (t) => $(t).classList.add("act"), closeM = (t) => $(t).classList.remove("act"), dirMap = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0], northeast: [1, -1], northwest: [-1, -1], southeast: [1, 1], southwest: [-1, 1] };
-let playerLocation = "未知", curNode = null, drag = false, scale = 1, offX = 0, offY = 0, seed = 123456789, nodes = [], lines = [], anim = false, chatTgt = null, invTgt = null, selLoc = null, smsGen = false, selectedMapValue = "current";
+let playerLocation = "Неизвестно", curNode = null, drag = false, scale = 1, offX = 0, offY = 0, seed = 123456789, nodes = [], lines = [], anim = false, chatTgt = null, invTgt = null, selLoc = null, smsGen = false, selectedMapValue = "current";
 const inner = $("inner"), svg = $("lines"), mapWrap = $("mapWrap"), popup = $("mob-pop"), chat = $("chat"), sidePop = $("side-pop"), rand = () => (seed = (9301 * seed + 49297) % 233280) / 233280, getCurInside = () => D.maps?.indoor?.[playerLocation] || null, snaps = () => [$("pop-hd")?.offsetHeight || 0, 0.3 * innerHeight, 0.65 * innerHeight];
 let popH = 0, popDrag = false, popSY = 0, popSH = 0, popLv = 1;
 const getStoredTheme = () => localStorage.getItem("lwb-theme") || "light", setTheme = (t) => {
@@ -137,7 +137,7 @@ $("btn-check-uid").onclick = () => {
   resetAddCt(), openM("m-add-ct");
 }, $("add-ct-ok").onclick = () => {
   const t = addCtState.uid || $("add-uid").value.trim(), e = addCtState.name || $("add-name").value.trim();
-  t && e && (D.contacts.contacts.some(((e2) => e2.worldbookUid === t)) ? showUidErr("该联络人已存在") : (D.contacts.contacts.push({ name: e, avatar: e[0], color: "#" + Math.floor(16777215 * Math.random()).toString(16).padStart(6, "0"), location: "未知", worldbookUid: t, messages: [] }), saveCt(), closeM("m-add-ct"), render()));
+  t && e && (D.contacts.contacts.some(((e2) => e2.worldbookUid === t)) ? showUidErr("该联络人已存在") : (D.contacts.contacts.push({ name: e, avatar: e[0], color: "#" + Math.floor(16777215 * Math.random()).toString(16).padStart(6, "0"), location: "Неизвестно", worldbookUid: t, messages: [] }), saveCt(), closeM("m-add-ct"), render()));
 };
 const genAddCt = (t, e, s, npcType = "npc") => {
   BtnState.load(s, "检查中");
@@ -189,14 +189,14 @@ $("goto-ok").onclick = () => {
   const e = Req.create("localmap");
   Req.set("localmap", { btn: t }), post("GENERATE_LOCAL_MAP", { requestId: e, outdoorDescription: D.maps?.outdoor?.description || "" });
 }, $("btn-refresh-local-map").onclick = () => {
-  if (!playerLocation) return void showResultModal("提示", "请先生成世界数据", true);
+  if (!playerLocation) return void showResultModal("Примечание", "请先生成世界数据", true);
   const t = $("btn-refresh-local-map"), e = D.maps?.indoor?.[playerLocation], s = e;
-  if (!s) return void showResultModal("提示", "当前区域没有局部地图，请先生成", true);
-  BtnState.load(t, "刷新中");
+  if (!s) return void showResultModal("Примечание", "当前区域没有局部地图，请先生成", true);
+  BtnState.load(t, "Обновление…");
   const o = Req.create("localmaprf");
   Req.set("localmaprf", { btn: t, loc: playerLocation }), post("REFRESH_LOCAL_MAP", { requestId: o, locationName: playerLocation, currentLocalMap: s, outdoorDescription: D.maps?.outdoor?.description || "" });
 }, $("btn-gen-local-scene").onclick = () => {
-  if (!playerLocation || "未知" === playerLocation) return void showResultModal("提示", "请先生成世界数据", true);
+  if (!playerLocation || "Неизвестно" === playerLocation) return void showResultModal("Примечание", "请先生成世界数据", true);
   const t = $("btn-gen-local-scene");
   BtnState.load(t, "生成中");
   const e = D.maps?.outdoor?.nodes?.find(((t2) => t2.name === playerLocation)), s = D.maps?.indoor?.[playerLocation], o = s?.description || e?.info || e?.data?.info || "", a = Req.create("localscene");
@@ -216,7 +216,7 @@ const saveAll = () => post("SAVE_ALL_DATA", { allData: { meta: D.meta, world: D.
 }]];
 let gSet = { mode: "assist" }, dataCk = {}, editCtx = null, commSet = { historyCount: 50, npcPosition: 0, npcOrder: 100 }, promptDefaults = { jsonTemplates: {}, promptSources: {} }, promptStores = { global: { jsonTemplates: {}, promptSources: {} }, character: { jsonTemplates: {}, promptSources: {} } };
 const reqSet = () => post("GET_SETTINGS"), renderDataList = () => {
-  $("data-list").innerHTML = DOMPurify.sanitize(dataKeys.map((([t, e, s]) => `<div class="data-item ${dataCk[t] ? "sel" : ""}" data-k="${t}"><div class="data-ck"><i class="fa-solid fa-check"></i></div><div class="data-info"><div class="data-nm">${e}</div><div class="data-desc">${s}</div></div><button class="data-edit" data-k="${t}" title="编辑"><i class="fa-solid fa-pen"></i></button></div>`)).join("")), $$("#data-list .data-item").forEach(((t) => t.onclick = (e) => {
+  $("data-list").innerHTML = DOMPurify.sanitize(dataKeys.map((([t, e, s]) => `<div class="data-item ${dataCk[t] ? "sel" : ""}" data-k="${t}"><div class="data-ck"><i class="fa-solid fa-check"></i></div><div class="data-info"><div class="data-nm">${e}</div><div class="data-desc">${s}</div></div><button class="data-edit" data-k="${t}" title="Изменить"><i class="fa-solid fa-pen"></i></button></div>`)).join("")), $$("#data-list .data-item").forEach(((t) => t.onclick = (e) => {
     if (e.target.closest(".data-edit")) return;
     const s = t.dataset.k;
     dataCk[s] = !dataCk[s], t.classList.toggle("sel", dataCk[s]);
@@ -484,7 +484,7 @@ window.addEventListener("message", ((t) => {
       const t3 = D.contacts.strangers.findIndex(((t4) => t4.name === s2));
       if (t3 > -1) {
         const s3 = D.contacts.strangers.splice(t3, 1)[0];
-        D.contacts.contacts.push({ name: s3.name, avatar: s3.avatar || s3.name[0], color: s3.color || "#" + Math.floor(16777215 * Math.random()).toString(16).padStart(6, "0"), location: s3.location || "未知", info: s3.info || "", worldbookUid: e.worldbookUid, messages: [] }), saveCt(), render();
+        D.contacts.contacts.push({ name: s3.name, avatar: s3.avatar || s3.name[0], color: s3.color || "#" + Math.floor(16777215 * Math.random()).toString(16).padStart(6, "0"), location: s3.location || "Неизвестно", info: s3.info || "", worldbookUid: e.worldbookUid, messages: [] }), saveCt(), render();
       }
     } else {
       BtnState.load(a, "生成中");
@@ -501,7 +501,7 @@ window.addEventListener("message", ((t) => {
       const t3 = D.contacts.strangers.findIndex(((t4) => t4.name === s2));
       if (t3 > -1) {
         const o2 = D.contacts.strangers.splice(t3, 1)[0], a = e.npcData || {};
-        D.contacts.contacts.push({ name: a.name || o2.name, avatar: (a.name || o2.name)[0], color: o2.color || "#" + Math.floor(16777215 * Math.random()).toString(16).padStart(6, "0"), location: o2.location || "未知", info: a.intro || o2.info || "", worldbookUid: e.worldbookUid, messages: [] }), saveCt(), render(), showResultModal("生成成功", `NPC ${s2} 已生成并添加到联络人`, false, e.npcData);
+        D.contacts.contacts.push({ name: a.name || o2.name, avatar: (a.name || o2.name)[0], color: o2.color || "#" + Math.floor(16777215 * Math.random()).toString(16).padStart(6, "0"), location: o2.location || "Неизвестно", info: a.intro || o2.info || "", worldbookUid: e.worldbookUid, messages: [] }), saveCt(), render(), showResultModal("生成成功", `NPC ${s2} 已生成并添加到联络人`, false, e.npcData);
       }
     }
   } else if ("EXTRACT_STRANGERS_RESULT" === s) {
@@ -540,7 +540,7 @@ window.addEventListener("message", ((t) => {
       if (t3.meta && (D.meta = t3.meta), t3.world && (D.world = t3.world), t3.maps?.outdoor && (D.maps.outdoor = t3.maps.outdoor), D.stage = 0, D.deviationScore = 0, t3.playerLocation) playerLocation = t3.playerLocation;
       else {
         const t4 = D.maps?.outdoor?.nodes?.find(((t5) => "home" === t5.type));
-        playerLocation = t4?.name || D.maps?.outdoor?.nodes?.[0]?.name || "未知";
+        playerLocation = t4?.name || D.maps?.outdoor?.nodes?.[0]?.name || "Неизвестно";
       }
       t3.maps?.inside && playerLocation && (D.maps.indoor = D.maps.indoor || {}, D.maps.indoor[playerLocation] = t3.maps.inside), selectedMapValue = "current", saveAll(), render(), setTimeout((() => {
         closeM("m-world-gen"), s2.style.display = "none", $("world-gen-req").value = "", showResultModal("生成成功", "世界数据生成完成！Stage 和 Deviation 已重置为 0", false, e.worldData);
@@ -671,7 +671,7 @@ function updateMapLabel() {
   else if ("current" === t) $("map-lbl-t").textContent = playerLocation + "（你）";
   else if (t.startsWith("node:")) {
     const e = parseInt(t.split(":")[1]);
-    $("map-lbl-t").textContent = D.maps?.outdoor?.nodes?.[e]?.name || "未知";
+    $("map-lbl-t").textContent = D.maps?.outdoor?.nodes?.[e]?.name || "Неизвестно";
   } else t.startsWith("indoor:") && ($("map-lbl-t").textContent = t.replace("indoor:", ""));
 }
 function switchMapView(t) {

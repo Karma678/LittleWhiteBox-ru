@@ -404,7 +404,7 @@ export function enhanceMarkdownCodeBlocks(rootNode, options = {}) {
     const codeBlockClassName = String(options.codeBlockClassName || 'xb-markdown-codeblock');
     const codeCopyClassName = String(options.codeCopyClassName || 'xb-markdown-code-copy');
     const copyButtonTitle = String(options.copyButtonTitle || '复制代码');
-    const copySuccessTitle = String(options.copySuccessTitle || '已复制');
+    const copySuccessTitle = String(options.copySuccessTitle || 'Скопировано');
     const copyFailureTitle = String(options.copyFailureTitle || '复制失败');
     const flattenPreCode = options.flattenPreCode === true;
     const skipPreSelector = String(options.skipPreSelector || '').trim();

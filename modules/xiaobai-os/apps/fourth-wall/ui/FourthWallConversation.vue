@@ -38,7 +38,7 @@ let readingAnchor: ReturnType<typeof anchor> = null;
 let viewportSize = { width: 0, height: 0 };
 let resizeObserver: ResizeObserver;
 const phaseLabels: Record<FourthWallTaskPhase, string> = {
-    counting: '正在计算上下文…', summarizing: '正在整理皮下记忆…', saving: '正在保存…', replying: '等待回应…',
+    counting: '正在计算上下文…', summarizing: '正在整理皮下记忆…', saving: 'Сохранение…', replying: '等待回应…',
 };
 
 function anchor() {
@@ -178,7 +178,7 @@ watch(() => [props.generation.text, props.generation.thinking, props.generation.
                 <div class="fourth-wall-bubble">
                     <FourthWallContent v-if="generation.text" :content="streamingContent" />
                     <template v-else>{{ generation.status === 'error' ? generation.message : phaseLabels[generation.phase || 'replying'] }}</template>
-                    <small v-if="generation.unsaved" class="fourth-wall-unsaved">未保存</small>
+                    <small v-if="generation.unsaved" class="fourth-wall-unsaved">Не сохранено</small>
                 </div>
             </div>
         </article>

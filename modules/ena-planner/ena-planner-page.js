@@ -27,13 +27,13 @@ const PARENT_ORIGIN = (() => {
       const span = document.createElement('span');
       if (state === 'saving') {
         span.style.color = 'var(--warn)';
-        span.textContent = text || '保存中…';
+        span.textContent = text || 'Сохранение…';
       } else if (state === 'saved') {
         span.style.color = 'var(--success)';
-        span.textContent = text || '已保存';
+        span.textContent = text || 'Сохранено';
       } else if (state === 'error') {
         span.style.color = 'var(--error)';
-        span.textContent = text || '保存失败';
+        span.textContent = text || 'Не удалось сохранить';
       } else {
         el.textContent = '就绪';
         return;
@@ -65,7 +65,7 @@ const PARENT_ORIGIN = (() => {
       if (!pendingSave || pendingSave.requestId !== requestId) return;
       clearTimeout(pendingSave.timer);
       pendingSave = null;
-      setSaveIndicator('error', msg || '保存失败');
+      setSaveIndicator('error', msg || 'Не удалось сохранить');
     }
 
     /* ── Auto-save ── */
@@ -205,7 +205,7 @@ const PARENT_ORIGIN = (() => {
 
       const delBtn = document.createElement('button');
       delBtn.className = 'btn btn-sm btn-del';
-      delBtn.textContent = '删除';
+      delBtn.textContent = 'Удалить';
       delBtn.addEventListener('click', () => {
         cfg.promptBlocks.splice(idx, 1);
         renderPromptList(); scheduleSave();
@@ -289,7 +289,7 @@ const PARENT_ORIGIN = (() => {
       body.innerHTML = DOMPurify.sanitize(logs.map(item => {
         const time = item.time ? new Date(item.time).toLocaleString() : '-';
         const cls = item.ok ? 'success' : 'error';
-        const label = item.ok ? '成功' : '失败';
+        const label = item.ok ? 'Успешно' : 'Сбой';
 
         // Format request messages: one card per message with role label
         let msgHtml = '';

@@ -84,7 +84,7 @@ export function resolveXbTavernProviderConfig(
     const model = String(providerConfig.model || '').trim();
     const apiKey = String(providerConfig.apiKey || '').trim();
     const missing: string[] = [];
-    if (!model) {missing.push('模型');}
+    if (!model) {missing.push('Модель');}
     const message = missing.length
         ? role === 'delegate'
             ? `请先在 API 配置里配置分身模型：缺少 ${missing.join('、')}`

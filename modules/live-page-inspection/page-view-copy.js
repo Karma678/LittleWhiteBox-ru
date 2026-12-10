@@ -1,5 +1,5 @@
 export const PAGE_VIEW_COPY = Object.freeze({
-    preview: '预览', source: '源码', allow: '允许查看当前酒馆页面', cancel: '取消', stop: '停止共享',
+    preview: 'Просмотр', source: '源码', allow: '允许查看当前酒馆页面', cancel: 'Отмена', stop: '停止共享',
     consent: label => '助手要截取「' + label + '」并发送给模型。请选择当前酒馆标签页。共享期间，助手可以截取你指定的预览或楼层。',
     captured: '已截取目标画面', floor: id => '第 ' + id + ' 楼',
     unsupported: '当前环境不支持元素截图。请用桌面 Chrome，通过 HTTPS 或 localhost 打开酒馆。',

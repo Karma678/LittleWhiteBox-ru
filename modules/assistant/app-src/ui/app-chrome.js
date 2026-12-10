@@ -127,14 +127,14 @@ export function renderAppChrome(root, state, options = {}) {
         saveButton.title = '正在保存配置';
         saveButton.setAttribute('aria-label', '正在保存配置');
     } else if (saveState === 'success') {
-        saveButton.title = '配置已保存';
-        saveButton.setAttribute('aria-label', '配置已保存');
+        saveButton.title = 'Настройки сохранены';
+        saveButton.setAttribute('aria-label', 'Настройки сохранены');
     } else if (saveState === 'error') {
-        saveButton.title = state.configSave.error || '保存失败';
-        saveButton.setAttribute('aria-label', state.configSave.error || '保存失败');
+        saveButton.title = state.configSave.error || 'Не удалось сохранить';
+        saveButton.setAttribute('aria-label', state.configSave.error || 'Не удалось сохранить');
     } else {
-        saveButton.title = '保存配置';
-        saveButton.setAttribute('aria-label', '保存配置');
+        saveButton.title = 'Сохранить настройки';
+        saveButton.setAttribute('aria-label', 'Сохранить настройки');
     }
 
     const pullButton = root.querySelector('#xb-assistant-pull-models');

@@ -110,10 +110,10 @@ function stripDuplicateReaderTtsHeading(content = '', chapterTitle = '') {
 
 function formatChapterTitle(path = '') {
     const match = String(path || '').match(/^book\/chapters\/(.+)\.md$/);
-    if (!match) return String(path || '章节');
+    if (!match) return String(path || 'Глава');
     const raw = match[1];
     if (/^\d+$/.test(raw)) return `第 ${Number(raw)} 章`;
-    return raw || '章节';
+    return raw || 'Глава';
 }
 
 function insertEbookImageMarkers(content = '', images = []) {
@@ -465,7 +465,7 @@ export function createBookController(deps = {}) {
         if (!state.book || !state.selectedPath || state.isBusy) return;
         await upsertBookFile(state.book.id, state.selectedPath, state.editorContent);
         await refreshBooksAndFiles();
-        showToast('已保存');
+        showToast('Сохранено');
     }
 
     async function refreshDrawStatus(options = {}) {
@@ -523,7 +523,7 @@ export function createBookController(deps = {}) {
                 playbackId,
                 text,
                 bookId: state.book.id,
-                bookTitle: state.book.title || '未命名书稿',
+                bookTitle: state.book.title || 'Рукопись без названия',
                 chapterPath: chapter.path,
                 chapterTitle,
             }, {
@@ -584,7 +584,7 @@ export function createBookController(deps = {}) {
         }
 
         const drawBookId = state.book.id;
-        const drawBookTitle = state.book.title || '未命名书稿';
+        const drawBookTitle = state.book.title || 'Рукопись без названия';
         const drawChapterPath = state.selectedPath;
         const drawChapterTitle = formatChapterTitle(drawChapterPath);
         const drawSourceText = state.editorContent;
@@ -772,7 +772,7 @@ export function createBookController(deps = {}) {
 
     async function renameCurrentBook() {
         if (!state.book || state.isBusy) return;
-        const title = prompt('书名', state.book.title || '未命名书稿');
+        const title = prompt('书名', state.book.title || 'Рукопись без названия');
         if (title === null) return;
         try {
             state.book = await renameBook(state.book.id, title);
@@ -824,19 +824,19 @@ export function createBookController(deps = {}) {
             return;
         }
         if (!confirm(`导出《${book.title || '未命名书稿'}》？`)) return;
-        await showBookTransferProgress('export', book.title || '未命名书稿', '正在读取书稿文件...');
+        await showBookTransferProgress('export', book.title || 'Рукопись без названия', '正在读取书稿文件...');
         try {
             const files = await listBookFiles(id);
             const slotIds = collectEbookImageSlotIds(files);
             await showBookTransferProgress(
                 'export',
-                book.title || '未命名书稿',
+                book.title || 'Рукопись без названия',
                 slotIds.length ? `正在打包 ${slotIds.length} 个阅读器配图...` : '正在生成作品包...',
             );
             const imageResult = slotIds.length
                 ? await requestHost('xb-ebook:export-images', { slotIds }, { timeoutMs: EBOOK_BOOK_TRANSFER_REQUEST_TIMEOUT_MS })
                 : { images: { slots: [], previews: [], selections: [], skipped: [] } };
-            await showBookTransferProgress('export', book.title || '未命名书稿', '正在生成下载文件...');
+            await showBookTransferProgress('export', book.title || 'Рукопись без названия', '正在生成下载文件...');
             const pkg = buildEbookPackage({
                 book,
                 files,

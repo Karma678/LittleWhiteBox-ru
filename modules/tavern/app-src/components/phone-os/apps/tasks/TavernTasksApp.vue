@@ -44,7 +44,7 @@ const phone = useTavernPhoneContext();
 const dialog = ref<TaskDialogState | null>(null);
 const rootTabs: Array<{ path: TavernTaskRootPath; label: string; count: () => number }> = [
     { path: TAVERN_TASK_BOARD_PATH, label: '委托', count: () => phone.tasks.board.value?.listings.length || 0 },
-    { path: TAVERN_TASK_ACTIVE_PATH, label: '进行中', count: () => phone.tasks.activeTasks.value.length },
+    { path: TAVERN_TASK_ACTIVE_PATH, label: 'Выполняется', count: () => phone.tasks.activeTasks.value.length },
     { path: TAVERN_TASK_PUBLISHED_PATH, label: '发布', count: () => phone.tasks.publishedTasks.value.length },
     { path: TAVERN_TASK_HISTORY_PATH, label: '记录', count: () => phone.tasks.historyTasks.value.length },
 ];

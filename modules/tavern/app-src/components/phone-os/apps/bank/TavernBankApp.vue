@@ -27,7 +27,7 @@ const knownRoute = computed(() => TAVERN_BANK_KNOWN_PATHS.includes(activePath.va
 const onFloorRoute = computed(() => activePath.value.startsWith(TAVERN_BANK_FLOOR_PATH));
 const balanceLabel = computed(() => {
     if (phone.wallet.balanceLoading.value && !phone.wallet.balanceReady.value) {return '清点中';}
-    if (!phone.wallet.balanceReady.value) {return '不可用';}
+    if (!phone.wallet.balanceReady.value) {return 'Недоступен';}
     return String(phone.wallet.balance.value);
 });
 

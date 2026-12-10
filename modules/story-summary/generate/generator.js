@@ -89,8 +89,8 @@ export function buildIncrementalSlice(targetMesId, lastSummarizedMesId, maxPerRu
 
     if (start > end) return { text: "", count: 0, range: "", endMesId: -1, sourceFloors: [] };
 
-    const userLabel = name1 || '用户';
-    const charLabel = name2 || '角色';
+    const userLabel = name1 || 'Пользователь';
+    const charLabel = name2 || 'Персонаж';
     const slice = chat.slice(start, end + 1);
     const floors = [];
 

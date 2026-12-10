@@ -41,7 +41,7 @@ function saveCapabilities(): void {
 
 <template>
     <aside ref="layer" class="fourth-wall-settings" aria-label="四次元壁设置">
-        <header><strong>四次元壁设置</strong><button type="button" @click="emit('close')">关闭</button></header>
+        <header><strong>四次元壁设置</strong><button type="button" @click="emit('close')">Закрыть</button></header>
         <div class="fourth-wall-settings-scroll">
             <FourthWallSessions
                 :sessions="chat.sessions"
@@ -70,7 +70,7 @@ function saveCapabilities(): void {
                 <button type="button" class="is-primary" :disabled="busy" @click="saveCapabilities">保存设置</button>
             </section>
             <section class="fourth-wall-settings-section is-actions">
-                <button type="button" @click="emit('openPrompts')">提示词模板</button>
+                <button type="button" @click="emit('openPrompts')">Шаблоны промптов</button>
             </section>
         </div>
     </aside>

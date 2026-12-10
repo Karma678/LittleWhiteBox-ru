@@ -159,8 +159,8 @@ function isGenericActorDisplayName(value: unknown): boolean {
         || lower.startsWith('actor-')
         || text === '玩家'
         || text.startsWith('玩家')
-        || text === '用户'
-        || text.startsWith('用户')
+        || text === 'Пользователь'
+        || text.startsWith('Пользователь')
         || text === '你'
         || text === '您';
 }

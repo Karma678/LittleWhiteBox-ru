@@ -79,7 +79,7 @@ export function createBookToolRuntime(options = {}) {
                 ...result,
                 warning: 'files_refresh_failed',
                 refreshError: String(error?.message || error || 'files_refresh_failed'),
-                summary: `${result.summary || '文件已变更。'}（文件变更已保存，但界面刷新失败；请刷新电纸书界面。）`,
+                summary: `${result.summary || 'Файл изменён.'} (Изменения файла сохранены, но обновить интерфейс не удалось; обновите страницу электронной книги.)`,
             };
         }
     }
@@ -131,7 +131,7 @@ export function createBookToolRuntime(options = {}) {
                     ok: true,
                     book,
                     title: book.title,
-                    summary: `书名已改为《${book.title}》。`,
+                    summary: `Название изменено на «${book.title}».`,
                 });
             }
             case EBOOK_TOOL_NAMES.DELEGATE_RUN:
@@ -143,7 +143,7 @@ export function createBookToolRuntime(options = {}) {
                     ok: false,
                     error: 'ebook_tool_not_available',
                     toolName: name,
-                    message: `电纸书没有开放 ${name}。`,
+                    message: `Электронная книга не предоставляет ${name}.`,
                 };
         }
     }

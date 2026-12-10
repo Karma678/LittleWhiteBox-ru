@@ -66,6 +66,8 @@ SKIP_PREFIXES = (
     'modules/ebook/app-src/prompts.js',
     'modules/agent-core/adapters/text-tool-protocol.js',
     'modules/variables/state3/definition/example.ts',
+    # Default writing templates of the e-book app: they are content for the writing model.
+    'modules/ebook/shared/book-templates.js',
 )
 KEYWORDS = {'return', 'case', 'typeof', 'instanceof', 'in', 'of', 'new', 'delete', 'void', 'do', 'else', 'yield', 'await', 'throw'}
 TAG_RE = re.compile(r'<(/?)([A-Za-z][\w:.-]*)')

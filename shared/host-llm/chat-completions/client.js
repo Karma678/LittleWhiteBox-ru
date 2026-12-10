@@ -38,7 +38,7 @@ function normalizeReverseProxyForSource(value, source) {
 
 async function buildHeaders(provider = requestHeadersProvider) {
     if (typeof provider !== 'function') {
-        throw new Error('宿主请求头未注册，无法调用酒馆后端。');
+        throw new Error('Заголовки запросов хоста не зарегистрированы, вызвать серверную часть SillyTavern нельзя.');
     }
     const providedHeaders = await provider();
     return {
@@ -89,7 +89,7 @@ function isCsrfFailureText(text = '') {
 }
 
 function buildCsrfRefreshMessage() {
-    return '酒馆当前页面的 CSRF token 已失效，请按 F5 刷新并重新进入酒馆后再试。';
+    return 'CSRF-токен страницы SillyTavern истёк. Нажмите F5, снова войдите в SillyTavern и повторите попытку.';
 }
 
 function decodeHtmlCodePoint(value = '', radix = 10) {
@@ -175,7 +175,7 @@ function normalizeHostFailureMessage(rawText = '', fallbackMessage = '', respons
         const status = formatHttpStatus(context);
         const summary = summarizeHtmlDocument(rawText);
         return [
-            '酒馆后端返回了非 JSON 的 HTML 页面',
+            'Серверная часть SillyTavern вернула HTML-страницу вместо JSON',
             status ? `（${status}）` : '',
             summary ? `：${summary}` : '',
         ].join('');
@@ -277,7 +277,7 @@ export function buildHostGoogleGeneratePayload(config = {}, task = {}, messages 
 function resolveFetch(fetchImplementation) {
     const effectiveFetch = fetchImplementation || globalThis.fetch;
     if (typeof effectiveFetch !== 'function') {
-        throw new Error('当前运行环境没有可用的 fetch，无法调用酒馆后端。');
+        throw new Error('В текущей среде нет доступного fetch, вызвать серверную часть SillyTavern нельзя.');
     }
     return effectiveFetch;
 }
@@ -300,7 +300,7 @@ async function fetchModels(
     try {
         data = rawText ? JSON.parse(rawText) : {};
     } catch (error) {
-        throw new Error(`酒馆后端模型列表拉取失败：${normalizeHostFailureMessage(rawText, String(error?.message || error), response)}`);
+        throw new Error(`Не удалось получить список моделей от сервера SillyTavern: ${normalizeHostFailureMessage(rawText, String(error?.message || error), response)}`);
     }
 
     if (!response.ok || data?.error) {
@@ -309,7 +309,7 @@ async function fetchModels(
             `HTTP ${response.status}`,
             response,
         );
-        throw new Error(`酒馆后端模型列表拉取失败：${message}`);
+        throw new Error(`Не удалось получить список моделей от сервера SillyTavern: ${message}`);
     }
 
     return [...new Set(extractModelListIds(data))];
@@ -347,7 +347,7 @@ async function createCompletion(payload = {}, options = {}, dependencies = {}) {
     try {
         data = rawText ? JSON.parse(rawText) : {};
     } catch (error) {
-        const parseError = new Error(`酒馆后端生成失败：${normalizeHostFailureMessage(rawText, String(error?.message || error), response)}`);
+        const parseError = new Error(`Генерация на сервере SillyTavern не удалась: ${normalizeHostFailureMessage(rawText, String(error?.message || error), response)}`);
         parseError.status = response.status;
         parseError.headers = response.headers;
         parseError.body = rawText;
@@ -360,7 +360,7 @@ async function createCompletion(payload = {}, options = {}, dependencies = {}) {
             `HTTP ${response.status}`,
             response,
         );
-        const error = new Error(`酒馆后端生成失败：${message}`);
+        const error = new Error(`Генерация на сервере SillyTavern не удалась: ${message}`);
         error.status = response.status;
         error.headers = response.headers;
         error.error = data?.error;
@@ -393,7 +393,7 @@ async function streamCompletion(payload = {}, onEvent, options = {}, dependencie
         const text = await response.text().catch(() => '');
         const error = new Error(normalizeHostFailureMessage(
             text,
-            `酒馆后端流式生成失败：HTTP ${response.status}`,
+            `Потоковая генерация на сервере SillyTavern не удалась: HTTP ${response.status}`,
             response,
         ));
         error.status = response.status;
@@ -415,7 +415,7 @@ async function streamCompletion(payload = {}, onEvent, options = {}, dependencie
         if (event?.error) {
             const message = normalizeHostFailureMessage(
                 event.error?.message || event.message || JSON.stringify(event.error),
-                '酒馆后端流式生成失败',
+                'Потоковая генерация на сервере SillyTavern не удалась',
             );
             const error = new Error(message);
             error.status = response.status;

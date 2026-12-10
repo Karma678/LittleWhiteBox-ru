@@ -103,18 +103,18 @@ const PARENT_ORIGIN = (() => {
       const sel = document.getElementById('log-module');
       const current = sel.value || 'all';
       const mods = [...new Set((state.logs || []).map(l => l?.module).filter(Boolean))].sort();
-      sel.innerHTML = DOMPurify.sanitize(`<option value="all">全部</option>` + mods.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join(''));
+      sel.innerHTML = DOMPurify.sanitize(`<option value="all">Все</option>` + mods.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join(''));
       if ([...sel.options].some(o => o.value === current)) sel.value = current;
     }
 
     function renderLogs() {
       renderLogModuleOptions();
       const logs = filteredLogs();
-      document.getElementById('log-count').textContent = `共 ${logs.length} 条`;
+      document.getElementById('log-count').textContent = `Всего записей: ${logs.length}`;
       const list = document.getElementById('log-list');
       
       if (!logs.length) {
-        list.innerHTML = `<div class="empty-hint">暂无日志</div>`;
+        list.innerHTML = `<div class="empty-hint">Записей пока нет</div>`;
         return;
       }
 
@@ -171,10 +171,10 @@ const PARENT_ORIGIN = (() => {
       const container = document.getElementById('module-list');
       const countEl = document.getElementById('module-count');
       const totalListeners = Object.values(detail).reduce((sum, m) => sum + (m.total || 0), 0);
-      if (countEl) countEl.textContent = `${modules.length} 模块 · ${totalListeners} 监听器`;
+      if (countEl) countEl.textContent = `Модулей: ${modules.length} · слушателей: ${totalListeners}`;
       
       if (!modules.length) {
-        container.innerHTML = `<div class="muted" style="padding:10px;">暂无模块监听</div>`;
+        container.innerHTML = `<div class="muted" style="padding:10px;">Модули не подписаны на события</div>`;
         return;
       }
       
@@ -192,7 +192,7 @@ const PARENT_ORIGIN = (() => {
             <span class="name">${escapeHtml(mod)}</span>
             <span class="count">(${info.total || 0})</span>
           </div>
-          <div class="module-events">${eventTags || '<span class="muted">无事件</span>'}</div>
+          <div class="module-events">${eventTags || '<span class="muted">Событий нет</span>'}</div>
         </div>`;
       }).join(''));
       
@@ -210,7 +210,7 @@ const PARENT_ORIGIN = (() => {
       const list = document.getElementById('event-list');
       const events = state.events || [];
       if (!events.length) {
-        list.innerHTML = `<div class="empty-hint">暂无事件历史</div>`;
+        list.innerHTML = `<div class="empty-hint">История событий пуста</div>`;
         return;
       }
       list.innerHTML = DOMPurify.sanitize(events.slice().reverse().map(e => {
@@ -231,7 +231,7 @@ const PARENT_ORIGIN = (() => {
 
     function renderCaches() {
       const caches = state.caches || [];
-      document.getElementById('cache-count').textContent = `共 ${caches.length} 项`;
+      document.getElementById('cache-count').textContent = `Всего записей: ${caches.length}`;
       const tbody = document.getElementById('cache-tbody');
       const emptyHint = document.getElementById('cache-empty');
       const table = tbody.closest('table');
@@ -248,12 +248,12 @@ const PARENT_ORIGIN = (() => {
       for (const c of caches) {
         const mid = escapeHtml(c.moduleId);
         const isOpen = state.openCacheDetail === c.moduleId;
-        const detailBtn = c.hasDetail ? `<button data-act="detail" data-mid="${mid}">${isOpen ? 'Свернуть' : '详情'}</button>` : '';
+        const detailBtn = c.hasDetail ? `<button data-act="detail" data-mid="${mid}">${isOpen ? 'Свернуть' : 'Подробнее'}</button>` : '';
         html += `<tr>
           <td>${escapeHtml(c.name || c.moduleId)}<div class="muted mono">${mid}</div></td>
           <td>${c.size == null ? '-' : c.size}</td>
           <td>${fmtBytes(c.bytes)}</td>
-          <td class="right">${detailBtn}<button data-act="clear" data-mid="${mid}">清理</button></td>
+          <td class="right">${detailBtn}<button data-act="clear" data-mid="${mid}">Очистить</button></td>
         </tr>`;
         if (isOpen && state.cacheDetails[c.moduleId] !== undefined) {
           html += `<tr class="cache-detail-row open"><td colspan="4"><div class="pre">${escapeHtml(JSON.stringify(state.cacheDetails[c.moduleId], null, 2))}</div></td></tr>`;
@@ -266,7 +266,7 @@ const PARENT_ORIGIN = (() => {
           const act = btn.getAttribute('data-act');
           const mid = btn.getAttribute('data-mid');
           if (act === 'clear') {
-            if (confirm(`确定清理缓存：${mid}？`)) post({ type: 'XB_DEBUG_ACTION', action: 'clearCache', moduleId: mid });
+            if (confirm(`Очистить кэш: ${mid}?`)) post({ type: 'XB_DEBUG_ACTION', action: 'clearCache', moduleId: mid });
           } else if (act === 'detail') {
             state.openCacheDetail = state.openCacheDetail === mid ? null : mid;
             if (state.openCacheDetail) post({ type: 'XB_DEBUG_ACTION', action: 'cacheDetail', moduleId: mid });
@@ -317,14 +317,14 @@ const PARENT_ORIGIN = (() => {
       reqContainer.innerHTML = DOMPurify.sanitize(requests.length ? requests.slice().reverse().map(r => {
         const durClass = r.duration >= 2000 ? 'very-slow' : r.duration >= 1000 ? 'slow' : '';
         return `<div class="perf-item"><div class="top"><span class="time">${fmtTime(r.timestamp)}</span><span class="pill mono">${escapeHtml(r.method)}</span><span class="url">${escapeHtml(r.url)}</span><span class="duration ${durClass}">${r.duration}ms</span></div></div>`;
-      }).join('') : `<div class="empty-hint">暂无慢请求</div>`);
+      }).join('') : `<div class="empty-hint">Медленных запросов нет</div>`);
       
       const taskContainer = document.getElementById('perf-tasks');
       const tasks = perf.longTasks || [];
       taskContainer.innerHTML = DOMPurify.sanitize(tasks.length ? tasks.slice().reverse().map(t => {
         const durClass = t.duration >= 200 ? 'very-slow' : t.duration >= 100 ? 'slow' : '';
         return `<div class="perf-item"><div class="top"><span class="time">${fmtTime(t.timestamp)}</span><span class="duration ${durClass}">${t.duration}ms</span><span class="muted">${escapeHtml(t.source || 'Неизвестно')}</span></div></div>`;
-      }).join('') : `<div class="empty-hint">暂无长任务</div>`);
+      }).join('') : `<div class="empty-hint">Долгих задач нет</div>`);
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -360,16 +360,16 @@ const PARENT_ORIGIN = (() => {
 
     document.getElementById('btn-refresh').addEventListener('click', () => post({ type: 'XB_DEBUG_ACTION', action: 'refresh' }));
     document.getElementById('btn-clear-logs').addEventListener('click', () => {
-      if (confirm('确定清空日志？')) {
+      if (confirm('Очистить журнал?')) {
         state.openLogIds.clear();
         post({ type: 'XB_DEBUG_ACTION', action: 'clearLogs' });
       }
     });
     document.getElementById('btn-clear-events').addEventListener('click', () => {
-      if (confirm('确定清空事件历史？')) post({ type: 'XB_DEBUG_ACTION', action: 'clearEvents' });
+      if (confirm('Очистить историю событий?')) post({ type: 'XB_DEBUG_ACTION', action: 'clearEvents' });
     });
     document.getElementById('btn-clear-all-caches').addEventListener('click', () => {
-      if (confirm('确定清理全部缓存？')) post({ type: 'XB_DEBUG_ACTION', action: 'clearAllCaches' });
+      if (confirm('Очистить весь кэш?')) post({ type: 'XB_DEBUG_ACTION', action: 'clearAllCaches' });
     });
     document.getElementById('btn-clear-requests').addEventListener('click', () => post({ type: 'XB_DEBUG_ACTION', action: 'clearRequests' }));
     document.getElementById('btn-clear-tasks').addEventListener('click', () => post({ type: 'XB_DEBUG_ACTION', action: 'clearTasks' }));

@@ -379,36 +379,36 @@ export function getEbookToolDefinitions(options = {}) {
 export function describeEbookToolCall(name = '', args = {}) {
     switch (name) {
         case EBOOK_TOOL_NAMES.LS:
-            return `查看作品目录 ${args.path || ''}`.trim();
+            return `Просмотр каталога произведения ${args.path || ''}`.trim();
         case EBOOK_TOOL_NAMES.GLOB:
-            return `匹配作品文件 ${args.pattern || ''}`.trim();
+            return `Поиск файлов произведения ${args.pattern || ''}`.trim();
         case EBOOK_TOOL_NAMES.GREP:
-            return `搜索作品 ${args.pattern || ''}`.trim();
+            return `Поиск по произведению ${args.pattern || ''}`.trim();
         case EBOOK_TOOL_NAMES.READ:
-            return `读取 ${args.filePath || ''}`.trim();
+            return `Чтение ${args.filePath || ''}`.trim();
         case EBOOK_TOOL_NAMES.WEB_SEARCH:
-            return `联网查资料 ${args.query || ''}`.trim();
+            return `Поиск в интернете ${args.query || ''}`.trim();
         case EBOOK_TOOL_NAMES.WRITE:
-            return `写入 ${args.filePath || args.path || ''}`.trim();
+            return `Запись ${args.filePath || args.path || ''}`.trim();
         case EBOOK_TOOL_NAMES.EDIT:
-            return `修订 ${args.filePath || ''}`.trim();
+            return `Правка ${args.filePath || ''}`.trim();
         case EBOOK_TOOL_NAMES.DELETE:
-            return `删除 ${args.path || ''}`.trim();
+            return `Удаление ${args.path || ''}`.trim();
         case EBOOK_TOOL_NAMES.MOVE:
-            return `移动 ${args.fromPath || ''}${args.toPath ? ` -> ${args.toPath}` : ''}`.trim();
+            return `Перемещение ${args.fromPath || ''}${args.toPath ? ` -> ${args.toPath}` : ''}`.trim();
         case EBOOK_TOOL_NAMES.PLAN_CREATE:
-            return `创建计划 ${args.title || ''}`.trim();
+            return `Создание плана ${args.title || ''}`.trim();
         case EBOOK_TOOL_NAMES.PLAN_UPDATE:
-            return `更新计划 ${args.id || ''}`.trim();
+            return `Обновление плана ${args.id || ''}`.trim();
         case EBOOK_TOOL_NAMES.PLAN_LIST:
-            return '查看书籍计划';
+            return 'Просмотр плана книги';
         case EBOOK_TOOL_NAMES.PLAN_GET:
-            return `查看计划 ${args.id || ''}`.trim();
+            return `Просмотр плана ${args.id || ''}`.trim();
         case EBOOK_TOOL_NAMES.RENAME_BOOK:
-            return `修改书名 ${args.title || ''}`.trim();
+            return `Изменение названия ${args.title || ''}`.trim();
         case EBOOK_TOOL_NAMES.DELEGATE_RUN:
-            return `审稿分身 ${args.task || ''}`.trim();
+            return `Проверка текста ${args.task || ''}`.trim();
         default:
-            return `调用工具 ${name}`;
+            return `Вызов инструмента ${name}`;
     }
 }

@@ -3,7 +3,7 @@ export function describePersistenceError(error) {
     const lowered = message.toLowerCase();
     if (error?.name === 'QuotaExceededError' || lowered.includes('quota')
         || lowered.includes('insufficient space') || lowered.includes('disk full')) {
-        return '浏览器存储空间不足';
+        return 'Не хватает места в хранилище браузера';
     }
     return message || 'unknown_error';
 }

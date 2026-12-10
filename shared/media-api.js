@@ -1,14 +1,14 @@
 // Shared by the two public media APIs; no host, UI, storage or provider dependencies.
 const COPY = Object.freeze({
-    disabled: '此生成功能未启用',
-    invalid_request: '请求字段无效',
-    unsupported_field: '当前后端不支持此字段',
-    preset_not_found: '指定的预设不存在',
-    not_configured: '请先完成生成配置',
-    invalid_result: '生成结果无效',
-    partial_result: '部分结果未能取得，已取得的结果保留在 partialResult 中',
-    collection_failed: '图片已生成，但保存到图库失败；已取得的图片保留在 partialResult 中',
-    provider_error: '生成请求失败',
+    disabled: 'Эта функция генерации не включена',
+    invalid_request: 'Недопустимое поле запроса',
+    unsupported_field: 'Текущий бэкенд не поддерживает это поле',
+    preset_not_found: 'Указанный пресет не существует',
+    not_configured: 'Сначала завершите настройку генерации',
+    invalid_result: 'Недопустимый результат генерации',
+    partial_result: 'Часть результатов получить не удалось; полученные сохранены в partialResult',
+    collection_failed: 'Картинка сгенерирована, но сохранить её в галерею не удалось; полученные картинки сохранены в partialResult',
+    provider_error: 'Запрос на генерацию не удался',
     aborted: 'Запрос отменён',
 });
 

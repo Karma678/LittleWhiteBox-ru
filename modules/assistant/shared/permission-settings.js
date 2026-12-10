@@ -9,8 +9,8 @@ export async function loadAssistantPermission(storage, readLegacy) {
 }
 
 export async function saveAssistantPermission(storage, permissionMode) {
-    if (normalizePermissionMode(permissionMode) !== permissionMode) throw new Error('无效的助手权限');
-    if (!await storage.setAndSave(MODE_KEY, permissionMode, { silent: false })) throw new Error('执行权限保存失败');
+    if (normalizePermissionMode(permissionMode) !== permissionMode) throw new Error('Недопустимое разрешение помощника');
+    if (!await storage.setAndSave(MODE_KEY, permissionMode, { silent: false })) throw new Error('Не удалось сохранить разрешение на выполнение');
 }
 
 export function createAssistantPermissionPreference(storage, readLegacy) {
@@ -24,7 +24,7 @@ export function createAssistantPermissionPreference(storage, readLegacy) {
             return mode;
         },
         select(next) {
-            if (normalizePermissionMode(next) !== next) throw new Error('无效的助手权限');
+            if (normalizePermissionMode(next) !== next) throw new Error('Недопустимое разрешение помощника');
             mode = next;
             // StorageFile serializes writes in selection order. A failed save
             // does not undo the live preference or an even newer selection.

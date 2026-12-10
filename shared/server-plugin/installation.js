@@ -3,19 +3,19 @@ import { SERVER_PLUGIN_ID } from './identity.js';
 import { SERVER_PLUGIN_COPY } from './copy.js';
 
 export const SERVER_PLUGIN_INSTALLATION = Object.freeze({
-    open: '安装指引',
+    open: 'Инструкция по установке',
     close: 'Закрыть',
-    title: `${SERVER_PLUGIN_ID} 安装指引`,
+    title: `Установка ${SERVER_PLUGIN_ID}`,
     steps: [
-        { text: '等正在运行的任务完成并保存结果，然后关闭酒馆。' },
-        { text: `打开 ${SERVER_PLUGIN_COPY.installRoot}/。如果有下面这两个旧文件夹，删除它们；没有就跳过。`,
+        { text: 'Дождитесь завершения текущих задач и сохранения результатов, затем закройте SillyTavern.' },
+        { text: `Откройте ${SERVER_PLUGIN_COPY.installRoot}/. Если там есть две старые папки, показанные ниже, удалите их; если нет — пропустите шаг.`,
             code: 'littlewhitebox-image-jobs\nlittlewhitebox-nai' },
-        { text: '找到下面这个文件夹：',
+        { text: 'Найдите папку ниже:',
             code: `SillyTavern/public/${extensionFolderPath}/${SERVER_PLUGIN_COPY.sourceDirectory}/` },
-        { text: `把 ${SERVER_PLUGIN_ID} 整个文件夹复制到下面的位置，里面的文件全部一起复制。提示有同名文件时，选择“全部替换”。`,
+        { text: `Скопируйте папку ${SERVER_PLUGIN_ID} целиком в указанное ниже место, вместе со всеми файлами. При запросе замены одноимённых файлов выберите «Заменить все».`,
             code: `${SERVER_PLUGIN_COPY.installRoot}/` },
-        { text: '用文本编辑器打开 SillyTavern/config.yaml，把 enableServerPlugins 改成下面这样；没有就新增一行：',
+        { text: 'Откройте SillyTavern/config.yaml в текстовом редакторе и приведите enableServerPlugins к виду ниже; если строки нет, добавьте её:',
             code: 'enableServerPlugins: true' },
-        { text: '重新启动酒馆，再刷新当前页面。' },
+        { text: 'Перезапустите SillyTavern и обновите текущую страницу.' },
     ],
 });

@@ -53,8 +53,8 @@ export function tavernCommunicationPayloadFingerprint(payload: TavernCommunicati
     return JSON.stringify(payload);
 }
 
-export function tavernCommunicationPayloadTypeLabel(payload: TavernCommunicationMessagePayload): '文字' | '语音' | 'Картинка' {
-    if (payload.type === 'voice') {return '语音';}
+export function tavernCommunicationPayloadTypeLabel(payload: TavernCommunicationMessagePayload): '文字' | 'Озвучка' | 'Картинка' {
+    if (payload.type === 'voice') {return 'Озвучка';}
     if (payload.type === 'image') {return 'Картинка';}
     return '文字';
 }

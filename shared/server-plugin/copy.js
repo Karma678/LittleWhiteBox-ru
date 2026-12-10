@@ -8,6 +8,6 @@ export const SERVER_PLUGIN_COPY = Object.freeze({
     sourceDirectory,
     installRoot,
     installDirectory,
-    install: `请将扩展内的 ${sourceDirectory} 整个文件夹复制到 ${installRoot}/，在 config.yaml 设置 enableServerPlugins: true，然后重启酒馆。`,
-    update: `请将扩展内的 ${sourceDirectory} 整个文件夹复制到 ${installRoot}/，同名文件全部替换，然后重启酒馆。`,
+    install: `Скопируйте папку ${sourceDirectory} из расширения целиком в ${installRoot}/, установите enableServerPlugins: true в config.yaml и перезапустите SillyTavern.`,
+    update: `Скопируйте папку ${sourceDirectory} из расширения целиком в ${installRoot}/, замените все одноимённые файлы и перезапустите SillyTavern.`,
 });

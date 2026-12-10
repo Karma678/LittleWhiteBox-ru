@@ -24,7 +24,7 @@ export function createDefaultTemplateSettings() {
 }
 
 async function STscript(command) {
-    if (!command) return { error: "命令为空" };
+    if (!command) return { error: "Пустая команда" };
     if (!command.startsWith('/')) command = '/' + command;
     return await executeSlashCommand(command);
 }
@@ -1051,15 +1051,15 @@ function updateStatus() {
     const name = characters[this_chid].name;
     const charSettings = TemplateSettings.getCurrentChar();
     if (charSettings.enabled && charSettings.template) {
-        $status.removeClass('no-character').addClass('has-settings').text(`${name} - 已启用模板功能`);
+        $status.removeClass('no-character').addClass('has-settings').text(`${name} — функция шаблонов включена`);
     } else {
-        $status.removeClass('has-settings').addClass('no-character').text(`${name} - 未设置模板`);
+        $status.removeClass('has-settings').addClass('no-character').text(`${name} — шаблон не задан`);
     }
 }
 
 async function openEditor() {
     if (this_chid === undefined || !characters[this_chid]) {
-        toastr.error('请先选择一个角色');
+        toastr.error('Сначала выберите персонажа');
         return;
     }
     const name = characters[this_chid].name;
@@ -1067,7 +1067,7 @@ async function openEditor() {
     const $html = $(await response.text());
     const charSettings = TemplateSettings.getCurrentChar();
     
-    $html.find('h3 strong').text(`模板编辑器 - ${name}`);
+    $html.find('h3 strong').text(`Редактор шаблонов — ${name}`);
     $html.find('#fixed_text_template').val(charSettings.template);
     $html.find('#fixed_text_custom_regex').val(charSettings.customRegex || DEFAULT_CHAR_SETTINGS.customRegex);
     $html.find('#disable_parsers').prop('checked', !!charSettings.disableParsers);
@@ -1085,7 +1085,7 @@ async function openEditor() {
             skipFirstMessage: $html.find('#skip_first_message').prop('checked')
         };
         download(JSON.stringify(data, null, 2), `xiaobai-template-${name}.json`, 'application/json');
-        toastr.success('模板设置已导出');
+        toastr.success('Настройки шаблона экспортированы');
     });
     
     $html.find('#import_character_settings_button').on('click', () => $html.find('#import_character_settings').trigger('click'));
@@ -1102,8 +1102,8 @@ async function openEditor() {
                 $html.find('#limit_to_recent_messages').prop('checked', data.limitToRecentMessages || false);
                 $html.find('#recent_message_count').val(data.recentMessageCount || 5);
                 $html.find('#skip_first_message').prop('checked', data.skipFirstMessage || false);
-                toastr.success('模板设置已导入');
-            } catch { toastr.error('文件格式错误'); }
+                toastr.success('Настройки шаблона импортированы');
+            } catch { toastr.error('Неверный формат файла'); }
         };
         reader.readAsText(file);
         if (e.target) e.target.value = '';
@@ -1123,7 +1123,7 @@ async function openEditor() {
         state.clear();
         updateStatus();
         setTimeout(() => MessageHandler.reapplyAll(), 300);
-        toastr.success(`已保存 ${name} 的模板设置`);
+        toastr.success(`Настройки шаблона ${name} сохранены`);
     }
 }
 
@@ -1262,7 +1262,7 @@ export {
 // ═══════════════════════════════════════════════════════════════════════════
 
 CacheRegistry.register('templateEditor', {
-    name: '模板编辑器缓存',
+    name: 'Кэш редактора шаблонов',
     getSize: () => {
         const a = state.messageVariables?.size || 0;
         const b = state.caches?.template?.size || 0;

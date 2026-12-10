@@ -42,7 +42,7 @@ export function createPluginUpdateService({
         } catch (error) {
             return {
                 status: PLUGIN_UPDATE_STATUS.UNKNOWN,
-                errorText: error instanceof Error ? error.message : '更新检查失败',
+                errorText: error instanceof Error ? error.message : 'Не удалось проверить обновления',
             };
         }
 
@@ -72,7 +72,7 @@ export function createPluginUpdateService({
         if (extensionType !== 'local' && extensionType !== 'global') {
             return {
                 status: PLUGIN_UPDATE_STATUS.FAILED,
-                errorText: '无法确定 LittleWhiteBox 的安装位置',
+                errorText: 'Не удалось определить папку установки LittleWhiteBox',
             };
         }
 
@@ -89,7 +89,7 @@ export function createPluginUpdateService({
         } catch (error) {
             return {
                 status: PLUGIN_UPDATE_STATUS.FAILED,
-                errorText: error instanceof Error ? error.message : '更新请求失败',
+                errorText: error instanceof Error ? error.message : 'Запрос на обновление не удался',
             };
         }
 
@@ -105,7 +105,7 @@ export function createPluginUpdateService({
             if (typeof data?.isUpToDate !== 'boolean') {
                 return {
                     status: PLUGIN_UPDATE_STATUS.FAILED,
-                    errorText: '酒馆返回了无法识别的更新结果',
+                    errorText: 'SillyTavern вернула нераспознанный результат обновления',
                 };
             }
             return {
@@ -115,7 +115,7 @@ export function createPluginUpdateService({
         } catch {
             return {
                 status: PLUGIN_UPDATE_STATUS.FAILED,
-                errorText: '酒馆返回了无法识别的更新结果',
+                errorText: 'SillyTavern вернула нераспознанный результат обновления',
             };
         }
     }

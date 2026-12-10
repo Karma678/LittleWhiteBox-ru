@@ -89,7 +89,7 @@ export async function createBook(title = '') {
     const timestamp = now();
     const book = {
         id: createId('book'),
-        title: normalizeTitle(title, '新书稿'),
+        title: normalizeTitle(title, 'Новая рукопись'),
         createdAt: timestamp,
         updatedAt: timestamp,
     };
@@ -107,7 +107,7 @@ export async function importBookFromFiles(title = '', nextFiles = []) {
     const timestamp = now();
     const book = {
         id: createId('book'),
-        title: normalizeTitle(title, '导入书稿'),
+        title: normalizeTitle(title, 'Импортированная рукопись'),
         createdAt: timestamp,
         updatedAt: timestamp,
     };

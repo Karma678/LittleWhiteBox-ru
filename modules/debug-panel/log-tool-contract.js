@@ -1,6 +1,6 @@
 export const LOG_TOOL_COPY = {
-    label: '读取运行日志',
-    result: '已读取运行日志',
+    label: 'Читать журнал работы',
+    result: 'Журнал работы прочитан',
 };
 
 export const READ_LOGS_TOOL = {

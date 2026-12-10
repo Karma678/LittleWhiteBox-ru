@@ -55,8 +55,8 @@ export function buildEbookPackage({ book = {}, files = [], images = null } = {})
 
 export function parseEbookPackage(rawPackage) {
     const data = rawPackage && typeof rawPackage === 'object' ? rawPackage : {};
-    if (data.type !== EBOOK_PACKAGE_TYPE) throw new Error('不是小白电纸书作品包');
-    if (Number(data.version) !== EBOOK_PACKAGE_VERSION) throw new Error('作品包版本不支持');
+    if (data.type !== EBOOK_PACKAGE_TYPE) throw new Error('Это не пакет произведения электронной книги 小白X');
+    if (Number(data.version) !== EBOOK_PACKAGE_VERSION) throw new Error('Версия пакета произведения не поддерживается');
     const files = (Array.isArray(data.files) ? data.files : [])
         .map((file) => ({
             path: normalizeBookFilePath(file?.path),
@@ -65,7 +65,7 @@ export function parseEbookPackage(rawPackage) {
             updatedAt: Number(file?.updatedAt) || 0,
         }))
         .filter((file) => file.path);
-    if (!files.length) throw new Error('作品包没有书稿文件');
+    if (!files.length) throw new Error('В пакете произведения нет файла рукописи');
     const images = data.images && typeof data.images === 'object'
         ? {
             slots: Array.isArray(data.images.slots) ? data.images.slots : [],
@@ -74,7 +74,7 @@ export function parseEbookPackage(rawPackage) {
         }
         : { slots: [], previews: [], selections: [] };
     return {
-        title: String(data.book?.title || '导入书稿').trim() || '导入书稿',
+        title: String(data.book?.title || 'Импортированная рукопись').trim() || 'Импортированная рукопись',
         book: data.book && typeof data.book === 'object' ? data.book : {},
         files,
         images,

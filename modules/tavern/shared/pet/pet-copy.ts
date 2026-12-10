@@ -24,7 +24,7 @@ const PET_TEMPLATE_SLOT_PATTERN = /\[\[([a-zA-Z][a-zA-Z0-9]*)\]\]/gu;
 const PET_TEMPLATE_SLOTS = new Set(['displayName', 'amount', 'curio', 'targetName', 'personaName']);
 const PET_INTERFERENCE_FORBIDDEN_TERMS = ['宠物', '实验体', '手机生物', '缸中之脑', '玩家饲养'];
 const PET_SELF_MEMORY_FORBIDDEN_TERMS = [
-    '玩家', '余额', '账户', '钱包', '概率', '数值', '统计', 'Система', '阶段', '事件', '冷却', '设定',
+    '玩家', '余额', '账户', '钱包', '概率', '数值', '统计', 'Система', '阶段', 'События', '冷却', '设定',
 ];
 
 export const TAVERN_PET_CURIOS: Readonly<Record<TavernPetCurioId, TavernPetCurioSpec>> = Object.freeze({

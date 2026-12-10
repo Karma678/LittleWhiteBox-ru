@@ -142,7 +142,7 @@ export function createBookFileToolHandlers(options = {}) {
                 ...result,
                 warning: 'files_refresh_failed',
                 refreshError: String(error?.message || error || 'files_refresh_failed'),
-                summary: `${result.summary || '文件已变更。'}（文件变更已保存，但界面刷新失败；请刷新电纸书界面。）`,
+                summary: `${result.summary || 'Файл изменён.'} (Изменения файла сохранены, но обновить интерфейс не удалось; обновите страницу электронной книги.)`,
             };
         }
     }
@@ -160,7 +160,7 @@ export function createBookFileToolHandlers(options = {}) {
             entries: page,
             truncated: offset - 1 + limit < entries.length,
             nextOffset: offset - 1 + limit < entries.length ? offset + limit : 0,
-            summary: `${directory} 下有 ${entries.length} 项，返回 ${page.length} 项。`,
+            summary: `В ${directory} элементов: ${entries.length}, возвращено: ${page.length}.`,
         };
     }
 
@@ -178,7 +178,7 @@ export function createBookFileToolHandlers(options = {}) {
             count: paths.length,
             files: paths.slice(0, 300),
             truncated: paths.length > 300,
-            summary: `匹配到 ${paths.length} 个文件。`,
+            summary: `Найдено файлов: ${paths.length}.`,
         };
     }
 
@@ -216,7 +216,7 @@ export function createBookFileToolHandlers(options = {}) {
             results: result.results,
             truncated: result.truncated,
             nextOffset: result.nextOffset,
-            summary: `搜索到 ${result.count} 项，返回 ${result.results.length} 项。`,
+            summary: `Найдено записей: ${result.count}, возвращено: ${result.results.length}.`,
         };
     }
 
@@ -242,7 +242,7 @@ export function createBookFileToolHandlers(options = {}) {
             ok: true,
             path: filePath,
             ...result,
-            summary: `读取 ${filePath} 第 ${result.lineStart}-${result.lineEnd} 行，共 ${result.totalLines} 行。`,
+            summary: `Прочитан ${filePath}, строки ${result.lineStart}–${result.lineEnd} из ${result.totalLines}.`,
         };
     }
 
@@ -254,7 +254,7 @@ export function createBookFileToolHandlers(options = {}) {
             ok: true,
             path: file.path,
             bytes: new TextEncoder().encode(file.content).length,
-            summary: `已写入 ${file.path}。`,
+            summary: `Записано в ${file.path}.`,
         });
     }
 
@@ -275,7 +275,7 @@ export function createBookFileToolHandlers(options = {}) {
                     error: 'file_not_found',
                     message: 'File does not exist',
                 }],
-                summary: `未找到 ${path}。`,
+                summary: `${path} не найден.`,
             };
         }
 
@@ -310,7 +310,7 @@ export function createBookFileToolHandlers(options = {}) {
                     savedBytes: new TextEncoder().encode(savedFile?.content || '').length,
                     results: result.results,
                     warning: result.warning,
-                    summary: `已生成 ${path} 的修改结果，但落盘校验未通过；请重新读取文件确认当前内容。`,
+                    summary: `Результат правки ${path} сформирован, но проверка записи не пройдена; прочитайте файл заново и проверьте текущее содержимое.`,
                 };
             }
         }
@@ -333,20 +333,20 @@ export function createBookFileToolHandlers(options = {}) {
             summary: result.ok
                 ? changed
                     ? satisfiedCount > 0
-                        ? `已修改 ${path}，应用 ${appliedCount} 项，另有 ${satisfiedCount} 项已是目标状态。`
-                        : `已修改 ${path}，应用 ${appliedCount} 项。`
-                    : `已确认 ${path} 的 ${satisfiedCount || appliedCount} 项修改已是目标状态，无需重复写入。`
+                        ? `${path} изменён: применено ${appliedCount}; ещё ${satisfiedCount} уже были в целевом состоянии.`
+                        : `${path} изменён: применено ${appliedCount}.`
+                    : `Проверено: ${satisfiedCount || appliedCount} правок в ${path} уже в целевом состоянии, писать повторно не нужно.`
                 : result.partial
                     ? satisfiedCount > 0
                         ? uncertainCount > 0
-                            ? `已部分修改 ${path}：成功 ${successCount} 项（应用 ${appliedCount} 项，另有 ${satisfiedCount} 项已是目标状态），需确认 ${uncertainCount} 项，明确失败 ${definiteFailedCount} 项。`
-                            : `已部分修改 ${path}：成功 ${successCount} 项（应用 ${appliedCount} 项，另有 ${satisfiedCount} 项已是目标状态），明确失败 ${definiteFailedCount} 项。`
+                            ? `${path} изменён частично: успешно ${successCount} (применено ${appliedCount}, ещё ${satisfiedCount} уже в целевом состоянии), требуют проверки ${uncertainCount}, явно не удалось ${definiteFailedCount}.`
+                            : `${path} изменён частично: успешно ${successCount} (применено ${appliedCount}, ещё ${satisfiedCount} уже в целевом состоянии), явно не удалось ${definiteFailedCount}.`
                         : uncertainCount > 0
-                            ? `已部分修改 ${path}：成功 ${appliedCount} 项，需确认 ${uncertainCount} 项，明确失败 ${definiteFailedCount} 项；需确认项的目标文本已存在但无法证明目标位置，请重新 Read 确认。`
-                            : `已部分修改 ${path}：成功 ${appliedCount} 项，明确失败 ${definiteFailedCount} 项。`
+                            ? `${path} изменён частично: успешно ${appliedCount}, требуют проверки ${uncertainCount}, явно не удалось ${definiteFailedCount}; целевой текст проверяемых правок есть в файле, но подтвердить их место не удалось — прочитайте файл заново (Read).`
+                            : `${path} изменён частично: успешно ${appliedCount}, явно не удалось ${definiteFailedCount}.`
                     : uncertainCount > 0
-                        ? `未应用新的修改到 ${path}：${uncertainCount} 项的目标文本已存在但 oldString 未找到，无法证明目标位置已正确；请重新 Read 确认。`
-                        : `未修改 ${path}：${result.results[0]?.message || result.results[0]?.error || 'Edit failed'}。`,
+                        ? `Новые правки не применены к ${path}: целевой текст для ${uncertainCount} правок есть, но oldString не найден, подтвердить место не удалось; прочитайте файл заново (Read).`
+                        : `${path} не изменён: ${result.results[0]?.message || result.results[0]?.error || 'правка не удалась'}.`,
         };
         return changed ? await attachRefreshWarning(toolResult) : toolResult;
     }
@@ -362,7 +362,7 @@ export function createBookFileToolHandlers(options = {}) {
             ok: true,
             path: deleted.path,
             deletedCount: deleted.deletedCount,
-            summary: `已删除 ${deleted.deletedCount} 个文件。`,
+            summary: `Удалено файлов: ${deleted.deletedCount}.`,
         });
     }
 
@@ -402,7 +402,7 @@ export function createBookFileToolHandlers(options = {}) {
             fromPath,
             toPath,
             movedCount: targets.length,
-            summary: `已移动 ${targets.length} 个文件。`,
+            summary: `Перемещено файлов: ${targets.length}.`,
         });
     }
 

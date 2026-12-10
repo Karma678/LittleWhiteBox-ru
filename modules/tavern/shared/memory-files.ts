@@ -1483,7 +1483,7 @@ function readVirtualTextFile(filePath = '', content = '', args: Record<string, u
         ok: true,
         path: filePath,
         ...result,
-        summary: `读取 ${filePath} 第 ${result.lineStart}-${result.lineEnd} 行，共 ${result.totalLines} 行。`,
+        summary: `Прочитан ${filePath}, строки ${result.lineStart}–${result.lineEnd} из ${result.totalLines}.`,
     };
 }
 
@@ -1520,7 +1520,7 @@ export async function executeTavernSourceFileTool(
                 count: entries.length,
                 truncated: offset - 1 + limit < entries.length,
                 nextOffset: offset - 1 + limit < entries.length ? offset + limit : 0,
-                summary: `${directory} 下有 ${entries.length} 项，返回 ${page.length} 项。`,
+                summary: `В ${directory} элементов: ${entries.length}, возвращено: ${page.length}.`,
             };
         }
         if (toolName === TAVERN_SOURCE_FILE_TOOL_NAMES.READ) {
@@ -1564,7 +1564,7 @@ export async function executeTavernSourceFileTool(
                 results: result.results,
                 truncated: result.truncated,
                 nextOffset: result.nextOffset,
-                summary: `搜索到 ${result.count} 项，返回 ${result.results.length} 项。`,
+                summary: `Найдено записей: ${result.count}, возвращено: ${result.results.length}.`,
             };
         }
         if (toolName === TAVERN_SOURCE_FILE_TOOL_NAMES.WRITE) {
@@ -1728,7 +1728,7 @@ export async function executeTavernMemoryTool(
                     error: 'memory_write_verification_failed',
                 };
             }
-            return { ok: true, summary: `已写入 ${file.path}。`, path: file.path, changed: true };
+            return { ok: true, summary: `Записано в ${file.path}.`, path: file.path, changed: true };
         }
         if (toolName === TAVERN_MEMORY_TOOL_NAMES.EDIT) {
             const pathInput = String(args.filePath || args.path || '');
@@ -1801,9 +1801,9 @@ export async function executeTavernMemoryTool(
                 summary: result.ok
                     ? changed
                         ? satisfiedCount > 0
-                            ? `已修改 ${path}，应用 ${appliedCount} 项，另有 ${satisfiedCount} 项已是目标状态。`
-                            : `已修改 ${path}，应用 ${appliedCount} 项。`
-                        : `已确认 ${path} 的 ${satisfiedCount || appliedCount} 项修改已是目标状态，无需重复写入。`
+                            ? `${path} изменён: применено ${appliedCount}; ещё ${satisfiedCount} уже были в целевом состоянии.`
+                            : `${path} изменён: применено ${appliedCount}.`
+                        : `Проверено: ${satisfiedCount || appliedCount} правок в ${path} уже в целевом состоянии, писать повторно не нужно.`
                     : changed
                         ? `已部分修改 ${path}：成功 ${successCount} 项，失败 ${failedCount} 项。`
                         : `未修改 ${path}：${editResults.find((item) => !item.ok)?.message || editResults.find((item) => !item.ok)?.error || 'Edit failed'}。`,

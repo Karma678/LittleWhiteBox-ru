@@ -7,7 +7,7 @@ export function setHostRequestHeadersProvider(provider) {
 
 export async function getHostRequestHeaders() {
     if (!requestHeadersProvider) {
-        throw new Error('宿主请求头未注册，无法调用酒馆后端。');
+        throw new Error('Заголовки запросов хоста не зарегистрированы, вызвать серверную часть SillyTavern нельзя.');
     }
     return await requestHeadersProvider();
 }

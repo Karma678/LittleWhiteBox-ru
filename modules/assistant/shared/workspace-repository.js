@@ -5,8 +5,8 @@ import { findLocalSourceFileByPath, normalizeLocalSources, validateLocalSourcesS
 import { applyWorkspaceObservations, findWorkspaceConflicts, reconcileEditorWriteRetry, verifiedPatchPaths, WORKSPACE_CONFLICT } from './workspace-preconditions.js';
 
 const CONFLICT_HINT = Object.freeze({
-    appeared: '目标路径原先不存在。请先读取新出现的内容，再决定如何修改。',
-    changed: '目标路径已被其他操作修改。请重新读取最新内容，再决定如何修改。',
+    appeared: 'Целевой путь раньше не существовал. Сначала прочитайте появившееся содержимое, затем решите, как его изменить.',
+    changed: 'Целевой путь изменён другой операцией. Прочитайте актуальное содержимое заново и решите, как его изменить.',
 });
 
 export function createWorkspaceRepository(database = db) {

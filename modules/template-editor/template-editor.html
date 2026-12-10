@@ -1,11 +1,11 @@
 <div id="xiaobai_template_editor">
     <div class="xiaobai_template_editor">
         <h3 class="flex-container justifyCenter alignItemsBaseline">
-            <strong>模板编辑器</strong>
+            <strong>Редактор шаблонов</strong>
         </h3>
         <div class="flex-container justifyCenter">
-            <button id="export_character_settings" class="menu_button menu_button_icon" type="button">导出模板</button>
-            <button id="import_character_settings_button" class="menu_button menu_button_icon" type="button">导入模板</button>
+            <button id="export_character_settings" class="menu_button menu_button_icon" type="button">Экспортировать шаблон</button>
+            <button id="import_character_settings_button" class="menu_button menu_button_icon" type="button">Импортировать шаблон</button>
             <input id="import_character_settings" type="file" accept=".json,application/json" hidden />
         </div>
         <hr />
@@ -13,7 +13,7 @@
         <div class="flex-container flexFlowColumn">
             <div class="flex1">
                 <label for="fixed_text_custom_regex" class="title_restorable">
-                    <small>自定义正则表达式</small>
+                    <small>Своё регулярное выражение</small>
                 </label>
                 <div>
                     <input id="fixed_text_custom_regex" class="text_pole textarea_compact" type="text"
@@ -22,7 +22,7 @@
                 <div class="flex-container" style="margin-top: 6px;">
                     <label class="checkbox_label">
                         <input type="checkbox" id="disable_parsers" />
-                        <span>文本不使用插件预设的正则及格式解析器</span>
+                        <span>Текст не использует регулярные выражения и парсер формата из пресета плагина</span>
                     </label>
                 </div>
             </div>
@@ -32,22 +32,22 @@
         <div class="flex-container flexFlowColumn">
             <div class="flex1">
                 <label class="title_restorable">
-                    <small>消息范围限制</small>
+                    <small>Ограничение диапазона сообщений</small>
                 </label>
                 <div class="flex-container" style="margin-top: 10px;">
                     <label class="checkbox_label">
                         <input type="checkbox" id="skip_first_message" />
-                        <span>首条消息不插入模板</span>
+                        <span>Не вставлять шаблон в первое сообщение</span>
                     </label>
                 </div>
                 <div class="flex-container">
                     <label class="checkbox_label">
                         <input type="checkbox" id="limit_to_recent_messages" />
-                        <span>仅在最后几条消息中生效</span>
+                        <span>Действует только на последних сообщениях</span>
                     </label>
                 </div>
                 <div class="flex-container" style="margin-top: 10px;">
-                    <label for="recent_message_count" style="margin-right: 10px;">消息数量:</label>
+                    <label for="recent_message_count" style="margin-right: 10px;">Количество сообщений:</label>
                     <input id="recent_message_count" class="text_pole" type="number" min="1" max="50" value="5"
                         style="width: 80px; max-height: 2.3vh;" />
                 </div>
@@ -56,11 +56,11 @@
         <hr />
         <div class="flex-container flexFlowColumn">
             <label for="fixed_text_template" class="title_restorable">
-                <small>模板内容</small>
+                <small>Содержимое шаблона</small>
             </label>
             <div>
                 <textarea id="fixed_text_template" class="text_pole textarea_compact" rows="3"
-                    placeholder="例如：hi[[var1]], hello[[var2]], xx[[profile1]]" style="min-height: 20vh;"></textarea>
+                    placeholder="Например: hi[[var1]], hello[[var2]], xx[[profile1]]" style="min-height: 20vh;"></textarea>
             </div>
         </div>
     </div>

@@ -132,7 +132,7 @@ function startLongTaskObserver() {
         longTaskObserver = new PerformanceObserver((list) => {
             for (const entry of list.getEntries()) {
                 if (entry.duration >= 200) {
-                    let source = '主页面';
+                    let source = 'Основная страница';
                     try {
                         const attr = entry.attribution?.[0];
                         if (attr) {
@@ -629,7 +629,7 @@ function createMiniButton() {
     if (miniBtnEl) return;
     miniBtnEl = document.createElement("div");
     miniBtnEl.id = "xiaobaix-debug-mini";
-    miniBtnEl.innerHTML = `<span>监控</span><span class="badge hidden"></span>`;
+    miniBtnEl.innerHTML = `<span>Мониторинг</span><span class="badge hidden"></span>`;
     document.body.appendChild(miniBtnEl);
     applyMiniPosition();
     miniBtnEl.addEventListener("pointerdown", onMiniDown, { passive: false });
@@ -650,9 +650,9 @@ function createPanel() {
     const titlebar = document.createElement("div");
     titlebar.id = "xiaobaix-debug-titlebar";
     titlebar.innerHTML = `
-        <div class="left"><span>小白X 监控台</span></div>
+        <div class="left"><span>Монитор 小白X</span></div>
         <div class="right">
-            <button class="xbdbg-btn" id="xbdbg-min" title="最小化" type="button">—</button>
+            <button class="xbdbg-btn" id="xbdbg-min" title="Свернуть" type="button">—</button>
             <button class="xbdbg-btn" id="xbdbg-close" title="Закрыть" type="button">×</button>
         </div>
     `;

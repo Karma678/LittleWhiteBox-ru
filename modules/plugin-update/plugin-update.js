@@ -46,16 +46,16 @@ async function handleUpdateClick(button) {
         const result = await updateService.install();
         if (result.status === PLUGIN_UPDATE_STATUS.UPDATED) {
             hideUpdateNotice();
-            toastr.success('即将重新加载页面以使插件生效', '小白X更新成功');
+            toastr.success('Страница сейчас перезагрузится, чтобы изменения вступили в силу', '小白X обновлён');
             setTimeout(() => window.location.reload(), RELOAD_DELAY_MS);
             return;
         }
         if (result.status === PLUGIN_UPDATE_STATUS.CURRENT) {
             hideUpdateNotice();
-            toastr.success('小白X已是最新版本');
+            toastr.success('У 小白X последняя версия');
             return;
         }
-        toastr.error(result.errorText || '请稍后重试', '小白X更新失败', { timeOut: 5000 });
+        toastr.error(result.errorText || 'Повторите попытку позже', 'Не удалось обновить 小白X', { timeOut: 5000 });
     } finally {
         if (button.isConnected) {
             button.disabled = false;
@@ -69,7 +69,7 @@ function createUpdateButton() {
     button.id = UPDATE_BUTTON_ID;
     button.type = 'button';
     button.className = 'menu_button interactable has-update';
-    button.title = '下载并安装小白X的更新';
+    button.title = 'Скачать и установить обновление 小白X';
     button.setAttribute('aria-label', button.title);
 
     const icon = document.createElement('i');
@@ -89,7 +89,7 @@ function renderUpdateNotice() {
     if (header && !header.querySelector(`.${UPDATE_NOTICE_CLASS}`)) {
         const notice = document.createElement('small');
         notice.className = UPDATE_NOTICE_CLASS;
-        notice.textContent = '(有可用更新)';
+        notice.textContent = '(доступно обновление)';
         header.appendChild(notice);
     }
     if (divider && !document.getElementById(UPDATE_BUTTON_ID)) {

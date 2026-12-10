@@ -4,7 +4,7 @@ export const LOOKUP_SCOPES = Object.freeze([LOOKUP_SCOPE_PROJECT, LOOKUP_SCOPE_L
 export const INVALID_LOOKUP_SCOPE = 'invalid_lookup_scope';
 
 export function describeInvalidLookupScope(rawScope) {
-    const received = rawScope === undefined ? '' : `收到的 scope 是 ${JSON.stringify(rawScope)}。`;
+    const received = rawScope === undefined ? '' : `Получен scope: ${JSON.stringify(rawScope)}.`;
     return `${received}scope 选择文件来源：${LOOKUP_SCOPE_PROJECT} 是项目源码，${LOOKUP_SCOPE_LOCAL} 是 local/ 工作区。目录或文件路径放在 path（Read 使用 filePath）中，读取或搜索卡文件时使用 scope: "${LOOKUP_SCOPE_LOCAL}"，并保留路径的 local/ 前缀。`;
 }
 

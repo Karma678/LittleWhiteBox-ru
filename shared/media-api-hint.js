@@ -1,8 +1,8 @@
 import { docsUrl } from './docs-url.js';
 
 const CALLS = Object.freeze({ draw: 'window.parent.xiaobaixDraw.generate(request)', tts: 'window.parent.xiaobaixTts.synthesize(text, options)' });
-const ANCHORS = Object.freeze({ draw: '画图', tts: '语音' });
-const COPY = Object.freeze({ before: '也可通过 ', after: ' 调用，', link: '详见文档' });
+const ANCHORS = Object.freeze({ draw: 'Рисование', tts: 'Озвучка' });
+const COPY = Object.freeze({ before: 'Также можно через ', after: ', ', link: 'подробнее в документации' });
 
 export function mountMediaApiHint(root, kind) {
     const code = root.ownerDocument.createElement('code');

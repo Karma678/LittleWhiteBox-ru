@@ -2,9 +2,9 @@ export const PLAN_WRITE = 'PlanWrite';
 export const DELEGATE_RUN = 'DelegateRun';
 
 export const PLAN_STATUS = Object.freeze({
-    pending: '待办',
+    pending: 'Ожидает',
     in_progress: 'Выполняется',
-    completed: '已完成',
+    completed: 'Выполнено',
 });
 const MAX_STEPS = 12;
 const MAX_STEP_LENGTH = 160;

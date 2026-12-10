@@ -5,7 +5,7 @@ import { CARD_FILES } from '../card-workspace/assistant-contract.js';
 export const INSPECT_PAGE = 'InspectPage';
 
 export const LIVE_PAGE_SKILL = Object.freeze({
-    id: 'builtin-live-page', title: '前端卡排查',
+    id: 'builtin-live-page', title: 'Диагностика карточек',
     summary: 'Check a workspace HTML preview or a running frontend card, diagnose the displayed page, and verify visual changes.',
     path: 'modules/live-page-inspection/skill/SKILL.md',
     tools: [INSPECT_PAGE, CARD_FILES],

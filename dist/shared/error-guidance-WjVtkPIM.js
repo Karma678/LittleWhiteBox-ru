@@ -1,0 +1,1 @@
+var D="DSML_TOOL_CALL_INVALID",_="DeepSeek не рекомендует режим совместимости JSON. В настройках API агента измените формат вызова инструментов на «Нативный Tool Calling», сохраните и повторите.";function O(L){return L&&typeof L=="object"&&"code"in L&&L.code==="DSML_TOOL_CALL_INVALID"?_:""}export{D as n,O as r,_ as t};

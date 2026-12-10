@@ -1,6 +1,6 @@
 // Native GenerateContent transport: preserve protocol errors and response fields
 // before any SDK projection. No retries, global fetch hooks or ambient credentials.
-const COPY = Object.freeze({ failed: 'Vertex 请求失败', missingBody: 'Vertex 流式响应为空。' });
+const COPY = Object.freeze({ failed: 'Сбой запроса Vertex', missingBody: 'Потоковый ответ Vertex пуст.' });
 
 export function vertexInputContent(message) {
     return Array.isArray(message) ? { role: 'user', parts: message } : message;

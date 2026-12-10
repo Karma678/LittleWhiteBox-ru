@@ -146,7 +146,7 @@ export function mountTextApiSettings(root, { feature, namespace }) {
         }
     }
     async function add() {
-        const name = win.prompt(COPY.name, draft ? `${draft.name} 副本` : COPY.title);
+        const name = win.prompt(COPY.name, draft ? `${draft.name} (копия)` : COPY.title);
         if (!name?.trim()) return;
         await mutate({ type: 'add', id: createIdentifier(), afterId: selected, name, preset: draft || createPreset('', '') });
     }

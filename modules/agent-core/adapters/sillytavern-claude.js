@@ -36,7 +36,7 @@ export function resolveHostClaudeToolChoice(toolChoice) {
     if (normalized === 'required') return 'any';
     if (normalized === 'none') return 'none';
     throw new Error(
-        `酒馆托管 Claude 不支持 tool_choice：${normalized}。仅支持 auto/required/none。`,
+        `Claude в SillyTavern не поддерживает tool_choice: ${normalized}. Поддерживаются только auto/required/none.`,
     );
 }
 
@@ -62,7 +62,7 @@ export function resolveHostClaudeToolProtocol(
     };
 }
 
-export const HOST_CLAUDE_FORCED_TOOL_REASONING_NOTICE = '当前模型使用手动 thinking，与强制 Tool 调用冲突；本次请求已因强制 Tool 关闭 Reasoning。';
+export const HOST_CLAUDE_FORCED_TOOL_REASONING_NOTICE = 'Текущая модель использует ручной thinking, что конфликтует с принудительным вызовом инструментов; в этом запросе Reasoning отключён из-за принудительного Tool.';
 
 function resolveEffectiveReasoning(config = {}, task = {}, protocol = {}, reasoning) {
     const requestedReasoning = reasoning
@@ -236,7 +236,7 @@ function buildStreamProgressSnapshot(content = []) {
     const thoughts = source
         .filter((block) => block?.type === 'thinking' || block?.type === 'redacted_thinking')
         .map((block) => ({
-            label: block.type === 'thinking' ? '思考块' : '已脱敏思考块',
+            label: block.type === 'thinking' ? 'Блок мыслей' : 'Скрытый блок мыслей',
             text: block.type === 'thinking' ? (block.thinking || '') : (block.data || ''),
         }))
         .filter((item) => item.text);
@@ -276,7 +276,7 @@ function parseContentResult(content = [], options = {}) {
         : normalized
             .filter((block) => block.type === 'thinking' || block.type === 'redacted_thinking')
             .map((block) => ({
-                label: block.type === 'thinking' ? '思考块' : '已脱敏思考块',
+                label: block.type === 'thinking' ? 'Блок мыслей' : 'Скрытый блок мыслей',
                 text: block.type === 'thinking' ? (block.thinking || '') : (block.data || ''),
             }))
             .filter((item) => item.text);

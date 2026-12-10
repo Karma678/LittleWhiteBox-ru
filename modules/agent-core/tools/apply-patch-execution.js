@@ -77,7 +77,7 @@ export function runPatchValidationAndApply(parsedPatch, initialState, adapter) {
     return {
         ok: true,
         phase: filesChanged ? 'applied' : 'unchanged',
-        summary: filesChanged ? `补丁已应用，涉及 ${filesChanged} 个路径。` : 'Патч не изменил файлы.',
+        summary: filesChanged ? `Патч применён, изменено путей: ${filesChanged}.` : 'Патч не изменил файлы.',
         filesChanged,
         ...counts,
         changes,

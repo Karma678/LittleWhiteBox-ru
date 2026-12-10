@@ -1,10 +1,10 @@
 // Vertex GenerateContent partialArgs contract:
 // https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/function-calling#streaming_function_call_arguments
 const ERRORS = Object.freeze({
-    path: 'Vertex 返回了无法解析的工具参数路径。',
-    fragment: 'Vertex 返回了无效的工具参数分片。',
-    identity: 'Vertex 工具参数分片缺少可对应的调用。',
-    incomplete: 'Vertex 工具参数尚未接收完整，未执行工具。',
+    path: 'Vertex вернул неразборчивый путь аргументов инструмента.',
+    fragment: 'Vertex вернул недопустимый фрагмент аргументов инструмента.',
+    identity: 'У фрагмента аргументов инструмента Vertex нет соответствующего вызова.',
+    incomplete: 'Аргументы инструмента Vertex получены не полностью, инструмент не выполнен.',
 });
 
 function fail(kind) {

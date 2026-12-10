@@ -1,5 +1,5 @@
 export const REASONING_MODE_OPTIONS = Object.freeze([
-    Object.freeze({ value: 'inherit', label: '跟随模型默认' }),
+    Object.freeze({ value: 'inherit', label: 'Как в модели по умолчанию' }),
     Object.freeze({ value: 'on', label: 'Включено' }),
     Object.freeze({ value: 'off', label: 'Закрыть' }),
 ]);

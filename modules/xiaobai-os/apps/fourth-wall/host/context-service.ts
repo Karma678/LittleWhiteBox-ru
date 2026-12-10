@@ -74,17 +74,17 @@ export function createFourthWallContextService(deps: {
                     while (await deps.count(request, config, signal) > SUMMARY_TRIGGER) {
                         checkSignal(signal);
                         characters = Math.floor(characters / 2);
-                        if (characters < 2) { throw new Error('现有记忆已超出总结预算，请先在记忆面板缩短内容'); }
+                        if (characters < 2) { throw new Error('Текущая память превышает бюджет сводки; сначала сократите её в панели памяти'); }
                         batch = collectBatch(session, boundary, index, offset, characters);
                         request = buildMemoryRequest(memory, batch.source);
                     }
                     checkSignal(signal);
-                    if (batch.index === index && batch.offset === offset) { throw new Error('无法在预算内读取下一段皮下记录'); }
+                    if (batch.index === index && batch.offset === offset) { throw new Error('Не удалось прочитать следующую часть закулисных записей в пределах бюджета'); }
                     const result = await deps.summarize(request, config, signal);
                     checkSignal(signal);
                     const text = String(result.text || '').trim();
                     if (result.refused === true || !text) {
-                        throw new Error('总结未完整返回，原记忆与聊天保持不变，请重试');
+                        throw new Error('Сводка вернулась не полностью; прежняя память и чат не изменены, повторите');
                     }
                     memory = text;
                     index = batch.index;
@@ -94,17 +94,17 @@ export function createFourthWallContextService(deps: {
                 const reduced = await countPrompt(buildPrompt(next));
                 checkSignal(signal);
                 if (!manual && reduced >= initialTokens) {
-                    throw new Error('本次总结没有减少上下文占用，原记忆与聊天保持不变，请重试');
+                    throw new Error('Сводка не уменьшила занятый контекст; прежняя память и чат не изменены, повторите');
                 }
                 onPhase?.('saving');
                 await options.commit(memory, boundary);
                 checkSignal(signal);
             } else if (manual) {
-                throw new Error('没有可总结的较早聊天，近期原文需要保留');
+                throw new Error('Нет более раннего чата для сводки; недавний исходный текст нужно сохранить');
             }
             const prompt = buildPrompt(next);
             if (!manual && await countPrompt(prompt) > CONTEXT_LIMIT) {
-                throw new Error('上下文仍超过 158k：请减少主剧情层数、缩短记忆或过长的近期消息；保留的近期对话不会自动删除');
+                throw new Error('Контекст всё ещё превышает 158k: уменьшите глубину основного сюжета, сократите память или слишком длинные недавние сообщения; сохранённые недавние сообщения не удаляются автоматически');
             }
             checkSignal(signal);
             return prompt;

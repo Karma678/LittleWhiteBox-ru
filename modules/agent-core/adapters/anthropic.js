@@ -305,12 +305,12 @@ export function resolveAnthropicToolChoice(toolChoice = 'auto', tools = []) {
     if (normalizedChoice === 'required') return { type: 'any' };
     if (normalizedChoice === 'none') return { type: 'none' };
     if (!availableNames.has(normalizedChoice)) {
-        throw new Error(`Anthropic toolChoice 指定了不存在的工具：${normalizedChoice}`);
+        throw new Error(`Anthropic toolChoice указывает на несуществующий инструмент: ${normalizedChoice}`);
     }
     return { type: 'tool', name: normalizedChoice };
 }
 
-export const ANTHROPIC_FORCED_TOOL_REASONING_NOTICE = '当前模型使用手动 thinking，与强制 Tool 调用冲突；本次请求已因强制 Tool 关闭 Reasoning。';
+export const ANTHROPIC_FORCED_TOOL_REASONING_NOTICE = 'Текущая модель использует ручной thinking, что конфликтует с принудительным вызовом инструментов; в этом запросе Reasoning отключён из-за принудительного Tool.';
 
 function resolveAnthropicRequestProtocol(config = {}, task = {}) {
     const sourceTools = Array.isArray(task.tools) ? task.tools : [];
@@ -491,7 +491,7 @@ export class AnthropicAdapter {
                 ? Array.from(thoughtMap.entries())
                     .sort(([left], [right]) => left.localeCompare(right))
                     .map(([key, text]) => ({
-                        label: key.startsWith('redacted:') ? '已脱敏思考块' : '思考块',
+                        label: key.startsWith('redacted:') ? 'Скрытый блок мыслей' : 'Блок мыслей',
                         text,
                     }))
                     .filter((item) => item.text)
@@ -610,7 +610,7 @@ export class AnthropicAdapter {
             ? (response.content || [])
                 .filter((item) => item.type === 'thinking' || item.type === 'redacted_thinking')
                 .map((item) => ({
-                    label: item.type === 'thinking' ? '思考块' : '已脱敏思考块',
+                    label: item.type === 'thinking' ? 'Блок мыслей' : 'Скрытый блок мыслей',
                     text: item.type === 'thinking' ? (item.thinking || '') : (item.data || ''),
                 }))
                 .filter((item) => item.text)

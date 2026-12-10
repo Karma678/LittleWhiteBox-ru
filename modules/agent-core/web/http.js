@@ -3,20 +3,20 @@ import { SERVER_PLUGIN_COPY } from '../../../shared/server-plugin/copy.js';
 export const WEB_RESPONSE_BYTES = 2 * 1024 * 1024;
 export const WEB_TIMEOUT_MS = 30_000;
 const WEB_ERRORS = Object.freeze({
-    empty_query: '搜索词不能为空',
-    web_search_not_configured: '请填写所选联网渠道的 API Key',
-    web_response_too_large: '网页服务返回的内容过大',
-    web_invalid_response: '网页服务返回了无效数据',
-    web_http_failed: '网页服务请求失败',
-    web_timeout: '网页服务请求超时',
-    web_request_failed: '无法连接网页服务',
-    web_url_invalid: '请输入不含账号密码的公开 HTTP(S) 网页地址',
-    web_url_limit: '网页地址数量不符合工具要求',
-    web_extract_failed: '网页正文提取失败',
-    web_backend_unavailable: `Exa 联网需要小白盒后端。${SERVER_PLUGIN_COPY.install}`,
-    web_backend_access_denied: '酒馆拒绝了联网请求，请确认已登录并刷新页面后再试',
-    web_backend_invalid_request: '联网后端收到的请求格式无效',
-    web_backend_input_limit: '联网请求内容过大',
+    empty_query: 'Поисковый запрос не может быть пустым',
+    web_search_not_configured: 'Укажите API Key выбранного канала поиска в интернете',
+    web_response_too_large: 'Ответ веб-сервиса слишком большой',
+    web_invalid_response: 'Веб-сервис вернул недопустимые данные',
+    web_http_failed: 'Сбой запроса к веб-сервису',
+    web_timeout: 'Таймаут запроса к веб-сервису',
+    web_request_failed: 'Не удалось подключиться к веб-сервису',
+    web_url_invalid: 'Укажите публичный HTTP(S)-адрес страницы без логина и пароля',
+    web_url_limit: 'Количество адресов не соответствует требованиям инструмента',
+    web_extract_failed: 'Не удалось извлечь текст страницы',
+    web_backend_unavailable: `Для поиска в интернете через Exa нужен бэкенд 小白盒.${SERVER_PLUGIN_COPY.install}`,
+    web_backend_access_denied: 'SillyTavern отклонил запрос поиска в интернете; убедитесь, что вы вошли, обновите страницу и повторите',
+    web_backend_invalid_request: 'Неверный формат запроса, полученного сервером поиска',
+    web_backend_input_limit: 'Содержимое запроса поиска в интернете слишком большое',
 });
 
 export function redactWebDiagnostic(value, apiKey) {

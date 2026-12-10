@@ -7,21 +7,21 @@ export const VERTEX_LABEL = 'Google Vertex AI';
 export const VERTEX_DEFAULTS = vertexContract.defaults;
 export const VERTEX_AUTH_MODES = vertexContract.authModes;
 export const VERTEX_COPY = Object.freeze({
-    auth: 'Способ подключения', project: '项目 ID', projectPlaceholder: '留空使用 JSON 中的项目',
-    location: '区域', account: '服务账号 JSON', chooseFile: '选择 JSON 文件',
-    invalidAccount: '请提供有效的 Google 服务账号 JSON（包含 project_id、client_email 和 private_key）。',
-    invalidLocation: 'Vertex 区域格式无效。', invalidProject: 'Vertex 项目 ID 格式无效。',
-    invalidModel: '请填写模型名称。',
-    missingRelayUrl: '请填写中转地址。', invalidRelayUrl: '中转地址必须是 HTTP 或 HTTPS 地址，不能包含账号、查询参数或片段。',
-    missingRelayKey: '请填写中转 API Key。',
-    streamArguments: '流式工具参数', streamOn: 'Включено', streamOff: 'Закрыть',
-    missingKey: '请填写 Vertex Express API Key。',
-    invalidMode: 'Vertex 认证方式无效。',
-    secureContext: '服务账号认证需要 HTTPS 或 localhost，以及支持 Web Crypto 的浏览器。',
-    invalidPrivateKey: '服务账号私钥无效，请重新导入 Google 下载的 JSON 文件。',
-    tokenFailed: 'Vertex 身份验证失败', invalidToken: 'Google 未返回有效的访问令牌。',
-    tokenTimeout: 'Vertex 身份验证超时，请检查网络后重试。',
-    modelsFailed: 'Vertex 模型列表拉取失败', noModels: 'Vertex 未返回可用的 Gemini 文本模型。',
+    auth: 'Способ подключения', project: 'ID проекта', projectPlaceholder: 'Пусто — использовать проект из JSON',
+    location: 'Регион', account: 'JSON сервисного аккаунта', chooseFile: 'Выбрать JSON-файл',
+    invalidAccount: 'Укажите корректный JSON сервисного аккаунта Google (с project_id, client_email и private_key).',
+    invalidLocation: 'Неверный формат региона Vertex.', invalidProject: 'Неверный формат ID проекта Vertex.',
+    invalidModel: 'Укажите название модели.',
+    missingRelayUrl: 'Укажите адрес прокси.', invalidRelayUrl: 'Адрес прокси должен быть HTTP- или HTTPS-адресом и не содержать учётные данные, параметры запроса или фрагмент.',
+    missingRelayKey: 'Укажите API Key прокси.',
+    streamArguments: 'Потоковые аргументы инструментов', streamOn: 'Включено', streamOff: 'Закрыть',
+    missingKey: 'Укажите API Key Vertex Express.',
+    invalidMode: 'Неверный способ аутентификации Vertex.',
+    secureContext: 'Аутентификация сервисного аккаунта требует HTTPS или localhost и браузера с поддержкой Web Crypto.',
+    invalidPrivateKey: 'Неверный приватный ключ сервисного аккаунта; повторно импортируйте JSON-файл, скачанный из Google.',
+    tokenFailed: 'Сбой аутентификации Vertex', invalidToken: 'Google не вернул действительный токен доступа.',
+    tokenTimeout: 'Таймаут аутентификации Vertex; проверьте сеть и повторите.',
+    modelsFailed: 'Не удалось получить список моделей Vertex', noModels: 'Vertex не вернул ни одной доступной текстовой модели Gemini.',
 });
 
 export function normalizeVertexConfig(value = {}) {

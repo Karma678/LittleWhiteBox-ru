@@ -1,6 +1,6 @@
 const EJS_ERRORS = {
-    unavailable: '剧情规划提示词使用了 EJS，请安装并启用“提示词模板”扩展后重试。',
-    failed: '剧情规划的 EJS 求值失败',
+    unavailable: 'Промпт планирования сюжета использует EJS; установите и включите расширение «Шаблоны промптов» и повторите.',
+    failed: 'Не удалось вычислить EJS для планирования сюжета',
 };
 
 /** Use the extension's own variable context and async getwi implementation. */

@@ -54,10 +54,10 @@ export function buildWebSearchTracePayload(result = {}) {
     const payload = [];
     const query = String(result.query || '').trim();
     if (query) {
-        payload.push({ label: '搜索词', text: query });
+        payload.push({ label: 'Поисковый запрос', text: query });
     }
     if (Number.isFinite(Number(result.count))) {
-        payload.push({ label: '结果数', text: String(Number(result.count)) });
+        payload.push({ label: 'Результатов', text: String(Number(result.count)) });
     }
     const topTitles = (Array.isArray(result.results) ? result.results : [])
         .slice(0, 3)
@@ -80,8 +80,8 @@ export function buildWebSearchToolResult(query = '', results = [], maxResults = 
         count,
         results: normalizedResults,
         summary: count
-            ? `已联网搜索“${normalizedQuery}”，返回 ${count} 条结果。`
-            : `已联网搜索“${normalizedQuery}”，没有找到结果。`,
+            ? `Поиск в интернете «${normalizedQuery}»: результатов — ${count}.`
+            : `Поиск в интернете «${normalizedQuery}»: ничего не найдено.`,
     };
 }
 export function buildWebFailureResult(error) {

@@ -22,7 +22,7 @@ export class FourthWallStateError extends Error {
 function requireSession(state: FourthWallChatState, sessionId: string): FourthWallSession {
     const session = state.sessions.find((item) => item.id === sessionId);
     if (!session) {
-        throw new FourthWallStateError('SESSION_NOT_FOUND', '四次元壁记录不存在');
+        throw new FourthWallStateError('SESSION_NOT_FOUND', 'Запись «Четвёртой стены» не существует');
     }
     return session;
 }

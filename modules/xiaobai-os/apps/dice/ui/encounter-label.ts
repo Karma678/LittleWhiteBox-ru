@@ -1,7 +1,7 @@
 import type { EncounterLevel } from '../domain/encounter.js';
 
-const TEXT: Record<EncounterLevel, string> = { low: '命运轻轻拨了一下…', medium: '命运悄然转动…', high: '命运骤然降临。' };
-const LEVEL: Record<EncounterLevel, string> = { low: '低影响', medium: '中影响', high: '高影响' };
+const TEXT: Record<EncounterLevel, string> = { low: 'Судьба легонько подтолкнула…', medium: 'Судьба тихо повернулась…', high: 'Судьба вдруг нагрянула.' };
+const LEVEL: Record<EncounterLevel, string> = { low: 'Слабое влияние', medium: 'Среднее влияние', high: 'Сильное влияние' };
 
 export function createEncounterLabel(level: EncounterLevel, fresh: boolean): HTMLElement {
     const label = document.createElement('div');
@@ -14,7 +14,7 @@ export function createEncounterLabel(level: EncounterLevel, fresh: boolean): HTM
     outline.setAttribute('fill', 'none'); outline.setAttribute('stroke', 'currentColor'); outline.setAttribute('stroke-width', '2.8'); outline.setAttribute('stroke-linejoin', 'round');
     icon.append(outline);
     const text = document.createElement('span'); text.textContent = TEXT[level];
-    const context = document.createElement('span'); context.className = 'xb-dice-encounter-sr'; context.textContent = `随机遭遇，${LEVEL[level]}。`;
+    const context = document.createElement('span'); context.className = 'xb-dice-encounter-sr'; context.textContent = `Случайная встреча: ${LEVEL[level]}.`;
     label.append(context, icon, text);
     return label;
 }

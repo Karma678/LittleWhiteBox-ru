@@ -48,7 +48,7 @@ export function createCheckCard(record: ActionCheckRecord, pending: boolean) {
         element.dataset.state = 'settled'; element.dataset.outcome = result.tone;
         if (record.rule === 'coc7') { element.dataset.verdict = record.result.verdict; }
         identity.hidden = record.rule === 'coc7';
-        element.setAttribute('aria-label', record.rule === 'coc7' ? result.label : `${name}检定：${result.label}`);
+        element.setAttribute('aria-label', record.rule === 'coc7' ? result.label : `Проверка ${name}: ${result.label}`);
         renderCopy(true);
         rolling.hidden = true;
         result.settle();
@@ -61,7 +61,7 @@ export function createCheckCard(record: ActionCheckRecord, pending: boolean) {
         rolling.hidden = false;
         if (isPending) {
             element.dataset.state = 'rolling';
-            element.setAttribute('aria-label', `${name}检定，${labels.rolling}`);
+            element.setAttribute('aria-label', `Проверка ${name}: ${labels.rolling}`);
             renderCopy(false);
             result.draw(0);
         } else { settle(); }

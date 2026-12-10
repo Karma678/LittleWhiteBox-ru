@@ -209,7 +209,7 @@ function extractThoughts(content = {}) {
     return (content.parts || [])
         .filter((part) => part?.thought && typeof part.text === 'string' && part.text.trim())
         .map((part, index) => ({
-            label: `思考块 ${index + 1}`,
+            label: `Блок мыслей ${index + 1}`,
             text: part.text.trim(),
         }));
 }

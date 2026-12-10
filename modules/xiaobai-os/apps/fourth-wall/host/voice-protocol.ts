@@ -91,12 +91,12 @@ export function createFourthWallVoiceProtocol({
         const normalizedText = String(text || '').trim();
         const id = String(requestId || '');
         if (!normalizedText || !id) {
-            throw new Error('无效的语音请求');
+            throw new Error('Недопустимый запрос озвучки');
         }
         stop();
         const facade = getFacade();
         if (facade?.isEnabled?.() !== true || typeof facade.playTransient !== 'function') {
-            throw new Error('TTS 能力不可用');
+            throw new Error('Возможность TTS недоступна');
         }
         const record: ActiveVoiceRequest = { requestId: id, handle: null, onState, terminal: false };
         active = record;

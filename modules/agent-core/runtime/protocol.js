@@ -41,7 +41,7 @@ export function normalizeToolCalls(toolCalls = [], options = {}) {
 export function normalizeThoughtBlocks(thoughts = []) {
     return (Array.isArray(thoughts) ? thoughts : [])
         .map((item) => ({
-            label: String(item?.label || '思考块').trim() || '思考块',
+            label: String(item?.label || 'Блок мыслей').trim() || 'Блок мыслей',
             text: String(item?.text || '').trim(),
         }))
         .filter((item) => item.text);

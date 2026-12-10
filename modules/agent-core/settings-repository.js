@@ -52,11 +52,11 @@ export function mergeSharedAgentSettings(current = {}, patch = {}, options = {})
     );
     if (patch.presetSelection) {
         const { presetName, field, value } = patch.presetSelection;
-        if (presetName !== normalizedCurrent.currentPresetName) throw new Error('当前预设已改变，请重新选择。');
+        if (presetName !== normalizedCurrent.currentPresetName) throw new Error('Текущий пресет изменился, выберите заново.');
         const preset = normalizedCurrent.presets[presetName];
         const valid = field === 'model' ? preset.savedModels.includes(value)
             : field === 'provider' && PROVIDER_OPTIONS.some(option => option.value === value);
-        if (!valid) throw new Error('该选项已不在当前预设中，请重新选择。');
+        if (!valid) throw new Error('Этот вариант больше не входит в текущий пресет, выберите заново.');
         return { ...normalizedCurrent, presets: { ...normalizedCurrent.presets, [presetName]: { ...preset, [field]: value } }, updatedAt };
     }
     const presets = patch.presets && typeof patch.presets === 'object' ? patch.presets : normalizedCurrent.presets;

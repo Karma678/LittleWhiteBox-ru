@@ -171,7 +171,7 @@ async function loadConfig(epoch = lifecycleEpoch) {
         configLoaded = false;
         state.logs = [];
         console.error('[EnaPlanner] 配置加载失败:', error);
-        toastErr('无法读取剧情规划配置，已禁止保存，请稍后重试');
+        toastErr('Не удалось прочитать конфигурацию планирования сюжета; сохранение отключено, повторите позже');
         throw error;
     }
 }
@@ -316,7 +316,7 @@ function formatCharCardBlock(charObj) {
     const scenario = charObj?.scenario ?? '';
 
     const parts = [];
-    parts.push(`【角色卡】${name}`.trim());
+    parts.push(`【Карточка персонажа】${name}`.trim());
     if (description) parts.push(`【description】\n${description}`);
     if (personality) parts.push(`【personality】\n${personality}`);
     if (scenario) parts.push(`【scenario】\n${scenario}`);
@@ -409,7 +409,7 @@ function debugCharForUi() {
     if (!charObj) {
         const ctx = getContextSafe();
         return [
-            '⚠️ 未检测到角色。',
+            '⚠️ Персонаж не обнаружен.',
             `ctx: ${!!ctx}, ctx.characterId: ${ctx?.characterId}, ctx.this_chid: ${ctx?.this_chid}`,
             `window.this_chid: ${window.this_chid}`,
             `window.characters count: ${window.characters?.length ?? 'N/A'}`
@@ -417,11 +417,11 @@ function debugCharForUi() {
     }
     const block = formatCharCardBlock(charObj);
     return [
-        `角色名: ${charObj?.name}`,
-        `desc长度: ${(charObj?.description ?? '').length}`,
-        `personality长度: ${(charObj?.personality ?? '').length}`,
-        `scenario长度: ${(charObj?.scenario ?? '').length}`,
-        `world: ${charObj?.world ?? charObj?.data?.extensions?.world ?? '(无)'}`,
+        `Имя персонажа: ${charObj?.name}`,
+        `Длина description: ${(charObj?.description ?? '').length}`,
+        `Длина personality: ${(charObj?.personality ?? '').length}`,
+        `Длина scenario: ${(charObj?.scenario ?? '').length}`,
+        `world: ${charObj?.world ?? charObj?.data?.extensions?.world ?? '(нет)'}`,
         `---\n${block.slice(0, 500)}...`
     ].join('\n');
 }
@@ -662,7 +662,7 @@ async function handleIframeMessage(ev) {
                 postToIframe(iframe, {
                     type: 'xb-ena:config-save-error',
                     payload: {
-                        message: '重置失败',
+                        message: 'Не удалось сбросить',
                         requestId,
                         config: getIframeConfigPayload(),
                     }
@@ -691,7 +691,7 @@ async function handleIframeMessage(ev) {
             if (logsClearBuffer !== null) {
                 postToIframe(iframe, {
                     type: 'xb-ena:logs-clear-error',
-                    payload: { message: '日志正在清空，请稍候', logs: state.logs },
+                    payload: { message: 'Журнал очищается, подождите', logs: state.logs },
                 });
                 break;
             }
@@ -713,7 +713,7 @@ async function handleIframeMessage(ev) {
                 if (bufferedLogs.length > 0) persistLogsMaybe();
                 postToIframe(iframe, {
                     type: 'xb-ena:logs-clear-error',
-                    payload: { message: '日志清空保存失败', logs: state.logs },
+                    payload: { message: 'Не удалось сохранить очистку журнала', logs: state.logs },
                 });
             }
             break;

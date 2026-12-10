@@ -8,7 +8,7 @@ import { normalizeVertexConfig } from './vertex-config.js';
 
 export const DEFAULT_PROVIDER = 'openai-compatible';
 export const DEFAULT_PRESET_NAME = 'По умолчанию';
-export const LOGISTICS_API_LABEL = '后勤 API';
+export const LOGISTICS_API_LABEL = 'Служебный API';
 
 function logisticsSettings(settings) {
     return {
@@ -18,17 +18,17 @@ function logisticsSettings(settings) {
 }
 
 export const DEFAULT_PERMISSION_MODE = 'default';
-export const AGENT_PERMISSION_MODE_LABEL = '执行权限';
+export const AGENT_PERMISSION_MODE_LABEL = 'Права на выполнение';
 export const DEFAULT_MAX_TOKENS = 32000;
 export const AGENT_SETTINGS_CONFIG_VERSION = 5;
 export const AGENT_PERMISSION_MODE_OPTIONS = Object.freeze([
-    { value: 'default', label: '默认权限' },
-    { value: 'full', label: '完全权限' },
+    { value: 'default', label: 'Права по умолчанию' },
+    { value: 'full', label: 'Полные права' },
 ]);
-const IMAGE_INPUT_LABEL = '模型支持识图';
+const IMAGE_INPUT_LABEL = 'Модель поддерживает распознавание изображений';
 export const AGENT_IMAGE_INPUT_COPY = Object.freeze({
     label: IMAGE_INPUT_LABEL,
-    requestFailed: `可在 API 预设里关闭「${IMAGE_INPUT_LABEL}」。`,
+    requestFailed: `Можно отключить в пресете API: «${IMAGE_INPUT_LABEL}».`,
 });
 
 export function buildDefaultPreset() {

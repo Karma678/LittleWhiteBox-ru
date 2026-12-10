@@ -361,7 +361,7 @@ function extractThoughts(response) {
     return parts
         .filter((part) => part?.thought && typeof part.text === 'string' && part.text.trim())
         .map((part, index) => ({
-            label: `思考块 ${index + 1}`,
+            label: `Блок мыслей ${index + 1}`,
             text: part.text.trim(),
         }));
 }
@@ -800,7 +800,7 @@ export class GoogleAdapter {
                     thoughts: Array.from(thoughtMap.values())
                         .filter(Boolean)
                         .map((value, index) => ({
-                            label: `思考块 ${index + 1}`,
+                            label: `Блок мыслей ${index + 1}`,
                             text: value,
                         })),
                     ...(finalFunctionCalls.length ? { toolCalls: finalFunctionCalls, toolCallDraft: true } : {}),
@@ -819,7 +819,7 @@ export class GoogleAdapter {
             thoughts = Array.from(thoughtMap.values())
                 .filter(Boolean)
                 .map((value, index) => ({
-                    label: `思考块 ${index + 1}`,
+                    label: `Блок мыслей ${index + 1}`,
                     text: value,
                 }));
             text = streamedText;

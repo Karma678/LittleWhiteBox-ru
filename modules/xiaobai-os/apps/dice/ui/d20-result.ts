@@ -21,7 +21,7 @@ export function createD20Result(record: D20CheckRecord) {
     verdict.hidden = true;
     element.append(die, verdict);
     return { element, rollingSlot: element, tone: record.outcome,
-        label: `${OUTCOMES[record.outcome]}，掷骰 ${record.roll}，难度 ${record.dc}`,
+        label: `${OUTCOMES[record.outcome]}, бросок ${record.roll}, сложность ${record.dc}`,
         settle() { outcome.textContent = OUTCOMES[record.outcome]; verdict.hidden = false; solid.draw(1, true); },
         draw: solid.draw };
 }

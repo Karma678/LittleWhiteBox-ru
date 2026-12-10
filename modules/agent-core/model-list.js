@@ -132,7 +132,7 @@ async function tryCandidateFetches({ urls, requestOptionsList, extractModels, pr
             if (result.parseError) {
                 lastFailure = {
                     ...result,
-                    errorSnippet: '返回的不是 JSON',
+                    errorSnippet: 'Ответ не является JSON',
                 };
                 continue;
             }
@@ -142,7 +142,7 @@ async function tryCandidateFetches({ urls, requestOptionsList, extractModels, pr
             }
             lastFailure = {
                 ...result,
-                errorSnippet: '返回成功，但模型列表为空',
+                errorSnippet: 'Запрос успешен, но список моделей пуст',
             };
         }
     }
@@ -151,11 +151,11 @@ async function tryCandidateFetches({ urls, requestOptionsList, extractModels, pr
         const safeUrl = lastFailure.url?.replace(/([?&]key=)[^&]*/g, '$1[redacted]');
         const suffix = safeUrl ? ` (${safeUrl})` : '';
         const detail = lastFailure.errorSnippet ? `：${lastFailure.errorSnippet}` : '';
-        throw Object.assign(new Error(`${providerLabel} 拉取模型失败：${lastFailure.status || 'unknown'}${detail}${suffix}`), {
+        throw Object.assign(new Error(`${providerLabel}: не удалось получить модели — ${lastFailure.status || 'unknown'}${detail}${suffix}`), {
             status: lastFailure.status,
         });
     }
-    throw new Error(`${providerLabel} 拉取模型失败：未获取到模型列表。`);
+    throw new Error(`${providerLabel}: не удалось получить модели — список моделей не получен.`);
 }
 
 async function pullAnthropicModels(baseUrl, providerConfig, options = {}) {
@@ -229,7 +229,7 @@ export async function pullModelsForProvider(providerConfig, options = {}) {
     const googleBearer = provider === 'sillytavern-google'
         && normalizeModelListAuth(providerConfig.modelListAuth, provider) === 'bearer';
     if (!baseUrl && (!isSillyTavernProvider(provider) || googleBearer)) {
-        throw new Error('请先填写 Base URL。');
+        throw new Error('Сначала укажите Base URL.');
     }
 
     if (isSillyTavernProvider(provider)) {

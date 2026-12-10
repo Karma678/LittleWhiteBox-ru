@@ -6,7 +6,7 @@ export const SAMPLING_PARAMETERS = Object.freeze([
     { key: 'topK', label: 'Top K', value: 40, min: 1, step: 1 },
     { key: 'frequencyPenalty', label: 'Штраф за частоту', value: 0, min: -2, max: 2, step: 0.1 },
     { key: 'presencePenalty', label: 'Штраф за присутствие', value: 0, min: -2, max: 2, step: 0.1 },
-    { key: 'repetitionPenalty', label: '重复惩罚', value: 1, min: 0, step: 0.05 },
+    { key: 'repetitionPenalty', label: 'Штраф за повторы', value: 1, min: 0, step: 0.05 },
 ]);
 
 const OPENAI_FIELDS = { topP: 'top_p', topK: 'top_k', frequencyPenalty: 'frequency_penalty', presencePenalty: 'presence_penalty' };

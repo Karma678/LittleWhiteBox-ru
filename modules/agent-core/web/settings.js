@@ -5,8 +5,8 @@ export const WEB_PROVIDERS = Object.freeze([
     { id: 'exa', label: 'Exa', baseUrl: 'https://api.exa.ai' },
 ]);
 export const DEFAULT_WEB_PROVIDER = 'tavily';
-export const WEB_SETTINGS_COPY = Object.freeze({ provider: '联网渠道（全局）', key: 'API Key', show: 'Показать',
-    exaBackend: `Exa 官方接口需安装并启用 ${SERVER_PLUGIN_ID}。` });
+export const WEB_SETTINGS_COPY = Object.freeze({ provider: 'Канал поиска в интернете (глобально)', key: 'API Key', show: 'Показать',
+    exaBackend: `Для официального API Exa нужно установить и включить ${SERVER_PLUGIN_ID}.` });
 
 export function normalizeWebProvider(value) {
     return WEB_PROVIDERS.some(provider => provider.id === value) ? value : DEFAULT_WEB_PROVIDER;

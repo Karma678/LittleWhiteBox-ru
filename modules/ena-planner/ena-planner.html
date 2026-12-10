@@ -38,11 +38,11 @@
 
     <!-- Desktop tabs -->
     <div class="nav-tabs">
-      <div class="nav-item active" data-view="quickstart">快速开始</div>
+      <div class="nav-item active" data-view="quickstart">Быстрый старт</div>
       <div class="nav-item" data-view="api">Настройки API</div>
       <div class="nav-item" data-view="prompt">Промпт</div>
       <div class="nav-item" data-view="context">Контекст</div>
-      <div class="nav-item" data-view="debug">调试</div>
+      <div class="nav-item" data-view="debug">Отладка</div>
     </div>
 
     <main class="app-main">
@@ -52,35 +52,35 @@
         <div class="tip-box">
           <div class="tip-icon">ℹ</div>
           <div class="tip-text">
-            <strong>工作流程：</strong>发送原文 → 酒馆准备同轮上下文 → USER 楼层下方流式预览规划 → 点击“发送”保存规划并生成正文。可停止或重新规划；不操作就保留临时预览，不自动保存规划或生成正文。
+            <strong>Порядок работы:</strong>Отправка исходного текста → SillyTavern готовит контекст того же раунда → потоковый предпросмотр плана под сообщением USER → нажмите «Отправить», чтобы сохранить план и сгенерировать текст. Можно остановить или перепланировать; если ничего не делать, временный предпросмотр сохранится, а план не будет сохранён и текст не сгенерируется.
           </div>
         </div>
 
         <section class="card">
-          <div class="card-title">基本设置</div>
+          <div class="card-title">Основные настройки</div>
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">启用规划器</label>
+              <label class="form-label">Включить планировщик</label>
               <select id="ep_enabled" class="input">
                 <option value="true">Включено</option>
                 <option value="false">Закрыть</option>
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label">合并连续 system</label>
+              <label class="form-label">Объединять подряд идущие system</label>
               <select id="ep_merge_system_msgs" class="input">
                 <option value="false">Закрыть</option>
                 <option value="true">Включено</option>
               </select>
             </div>
           </div>
-          <p class="form-hint">输入中已有 &lt;plot&gt; 标签时会直接发送。开启“合并连续 system”后，会把相邻的 system 消息折叠为一条，不跨过 user。</p>
+          <p class="form-hint">Если во вводе уже есть тег &lt;plot&gt;, текст отправляется сразу. При включённом «Объединять подряд идущие system» соседние system-сообщения сворачиваются в одно и не пересекают user.</p>
         </section>
 
         <section class="card">
           <div class="card-title">Быстрый тест</div>
           <div class="btn-group">
-            <button id="ep_run_test" class="btn btn-p">测试规划 API</button>
+            <button id="ep_run_test" class="btn btn-p">Проверить API планирования</button>
           </div>
           <div id="ep_test_status" class="status-text"></div>
         </section>
@@ -93,38 +93,38 @@
         <div class="tip-box">
           <div class="tip-icon">💡</div>
           <div class="tip-text">
-            规划会读取酒馆本轮处理好的完整文字上下文。这里编写规划指令，不需要重复添加世界书或剧情记忆。
+            Планирование читает полный текстовый контекст текущего раунда, подготовленный SillyTavern. Инструкции для планирования пишутся здесь; повторно добавлять лорбук или память сюжета не нужно.
           </div>
         </div>
 
         <section class="card">
-          <div class="card-title">模板管理</div>
+          <div class="card-title">Управление шаблонами</div>
           <div class="form-row">
             <div class="form-group" style="flex:2;">
               <select id="ep_tpl_select" class="input">
-                <option value="">-- 选择模板 --</option>
+                <option value="">-- Выберите шаблон --</option>
               </select>
             </div>
             <div class="form-group" style="flex:3;">
               <div class="btn-group btn-group-compact">
-                <button id="ep_tpl_save" class="btn btn-p btn-icon" type="button" title="保存当前模板" aria-label="保存当前模板">💾</button>
-                <button id="ep_tpl_saveas" class="btn btn-icon" type="button" title="另存为新模板" aria-label="另存为新模板">📄</button>
-                <button id="ep_tpl_delete" class="btn btn-del btn-icon" type="button" title="删除当前模板" aria-label="删除当前模板">🗑️</button>
+                <button id="ep_tpl_save" class="btn btn-p btn-icon" type="button" title="Сохранить текущий шаблон" aria-label="Сохранить текущий шаблон">💾</button>
+                <button id="ep_tpl_saveas" class="btn btn-icon" type="button" title="Сохранить как новый шаблон" aria-label="Сохранить как новый шаблон">📄</button>
+                <button id="ep_tpl_delete" class="btn btn-del btn-icon" type="button" title="Удалить текущий шаблон" aria-label="Удалить текущий шаблон">🗑️</button>
               </div>
             </div>
           </div>
           <div id="ep_tpl_undo" class="undo-bar hidden">
-            <span>模板 <strong id="ep_tpl_undo_name"></strong> Удалено</span>
+            <span>Шаблон <strong id="ep_tpl_undo_name"></strong> Удалено</span>
             <button id="ep_tpl_undo_btn" class="btn btn-p btn-sm">Отменить</button>
           </div>
         </section>
 
         <section class="card">
-          <div class="card-title">提示词块</div>
+          <div class="card-title">Блоки промптов</div>
           <div id="ep_prompt_list"></div>
-          <div class="prompt-empty" id="ep_prompt_empty" style="display:none;">暂无提示词块</div>
+          <div class="prompt-empty" id="ep_prompt_empty" style="display:none;">Блоков промптов пока нет</div>
           <div class="btn-group" style="margin-top:16px;">
-            <button id="ep_add_prompt" class="btn">添加区块</button>
+            <button id="ep_add_prompt" class="btn">Добавить блок</button>
             <button id="ep_reset_prompt" class="btn btn-del">Вернуть по умолчанию</button>
           </div>
         </section>
@@ -134,15 +134,15 @@
       <div id="view-context" class="view">
         <section class="card">
           <div class="card-title">Лорбук</div>
-          <p class="form-hint">沿用当前聊天的世界书与触发设置；请在酒馆的世界书面板中调整。</p>
+          <p class="form-hint">Используются лорбук и настройки срабатываний текущего чата; настраивайте их на панели лорбука SillyTavern.</p>
         </section>
 
         <section class="card">
-          <div class="card-title">聊天与历史</div>
+          <div class="card-title">Чат и история</div>
           <div class="form-group">
-            <label class="form-label">保留的规划输出标签（逗号分隔）</label>
+            <label class="form-label">Сохраняемые теги вывода плана (через запятую)</label>
             <input id="ep_keep_tags" type="text" class="input" placeholder="plot, note, plot-log, state">
-            <p class="form-hint">仅支持英文标签（如 plot, note, memory）。留空表示不按标签过滤（仅去除 think）。无效标签会自动忽略。</p>
+            <p class="form-hint">Поддерживаются только латинские теги (например, plot, note, memory). Пустое поле — без фильтра по тегам (удаляется только think). Недопустимые теги игнорируются.</p>
           </div>
         </section>
       </div>
@@ -150,11 +150,11 @@
       <!-- ── 调试 ── -->
       <div id="view-debug" class="view">
         <section class="card">
-          <div class="card-title">诊断工具</div>
+          <div class="card-title">Инструменты диагностики</div>
           <div class="btn-group">
-            <button id="ep_debug_worldbook" class="btn">查看本轮上下文</button>
-            <button id="ep_debug_char" class="btn">诊断角色卡</button>
-            <button id="ep_test_planner" class="btn btn-p">测试规划 API</button>
+            <button id="ep_debug_worldbook" class="btn">Посмотреть контекст раунда</button>
+            <button id="ep_debug_char" class="btn">Диагностика карточки персонажа</button>
+            <button id="ep_test_planner" class="btn btn-p">Проверить API планирования</button>
           </div>
           <pre id="ep_debug_output" class="debug-output"></pre>
         </section>
@@ -163,21 +163,21 @@
           <div class="card-title">Журнал</div>
           <div class="form-row" style="margin-bottom:16px;">
             <div class="form-group">
-              <label class="form-label">持久化日志</label>
+              <label class="form-label">Сохранять журнал</label>
               <select id="ep_logs_persist" class="input">
                 <option value="true">Да</option>
                 <option value="false">Нет</option>
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label">最大日志条数</label>
+              <label class="form-label">Максимум записей журнала</label>
               <input id="ep_logs_max" type="number" class="input" min="1" max="200" step="1">
             </div>
           </div>
           <div class="btn-group" style="margin-bottom:16px;">
             <button id="ep_open_logs" class="btn">Обновить</button>
-            <button id="ep_log_export" class="btn">导出 JSON</button>
-            <button id="ep_log_clear" class="btn btn-del">清空日志</button>
+            <button id="ep_log_export" class="btn">Экспорт JSON</button>
+            <button id="ep_log_clear" class="btn btn-del">Очистить журнал</button>
           </div>
           <div id="ep_log_body" class="log-list">
             <div class="log-empty">Записей пока нет</div>
@@ -191,7 +191,7 @@
     <nav class="mobile-nav">
       <div class="mobile-nav-inner">
         <div class="mobile-nav-item active" data-view="quickstart">
-          <div class="nav-dot"></div><span>开始</span>
+          <div class="nav-dot"></div><span>Старт</span>
         </div>
         <div class="mobile-nav-item" data-view="api">
           <div class="nav-dot"></div><span>API</span>
@@ -203,7 +203,7 @@
           <div class="nav-dot"></div><span>Контекст</span>
         </div>
         <div class="mobile-nav-item" data-view="debug">
-          <div class="nav-dot"></div><span>调试</span>
+          <div class="nav-dot"></div><span>Отладка</span>
         </div>
       </div>
     </nav>

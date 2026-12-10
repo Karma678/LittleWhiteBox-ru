@@ -31,7 +31,7 @@ export function createFourthWallHistoryView() {
     }
 
     function assertRevision(value: unknown): void {
-        if (value !== revision) { throw new Error('聊天记录已变化，请刷新后重试'); }
+        if (value !== revision) { throw new Error('История чата изменилась; обновите и повторите'); }
     }
 
     return {
@@ -40,7 +40,7 @@ export function createFourthWallHistoryView() {
             assertRevision(expectedRevision);
             const expected = projected?.messages[index - projected.start];
             const current = state.sessions.find(item => item.id === sessionId)?.history[index];
-            if (!expected || !jsonValuesEqual(expected, current)) { throw new Error('消息已变化，请刷新后重试'); }
+            if (!expected || !jsonValuesEqual(expected, current)) { throw new Error('Сообщение изменилось; обновите и повторите'); }
         },
         page(state: FourthWallChatState, direction: unknown, expectedRevision: unknown) {
             assertRevision(expectedRevision);
@@ -60,7 +60,7 @@ export function createFourthWallHistoryView() {
                 end = total;
                 start = Math.max(0, end - HISTORY_PAGE_SIZE);
                 from = start; to = end;
-            } else { throw new Error('历史分页方向无效'); }
+            } else { throw new Error('Недопустимое направление постраничного просмотра истории'); }
             const window = project(state, false);
             return { ...window, start: from, messages: window.messages.slice(from - window.start, to - window.start) };
         },

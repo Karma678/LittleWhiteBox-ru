@@ -47,7 +47,7 @@ const PARENT_ORIGIN = (() => {
         timer: setTimeout(() => {
           if (!pendingSave || pendingSave.requestId !== requestId) return;
           pendingSave = null;
-          setSaveIndicator('error', '保存超时');
+          setSaveIndicator('error', 'Таймаут сохранения');
         }, 5000)
       };
       setSaveIndicator('saving');
@@ -98,8 +98,8 @@ const PARENT_ORIGIN = (() => {
     function setBadge(enabled) {
       const badge = $('ep_badge');
       badge.innerHTML = DOMPurify.sanitize(enabled
-        ? '<span class="hl">已启用</span>'
-        : '<span style="color:var(--txt3)">未启用</span>');
+        ? '<span class="hl">Включено</span>'
+        : '<span style="color:var(--txt3)">Выключено</span>');
     }
 
     const textApiEditor = mountTextApiSettings(document.getElementById('planner-text-api'), { feature: 'planner', namespace: 'LittleWhiteBox-EnaFrame' });
@@ -163,7 +163,7 @@ const PARENT_ORIGIN = (() => {
       const nameInput = document.createElement('input');
       nameInput.type = 'text';
       nameInput.className = 'input';
-      nameInput.placeholder = '块名称';
+      nameInput.placeholder = 'Название блока';
       nameInput.value = block.name || '';
       nameInput.addEventListener('change', () => { block.name = nameInput.value; scheduleSave(); });
 
@@ -215,7 +215,7 @@ const PARENT_ORIGIN = (() => {
 
       const content = document.createElement('textarea');
       content.className = 'input';
-      content.placeholder = '提示词内容...';
+      content.placeholder = 'Содержимое промпта...';
       content.value = block.content || '';
       content.addEventListener('change', () => { block.content = content.value; scheduleSave(); });
 
@@ -238,7 +238,7 @@ const PARENT_ORIGIN = (() => {
 
     function renderTemplateSelect(selected = '') {
       const sel = $('ep_tpl_select');
-      sel.innerHTML = '<option value="">-- 选择模板 --</option>';
+      sel.innerHTML = '<option value="">-- Выберите шаблон --</option>';
       const names = Object.keys(cfg?.promptTemplates || {});
       const selectedName = names.includes(selected) ? selected : '';
       names.forEach(name => {
@@ -283,7 +283,7 @@ const PARENT_ORIGIN = (() => {
     function renderLogs() {
       const body = $('ep_log_body');
       if (!Array.isArray(logs) || !logs.length) {
-        body.innerHTML = '<div class="log-empty">暂无日志</div>';
+        body.innerHTML = '<div class="log-empty">Записей пока нет</div>';
         return;
       }
       body.innerHTML = DOMPurify.sanitize(logs.map(item => {
@@ -304,7 +304,7 @@ const PARENT_ORIGIN = (() => {
             </div>`;
           }).join('');
         } else {
-          msgHtml = '<div class="log-empty">无消息</div>';
+          msgHtml = '<div class="log-empty">Нет сообщений</div>';
         }
 
         return `
@@ -314,13 +314,13 @@ const PARENT_ORIGIN = (() => {
             <span>${escapeHtml(item.model || '-')}</span>
           </div>
           ${item.error ? `<div class="log-error">${escapeHtml(item.error)}</div>` : ''}
-          <details><summary>请求消息 (${(item.requestMessages || []).length} 条)</summary>
+          <details><summary>Сообщения запроса (${(item.requestMessages || []).length})</summary>
             <div class="msg-list">${msgHtml}</div>
           </details>
           <details><summary>原始回复</summary>
             <pre class="log-pre">${escapeHtml(item.rawReply || '')}</pre>
           </details>
-          <details open><summary>过滤后回复</summary>
+          <details open><summary>Ответ после фильтрации</summary>
             <pre class="log-pre">${escapeHtml(item.filteredReply || '')}</pre>
           </details>
         </div>`;
@@ -380,7 +380,7 @@ const PARENT_ORIGIN = (() => {
 
       $('ep_run_test').addEventListener('click', () => {
         post('xb-ena:run-test');
-        setLocalStatus('ep_test_status', '测试中…', 'loading');
+        setLocalStatus('ep_test_status', 'Проверка…', 'loading');
       });
 
       $('ep_keep_tags').addEventListener('change', () => {
@@ -390,12 +390,12 @@ const PARENT_ORIGIN = (() => {
 
       $('ep_add_prompt').addEventListener('click', () => {
         cfg.promptBlocks = cfg.promptBlocks || [];
-        cfg.promptBlocks.push({ id: genId(), role: 'system', name: '新块', content: '' });
+        cfg.promptBlocks.push({ id: genId(), role: 'system', name: 'Новый блок', content: '' });
         renderPromptList(); scheduleSave();
       });
 
       $('ep_reset_prompt').addEventListener('click', () => {
-        if (!confirm('确定恢复默认提示词块？当前提示词块将被覆盖。')) return;
+        if (!confirm('Вернуть блоки промптов по умолчанию? Текущие блоки будут перезаписаны.')) return;
         if (pendingSave) return;
         const requestId = `ena_reset_${Date.now()}`;
         startPendingSave(requestId);
@@ -414,7 +414,7 @@ const PARENT_ORIGIN = (() => {
 
       $('ep_tpl_save').addEventListener('click', () => {
         const name = $('ep_tpl_select').value;
-        if (!name) { setSaveIndicator('error', '请先选择或创建模板'); return; }
+        if (!name) { setSaveIndicator('error', 'Сначала выберите или создайте шаблон'); return; }
         cfg.promptTemplates = cfg.promptTemplates || {};
         cfg.promptTemplates[name] = structuredClone(cfg.promptBlocks || []);
         cfg.activePromptTemplate = name;
@@ -422,7 +422,7 @@ const PARENT_ORIGIN = (() => {
       });
 
       $('ep_tpl_saveas').addEventListener('click', () => {
-        const name = prompt('新模板名称');
+        const name = prompt('Название нового шаблона');
         if (!name) return;
         cfg.promptTemplates = cfg.promptTemplates || {};
         cfg.promptTemplates[name] = structuredClone(cfg.promptBlocks || []);
@@ -451,23 +451,23 @@ const PARENT_ORIGIN = (() => {
 
       $('ep_debug_worldbook').addEventListener('click', () => {
         $('ep_debug_output').classList.add('visible');
-        $('ep_debug_output').textContent = '诊断中…';
+        $('ep_debug_output').textContent = 'Диагностика…';
         post('xb-ena:debug-worldbook');
       });
       $('ep_debug_char').addEventListener('click', () => {
         $('ep_debug_output').classList.add('visible');
-        $('ep_debug_output').textContent = '诊断中…';
+        $('ep_debug_output').textContent = 'Диагностика…';
         post('xb-ena:debug-char');
       });
       $('ep_test_planner').addEventListener('click', () => {
         post('xb-ena:run-test');
         $('ep_debug_output').classList.add('visible');
-        $('ep_debug_output').textContent = '规划测试中…';
+        $('ep_debug_output').textContent = 'Проверка планирования…';
       });
 
       $('ep_open_logs').addEventListener('click', () => post('xb-ena:logs-request'));
       $('ep_log_clear').addEventListener('click', () => {
-        if (!confirm('确定清空所有日志？')) return;
+        if (!confirm('Очистить весь журнал?')) return;
         post('xb-ena:logs-clear');
       });
       $('ep_log_export').addEventListener('click', () => {
@@ -504,17 +504,17 @@ const PARENT_ORIGIN = (() => {
           rejectPendingSave(payload?.requestId || '', payload?.message);
           break;
         case 'xb-ena:test-done': {
-          setLocalStatus('ep_test_status', '规划测试完成', 'success');
+          setLocalStatus('ep_test_status', 'Проверка планирования завершена', 'success');
           const d = $('ep_debug_output');
-          if (d.classList.contains('visible') && d.textContent.includes('测试中'))
-            d.textContent = '测试完成，请查看下方日志';
+          if (d.classList.contains('visible') && d.textContent.includes('Проверка'))
+            d.textContent = 'Проверка завершена, смотрите журнал ниже';
           break;
         }
         case 'xb-ena:test-error': {
-          const msg = payload?.message || '规划测试失败';
+          const msg = payload?.message || 'Проверка планирования не удалась';
           setLocalStatus('ep_test_status', msg, 'error');
           const d = $('ep_debug_output');
-          if (d.classList.contains('visible')) d.textContent = '测试失败: ' + msg;
+          if (d.classList.contains('visible')) d.textContent = 'Ошибка проверки: ' + msg;
           break;
         }
         case 'xb-ena:logs':
@@ -524,7 +524,7 @@ const PARENT_ORIGIN = (() => {
         case 'xb-ena:logs-clear-error':
           logs = Array.isArray(payload?.logs) ? payload.logs : [];
           renderLogs();
-          setSaveIndicator('error', payload?.message || '日志清空失败');
+          setSaveIndicator('error', payload?.message || 'Не удалось очистить журнал');
           break;
         case 'xb-ena:debug-output': {
           const out = $('ep_debug_output');

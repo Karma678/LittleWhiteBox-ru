@@ -22,7 +22,7 @@ export const COPY = {
     unavailable: '当前不能继续远征，请等保存或故事回复结束。', locked: '尚未解锁这项选择。',
     presentationError: { rendering: '战场画面无法显示，进度已保留。请重新打开游戏。', sound: '声音启动失败，可关闭声音后继续。' },
     story: '故事正在回复，战斗已暂停。', controls: '移动 WASD / 方向键 · 闪避 空格 · 技能 E · 暂停 Esc',
-    touchMove: '移动摇杆', dash: 'Уклонение', skill: '技能', autoAttack: '自动攻击最近的敌人',
+    touchMove: '移动摇杆', dash: 'Уклонение', skill: 'Навыки', autoAttack: '自动攻击最近的敌人',
     route: '选择路线', reward: '遗物与强化', equipment: '行囊', slots: (n: number) => `${n} / ${RULES.relicSlots} 遗物`,
     replace: '选择要替换的遗物', requiredRelic: '这件遗物是新遗物的触发来源，不能替换。', discard: '放弃奖励', cancel: 'Отмена', confirm: 'Подтверждение',
     rest: '休整', restDetail: (n: number) => `恢复 ${n} 生命`, shrine: '献祭',

@@ -34,7 +34,7 @@ function samplingFromLegacy(source, { skipZeroTopK = false } = {}) {
 export function migrateLegacySettings({ summary = {}, planner = {}, outline = {} }) {
     const api = summary.api || {};
     const gen = summary.gen || {};
-    const presets = [createPreset('summary-default', '默认1', {
+    const presets = [createPreset('summary-default', 'По умолчанию 1', {
         provider: migrateProvider(api.provider || 'st'), baseUrl: api.url, apiKey: api.key, model: api.model,
         stream: summary.trigger?.useStream, maxTokens: numeric(gen.max_tokens), temperature: numeric(gen.temperature), sampling: samplingFromLegacy(gen),
     })];
@@ -46,7 +46,7 @@ export function migrateLegacySettings({ summary = {}, planner = {}, outline = {}
         || (present(planning.temperature) && Number(planning.temperature) !== 1)
         || (present(planning.top_p) && Number(planning.top_p) !== 1)
         || (present(planning.top_k) && Number(planning.top_k) !== 0)) {
-        const preset = createPreset('planner-default', '默认2', {
+        const preset = createPreset('planner-default', 'По умолчанию 2', {
             provider: migrateProvider(planning.channel || 'openai'), baseUrl: planning.baseUrl, apiKey: planning.apiKey,
             model: planning.model, prefixMode: planning.prefixMode, customPrefix: planning.customPrefix,
             stream: planning.stream, temperature: numeric(planning.temperature), maxTokens: numeric(planning.max_tokens),
@@ -56,7 +56,7 @@ export function migrateLegacySettings({ summary = {}, planner = {}, outline = {}
     }
     const global = outline.globalSettings || {};
     if (['apiUrl', 'apiKey', 'model'].some(key => String(global[key] || '').trim())) {
-        const preset = createPreset('outline-default', '默认3', {
+        const preset = createPreset('outline-default', 'По умолчанию 3', {
             provider: global.apiUrl?.trim() ? channels.openai : HOST_PROVIDER,
             baseUrl: global.apiUrl, apiKey: global.apiKey, model: global.model,
             stream: outline.commSettings?.stream ?? false,

@@ -91,11 +91,11 @@ export function createFourthWallImageProtocol({
         const id = String(requestId || '');
         const prompt = normalizeTags(tags);
         if (!id || !prompt) {
-            throw new Error('无效的图片请求');
+            throw new Error('Недопустимый запрос картинки');
         }
         const facade = getFacade();
         if (!facade || !getAvailability(facade) || typeof facade.generateSharedImage !== 'function') {
-            throw new Error('画图能力不可用');
+            throw new Error('Рисование недоступно');
         }
         active.get(id)?.abort();
         const controller = new AbortController();

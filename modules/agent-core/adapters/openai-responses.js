@@ -99,11 +99,11 @@ function collectReasoningParts(thoughts, parts = [], labelMap = {}) {
     (parts || []).forEach((part) => {
         if (!part || typeof part !== 'object') return;
         if (part.type === 'reasoning_text') {
-            pushThought(thoughts, labelMap.reasoning || '推理文本', part.text);
+            pushThought(thoughts, labelMap.reasoning || 'Текст рассуждений', part.text);
             return;
         }
         if (part.type === 'summary_text') {
-            pushThought(thoughts, labelMap.summary || '推理摘要', part.text);
+            pushThought(thoughts, labelMap.summary || 'Сводка рассуждений', part.text);
         }
     });
 }
@@ -116,12 +116,12 @@ function extractThoughts(output = []) {
         if (item.type !== 'reasoning') return;
 
         collectReasoningParts(thoughts, item.content, {
-            reasoning: '推理文本',
-            summary: '推理摘要',
+            reasoning: 'Текст рассуждений',
+            summary: 'Сводка рассуждений',
         });
         collectReasoningParts(thoughts, item.summary, {
-            reasoning: '推理文本',
-            summary: '推理摘要',
+            reasoning: 'Текст рассуждений',
+            summary: 'Сводка рассуждений',
         });
     });
 
@@ -177,14 +177,14 @@ function assertResponsesResponseShape(response) {
         && Array.isArray(response.output)) {
         return;
     }
-    const error = new Error('当前端点返回的不是 Responses API，请改用 OpenAI 兼容。');
+    const error = new Error('Текущая конечная точка возвращает не Responses API; выберите OpenAI-совместимый режим.');
     error.name = 'OpenAIResponsesEndpointMismatchError';
     error.code = 'OPENAI_RESPONSES_ENDPOINT_MISMATCH';
     throw error;
 }
 
 function responsesTerminationError(status, reason) {
-    const error = new Error(status === 'failed' ? 'Responses 生成失败。' : 'Responses 生成已取消。');
+    const error = new Error(status === 'failed' ? 'Сбой генерации Responses.' : 'Генерация Responses отменена.');
     error.name = 'OpenAIResponsesTerminationError';
     error.code = status === 'failed' ? 'OPENAI_RESPONSES_FAILED' : 'OPENAI_RESPONSES_CANCELLED';
     error.reason = reason;
@@ -517,10 +517,10 @@ export class OpenAIResponsesAdapter {
                     if (isReasoningOutputVisible(effectiveReasoning)) {
                         Array.from(reasoningByPart.entries())
                             .sort(([left], [right]) => comparePartKeys(left, right))
-                            .forEach(([, text]) => pushThought(thoughts, '推理文本', text));
+                            .forEach(([, text]) => pushThought(thoughts, 'Текст рассуждений', text));
                         Array.from(summaryByPart.entries())
                             .sort(([left], [right]) => comparePartKeys(left, right))
-                            .forEach(([, text]) => pushThought(thoughts, '推理摘要', text));
+                            .forEach(([, text]) => pushThought(thoughts, 'Сводка рассуждений', text));
                     }
                     emitStreamProgress(task, {
                         activity,

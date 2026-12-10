@@ -172,11 +172,11 @@ export function buildToolCallResultsFromOpenAI(toolCalls = [], fallbackPrefix = 
 }
 
 const THOUGHT_PART_LABELS = {
-    reasoning_text: '推理文本',
-    summary_text: '推理摘要',
-    thinking: '思考块',
-    reasoning: '思考块',
-    reasoning_content: '思考块',
+    reasoning_text: 'Текст рассуждений',
+    summary_text: 'Сводка рассуждений',
+    thinking: 'Блок мыслей',
+    reasoning: 'Блок мыслей',
+    reasoning_content: 'Блок мыслей',
 };
 
 export function flattenTextContent(content) {
@@ -202,7 +202,7 @@ export function analyzeAssistantText(text = '', options = {}) {
     let firstTool;
     for (const segment of segments) {
         if (segment.kind === 'thought') {
-            pushThought(thoughts, '思考块', source.slice(segment.contentStart, segment.contentEnd));
+            pushThought(thoughts, 'Блок мыслей', source.slice(segment.contentStart, segment.contentEnd));
             continue;
         }
         if (segment.kind === 'pending') continue;
@@ -268,11 +268,11 @@ function collectThoughtsFromUnknown(thoughts, value, label) {
     if (Array.isArray(value.summary)) {
         value.summary.forEach((item) => {
             if (typeof item === 'string') {
-                pushThought(thoughts, '推理摘要', item);
+                pushThought(thoughts, 'Сводка рассуждений', item);
                 return;
             }
             if (item && typeof item === 'object') {
-                pushThought(thoughts, '推理摘要', item.text || item.content || '');
+                pushThought(thoughts, 'Сводка рассуждений', item.text || item.content || '');
             }
         });
     }
@@ -281,12 +281,12 @@ function collectThoughtsFromUnknown(thoughts, value, label) {
 export function extractThoughtsFromMessage(message = {}, choice = {}) {
     const thoughts = [];
 
-    collectThoughtsFromUnknown(thoughts, message.reasoning_content, '推理文本');
-    collectThoughtsFromUnknown(thoughts, message.reasoning, '推理文本');
-    collectThoughtsFromUnknown(thoughts, message.reasoning_text, '推理文本');
-    collectThoughtsFromUnknown(thoughts, message.thinking, '思考块');
-    collectThoughtsFromUnknown(thoughts, choice.reasoning_content, '推理文本');
-    collectThoughtsFromUnknown(thoughts, choice.reasoning, '推理文本');
+    collectThoughtsFromUnknown(thoughts, message.reasoning_content, 'Текст рассуждений');
+    collectThoughtsFromUnknown(thoughts, message.reasoning, 'Текст рассуждений');
+    collectThoughtsFromUnknown(thoughts, message.reasoning_text, 'Текст рассуждений');
+    collectThoughtsFromUnknown(thoughts, message.thinking, 'Блок мыслей');
+    collectThoughtsFromUnknown(thoughts, choice.reasoning_content, 'Текст рассуждений');
+    collectThoughtsFromUnknown(thoughts, choice.reasoning, 'Текст рассуждений');
 
     if (Array.isArray(message.content)) {
         message.content.forEach((part) => {
@@ -430,8 +430,8 @@ export function normalizeFinalClaudeLikeMessageRole(messages = [], model = '') {
 
 export const TOOL_HISTORY_REASONING_MISSING = Object.freeze({
     code: 'AGENT_TOOL_HISTORY_REASONING_MISSING',
-    message: 'DeepSeek 思考模式下调用工具时，历史里每次工具调用都必须带非空思考内容；'
-        + '有一条工具调用既无思考也无说明文字。请为该条助手消息补上说明文字，或关闭思考。',
+    message: 'В режиме размышлений DeepSeek при каждом вызове инструмента в истории должно быть непустое содержимое размышлений; '
+        + 'у одного вызова инструмента нет ни размышлений, ни пояснения. Добавьте пояснение к этому сообщению ассистента или отключите размышления.',
 });
 
 /**
@@ -1102,7 +1102,7 @@ function describeOpenAICompatibleHttpError(rawText, status) {
             }
         }
     }
-    return source || `OpenAI 兼容流式请求失败（HTTP ${status}）`;
+    return source || `Сбой потокового запроса OpenAI-совместимого API (HTTP ${status})`;
 }
 
 // Response metadata lets a relay's HTTP 200 with empty choices be diagnosed.

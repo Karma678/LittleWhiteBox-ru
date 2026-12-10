@@ -141,7 +141,7 @@ function clonePlain(value) {
 }
 
 function pickCopyName(baseName, takenNames) {
-    const first = `${baseName} 副本`;
+    const first = `${baseName} (копия)`;
     if (!takenNames.includes(first)) return first;
     for (let index = 2; ; index += 1) {
         const candidate = `${first} ${index}`;
@@ -366,7 +366,7 @@ export function createAgentSettingsPanel(deps = {}) {
                 providerLabel: getProviderLabel(provider),
             });
         }
-        return `预设「${draft.currentPresetName || DEFAULT_PRESET_NAME}」 · ${getProviderLabel(provider)}`;
+        return `Пресет «${draft.currentPresetName || DEFAULT_PRESET_NAME}» · ${getProviderLabel(provider)}`;
     }
 
     function syncInlinePullStatus(root, selector, pullState) {
@@ -423,7 +423,7 @@ export function createAgentSettingsPanel(deps = {}) {
         if (capabilityText) {
             capabilityText.hidden = provider === VERTEX_PROVIDER;
             capabilityText.textContent = capability.unsupportedReason
-                || `能力配置：${capability.profileId}`;
+                || `Профиль возможностей: ${capability.profileId}`;
         }
         if (effortSelect) {
             syncSelectValue(effortSelect, [
@@ -453,7 +453,7 @@ export function createAgentSettingsPanel(deps = {}) {
         const draft = ensureConfigDraft();
         const scope = normalizeConfigPage(state.configPage);
         const { provider } = formPreset(scope, draft);
-        const name = scope === 'delegate' ? '分身' : scope === 'logistics' ? LOGISTICS_API_LABEL : draft.currentPresetName;
+        const name = scope === 'delegate' ? 'Делегат' : scope === 'logistics' ? LOGISTICS_API_LABEL : draft.currentPresetName;
         runtimeEl.textContent = buildRuntimeText({ ...draft, currentPresetName: name, provider }, provider, scope);
     }
 
@@ -481,7 +481,7 @@ export function createAgentSettingsPanel(deps = {}) {
             delegatePresetSelect.value = resolveExistingPresetName(draft.delegatePresetName, draft.currentPresetName);
         }
         if (logisticsPresetSelect) {
-            refillSelect(logisticsPresetSelect, presetOptions, '载入已存预设');
+            refillSelect(logisticsPresetSelect, presetOptions, 'Загрузить сохранённый пресет');
             logisticsPresetSelect.value = '';
         }
         presetNameInput.value = draft.presetDraftName || draft.currentPresetName || DEFAULT_PRESET_NAME;
@@ -558,7 +558,7 @@ export function createAgentSettingsPanel(deps = {}) {
 
     function guardPresetBusy() {
         if (!pendingPresetSave && state.configSave?.status !== 'saving') return false;
-        showToast?.('正在保存，请稍后再试');
+        showToast?.('Идёт сохранение, повторите позже');
         return true;
     }
 
@@ -651,7 +651,7 @@ export function createAgentSettingsPanel(deps = {}) {
         // 纯数字样的键名会被 JS 固定排在对象最前，自定义顺序存不住：直接拒绝，免得界面和落盘不一致。
         const probe = Object.keys(reorderRecord(state.config.presets, next));
         if (probe.some((name, index) => name !== next[index])) {
-            showToast?.('名称为纯数字的预设会固定排在最前，无法调整到这个顺序');
+            showToast?.('Пресеты с названием из одних цифр всегда идут первыми; переместить пресет в этот порядок нельзя');
             return;
         }
         commitPresetChange(root, {
@@ -663,7 +663,7 @@ export function createAgentSettingsPanel(deps = {}) {
     function duplicatePresetRow(root, name) {
         if (guardPresetBusy()) return;
         if (!getSavedConfig().presets?.[name]) {
-            showToast?.('找不到要复制的预设');
+            showToast?.('Не удалось найти пресет для копирования');
             return;
         }
         const copyName = pickCopyName(name, getPresetNames());
@@ -676,7 +676,7 @@ export function createAgentSettingsPanel(deps = {}) {
 
     function rejectExistingPresetName(name) {
         if (!getPresetNames().includes(name)) return false;
-        showToast?.(`已存在同名预设“${name}”`);
+        showToast?.(`Пресет с названием «${name}» уже существует`);
         return true;
     }
 
@@ -699,11 +699,11 @@ export function createAgentSettingsPanel(deps = {}) {
     function deletePreset(root, name) {
         const names = getPresetNames();
         if (names.length <= 1) {
-            showToast?.('至少要保留一套预设');
+            showToast?.('Нужно оставить хотя бы один пресет');
             return;
         }
         if (guardPresetBusy()) return;
-        if (!confirmAction(`确定删除预设“${name}”？`)) return;
+        if (!confirmAction(`Удалить пресет «${name}»?`)) return;
         const rest = names.filter(item => item !== name);
         const neighbor = rest[Math.min(Math.max(names.indexOf(name), 0), rest.length - 1)];
         commitPresetChange(root, {
@@ -727,7 +727,7 @@ export function createAgentSettingsPanel(deps = {}) {
             // 预设本来就以名称为键，名称同时用作行 id。
             getPresets: () => getPresetNames().map(name => ({ id: name, name })),
             getCurrentId: () => getSelectedPresetName(getPresetNames()),
-            noun: '场景 Agent 预设',
+            noun: 'Пресет агента сцены',
             listId: 'agent-presets',
             menuItems: [
                 { action: 'duplicate', label: 'Создать копию', icon: 'fa-clone' },
@@ -920,7 +920,7 @@ export function createAgentSettingsPanel(deps = {}) {
         if (guardPresetBusy()) return;
         if (!validChatSampling(root)) return;
         const draft = syncConfigDraft(root);
-        const nextPresetName = promptForPresetName('Введите название нового пресета:', `${draft.currentPresetName || DEFAULT_PRESET_NAME} 副本`);
+        const nextPresetName = promptForPresetName('Введите название нового пресета:', `${draft.currentPresetName || DEFAULT_PRESET_NAME} (копия)`);
         if (!nextPresetName) {
             showToast?.('Название пресета не может быть пустым');
             return;
@@ -1026,13 +1026,13 @@ export function createAgentSettingsPanel(deps = {}) {
                 const key = getProviderStateKey(provider, scope);
                 pulls.set(key, config);
                 const setStatus = status => { state.pullStateByProvider = { ...state.pullStateByProvider, [key]: status }; };
-                setStatus({ status: 'loading', message: '正在拉取模型列表…' });
+                setStatus({ status: 'loading', message: 'Получение списка моделей…' });
                 requestConfigFormSync();
                 render?.();
                 try {
                     const models = await pullModels(config);
                     if (pulls.get(key) !== config) return;
-                    const success = { status: 'success', message: `已拉取 ${models.length} 个模型` };
+                    const success = { status: 'success', message: `Получено моделей: ${models.length}` };
                     if (scope === 'main') {
                         const now = getActiveProviderConfig();
                         if (['currentPresetName', 'provider', 'baseUrl', 'apiKey', 'modelListAuth'].some(k => config[k] !== now[k])

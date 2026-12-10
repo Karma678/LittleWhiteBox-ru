@@ -1,6 +1,6 @@
 export const TOOL_ARGUMENTS_INVALID = 'AGENT_TOOL_ARGUMENTS_INVALID';
 
-const INVALID_JSON_MESSAGE = name => `${name} 参数 JSON 解析失败，本次调用未执行。请修正 JSON 后重新调用。`;
+const INVALID_JSON_MESSAGE = name => `Не удалось разобрать JSON аргументов ${name}; вызов не выполнен. Исправьте JSON и вызовите инструмент снова.`;
 
 export function parseToolCallArguments(toolCall) {
     try {

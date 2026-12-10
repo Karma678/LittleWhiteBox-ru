@@ -13,13 +13,13 @@ function escapeHtml(text = '') {
         .replace(/'/g, '&#39;');
 }
 
-export const MANUAL_MODEL_LABEL = '手动填写';
+export const MANUAL_MODEL_LABEL = 'Ввести вручную';
 export const CONNECTION_METHOD_LABEL = 'Способ подключения';
 
 export function getProviderOptionGroups(directLabel = 'Напрямую из браузера') {
     return [
         { label: directLabel, options: PROVIDER_OPTIONS.filter(item => !item.directProvider) },
-        { label: '酒馆后端', options: PROVIDER_OPTIONS.filter(item => item.directProvider) },
+        { label: 'Бэкенд SillyTavern', options: PROVIDER_OPTIONS.filter(item => item.directProvider) },
     ];
 }
 
@@ -39,7 +39,7 @@ export function syncHostedProviderHint(select) {
         select.after(hint);
         select.setAttribute('aria-describedby', id);
     }
-    hint.textContent = `酒馆后端的兼容性因版本而异。遇到 400 错误时，可试试直连「${getProviderLabel(direct)}」。`;
+    hint.textContent = `Совместимость бэкенда SillyTavern зависит от версии. При ошибке 400 попробуйте прямое подключение «${getProviderLabel(direct)}».`;
 }
 
 function buildProviderMarkup(scope, directLabel) {
@@ -56,7 +56,7 @@ function buildProviderMarkup(scope, directLabel) {
 function buildModelListAuthMarkup(scope = 'main') {
     const prefix = connectionFieldPrefix(scope);
     return `<label id="${prefix}-model-list-auth-wrap" style="display: none">
-        <span>模型列表鉴权</span>
+        <span>Авторизация списка моделей</span>
         <select id="${prefix}-model-list-auth"></select>
     </label>`;
 }
@@ -66,7 +66,7 @@ function buildBaseUrlMarkup(scope = 'main') {
     return `<label>
         <span>Base URL</span>
         <input id="${prefix}-base-url" type="text" aria-describedby="${prefix}-base-url-hint" />
-        <small id="${prefix}-base-url-hint" hidden>填写服务地址，不要在末尾加 /v1；系统默认使用 /v1beta。</small>
+        <small id="${prefix}-base-url-hint" hidden>Укажите адрес сервиса, не добавляйте /v1 в конце; по умолчанию используется /v1beta.</small>
     </label>`;
 }
 
@@ -98,18 +98,18 @@ export function buildAgentConnectionMarkup(scope, directLabel, isBusy = false) {
     </div>
     <div class="xb-assistant-inline-status" id="${prefix}-model-pull-status" aria-live="polite" hidden></div>
     ${scope === 'main' ? `<details class="xb-assistant-model-list-editor">
-        <summary>编辑模型列表</summary>
-        <label><span>每行一个模型</span><textarea id="${prefix}-saved-models" rows="5" spellcheck="false"></textarea></label>
+        <summary>Редактировать список моделей</summary>
+        <label><span>По одной модели в строке</span><textarea id="${prefix}-saved-models" rows="5" spellcheck="false"></textarea></label>
     </details>` : ''}
     <label>
-        <span>最大输出 Token</span>
+        <span>Максимум выходных токенов</span>
         <input id="${prefix}-max-tokens" type="number" min="1" step="1" inputmode="numeric" />
     </label>`;
 }
 
 export function buildToolModeMarkup(scope) {
     const prefix = connectionFieldPrefix(scope);
-    return `<label id="${prefix}-tool-mode-wrap"><span>Tool 调用格式</span><select id="${prefix}-tool-mode"></select></label>`;
+    return `<label id="${prefix}-tool-mode-wrap"><span>Формат вызова инструментов</span><select id="${prefix}-tool-mode"></select></label>`;
 }
 
 export function buildPresetActionIcon(name) {
@@ -132,12 +132,12 @@ function buildPresetListSectionMarkup({ isBusy, saveButton, saveIcon, saveDisabl
     return `<div class="xb-assistant-preset-row is-list">
                 <div class="preset-list-header">
                     <div class="preset-list-title">
-                        <button id="xb-assistant-preset-collapse" type="button" class="preset-list-toggle" title="Свернуть / развернуть" aria-label="折叠预设列表" aria-expanded="true" aria-controls="xb-assistant-preset-list"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
-                        <span class="xb-assistant-preset-title" id="xb-assistant-preset-title">已存预设</span>
+                        <button id="xb-assistant-preset-collapse" type="button" class="preset-list-toggle" title="Свернуть / развернуть" aria-label="Свернуть список пресетов" aria-expanded="true" aria-controls="xb-assistant-preset-list"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                        <span class="xb-assistant-preset-title" id="xb-assistant-preset-title">Сохранённые пресеты</span>
                     </div>
                     <input id="xb-assistant-preset-name" type="hidden" />
-                    <div class="xb-assistant-preset-tools" aria-label="API 预设操作">
-                        <button id="xb-assistant-new-preset" type="button" class="xb-assistant-text-button" title="新增预设" aria-label="新增预设" ${isBusy ? 'disabled' : ''}>${buildPresetActionIcon('add')}<span>Создать</span></button>
+                    <div class="xb-assistant-preset-tools" aria-label="Действия с API-пресетами">
+                        <button id="xb-assistant-new-preset" type="button" class="xb-assistant-text-button" title="Создать пресет" aria-label="Создать пресет" ${isBusy ? 'disabled' : ''}>${buildPresetActionIcon('add')}<span>Создать</span></button>
                         <button id="xb-assistant-save" type="button" class="xb-assistant-icon-button ${saveButton.className}" title="${saveButton.title}" aria-label="${saveButton.title}" ${saveDisabled}>${buildPresetActionIcon(saveIcon)}</button>
                     </div>
                 </div>
@@ -244,7 +244,7 @@ export function buildAgentSettingsPanelMarkup(options = {}) {
         showLogisticsSettings = showDelegateSettings,
         showWebSettings = true,
         activePage = 'main',
-        delegatePresetHint = 'DelegateRun 分身会使用这里的独立 API 配置；可以和主助手使用不同 Provider、Base URL、模型和 Tool 调用格式。',
+        delegatePresetHint = 'DelegateRun использует здесь отдельную конфигурацию API; провайдер, Base URL, модель и формат вызова инструментов могут отличаться от основного помощника.',
         isBusy = false,
         canDeletePreset = true,
         configLoadError = '',
@@ -278,31 +278,31 @@ export function buildAgentSettingsPanelMarkup(options = {}) {
             ${imageInputMarkup(scope)}
             ${permissions}
             <label>
-                <span>Reasoning 模式</span>
+                <span>Режим Reasoning</span>
                 <select id="${connectionFieldPrefix(scope)}-reasoning-mode"></select>
                 <small id="${connectionFieldPrefix(scope)}-reasoning-capability"></small>
             </label>
             <label id="${connectionFieldPrefix(scope)}-reasoning-effort-wrap">
-                <span>思考强度</span>
+                <span>Интенсивность размышлений</span>
                 <select id="${connectionFieldPrefix(scope)}-reasoning-effort"></select>
             </label>
             <label id="${connectionFieldPrefix(scope)}-reasoning-budget-wrap">
-                <span>思考 Token 预算</span>
+                <span>Бюджет токенов на размышления</span>
                 <input id="${connectionFieldPrefix(scope)}-reasoning-budget" type="number" step="1" inputmode="numeric" />
-                <small>支持 -1 时表示由模型自动决定</small>
+                <small>Значение -1 означает, что модель решает сама</small>
             </label>`;
     const tabsMarkup = showDelegateSettings ? `
-            <div class="xb-assistant-config-tabs" role="tablist" aria-label="API 配置分页">
-                <button id="xb-assistant-config-tab-main" type="button" class="xb-assistant-config-tab ${mainActive ? 'is-active' : ''}" data-config-page="main" role="tab" aria-selected="${mainActive ? 'true' : 'false'}">主助手 API</button>
-                <button id="xb-assistant-config-tab-delegate" type="button" class="xb-assistant-config-tab ${delegateActive ? 'is-active' : ''}" data-config-page="delegate" role="tab" aria-selected="${delegateActive ? 'true' : 'false'}">分身 API</button>
+            <div class="xb-assistant-config-tabs" role="tablist" aria-label="Разделы конфигурации API">
+                <button id="xb-assistant-config-tab-main" type="button" class="xb-assistant-config-tab ${mainActive ? 'is-active' : ''}" data-config-page="main" role="tab" aria-selected="${mainActive ? 'true' : 'false'}">API основного помощника</button>
+                <button id="xb-assistant-config-tab-delegate" type="button" class="xb-assistant-config-tab ${delegateActive ? 'is-active' : ''}" data-config-page="delegate" role="tab" aria-selected="${delegateActive ? 'true' : 'false'}">API делегата</button>
                 ${showLogisticsSettings ? `<button id="xb-assistant-config-tab-logistics" type="button" class="xb-assistant-config-tab ${normalizedPage === 'logistics' ? 'is-active' : ''}" data-config-page="logistics" role="tab" aria-selected="${normalizedPage === 'logistics'}">${LOGISTICS_API_LABEL}</button>` : ''}
             </div>` : '';
     const delegatePageMarkup = showDelegateSettings ? `
             <div class="xb-assistant-config-page" data-config-page-panel="delegate" ${delegateActive ? '' : 'hidden'}>
                 <p class="xb-assistant-config-note">${escapeHtml(delegatePresetHint)}</p>
                 <div class="xb-assistant-preset-row">
-                    <select id="xb-assistant-delegate-preset-select" class="xb-assistant-preset-field" aria-label="已存预设"></select>
-                    <div class="xb-assistant-preset-tools is-single" aria-label="分身 API 预设操作">
+                    <select id="xb-assistant-delegate-preset-select" class="xb-assistant-preset-field" aria-label="Сохранённые пресеты"></select>
+                    <div class="xb-assistant-preset-tools is-single" aria-label="Действия с пресетами API делегата">
                         <button id="xb-assistant-delegate-save" type="button" class="xb-assistant-icon-button ${saveButton.className}" title="${saveButton.title}" aria-label="${saveButton.title}" ${saveDisabled}>${buildPresetActionIcon(saveIcon)}</button>
                     </div>
                 </div>
@@ -311,7 +311,7 @@ export function buildAgentSettingsPanelMarkup(options = {}) {
     const logisticsPageMarkup = showLogisticsSettings ? `
             <div class="xb-assistant-config-page" data-config-page-panel="logistics" ${normalizedPage === 'logistics' ? '' : 'hidden'}>
                 <div class="xb-assistant-preset-row">
-                    <select id="xb-assistant-logistics-preset-select" class="xb-assistant-preset-field" aria-label="已存预设"></select>
+                    <select id="xb-assistant-logistics-preset-select" class="xb-assistant-preset-field" aria-label="Сохранённые пресеты"></select>
                     <button id="xb-assistant-logistics-save" type="button" data-text-save class="xb-assistant-text-button ${saveButton.className}" ${saveDisabled}>${saveButton.title}</button>
                 </div>
                 ${apiFields('logistics')}
@@ -325,11 +325,11 @@ export function buildAgentSettingsPanelMarkup(options = {}) {
             saveDisabled,
         })
         : `<div class="xb-assistant-preset-row">
-                <select id="xb-assistant-preset-select" class="xb-assistant-preset-field" aria-label="已存预设"></select>
+                <select id="xb-assistant-preset-select" class="xb-assistant-preset-field" aria-label="Сохранённые пресеты"></select>
                 <input id="xb-assistant-preset-name" type="hidden" />
-                <div class="xb-assistant-preset-tools" aria-label="API 预设操作">
-                    <button id="xb-assistant-new-preset" type="button" class="xb-assistant-icon-button" title="新增预设" aria-label="新增预设" ${isBusy ? 'disabled' : ''}>${buildPresetActionIcon('add')}</button>
-                    <button id="xb-assistant-rename-preset" type="button" class="xb-assistant-icon-button" title="重命名预设" aria-label="重命名预设" ${isBusy ? 'disabled' : ''}>${buildPresetActionIcon('rename')}</button>
+                <div class="xb-assistant-preset-tools" aria-label="Действия с API-пресетами">
+                    <button id="xb-assistant-new-preset" type="button" class="xb-assistant-icon-button" title="Создать пресет" aria-label="Создать пресет" ${isBusy ? 'disabled' : ''}>${buildPresetActionIcon('add')}</button>
+                    <button id="xb-assistant-rename-preset" type="button" class="xb-assistant-icon-button" title="Переименовать пресет" aria-label="Переименовать пресет" ${isBusy ? 'disabled' : ''}>${buildPresetActionIcon('rename')}</button>
                     <button id="xb-assistant-save" type="button" class="xb-assistant-icon-button ${saveButton.className}" title="${saveButton.title}" aria-label="${saveButton.title}" ${saveDisabled}>${buildPresetActionIcon(saveIcon)}</button>
                     <button id="xb-assistant-delete-preset" type="button" class="xb-assistant-icon-button" title="Удалить пресет" aria-label="Удалить пресет" ${deleteDisabled}>${buildPresetActionIcon('delete')}</button>
                 </div>

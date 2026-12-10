@@ -1,5 +1,5 @@
 export const DSML_TOOL_CALL_INVALID = 'DSML_TOOL_CALL_INVALID';
-export const DEEPSEEK_TOOL_MODE_GUIDANCE = 'DeepSeek 不建议使用 JSON 兼容模式。请在 Agent API 设置中，将工具模式改为「原生 Tool Calling」，保存后重试。';
+export const DEEPSEEK_TOOL_MODE_GUIDANCE = 'DeepSeek не рекомендует режим совместимости JSON. В настройках API агента измените формат вызова инструментов на «Нативный Tool Calling», сохраните и повторите.';
 
 /**
  * User guidance is separate from parser diagnostics, including serialized run errors.

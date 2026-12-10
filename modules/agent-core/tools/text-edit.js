@@ -937,7 +937,7 @@ function normalizeEditsInput(edits) {
                     ok: true,
                     edits: parsed,
                     parsedFromString: true,
-                    warning: '提醒：模型把 edits 发成了字符串；插件已解析并继续执行。下次请把 edits 直接作为数组传入，不要作为字符串。',
+                    warning: 'Внимание: модель отправила edits строкой; плагин разобрал её и продолжил. В следующий раз передавайте edits сразу массивом, а не строкой.',
                 };
             }
             return {
@@ -953,7 +953,7 @@ function normalizeEditsInput(edits) {
                     ok: true,
                     edits: looseParsed,
                     parsedFromString: true,
-                    warning: '提醒：模型把 edits 发成了字符串，且内容不是标准 JSON；插件已尝试修复并继续执行。下次请把 edits 直接作为数组传入，不要作为字符串。',
+                    warning: 'Внимание: модель отправила edits строкой, и содержимое не является корректным JSON; плагин попытался исправить его и продолжил. В следующий раз передавайте edits сразу массивом, а не строкой.',
                 };
             }
             return {
@@ -1106,7 +1106,7 @@ export function applyTextEdits(content = '', edits) {
         if (ranges.length > 1 && !replaceAll) {
             results.push(buildEditFailure(
                 'multiple_matches',
-                `找到 ${ranges.length} 处匹配，需要更多上下文或使用 replaceAll`,
+                `Найдено совпадений: ${ranges.length}; нужно больше контекста или используйте replaceAll`,
                 'Use the returned line contexts to expand oldString with unique surrounding text, or set replaceAll: true only if every match should change.',
                 { matches: buildMatches(nextContent, ranges) },
             ));

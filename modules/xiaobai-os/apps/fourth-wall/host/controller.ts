@@ -142,7 +142,7 @@ function normalizeGlobalSettings(
         if (Object.hasOwn(patch.commentary, 'probability')) {
             const probability = Number(patch.commentary.probability);
             if (!Number.isInteger(probability) || probability < 1 || probability > 99) {
-                throw new Error('吐槽概率必须是 1 到 99 的整数');
+                throw new Error('Вероятность подкола должна быть целым числом от 1 до 99');
             }
             next.commentary.probability = probability;
         }
@@ -216,7 +216,7 @@ export function createFourthWallController({
     function getGlobalSettings(): FourthWallGlobalSettings {
         const root = settingsRepository.read();
         if (!root) {
-            throw new Error('小白 OS 设置尚未准备');
+            throw new Error('Настройки 小白 OS ещё не готовы');
         }
         return root.apps.fourthWall;
     }
@@ -266,7 +266,7 @@ export function createFourthWallController({
             const current = getActiveSession(state);
             if (!isCurrent() || signal.aborted || state.activeSessionId !== session.id
                 || !jsonValuesEqual(current, session) || !jsonValuesEqual(state.settings, source.settings)) {
-                throw new Error('总结期间聊天已变化，结果未保存，请重试');
+                throw new Error('Во время сводки чат изменился; результат не сохранён, повторите');
             }
             current!.memory = memory;
             current!.archivedCount = archivedCount;
@@ -279,7 +279,7 @@ export function createFourthWallController({
 
     function assertActivation(payload: UnknownRecord = {}, expectedSession = false): Activation {
         if (!activation) {
-            throw new Error('四次元壁 APP 未激活');
+            throw new Error('Приложение «Четвёртая стена» не активировано');
         }
         const currentIdentity = identityKey(getChatIdentity());
         if (
@@ -287,13 +287,13 @@ export function createFourthWallController({
             currentIdentity !== activation.chatIdentity ||
             String(payload.chatIdentity || '') !== activation.chatIdentity
         ) {
-            throw new Error('聊天已切换，请重新打开四次元壁');
+            throw new Error('Чат сменился; откройте «Четвёртую стену» заново');
         }
         if (expectedSession && !String(payload.sessionId || '')) {
-            throw new Error('四次元壁记录标识缺失');
+            throw new Error('Отсутствует идентификатор записи «Четвёртой стены»');
         }
         if (expectedSession && readChatState().activeSessionId !== payload.sessionId) {
-            throw new Error('皮下会话已切换，请重试');
+            throw new Error('Закулисный диалог сменился, повторите');
         }
         return activation;
     }
@@ -305,7 +305,7 @@ export function createFourthWallController({
     ): Activation {
         const current = assertActivation(payload, expectedSession);
         if (current !== expected) {
-            throw new Error('四次元壁页面已切换，请重试');
+            throw new Error('Страница «Четвёртой стены» сменилась, повторите');
         }
         return current;
     }
@@ -348,11 +348,11 @@ export function createFourthWallController({
     }): void {
         let session = chatState.sessions.find((item) => item.id === sessionId);
         if (!session) {
-            throw new Error('四次元壁记录不存在');
+            throw new Error('Запись «Четвёртой стены» не существует');
         }
         const currentActivation = activation;
         if (!currentActivation) {
-            throw new Error('四次元壁 APP 未激活');
+            throw new Error('Приложение «Четвёртая стена» не активировано');
         }
         const run: GenerationRun = {
             activationGeneration: currentActivation.generation,
@@ -372,7 +372,7 @@ export function createFourthWallController({
         function recoverInput(): { inputDraft?: string; message?: string } {
             if (inputSaved || !inputDraft) { return {}; }
             return inputSaveUnconfirmed
-                ? { message: `还不确定消息是否保存成功，请核对聊天记录后再发送。原输入：${inputDraft}` }
+                ? { message: `Неизвестно, сохранилось ли сообщение; сверьтесь с историей чата перед отправкой. Исходный ввод: ${inputDraft}` }
                 : { inputDraft };
         }
         post('fourth-wall/generation', { requestId, status: 'started', sessionId, manual, phase: initialize ? 'saving' : 'counting' });
@@ -436,7 +436,7 @@ export function createFourthWallController({
                         (state) => {
                             if (state.activeSessionId !== sessionId || !jsonValuesEqual(getActiveSession(state), expectedSession)
                                 || !jsonValuesEqual(state.settings, chatState.settings)) {
-                                throw new Error('记录已切换，回复未保存');
+                                throw new Error('Запись сменилась; ответ не сохранён');
                             }
                             return appendMessage(state, sessionId, {
                                 role: 'ai',
@@ -480,8 +480,8 @@ export function createFourthWallController({
                         status: 'error',
                         kind: 'save',
                         message: unconfirmed
-                            ? `回复已生成，但还不确定是否保存成功：${describeError(error)}`
-                            : `回复已生成，但未保存：${describeError(error)}`,
+                            ? `Ответ создан, но неизвестно, сохранён ли он: ${describeError(error)}`
+                            : `Ответ создан, но не сохранён: ${describeError(error)}`,
                         draft: unconfirmed ? undefined : projected,
                     });
                 }
@@ -587,7 +587,7 @@ export function createFourthWallController({
                       (state) => {
                           if (state.activeSessionId !== captured.sessionId || !jsonValuesEqual(getActiveSession(state),
                               captured.chatState.sessions.find(item => item.id === captured.sessionId))) {
-                              throw new Error('吐槽期间聊天已变化，结果未保存');
+                              throw new Error('Во время подкола чат изменился; результат не сохранён');
                           }
                           return appendMessage(state, captured.sessionId, {
                           role: 'ai',
@@ -622,7 +622,7 @@ export function createFourthWallController({
         const generation = ++activationGeneration;
         const chatState = await chatRepository.prepareCurrentChatFourthWall();
         if (identityKey(getChatIdentity()) !== chatIdentity || generation !== activationGeneration) {
-            throw new Error('聊天已切换，请重新打开四次元壁');
+            throw new Error('Чат сменился; откройте «Четвёртую стену» заново');
         }
         const clientState = buildClientState(chatState);
         activation = { generation, chatIdentity, post: postToFrame };
@@ -648,7 +648,7 @@ export function createFourthWallController({
             };
             next = await chatRepository.mutateCurrentChatFourthWall(state => {
                 guard();
-                if (state.activeSessionId !== payload.sessionId) { throw new Error('皮下会话已切换，请重试'); }
+                if (state.activeSessionId !== payload.sessionId) { throw new Error('Закулисный диалог сменился, повторите'); }
                 return action(state);
             }, { beforeCommit: guard });
         } catch (error) {
@@ -723,16 +723,16 @@ export function createFourthWallController({
         if (action === 'save-memory') {
             assertActivation(payload, true);
             historyView.assertRevision(payload.revision);
-            if (typeof payload.content !== 'string') { throw new Error('记忆必须是文本'); }
-            if (typeof payload.expectedContent !== 'string') { throw new Error('请重新打开记忆面板后保存'); }
+            if (typeof payload.content !== 'string') { throw new Error('Память должна быть текстом'); }
+            if (typeof payload.expectedContent !== 'string') { throw new Error('Откройте панель памяти заново и сохраните'); }
             return await mutateChat(payload, state => {
-                if (getActiveSession(state)?.memory !== payload.expectedContent) { throw new Error('记忆已变化，请重新打开后编辑'); }
+                if (getActiveSession(state)?.memory !== payload.expectedContent) { throw new Error('Память изменилась; откройте заново и редактируйте'); }
                 return updateMemory(state, String(payload.sessionId), String(payload.content));
             });
         }
         if (action === 'summarize' || action === 'retry') {
             assertActivation(payload, true);
-            if (generationRuntime.isRunning()) { throw new Error('已有任务正在进行'); }
+            if (generationRuntime.isRunning()) { throw new Error('Уже выполняется задача'); }
             const state = readChatState();
             const session = getActiveSession(state)!;
             let userIndex = session.history.length - 1;
@@ -740,7 +740,7 @@ export function createFourthWallController({
             const lastUser = session.history[userIndex];
             if (action === 'retry' && (!lastUser || session.history.slice(userIndex + 1)
                 .some(item => item.role === 'ai' && item.type !== 'commentary'))) {
-                throw new Error('没有待回答的用户消息');
+                throw new Error('Нет сообщений пользователя, ожидающих ответа');
             }
             launchGeneration({ chatState: state, sessionId: session.id,
                 userInput: action === 'retry' ? lastUser!.content : '',
@@ -800,10 +800,10 @@ export function createFourthWallController({
         if (action === 'send') {
             const current = assertActivation(payload, true);
             if (generationRuntime.isRunning()) {
-                throw new Error('已有回复正在生成');
+                throw new Error('Уже создаётся ответ');
             }
             const userInput = String(payload.content || '').trim();
-            if (!userInput) { throw new Error('请输入消息'); }
+            if (!userInput) { throw new Error('Введите сообщение'); }
             const sessionId = String(payload.sessionId || '');
             const source = readChatState();
             launchGeneration({
@@ -814,7 +814,7 @@ export function createFourthWallController({
                 requestId: String(message.requestId || ''),
                 async initialize(signal) {
                     const state = await mutateBoundChat(current, payload, state => {
-                        if (!jsonValuesEqual(state.settings, source.settings)) { throw new Error('上下文设置已变化，请刷新后重试'); }
+                        if (!jsonValuesEqual(state.settings, source.settings)) { throw new Error('Настройки контекста изменились; обновите и повторите'); }
                         return appendMessage(state, sessionId, { role: 'user', content: userInput, ts: now() });
                     }, signal);
                     return { state, userInput };
@@ -824,7 +824,7 @@ export function createFourthWallController({
         }
         if (action === 'regenerate') {
             const current = assertActivation(payload, true);
-            if (generationRuntime.isRunning()) { throw new Error('已有任务正在进行'); }
+            if (generationRuntime.isRunning()) { throw new Error('Уже выполняется задача'); }
             const sessionId = String(payload.sessionId || '');
             const source = readChatState();
             launchGeneration({
@@ -835,7 +835,7 @@ export function createFourthWallController({
                 async initialize(signal) {
                     let userInput = '';
                     const state = await mutateBoundChat(current, payload, state => {
-                        if (!jsonValuesEqual(state.settings, source.settings)) { throw new Error('上下文设置已变化，请刷新后重试'); }
+                        if (!jsonValuesEqual(state.settings, source.settings)) { throw new Error('Настройки контекста изменились; обновите и повторите'); }
                         const prepared = prepareRegeneration(state, sessionId);
                         userInput = prepared.userInput;
                         return prepared.state;
@@ -871,14 +871,14 @@ export function createFourthWallController({
         if (action === 'image-check') {
             assertActivation(payload, true);
             if (!imageProtocol) {
-                throw new Error('画图功能暂时不可用');
+                throw new Error('Рисование сейчас недоступно');
             }
             return await imageProtocol.check({ tags: payload.tags });
         }
         if (action === 'image-generate') {
             const current = assertActivation(payload, true);
             if (!imageProtocol) {
-                throw new Error('画图功能暂时不可用');
+                throw new Error('Рисование сейчас недоступно');
             }
             return await imageProtocol.generate({
                 requestId: payload.mediaRequestId,
@@ -900,7 +900,7 @@ export function createFourthWallController({
         if (action === 'voice-play') {
             const current = assertActivation(payload, true);
             if (!voiceProtocol) {
-                throw new Error('TTS 语音暂时不可用');
+                throw new Error('Озвучка TTS сейчас недоступна');
             }
             return voiceProtocol.play({
                 requestId: payload.mediaRequestId,

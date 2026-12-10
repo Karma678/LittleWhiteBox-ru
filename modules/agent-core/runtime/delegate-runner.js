@@ -162,7 +162,7 @@ function buildUnavailableToolResult(toolName = '') {
         ok: false,
         error: 'delegate_tool_not_available',
         toolName: String(toolName || '').trim(),
-        message: '该工具不在子任务工具列表中。',
+        message: 'Этот инструмент отсутствует в списке инструментов подзадачи.',
     };
 }
 
@@ -189,7 +189,7 @@ export function createDelegateRunner(deps = {}) {
                 ok: false,
                 status: 'failed',
                 result: '',
-                summary: '子任务缺少 task。',
+                summary: 'В подзадаче отсутствует task.',
                 rounds: 0,
                 toolCallCount: 0,
                 toolTrace: [],
@@ -218,7 +218,7 @@ export function createDelegateRunner(deps = {}) {
         const absorbStreamProgress = () => {};
         emitDelegateProgress(parentRun, {
             type: 'started',
-            summary: '审稿分身已启动。',
+            summary: 'Делегат проверки запущен.',
         });
 
         // A delegate runs until it answers or the parent run is stopped.
@@ -272,7 +272,7 @@ export function createDelegateRunner(deps = {}) {
                     emitDelegateProgress(parentRun, {
                         type: 'round_start',
                         round: rounds,
-                        summary: `第 ${rounds} 轮思考中。`,
+                        summary: `Размышление, раунд ${rounds}…`,
                     });
                 }
                 try {
@@ -304,7 +304,7 @@ export function createDelegateRunner(deps = {}) {
                     ok: false,
                     status: 'failed',
                     result: '',
-                    summary: '子任务模型请求失败。',
+                    summary: 'Сбой запроса модели подзадачи.',
                     rounds,
                     toolCallCount,
                     toolTrace: toolTrace.slice(-MAX_TOOL_TRACE_ITEMS),
@@ -321,8 +321,8 @@ export function createDelegateRunner(deps = {}) {
                 toolCallCount: toolCalls.length,
                 textLength: String(result?.text || '').length,
                 summary: toolCalls.length
-                    ? `第 ${rounds} 轮返回 ${toolCalls.length} 个工具调用。`
-                    : `第 ${rounds} 轮正在形成审稿结论。`,
+                    ? `Раунд ${rounds}: вызовов инструментов — ${toolCalls.length}.`
+                    : `Раунд ${rounds}: формируется вывод проверки.`,
             });
             if (toolCalls.length) {
                 pendingToolResponses = null;
@@ -368,7 +368,7 @@ export function createDelegateRunner(deps = {}) {
                         toolName: toolCall.name,
                         ok: traceEntry.ok,
                         argsSummary: traceEntry.args,
-                        summary: traceEntry.summary || `${toolCall.name} 已返回。`,
+                        summary: traceEntry.summary || `${toolCall.name} вернул результат.`,
                         error: traceEntry.error,
                     });
                     toolResponses.push({
@@ -400,8 +400,8 @@ export function createDelegateRunner(deps = {}) {
 
             if (!hasVisibleText(result?.text)) {
                 const summary = sawToolExecution
-                    ? '子任务工具已执行完成，但模型没有生成结论。'
-                    : '子任务没有拿到有效回复。';
+                    ? 'Инструменты подзадачи выполнены, но модель не сформировала вывод.'
+                    : 'Подзадача не получила корректного ответа.';
                 return {
                     ok: false,
                     status: 'failed',
@@ -418,7 +418,7 @@ export function createDelegateRunner(deps = {}) {
             emitDelegateProgress(parentRun, {
                 type: 'completed',
                 round: rounds,
-                summary: '审稿分身已完成，正在交回结果。',
+                summary: 'Делегат проверки завершил работу, результат возвращается.',
             });
             return {
                 ok: true,

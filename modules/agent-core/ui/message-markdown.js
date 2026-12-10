@@ -18,9 +18,9 @@ function formatHtmlBlockSize(code = '') {
     const chars = String(code || '').length;
     if (chars >= 1000) {
         const scaled = chars / 1000;
-        return `${scaled >= 10 ? Math.round(scaled) : scaled.toFixed(1)}k 字符`;
+        return `${scaled >= 10 ? Math.round(scaled) : scaled.toFixed(1)} тыс. симв.`;
     }
-    return `${chars} 字符`;
+    return `${chars} симв.`;
 }
 
 function isHtmlBlockLanguage(language = '') {
@@ -403,7 +403,7 @@ export function enhanceMarkdownCodeBlocks(rootNode, options = {}) {
 
     const codeBlockClassName = String(options.codeBlockClassName || 'xb-markdown-codeblock');
     const codeCopyClassName = String(options.codeCopyClassName || 'xb-markdown-code-copy');
-    const copyButtonTitle = String(options.copyButtonTitle || '复制代码');
+    const copyButtonTitle = String(options.copyButtonTitle || 'Копировать код');
     const copySuccessTitle = String(options.copySuccessTitle || 'Скопировано');
     const copyFailureTitle = String(options.copyFailureTitle || 'Не удалось скопировать');
     const flattenPreCode = options.flattenPreCode === true;
@@ -487,7 +487,7 @@ function buildHtmlPreview(doc, code = '') {
     iframe.className = 'xb-markdown-html-preview';
     iframe.setAttribute('sandbox', HTML_PREVIEW_SANDBOX);
     iframe.referrerPolicy = 'no-referrer';
-    iframe.title = 'HTML 渲染预览';
+    iframe.title = 'Предпросмотр HTML';
     // Scripts can run inside the preview iframe, but the sandbox still keeps it isolated
     // from the host because we do not grant same-origin, forms, popups, or top navigation.
     iframe.srcdoc = String(code || '');
@@ -518,7 +518,7 @@ function createHtmlBlockNode(doc, entry = {}, options = {}) {
 
     const title = doc.createElement('div');
     title.className = 'xb-markdown-html-title';
-    title.textContent = 'HTML 片段';
+    title.textContent = 'HTML-фрагмент';
 
     const meta = doc.createElement('span');
     meta.textContent = formatHtmlBlockSize(code);
@@ -529,12 +529,12 @@ function createHtmlBlockNode(doc, entry = {}, options = {}) {
 
     const codeButton = doc.createElement('button');
     codeButton.type = 'button';
-    codeButton.textContent = '显示代码';
+    codeButton.textContent = 'Показать код';
     codeButton.setAttribute('aria-pressed', 'false');
 
     const previewButton = doc.createElement('button');
     previewButton.type = 'button';
-    previewButton.textContent = '渲染预览';
+    previewButton.textContent = 'Предпросмотр рендера';
     previewButton.setAttribute('aria-pressed', 'false');
 
     actions.append(codeButton, previewButton);

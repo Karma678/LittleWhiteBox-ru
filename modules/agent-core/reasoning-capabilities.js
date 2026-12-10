@@ -6,13 +6,13 @@ import { resolveModelFamily } from '../../shared/host-llm/model-family.js';
 export { resolveModelFamily } from '../../shared/host-llm/model-family.js';
 
 const EFFORT_LABELS = Object.freeze({
-    minimal: '最小',
+    minimal: 'Минимальное',
     low: 'Низкое',
     medium: 'Среднее',
     high: 'Высокое',
-    xhigh: '超高',
-    max: '最大',
-    min: '最小',
+    xhigh: 'Очень высокое',
+    max: 'Максимальное',
+    min: 'Минимальное',
 });
 
 function freezeCapability(capability) {
@@ -50,7 +50,7 @@ const INHERIT_ONLY = freezeCapability({
     modes: ['inherit'],
     outputModes: ['hide'],
     intensity: { kind: 'none' },
-    unsupportedReason: '当前 Provider、传输方式与模型组合没有已验证的 Reasoning 控制协议。',
+    unsupportedReason: 'Для текущей комбинации провайдера, транспорта и модели нет проверенного протокола управления Reasoning.',
 });
 
 const OMIT_TEMPERATURE_WHEN_REASONING = Object.freeze(['on']);
@@ -180,7 +180,7 @@ export function resolveReasoningCapability(context = {}) {
 export function getReasoningModeOptions(capability = INHERIT_ONLY) {
     const supportedModes = new Set(capability.modes || ['inherit']);
     return [
-        { value: 'inherit', label: '跟随模型默认', disabled: false },
+        { value: 'inherit', label: 'Как в модели по умолчанию', disabled: false },
         { value: 'on', label: 'Включено', disabled: !supportedModes.has('on') },
         { value: 'off', label: 'Закрыть', disabled: !supportedModes.has('off') },
     ];
@@ -240,7 +240,7 @@ export function resolveRuntimeReasoning(context = {}, source = {}) {
         return buildInvalidRuntime(
             reasoning,
             capability,
-            '当前任务要求返回 Reasoning 内容，但所选模型不支持。',
+            'Текущая задача требует вернуть содержимое Reasoning, но выбранная модель это не поддерживает.',
         );
     }
     if (!capability.modes.includes(reasoning.mode)) {
@@ -248,8 +248,8 @@ export function resolveRuntimeReasoning(context = {}, source = {}) {
             reasoning,
             capability,
             reasoning.mode === 'off'
-                ? '当前模型不支持显式关闭 Reasoning。请选择“跟随模型默认”。'
-                : (capability.unsupportedReason || '当前模型不支持显式开启 Reasoning。'),
+                ? 'Текущая модель не поддерживает явное отключение Reasoning. Выберите «Как в модели по умолчанию».'
+                : (capability.unsupportedReason || 'Текущая модель не поддерживает явное включение Reasoning.'),
         );
     }
 
@@ -267,7 +267,7 @@ export function resolveRuntimeReasoning(context = {}, source = {}) {
             return buildInvalidRuntime(
                 reasoning,
                 capability,
-                `当前模型不支持 Reasoning 强度“${effort}”。`,
+                `Текущая модель не поддерживает интенсивность Reasoning «${effort}».`,
                 'REASONING_CONFIG_INVALID',
             );
         }
@@ -289,7 +289,7 @@ export function resolveRuntimeReasoning(context = {}, source = {}) {
 
 export class ReasoningCapabilityError extends Error {
     constructor(runtime = {}) {
-        super(runtime.error || '当前模型不支持所选 Reasoning 配置。');
+        super(runtime.error || 'Текущая модель не поддерживает выбранную конфигурацию Reasoning.');
         this.name = 'ReasoningCapabilityError';
         this.code = runtime.code || 'REASONING_CAPABILITY_UNSUPPORTED';
         this.profileId = runtime.profileId || 'unsupported';

@@ -22,17 +22,44 @@ $PY ru-tools/l10n.py merge              # перенести заполненн�
 $PY ru-tools/l10n.py check              # проверить каталог (неизвестные id, перевод равен исходнику)
 $PY ru-tools/l10n.py apply --node-check # вписать переводы в исходники и проверить синтаксис
 $PY ru-tools/l10n.py verify 80f483e2    # код вне строк должен совпасть с оригиналом
-$PY ru-tools/l10n.py dist               # вписать переводы в готовые сборки dist/ (сборка npm run build здесь не запускается)
-$PY ru-tools/l10n.py verify-dist 80f483e2
 ```
 
 `80f483e2` — коммит оригинала, от которого сделана копия.
+
+## Сборка dist
+
+`dist/` собирается обычным `node scripts/build.mjs` (не патчингом строк), но сборка требует двух условий:
+
+1. Расширение должно лежать внутри дерева SillyTavern: используется worktree
+   `output/host/SillyTavern/public/scripts/extensions/third-party/LittleWhiteBox` (ветка `ru-build`).
+   Внутри неё `node_modules` должен быть **настоящей папкой**, а не junction на корень репозитория:
+   vite считает файлы за пределами корня плагина внешними и оставляет в бандлах импорты
+   `../../node_modules/...`, которые ломают проверку сборки.
+2. Подпись серверного drawing runtime: в форке свой ключ, приватная часть лежит в
+   `output/release-key/runtime-release-key.pem` (в git не попадает), публичная — в
+   `server-plugin/littlewhitebox-server/runtime-public-key.json`. Ключ передаётся переменной
+   `LWB_RUNTIME_SIGNING_KEY`.
+
+```sh
+cd output/host/SillyTavern/public/scripts/extensions/third-party/LittleWhiteBox
+git reset --hard main
+$env:LWB_RUNTIME_SIGNING_KEY = 'C:\Users\nikit\Preset making\LittleWhiteBox-ru\output\release-key\runtime-release-key.pem'
+node scripts/build.mjs          # typecheck + генераторы + vite + подпись runtime + проверка + публикация в dist
+git add -A; git commit -m "Сборка dist"
+```
+
+Затем в основном репозитории `git merge --ff-only ru-build`.
+
+Важно: после такой сборки `dist/` собран из русских исходников, а не из китайского оригинала,
+поэтому команды `dist` и `verify-dist` больше не применять — они рассчитаны на исходный
+`dist/` от `80f483e2` и на собранном пакете могут его испортить. Любая правка строк в
+исходниках теперь попадает в `dist/` только пересборкой.
 
 ## Как продолжить перевод
 
 1. `report` по нужным файлам → заполнить скелет (самостоятельно или поручить агенту-переводчику, см. `GLOSSARY.md`).
 2. `merge`, `check`, `apply --node-check`, `verify`.
-3. Переводы попадают в `dist/` только командой `dist`; перед повторной командой `dist` верните `dist/` к оригиналу: `git checkout 80f483e2 -- dist`.
+3. Пересобрать `dist/` (см. «Сборка dist») и закоммитить.
 4. Не запускайте `extract` на всякий случай без необходимости: реестр накопительный, новые вложенные шаблоны добавляются командой `extract` (это безопасно).
 
 ## Чего не переводить

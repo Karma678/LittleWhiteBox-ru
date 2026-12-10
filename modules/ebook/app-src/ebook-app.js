@@ -508,7 +508,7 @@ export function createEbookApp(options = {}) {
         if (sendButton) {
             sendButton.classList.toggle('is-busy', !!state.isBusy);
             sendButton.textContent = state.isCancellingRun ? '…' : state.isBusy ? '■' : '➤';
-            sendButton.title = state.isCancellingRun ? '正在停止' : state.isBusy ? '停止' : '发送';
+            sendButton.title = state.isCancellingRun ? '正在停止' : state.isBusy ? 'Остановить' : 'Отправить';
             sendButton.setAttribute('aria-label', sendButton.title);
             if (state.isBusy) {
                 sendButton.disabled = !!state.isCancellingRun;
@@ -604,7 +604,7 @@ export function createEbookApp(options = {}) {
                         ? '当前章节没有正文'
                         : '为当前章节生成配图';
         drawButton.disabled = !canDrawChapter;
-        drawButton.textContent = state.isDrawingChapter ? '停止' : '配图';
+        drawButton.textContent = state.isDrawingChapter ? 'Остановить' : '配图';
         drawButton.title = drawTitle;
         drawButton.setAttribute('aria-label', drawTitle);
     }

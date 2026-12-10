@@ -14,7 +14,7 @@ function escapeHtml(text = '') {
 }
 
 export const MANUAL_MODEL_LABEL = '手动填写';
-export const CONNECTION_METHOD_LABEL = '连接方式';
+export const CONNECTION_METHOD_LABEL = 'Способ подключения';
 
 export function getProviderOptionGroups(directLabel = 'Напрямую из браузера') {
     return [
@@ -77,7 +77,7 @@ export function buildAgentConnectionMarkup(scope, directLabel, isBusy = false) {
         <span>API Key</span>
         <div class="xb-assistant-inline-input">
             <input id="${prefix}-api-key" type="password" />
-            <button id="${prefix}-toggle-key" type="button" class="secondary ghost">显示</button>
+            <button id="${prefix}-toggle-key" type="button" class="secondary ghost">Показать</button>
         </div>
     </label>
     ${buildProviderMarkup(scope, directLabel)}
@@ -89,7 +89,7 @@ export function buildAgentConnectionMarkup(scope, directLabel, isBusy = false) {
     ${buildVertexSettingsMarkup(scope)}
     <div class="xb-assistant-inline-input xb-assistant-model-row">
         <label class="xb-assistant-grow">
-            <span>已拉取模型</span>
+            <span>Полученные модели</span>
             <select id="${prefix}-model-pulled">
                 <option value="">${MANUAL_MODEL_LABEL}</option>
             </select>

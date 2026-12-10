@@ -7,7 +7,7 @@ import WalletTransactionRow from './WalletTransactionRow.vue';
 const props = defineProps<{ transactions: readonly WalletTransactionView[]; hasMore: boolean; loadingMore: boolean; loading: boolean; error: string }>();
 defineEmits<{ loadMore: []; open: [transaction: WalletTransactionView] }>();
 const filter = ref<'all' | WalletTransactionDirection>('all');
-const filters = [{ id: 'all', label: '全部' }, { id: 'income', label: '收入' }, { id: 'expense', label: '支出' }, { id: 'transfer', label: '划转' }] as const;
+const filters = [{ id: 'all', label: 'Все' }, { id: 'income', label: '收入' }, { id: 'expense', label: '支出' }, { id: 'transfer', label: '划转' }] as const;
 const dateFormatter = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
 const groups = computed(() => {
     const result: { date: string; transactions: WalletTransactionView[] }[] = [];

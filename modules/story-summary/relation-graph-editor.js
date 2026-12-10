@@ -2,7 +2,7 @@ import { buildAliasResolver } from './data/character-aliases.js';
 import { applyGraphChoices, relationGraph } from './data/relation-graph.js';
 import { ARCHIVE_COPY } from './archive-view.js';
 
-const copy = Object.freeze({ people: '关系图人物', removed: '已移除', remove: '从关系图移除', restore: '恢复' });
+const copy = Object.freeze({ people: 'Персонажи графа связей', removed: 'Удалены', remove: 'Убрать из графа связей', restore: 'Вернуть' });
 
 export function createRelationGraphEditor(root, opening) {
     const data = { ...opening };

@@ -699,7 +699,7 @@ async function handleVoicePlay(payload: Record<string, unknown> = {}): Promise<v
         activeVoiceRequestId = requestId;
         pendingVoiceRequests.set(requestId, { stop: () => {} });
         const playTransient = window.xiaobaixTts?.playTransient;
-        if (typeof playTransient !== 'function') {throw new Error('请先启用 TTS 模块');}
+        if (typeof playTransient !== 'function') {throw new Error('Сначала включите модуль TTS');}
         if (!pendingVoiceRequests.has(requestId)) {return;}
         const handle = playTransient(text, emotion, {
             requestId,

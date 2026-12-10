@@ -174,7 +174,7 @@ export function createMessageRecordView(doc: Document) {
                 end = Math.min(nextNodes.length, start + Math.max(PAGE_SIZE, size));
             }
             nodes = nextNodes;
-            const messages = nodes.filter(node => node.tagName === '消息');
+            const messages = nodes.filter(node => node.tagName === 'Сообщения');
             const contacts = new Set(messages.map(contactName));
             multipleContacts = contacts.size > 1;
             title.textContent = contacts.size === 1 ? `与${contacts.values().next().value}的通讯` : '私人通讯';

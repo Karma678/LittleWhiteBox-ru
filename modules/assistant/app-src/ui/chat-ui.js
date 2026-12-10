@@ -172,9 +172,9 @@ export function createChatUi(deps) {
         }
 
         const formatJsApiRequestKind = (value) => {
-            if (value === 'inspect') return '探索只读';
-            if (value === 'read') return '精确只读';
-            if (value === 'effect') return '执行操作';
+            if (value === 'inspect') return 'Изучение (только чтение)';
+            if (value === 'read') return 'Точное чтение';
+            if (value === 'effect') return 'Выполнение действий';
             return 'Неизвестно';
         };
 
@@ -212,7 +212,7 @@ export function createChatUi(deps) {
                 approvalRequest.purpose ? `目的：${approvalRequest.purpose}` : '',
                 Array.isArray(approvalRequest.apiPaths) && approvalRequest.apiPaths.length ? `使用 API：${approvalRequest.apiPaths.join(', ')}` : '',
                 Array.isArray(approvalRequest.calledApis) && approvalRequest.calledApis.length ? `实际调用：${approvalRequest.calledApis.join(', ')}` : '',
-                semanticEntries.length ? `判定依据：${semanticEntries.join(', ')}` : '',
+                semanticEntries.length ? `Основание: ${semanticEntries.join(', ')}` : '',
                 approvalRequest.safety ? `安全说明：${approvalRequest.safety}` : '',
                 approvalRequest.expectedOutput ? `预期输出：${approvalRequest.expectedOutput}` : '',
                 approvalRequest.code ? `代码：\n${approvalRequest.code}` : '',

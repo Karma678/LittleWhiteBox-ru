@@ -7,8 +7,8 @@ import { captureReplyVersion } from '../shared/reply-version.js';
 // and body initialization never acquire this marker and are never rolled back.
 export const TURN_SCOPE = 'turn';
 const ERRORS = {
-    invalid_turn_target: '只能更新最后一条 AI 回复的当前 swipe',
-    stale_turn_target: '目标回复或变量已变化，请重新更新变量',
+    invalid_turn_target: 'Обновлять можно только текущий swipe последнего ответа ИИ',
+    stale_turn_target: 'Целевой ответ или переменные изменились; обновите переменные заново',
 };
 function fail(code) { throw Object.assign(new Error(ERRORS[code]), { code }); }
 

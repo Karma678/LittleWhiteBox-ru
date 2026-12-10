@@ -53,7 +53,7 @@ function saveCapabilities(): void {
                 @delete="emit('deleteSession', $event)"
             />
             <section class="fourth-wall-settings-section">
-                <h3>上下文</h3>
+                <h3>Контекст</h3>
                 <label>带入的主聊天楼层数<input v-model.number="chatDraft.maxChatLayers" type="number" min="1" max="9999"></label>
                 <label class="is-toggle"><span>流式生成</span><input v-model="chatDraft.stream" type="checkbox"></label>
                 <button type="button" class="is-primary" :disabled="busy" @click="saveChat">保存上下文设置</button>

@@ -264,7 +264,7 @@ function managerRunKindLabel(run: TavernManagerRunRecord | null | undefined) {
 
 function managerToolActionLabel(name = '') {
     const toolName = String(name || '').trim();
-    if (/^(read|list)/i.test(toolName)) {return '正在读取资料';}
+    if (/^(read|list)/i.test(toolName)) {return 'Читаю данные';}
     if (/^(write|edit)/i.test(toolName)) {return '正在更新记忆';}
     if (/status/i.test(toolName)) {return '正在更新状态栏';}
     if (/map|atlas|scene/i.test(toolName)) {return '正在更新场景地图';}
@@ -810,7 +810,7 @@ watch(session.selectedSessionId, () => {
             class="manager-card manager-message manager-message-assistant manager-message-live"
           >
             <div class="manager-run-title">
-              <strong>助手</strong><small>正在处理</small>
+              <strong>Ассистент</strong><small>Обрабатывается</small>
             </div>
             <div
               v-if="liveManagerAssistantDraft.thoughtCount"
@@ -829,8 +829,8 @@ watch(session.selectedSessionId, () => {
             data-manager-anchor-key="live:manager-thinking"
           >
             <div class="manager-run-title">
-              <strong>助手</strong>
-              <small>正在处理</small>
+              <strong>Ассистент</strong>
+              <small>Обрабатывается</small>
             </div>
             <p>正在思考...</p>
           </article>
@@ -875,7 +875,7 @@ watch(session.selectedSessionId, () => {
             type="submit"
             class="primary-action"
             :disabled="!canSendManagerMessage"
-            :aria-label="isManagerAssistantCancelling ? '正在停止' : isManagerAssistantRunning ? '停止' : '发送'"
+            :aria-label="isManagerAssistantCancelling ? '正在停止' : isManagerAssistantRunning ? 'Остановить' : 'Отправить'"
           >
             <span
               class="compose-send-icon"

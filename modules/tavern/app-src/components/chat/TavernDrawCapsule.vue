@@ -107,7 +107,7 @@ function compactCapsuleStatusText(text = '', statusClass = '', icon = '') {
     if (statusClass.includes('success')) {return 'Готово';}
     if (statusClass.includes('error')) {return 'Ошибка';}
     if (icon === '■') {return '绘制';}
-    return raw || '状态';
+    return raw || 'Состояния';
 }
 
 function anchoredPopoverStyle(width: number, height: number): Record<string, string> {
@@ -267,7 +267,7 @@ onBeforeUnmount(() => {
       },
     ]"
     role="group"
-    aria-label="画图"
+    aria-label="Рисование"
     @keydown.esc.stop.prevent="closeOverlays"
   >
     <div

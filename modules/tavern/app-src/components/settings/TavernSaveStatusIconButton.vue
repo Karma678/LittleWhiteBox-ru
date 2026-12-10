@@ -16,7 +16,7 @@ const props = withDefaults(defineProps<{
     disabled: false,
     type: 'button',
     idleTitle: 'Сохранить',
-    savingTitle: '正在保存',
+    savingTitle: 'Сохраняю',
     successTitle: 'Сохранено',
     errorTitle: 'Не удалось сохранить',
 });

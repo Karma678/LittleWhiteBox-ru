@@ -4,7 +4,7 @@ export const MAP_PROJECTION_COPY = {
     label: '投影地图', empty: '还没有地图',
     description: '将地图投影到最后一个AI楼层末尾显示。',
     enabled: '地图投影已开启。', disabled: '地图投影已关闭。',
-    views: { world: '世界', region: '地区', scene: 'Сцена' },
+    views: { world: 'Мир', region: '地区', scene: 'Сцена' },
     options: '地图显示选项', location: '回到当前位置',
     loadFailed: '地图投影加载失败，请刷新页面重试。',
 } as const;
@@ -17,7 +17,7 @@ export const MAP_VIEW_LABELS = { world: '世界地图', region: '当前地区', 
 export const MAP_VISIT_LABELS = { visited: '已到访', unvisited: '未到访' } as const;
 export const MAP_BROWSE_COPY = {
     world: { unit: '地区', search: '搜索地区', all: '全部地区', empty: '还没有记录地区', emptyHint: '更新地图后，可根据设定与剧情补充地区。', notFound: '没有找到符合条件的地区' },
-    region: { unit: 'Сцена', search: '搜索本地区场景', all: '全部场景', empty: '这个地区还没有记录场景', emptyHint: '可以查看其他地区，或更新地图补充。', notFound: '没有找到符合条件的场景' },
+    region: { unit: 'Сцена', search: '搜索本地区场景', all: 'Все сцены', empty: '这个地区还没有记录场景', emptyHint: '可以查看其他地区，或更新地图补充。', notFound: '没有找到符合条件的场景' },
 } as const;
 export const MAP_NAV_COPY = {
     loading: '正在打开地图…',

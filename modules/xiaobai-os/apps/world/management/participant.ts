@@ -12,7 +12,7 @@ import { createManagementDocument } from '../../../capabilities/management/docum
 
 export function createWorldManagement(world: WorldService): ManagementParticipant {
     const tools = createWorldManagementTools();
-    return { id: 'world', label: '世界', prompt: WORLD_MANAGEMENT_PROMPT, tools, confirmPending: world.confirmPending,
+    return { id: 'world', label: 'Мир', prompt: WORLD_MANAGEMENT_PROMPT, tools, confirmPending: world.confirmPending,
         async open() {
             const inspection = await world.document.read();
             const initial = inspection.validation.valid ? worldContent(world.readCurrent().world) : null;

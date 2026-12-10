@@ -4,7 +4,7 @@ function capability(label: string, uses: readonly string[]) {
 
 export const COC7_ATTRIBUTES = {
     body: capability('体魄', ['施力', '耐力', '身体抵抗']),
-    mind: capability('心智', ['推理', '记忆', '临场判断']),
+    mind: capability('心智', ['推理', 'Память', '临场判断']),
     will: capability('意志', ['专注', '决心', '精神抵抗']),
     appearance: capability('外表', ['吸引力', '印象', '影响']),
 } as const;

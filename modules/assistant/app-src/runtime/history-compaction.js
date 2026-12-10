@@ -99,7 +99,7 @@ export function createHistoryCompactionController(deps) {
         return message.role === 'user'
             ? 'Пользователь'
             : message.role === 'assistant'
-                ? '助手'
+                ? 'Ассистент'
                 : `工具${message.toolName ? `(${message.toolName})` : ''}`;
     }
 

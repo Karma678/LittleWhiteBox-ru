@@ -19,7 +19,7 @@ export const LEARNING_TEACHER_STORAGE_COPY = {
 export const LEARNING_PROCESS_COPY = {
     title: '学习动态', unknownTool: '准备下一步', stop: '停止本次操作', round: (count: number) => `第 ${count} 轮`,
     history: (count: number) => `${count} 个步骤`, received: (count: number) => `已收到 ${count} 字，正在整理`,
-    preparing: '准备中', running: 'Выполняется', done: 'Готово', failed: '未完成', cancelled: '已停止', 'not-run': '未执行', thinking: '正在思考…',
+    preparing: 'Подготовка', running: 'Выполняется', done: 'Готово', failed: '未完成', cancelled: 'Остановлено', 'not-run': 'Не выполнено', thinking: '正在思考…',
     results: (count: number) => `找到 ${count} 个候选网页`, extracted: (count: number) => `取回 ${count} 个网页的文字，待选材`,
     paragraphs: (count: number) => `读到 ${count} 段文字`,
     entries: (count: number) => `读到 ${count} 条记录`, sourcesFailed: (count: number) => `${count} 个网页未能用于本次取材`,
@@ -32,7 +32,7 @@ export const LEARNING_PROCESS_COPY = {
     sections: { overview: '学习概况', training: '本次阅读材料', unit: '本次练习', materials: '阅读材料', exercises: '练习题', attempts: '你的作答',
         notes: '笔记', listening: '听力记录', items: '知识点', review: '到期复习', evidence: '学习记录', completions: '已完成练习', sources: '文章来源' } as Record<string, string>,
 };
-export const LEARNING_MASTERY_LABELS = { unassessed: '还没练过', review: '待确认', independent: '已能独立使用', practised: '练过一次', strengthen: '再练练' };
+export const LEARNING_MASTERY_LABELS = { unassessed: '还没练过', review: 'Ждёт подтверждения', independent: '已能独立使用', practised: '练过一次', strengthen: '再练练' };
 
 export const LEARNING_EVIDENCE_LABEL = (count: number) => `${count} 次作答`;
 export const LEARNING_DUE_LABEL = (count: number) => `${count} 个知识点可以温习了`;
@@ -41,10 +41,10 @@ export const LEARNING_VOICE_COPY = { settings: '声音设置', enable: '开启�
 export const LEARNING_FLOW_COPY = {
     navigation: '本篇学习', reading: '阅读与写作', feedback: '批改与修改', model: '范文', completed: '本篇完成',
     grading: '正在看你的作品…', reviewing: '正在复核修改稿…', modelling: '正在写范文…',
-    grade: '批改已提交的作答', continue: '继续', stop: '停止', viewModel: '查看范文',
+    grade: '批改已提交的作答', continue: 'Продолжить', stop: 'Остановить', viewModel: '查看范文',
     review: '开始复习', resumeReview: '继续复习',
     original: '原稿与批注', revision: '修改稿', resolved: '这处已改对',
-    setupTitle: '这次想学到哪里', setupSteps: 3, setupContinue: '继续', setupFinish: '确认目标',
+    setupTitle: '这次想学到哪里', setupSteps: 3, setupContinue: 'Продолжить', setupFinish: '确认目标',
     optionalSettings: '讲解语言与兴趣', saveSettings: 'Сохранить настройки',
 };
 
@@ -61,7 +61,7 @@ export const LEARNING_CONFIRM_COPY: Record<string, { title: string; accept: stri
     'adopt-wallet': { title: '使用已保存的钱包？', accept: '使用已保存钱包' },
     'adopt-workbench': { title: '使用已保存的教学对话？', accept: '使用已保存记录' },
     'adopt-teacher': { title: '使用已保存的搭子记录？', accept: '使用已保存记录' },
-    'forget-conversation': { title: '清空这段对话？', accept: '清空对话' },
+    'forget-conversation': { title: '清空这段对话？', accept: 'Очистить диалог' },
     'delete-language': { title: '删除这门语言的学习数据？', accept: '删除学习数据' },
     clear: { title: '清空所有学习数据？', accept: '清空学习数据' },
     'reset-learning': { title: '重置学习数据？', accept: '重置学习数据' },
@@ -73,7 +73,7 @@ export const LEARNING_DISCARD_COPY = {
     resetLearning: '将清空所有语言的目标、课程和学习记录，未领取奖励也将放弃。学习对话和已到账奖励保留。此操作无法撤销。',
     context: '切换后，尚未提交的输入会丢失。已提交的作答和学习记录会保留。',
     companion: '切换语伴会清空尚未发送的聊天内容，当前练习和作答会保留。',
-    keepEditing: '继续编辑',
+    keepEditing: 'Продолжить редактирование',
     lesson: '本次练习的材料、作答和笔记会删除；已收入学习本的记录和已获得的奖励会保留。',
     review: '这组已答的题会删除，复习时间安排不变。',
 };
@@ -90,7 +90,7 @@ export const LEARNING_REVIEW_COPY = {
     verdicts: { correct: '答对了', partial: '对了一部分', incorrect: '还没想起来', disputed: '等待复核' },
 };
 export const LEARNING_DIALOGUE_COPY = {
-    send: '发送', stop: '停止回复', retry: '重试回复',
+    send: 'Отправить', stop: '停止回复', retry: '重试回复',
     assistant: '学习助手', assistantEmpty: '想调整学习安排，还是问问这次的批改？',
     assistantPlaceholder: '问学习助手…', closeAssistant: '回到读写', askAssessment: '问问这次批改',
     clearAssistant: '清空教学对话', clearCompanion: '清空搭子对话',

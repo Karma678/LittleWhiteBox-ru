@@ -44,7 +44,7 @@ onBeforeUnmount(() => timers.forEach(clearTimeout));
 </script>
 <template>
     <section class="dice-showdown" aria-label="开盅结果">
-        <DiceCall :bid="detail.finalBid" :speaker="detail.finalBid.by === 'player' ? '你' : '对方'" />
+        <DiceCall :bid="detail.finalBid" :speaker="detail.finalBid.by === 'player' ? 'Вы' : 'Другая сторона'" />
         <div class="dice-reveal-hand">
             <span>对方的骰子</span>
             <div class="game-dice-row">

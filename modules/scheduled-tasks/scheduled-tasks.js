@@ -36,7 +36,7 @@ import { PRESET_TASK_FIELD, PRESET_PROMPT_ORDER_CHARACTER_ID } from './task-stor
 const TASKS_MODULE_NAME = "xiaobaix-tasks";
 const defaultSettings = { enabled: true, globalTasks: [], processedMessages: [] };
 const CONFIG = { MAX_PROCESSED: 20, MAX_COOLDOWN: 10, CLEANUP_INTERVAL: 30000, TASK_COOLDOWN: 50 };
-const CHARACTER_EXIT_ERROR = { code: 'task_character_left', message: '角色已切换，旧任务的清理命令未执行。' };
+const CHARACTER_EXIT_ERROR = { code: 'task_character_left', message: 'Персонаж сменился, команда очистки старой задачи не выполнена.' };
 const events = createModuleEvents('scheduledTasks');
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -161,18 +161,18 @@ async function readGlobalTaskCommands(task) {
         try {
             commands = await TasksStorage.getStrict(taskScriptId(task), null);
         } catch (error) {
-            throw new Error(`读取全局任务“${task.name || task.id}”失败：${error?.message || error}`);
+            throw new Error(`Не удалось прочитать глобальную задачу «${task.name || task.id}»: ${error?.message || error}`);
         }
         if (commands === null && Object.prototype.hasOwnProperty.call(task, 'commands') && task.commands != null) {
             return String(task.commands);
         }
-        if (commands === null) throw new Error(`全局任务“${task.name || task.id}”的脚本不存在`);
+        if (commands === null) throw new Error(`Скрипт глобальной задачи «${task.name || task.id}» не найден`);
         return String(commands);
     }
     if (task && Object.prototype.hasOwnProperty.call(task, 'commands') && task.commands != null) {
         return String(task.commands);
     }
-    throw new Error(`全局任务“${task?.name || '未命名任务'}”缺少 ID 和脚本`);
+    throw new Error(`У глобальной задачи «${task?.name || 'Задача без названия'}» нет ID и скрипта`);
 }
 
 const allTasksMeta = () => [
@@ -955,7 +955,7 @@ function resetAllTaskRuns() {
 }
 
 CacheRegistry.register('scheduledTasks', {
-    name: '循环任务状态',
+    name: 'Состояние циклических задач',
     getSize: () => {
         try {
             const a = state.processedMessagesSet?.size || 0;
@@ -1721,30 +1721,30 @@ function createTaskItemSimple(task, scope = 'global') {
     const taskType = scope || 'global';
     const floorTypeText = { user: 'Сообщения пользователя', llm: 'Сообщения LLM' }[task.floorType] || 'Все сообщения';
     const triggerTimingText = {
-        before_user: '用户前',
+        before_user: 'Перед сообщением пользователя',
         any_message: 'При любом сообщении',
         initialization: 'При инициализации карточки персонажа',
         character_init: 'При инициализации карточки персонажа',
         plugin_init: 'При запуске плагина',
-        only_this_floor: '仅该楼层',
+        only_this_floor: 'Только это сообщение',
         chat_changed: 'После переключения чата'
-    }[task.triggerTiming] || 'AI后';
+    }[task.triggerTiming] || 'После сообщения ИИ';
 
     let displayName;
     if (taskType === 'preset' && getTaskTriggerTiming(task, 'preset') === PRESET_START_TIMING) {
         displayName = `${task.name} (${PRESET_START_LABEL})`;
     } else if (task.interval === 0) {
-        displayName = `${task.name} (手动触发)`;
+        displayName = `${task.name} (запуск вручную)`;
     } else if (task.triggerTiming === 'initialization' || task.triggerTiming === 'character_init') {
-        displayName = `${task.name} (角色卡初始化)`;
+        displayName = `${task.name} (инициализация карточки персонажа)`;
     } else if (task.triggerTiming === 'plugin_init') {
-        displayName = `${task.name} (插件初始化)`;
+        displayName = `${task.name} (инициализация плагина)`;
     } else if (task.triggerTiming === 'chat_changed') {
-        displayName = `${task.name} (切换聊天后)`;
+        displayName = `${task.name} (после переключения чата)`;
     } else if (task.triggerTiming === 'only_this_floor') {
-        displayName = `${task.name} (仅第${task.interval}${floorTypeText})`;
+        displayName = `${task.name} (только №${task.interval}: ${floorTypeText})`;
     } else {
-        displayName = `${task.name} (每${task.interval}${floorTypeText}·${triggerTimingText})`;
+        displayName = `${task.name} (каждые ${task.interval} ${floorTypeText} · ${triggerTimingText})`;
     }
 
     const taskElement = $('#task_item_template').children().first().clone();
@@ -1851,11 +1851,11 @@ function updatePresetTaskHint() {
     if (!presetName) {
         hint.textContent = 'не выбран';
         hint.classList.add('no-preset');
-        hint.title = '请在OpenAI设置中选择预设';
+        hint.title = 'Выберите пресет в настройках OpenAI';
     } else {
         hint.textContent = `${presetName}`;
         hint.classList.remove('no-preset');
-        hint.title = `当前OpenAI预设：${presetName}`;
+        hint.title = `Текущий пресет OpenAI: ${presetName}`;
     }
 }
 
@@ -1939,7 +1939,7 @@ function toggleTaskBarVisibility() {
     const txt = btn?.querySelector('small');
     if (txt) {
         txt.style.cssText = state.taskBarVisible ? 'opacity:1;text-decoration:none' : 'opacity:.5;text-decoration:line-through';
-        btn.title = state.taskBarVisible ? '隐藏任务栏' : '显示任务栏';
+        btn.title = state.taskBarVisible ? 'Скрыть панель задач' : 'Показать панель задач';
     }
 }
 
@@ -1966,7 +1966,7 @@ async function showTaskEditor(task = null, isEdit = false, scope = 'global') {
             task = { ...task, commands: await readGlobalTaskCommands(task) };
         } catch (error) {
             console.error('[循环任务] 打开任务失败', error);
-            toastr?.error?.(`打开任务失败：${error?.message || error}`);
+            toastr?.error?.(`Не удалось открыть задачу: ${error?.message || error}`);
             return;
         }
     }
@@ -2003,7 +2003,7 @@ async function showTaskEditor(task = null, isEdit = false, scope = 'global') {
         }
         const shouldShowWarning = interval > 0 && floorType === 'all' && (triggerTiming === 'after_ai' || triggerTiming === 'before_user');
         if (shouldShowWarning) {
-            warningElement.html('⚠️ 警告：选择"全部楼层"配合"AI消息后"或"用户消息前"可能因楼层编号不匹配而不触发').show();
+            warningElement.html('⚠️ Внимание: сочетание «Все сообщения» с «После сообщения ИИ» или «Перед сообщением пользователя» может не срабатывать из-за несовпадения номеров сообщений').show();
         } else {
             warningElement.hide();
         }
@@ -2035,7 +2035,7 @@ async function showTaskEditor(task = null, isEdit = false, scope = 'global') {
             triggerTimingControl.prop('disabled', !isPreset).css('opacity', isPreset ? '1' : '0.5');
             let manualTriggerHint = editorTemplate.find('.manual-trigger-hint');
             if (manualTriggerHint.length === 0) {
-                manualTriggerHint = $('<small class="manual-trigger-hint" style="color:#888;">手动触发</small>');
+                manualTriggerHint = $('<small class="manual-trigger-hint" style="color:#888;">Запуск вручную</small>');
                 triggerTimingControl.parent().append(manualTriggerHint);
             }
             manualTriggerHint.show();
@@ -2202,7 +2202,7 @@ async function deleteTask(index, scope) {
             style.textContent = '#dialogue_popup_ok, #dialogue_popup_cancel { width: auto !important; }';
             document.head.appendChild(style);
         }
-        const result = await callPopup(`确定要删除任务 "${task.name}" 吗？`, 'confirm');
+        const result = await callPopup(`Удалить задачу «${task.name}»?`, 'confirm');
         document.getElementById(styleId)?.remove();
         if (result) {
             const release = holdTaskMutation(runtime.key);
@@ -2255,7 +2255,7 @@ async function downloadAndImportCloudTask(taskUrl, taskType) {
         await importGlobalTasks(file);
     } catch (error) {
         console.error('下载并导入云端任务失败:', error);
-        await callGenericPopup(`导入失败: ${error.message}`, POPUP_TYPE.TEXT, '', { okButton: '确定' });
+        await callGenericPopup(`Ошибка импорта: ${error.message}`, POPUP_TYPE.TEXT, '', { okButton: 'ОК' });
     }
 }
 
@@ -2272,20 +2272,20 @@ async function showCloudTasksModal() {
 
     try {
         const cloudTasks = await fetchCloudTasks();
-        if (!cloudTasks || cloudTasks.length === 0) throw new Error('云端没有可用的任务');
+        if (!cloudTasks || cloudTasks.length === 0) throw new Error('В облаке нет доступных задач');
         const globalTasks = cloudTasks.filter(t => t.type === 'global');
         const characterTasks = cloudTasks.filter(t => t.type === 'character');
 
         const globalList = modalTemplate.find('.cloud-global-tasks');
         if (globalTasks.length === 0) {
-            globalList.html('<div style="color: #888; padding: 10px;">暂无全局任务</div>');
+            globalList.html('<div style="color: #888; padding: 10px;">Глобальных задач пока нет</div>');
         } else {
             globalTasks.forEach(task => { globalList.append(createCloudTaskItem(task)); });
         }
 
         const characterList = modalTemplate.find('.cloud-character-tasks');
         if (characterTasks.length === 0) {
-            characterList.html('<div style="color: #888; padding: 10px;">暂无角色任务</div>');
+            characterList.html('<div style="color: #888; padding: 10px;">Задач персонажа пока нет</div>');
         } else {
             characterTasks.forEach(task => { characterList.append(createCloudTaskItem(task)); });
         }
@@ -2294,20 +2294,20 @@ async function showCloudTasksModal() {
         contentEl.show();
     } catch (error) {
         loadingEl.hide();
-        errorEl.text(`加载失败: ${error.message}`).show();
+        errorEl.text(`Ошибка загрузки: ${error.message}`).show();
     }
 }
 
 function createCloudTaskItem(taskInfo) {
     const item = $('#cloud_task_item_template').children().first().clone();
-    item.find('.cloud-task-name').text(taskInfo.name || '未命名任务');
-    item.find('.cloud-task-intro').text(taskInfo.简介 || taskInfo.intro || '无简介');
+    item.find('.cloud-task-name').text(taskInfo.name || 'Задача без названия');
+    item.find('.cloud-task-intro').text(taskInfo.简介 || taskInfo.intro || 'Без описания');
     item.find('.cloud-task-download').on('click', observeAsyncCallback(async function () {
         $(this).prop('disabled', true).find('i').removeClass('fa-download').addClass('fa-spinner fa-spin');
         try {
             await downloadAndImportCloudTask(taskInfo.url, taskInfo.type);
             $(this).find('i').removeClass('fa-spinner fa-spin').addClass('fa-check');
-            $(this).find('small').text('已导入');
+            $(this).find('small').text('Импортировано');
             setTimeout(() => {
                 $(this).find('i').removeClass('fa-check').addClass('fa-download');
                 $(this).find('small').text('Импортировать');
@@ -2336,7 +2336,7 @@ async function exportSingleTask(index, scope) {
             task = { ...task, commands: await readGlobalTaskCommands(task) };
         } catch (error) {
             console.error('[循环任务] 导出任务失败', error);
-            toastr?.error?.(`导出任务失败：${error?.message || error}`);
+            toastr?.error?.(`Не удалось экспортировать задачу: ${error?.message || error}`);
             return;
         }
     }
@@ -2366,7 +2366,7 @@ async function importGlobalTasks(file) {
             incomingTasks = [raw];
             if (raw.type === 'character' || raw.type === 'global' || raw.type === 'preset') fileType = raw.type;
         } else {
-            throw new Error('无效的任务文件格式');
+            throw new Error('Недопустимый формат файла задачи');
         }
 
         const VALID_FLOOR = ['all', 'user', 'llm'];
@@ -2389,11 +2389,11 @@ async function importGlobalTasks(file) {
                 x: (src.x && typeof src.x === 'object') ? deepClone(src.x) : {}
             }));
 
-        if (!tasksToImport.length) throw new Error('没有可导入的任务');
+        if (!tasksToImport.length) throw new Error('Нет задач для импорта');
 
         if (fileType === 'character') {
             if (this_chid == null || !characters[this_chid]) {
-                toastr?.warning?.('角色任务请先在角色聊天界面导入。');
+                toastr?.warning?.('Задачи персонажа импортируются только в чате с персонажем.');
                 return;
             }
             const current = getCharacterTasks();
@@ -2401,7 +2401,7 @@ async function importGlobalTasks(file) {
         } else if (fileType === 'preset') {
             const presetName = PresetTasksStore.currentName();
             if (!presetName) {
-                toastr?.warning?.('请先选择一个OpenAI预设后再导入预设任务。');
+                toastr?.warning?.('Сначала выберите пресет OpenAI, затем импортируйте задачи пресета.');
                 return;
             }
             const current = getPresetTasks();
@@ -2413,10 +2413,10 @@ async function importGlobalTasks(file) {
         }
 
         refreshTaskLists();
-        toastr?.success?.(`已导入 ${tasksToImport.length} 个任务`);
+        toastr?.success?.(`Импортировано задач: ${tasksToImport.length}`);
     } catch (error) {
         console.error('任务导入失败:', error);
-        toastr?.error?.(`导入失败：${error.message}`);
+        toastr?.error?.(`Ошибка импорта: ${error.message}`);
     }
 }
 
@@ -2527,7 +2527,7 @@ async function setTaskProps(resolveTask, props, name) {
     try {
         if (initialHit?.scope === 'global') await globalTaskWriteTail;
         const hit = resolveTask();
-        if (!hit) throw new Error(`找不到任务: ${name}`);
+        if (!hit) throw new Error(`Задача не найдена: ${name}`);
         const previousKey = captureTaskRuntime(hit.task, hit.scope).key;
         if (release && previousKey !== initialKey) {
             // The ID-selected row may have been renamed by the preceding save.
@@ -2601,7 +2601,7 @@ async function setTaskProps(resolveTask, props, name) {
         const { mode = 'replace', scope = 'all' } = opts;
         if (find(name, scope)?.scope === 'global') await globalTaskWriteTail;
         const hit = find(name, scope);
-        if (!hit) throw new Error(`找不到任务: ${name}`);
+        if (!hit) throw new Error(`Задача не найдена: ${name}`);
         const body = String(commands ?? '');
         const old = mode === 'append' || mode === 'prepend'
             ? (hit.scope === 'global' ? await readGlobalTaskCommands(hit.task) : String(hit.task.commands || '')) : '';
@@ -2620,7 +2620,7 @@ async function setTaskProps(resolveTask, props, name) {
 
     async function exec(name) {
         const hit = find(name, 'all');
-        if (!hit) throw new Error(`找不到任务: ${name}`);
+        if (!hit) throw new Error(`Задача не найдена: ${name}`);
         const runtime = captureTaskRuntime(hit.task, hit.scope);
         const commands = hit.scope === 'global'
             ? () => readGlobalTaskCommands(hit.task)
@@ -2655,15 +2655,15 @@ async function setTaskProps(resolveTask, props, name) {
 
 window.xbqte = async (name) => {
     try {
-        if (!name?.trim()) throw new Error('请提供任务名称');
+        if (!name?.trim()) throw new Error('Укажите название задачи');
         const expected = name.toLowerCase();
         const globalTask = getSettings().globalTasks.find(task => task.name.toLowerCase() === expected);
         const characterTask = globalTask ? null : getCharacterTasks().find(item => item.name.toLowerCase() === expected);
         const task = globalTask
             || characterTask
             || getPresetTasks().find(item => item.name.toLowerCase() === expected);
-        if (!task) throw new Error(`找不到名为 "${name}" 的任务`);
-        if (task.disabled) throw new Error(`任务 "${name}" 已被禁用`);
+        if (!task) throw new Error(`Задача с названием «${name}» не найдена`);
+        if (task.disabled) throw new Error(`Задача «${name}» отключена`);
         const runtime = captureTaskRuntime(task, globalTask ? 'global' : characterTask ? 'character' : 'preset');
         const commands = task === globalTask
             ? () => readGlobalTaskCommands(task)
@@ -2674,12 +2674,12 @@ window.xbqte = async (name) => {
         }
         if (isTaskInCooldown(runtime.key)) {
             const cd = getTaskCooldownStatus()[runtime.key];
-            throw new Error(`任务 "${name}" 仍在冷却中，剩余 ${cd.remainingCooldown}ms`);
+            throw new Error(`Задача «${name}» ещё на перезарядке, осталось ${cd.remainingCooldown} мс`);
         }
         setTaskCooldown(runtime.key);
         const result = await executeCommands(commands, task.name, runtime);
         if (!isTaskRuntimeActive(runtime)) return;
-        return result || `已执行任务: ${task.name}`;
+        return result || `Задача выполнена: ${task.name}`;
     } catch (error) {
         console.error(`执行任务失败: ${error.message}`);
         throw error;
@@ -2689,14 +2689,14 @@ window.xbqte = async (name) => {
 window.xbtaskreset = async () => {
     resetAllTaskRuns();
     await Promise.all(Array.from(__taskRunMap.values(), entry => entry.cleanupCompletion));
-    return '已清理所有运行中任务、动态回调、冷却和执行状态';
+    return 'Очищены все запущенные задачи, динамические колбэки, перезарядки и состояние выполнения';
 };
 
 window.setScheduledTaskInterval = async (name, interval) => {
-    if (!name?.trim()) throw new Error('请提供任务名称');
+    if (!name?.trim()) throw new Error('Укажите название задачи');
     const intervalNum = parseInt(interval);
     if (isNaN(intervalNum) || intervalNum < 0 || intervalNum > 99999) {
-        throw new Error('间隔必须是 0-99999 之间的数字');
+        throw new Error('Интервал должен быть числом от 0 до 99999');
     }
 
     const settings = getSettings();
@@ -2704,7 +2704,7 @@ window.setScheduledTaskInterval = async (name, interval) => {
     if (gi !== -1) {
         await window.XBTasks.setProps(settings.globalTasks[gi].name, { interval: intervalNum }, 'global');
         refreshTaskLists();
-        return `已设置全局任务 "${name}" 的间隔为 ${intervalNum === 0 ? '手动激活' : `每${intervalNum}楼层`}`;
+        return `Для глобальной задачи «${name}» интервал: ${intervalNum === 0 ? 'ручной запуск' : `каждые ${intervalNum} сообщений`}`;
     }
 
     const cts = getCharacterTasks();
@@ -2712,9 +2712,9 @@ window.setScheduledTaskInterval = async (name, interval) => {
     if (ci !== -1) {
         await window.XBTasks.setProps(cts[ci].name, { interval: intervalNum }, 'character');
         refreshTaskLists();
-        return `已设置角色任务 "${name}" 的间隔为 ${intervalNum === 0 ? '手动激活' : `每${intervalNum}楼层`}`;
+        return `Для задачи персонажа «${name}» интервал: ${intervalNum === 0 ? 'ручной запуск' : `каждые ${intervalNum} сообщений`}`;
     }
-    throw new Error(`找不到名为 "${name}" 的任务`);
+    throw new Error(`Задача с названием «${name}» не найдена`);
 };
 
 Object.assign(window, {
@@ -2736,31 +2736,31 @@ function registerSlashCommands() {
         SlashCommandParser.addCommandObject(SlashCommand.fromProps({
             name: 'xbqte',
             callback: async (args, value) => {
-                if (!value) return '请提供任务名称。用法: /xbqte 任务名称';
-                try { return await window.xbqte(value); } catch (error) { return `错误: ${error.message}`; }
+                if (!value) return 'Укажите название задачи. Использование: /xbqte название_задачи';
+                try { return await window.xbqte(value); } catch (error) { return `Ошибка: ${error.message}`; }
             },
             unnamedArgumentList: [SlashCommandArgument.fromProps({
-                description: '要执行的任务名称',
+                description: 'Название задачи для запуска',
                 typeList: [ARGUMENT_TYPE.STRING],
                 isRequired: true,
                 enumProvider: getAllTaskNames
             })],
-            helpString: '执行指定名称的定时任务。例如: /xbqte 我的任务名称'
+            helpString: 'Запускает задачу с указанным названием. Например: /xbqte моя_задача'
         }));
 
         SlashCommandParser.addCommandObject(SlashCommand.fromProps({
             name: 'xbtaskreset',
             callback: async () => {
-                try { return await window.xbtaskreset(); } catch (error) { return `错误: ${error.message}`; }
+                try { return await window.xbtaskreset(); } catch (error) { return `Ошибка: ${error.message}`; }
             },
-            helpString: '清理所有运行中任务、动态回调、冷却和执行状态'
+            helpString: 'Очищает все запущенные задачи, динамические колбэки, перезарядки и состояние выполнения'
         }));
 
         SlashCommandParser.addCommandObject(SlashCommand.fromProps({
             name: 'xbset',
             callback: async (namedArgs, taskName) => {
                 const name = String(taskName || '').trim();
-                if (!name) throw new Error('请提供任务名称');
+                if (!name) throw new Error('Укажите название задачи');
 
                 const settings = getSettings();
                 let task = null, isCharacter = false, taskIndex = -1;
@@ -2776,55 +2776,55 @@ function registerSlashCommands() {
                         isCharacter = true;
                     }
                 }
-                if (!task) throw new Error(`找不到任务 "${name}"`);
+                if (!task) throw new Error(`Задача «${name}» не найдена`);
 
                 const changed = [];
                 task = { ...task };
 
                 if (namedArgs.status !== undefined) {
                     const val = String(namedArgs.status).toLowerCase();
-                    if (val === 'on' || val === 'true') { task.disabled = false; changed.push('状态=启用'); }
-                    else if (val === 'off' || val === 'false') { task.disabled = true; changed.push('状态=禁用'); }
-                    else throw new Error('status 仅支持 on/off');
+                    if (val === 'on' || val === 'true') { task.disabled = false; changed.push('Статус=включена'); }
+                    else if (val === 'off' || val === 'false') { task.disabled = true; changed.push('Статус=отключена'); }
+                    else throw new Error('Для status допустимо только on/off');
                 }
 
                 if (namedArgs.interval !== undefined) {
                     const num = parseInt(namedArgs.interval);
-                    if (isNaN(num) || num < 0 || num > 99999) throw new Error('interval 必须为 0-99999');
+                    if (isNaN(num) || num < 0 || num > 99999) throw new Error('interval должен быть от 0 до 99999');
                     task.interval = num;
-                    changed.push(`间隔=${num}`);
+                    changed.push(`Интервал=${num}`);
                 }
 
                 if (namedArgs.timing !== undefined) {
                     const val = String(namedArgs.timing).toLowerCase();
                     const valid = ['after_ai', 'before_user', 'any_message', 'initialization', 'character_init', 'plugin_init', 'only_this_floor', 'chat_changed'];
-                    if (!valid.includes(val)) throw new Error(`timing 必须为: ${valid.join(', ')}`);
+                    if (!valid.includes(val)) throw new Error(`timing должен быть одним из: ${valid.join(', ')}`);
                     task.triggerTiming = val;
-                    changed.push(`时机=${val}`);
+                    changed.push(`Момент=${val}`);
                 }
 
                 if (namedArgs.floorType !== undefined) {
                     const val = String(namedArgs.floorType).toLowerCase();
-                    if (!['all', 'user', 'llm'].includes(val)) throw new Error('floorType 必须为: all, user, llm');
+                    if (!['all', 'user', 'llm'].includes(val)) throw new Error('floorType должен быть: all, user, llm');
                     task.floorType = val;
-                    changed.push(`楼层=${val}`);
+                    changed.push(`Сообщения=${val}`);
                 }
 
-                if (changed.length === 0) throw new Error('未提供要修改的参数');
+                if (changed.length === 0) throw new Error('Не указаны параметры для изменения');
 
                 await window.XBTasks.setProps(name, task, isCharacter ? 'character' : 'global');
                 refreshTaskLists();
 
-                return `已更新任务 "${name}": ${changed.join(', ')}`;
+                return `Задача «${name}» обновлена: ${changed.join(', ')}`;
             },
             namedArgumentList: [
-                SlashCommandNamedArgument.fromProps({ name: 'status', description: '启用/禁用', typeList: [ARGUMENT_TYPE.STRING], enumList: ['on', 'off'] }),
-                SlashCommandNamedArgument.fromProps({ name: 'interval', description: '楼层间隔(0=手动)', typeList: [ARGUMENT_TYPE.NUMBER] }),
+                SlashCommandNamedArgument.fromProps({ name: 'status', description: 'Включить/отключить', typeList: [ARGUMENT_TYPE.STRING], enumList: ['on', 'off'] }),
+                SlashCommandNamedArgument.fromProps({ name: 'interval', description: 'Интервал в сообщениях (0=вручную)', typeList: [ARGUMENT_TYPE.NUMBER] }),
                 SlashCommandNamedArgument.fromProps({ name: 'timing', description: 'Момент запуска', typeList: [ARGUMENT_TYPE.STRING], enumList: ['after_ai', 'before_user', 'any_message', 'initialization', 'character_init', 'plugin_init', 'only_this_floor', 'chat_changed'] }),
                 SlashCommandNamedArgument.fromProps({ name: 'floorType', description: 'Тип сообщений', typeList: [ARGUMENT_TYPE.STRING], enumList: ['all', 'user', 'llm'] }),
             ],
             unnamedArgumentList: [SlashCommandArgument.fromProps({ description: 'Название задачи', typeList: [ARGUMENT_TYPE.STRING], isRequired: true, enumProvider: getAllTaskNames })],
-            helpString: `设置任务属性。用法: /xbset status=on/off interval=数字 timing=时机 floorType=类型 任务名`
+            helpString: `Задаёт свойства задачи. Использование: /xbset status=on/off interval=число timing=момент floorType=тип название_задачи`
         }));
         slashCommandsRegistered = true;
     } catch (error) {

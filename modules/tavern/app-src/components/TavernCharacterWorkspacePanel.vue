@@ -589,15 +589,15 @@ watch(
                 <dd>{{ characterArchiveSyncState.result.counts.sessions }}</dd>
               </div>
               <div>
-                <dt>消息</dt>
+                <dt>Сообщения</dt>
                 <dd>{{ characterArchiveSyncState.result.counts.messages }}</dd>
               </div>
               <div>
-                <dt>记忆</dt>
+                <dt>Память</dt>
                 <dd>{{ characterArchiveSyncState.result.counts.memoryFiles }}</dd>
               </div>
               <div>
-                <dt>状态</dt>
+                <dt>Состояния</dt>
                 <dd>{{ characterArchiveSyncState.result.counts.stateDocuments }}</dd>
               </div>
               <div>

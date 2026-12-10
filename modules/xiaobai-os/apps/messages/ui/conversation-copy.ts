@@ -7,7 +7,7 @@ export const conversationCopy = {
     loading: '正在读取消息…',
     unfinished: '发送未完成',
     image: 'Картинка',
-    voice: '语音',
+    voice: 'Озвучка',
     summarizing: '对方正在翻看以前的私信…',
     replying: '对方正在输入…',
     hideCharacterState: '收起内心',

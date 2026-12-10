@@ -56,7 +56,7 @@ const canGrade = computed(() => props.unit.stage.exercises.some(row => row.statu
 const missing = computed(() => props.unit.stage.exercises.filter(row => row.status === 'writing').map(row => row.exerciseId));
 const copy = {
     goal: '本篇目标', progress: '学习进度', essay: '主题写作', essayLabel: '你的作文', essayPlaceholder: '写下你的看法和理由',
-    authored: '语伴原创', adapted: '改写自', original: '原文', written: '已写', next: '继续写作',
+    authored: '语伴原创', adapted: '改写自', original: 'Оригинал', written: '已写', next: '继续写作',
 };
 const numbered = computed(() => { let number = 0; return props.unit.materials.map(material => ({ material, paragraphs: material.paragraphs.map(paragraph => ({ paragraph, number: ++number })) })); });
 

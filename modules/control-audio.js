@@ -54,7 +54,7 @@ const AudioHost = (() => {
         if (a.src !== u) {
             a.src = u;
             try { await a.play(); }
-            catch (e) { throw new Error("播放失败"); }
+            catch (e) { throw new Error("Ошибка воспроизведения"); }
         } else {
             try { a.currentTime = 0; await a.play(); } catch (caughtError) { console.warn({ source: import.meta.url, operation: "playUrl" }, caughtError); }
         }
@@ -69,7 +69,7 @@ const AudioHost = (() => {
         if (inst?.audio) {
             try { inst.audio.pause(); } catch (caughtError) { console.warn({ source: import.meta.url, operation: "stop" }, caughtError); }
         }
-        return "已停止";
+        return "Остановлено";
     }
 
     /**

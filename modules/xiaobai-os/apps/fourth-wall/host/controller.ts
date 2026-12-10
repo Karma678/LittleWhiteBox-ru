@@ -617,7 +617,7 @@ export function createFourthWallController({
         const identity = getChatIdentity();
         const chatIdentity = identityKey(identity);
         if (!chatIdentity) {
-            throw new Error('请先打开一个聊天');
+            throw new Error('Сначала откройте чат');
         }
         const generation = ++activationGeneration;
         const chatState = await chatRepository.prepareCurrentChatFourthWall();

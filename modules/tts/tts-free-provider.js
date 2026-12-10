@@ -375,7 +375,7 @@ export async function speakMessageFree(options) {
         if (stats.enqueued === 0) {
             updateState?.({
                 status: 'error',
-                error: '全部段落请求失败',
+                error: 'Не удалось озвучить ни один фрагмент',
             });
         }
         activeQueueManagers.delete(messageId);

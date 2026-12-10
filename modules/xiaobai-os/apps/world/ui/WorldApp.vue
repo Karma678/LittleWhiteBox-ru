@@ -76,7 +76,7 @@ useAppBack(() => {
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
                 <span>见闻</span>
             </button>
-            <h1 v-else ref="title" class="world-toolbar-title" tabindex="-1">世界</h1>
+            <h1 v-else ref="title" class="world-toolbar-title" tabindex="-1">Мир</h1>
             <div class="world-tools">
                 <button
                     type="button" class="world-icon-button" :disabled="!canRefresh" aria-label="刷新新闻"
@@ -115,7 +115,7 @@ useAppBack(() => {
         <div v-if="notice" class="world-notice" :class="{ 'is-error': error }" role="status" aria-live="polite">
             <span>{{ notice }}</span>
             <button v-if="state.pendingSave && state.writeState === 'failed'" :disabled="pending" type="button" @click="request('confirm-save')">Повторить сохранение</button>
-            <button v-else-if="state.writeState === 'conflict'" :disabled="pending" type="button" @click="request('adopt-server-state')">使用已保存版本</button>
+            <button v-else-if="state.writeState === 'conflict'" :disabled="pending" type="button" @click="request('adopt-server-state')">Использовать сохранённую версию</button>
             <button
                 v-else-if="state.writeState === 'failed' || error" :disabled="pending || state.writeState === 'saving'" type="button"
                 @click="request(state.maintenance === 'error' && state.writeState === 'ready' ? 'refresh' : 'read')"

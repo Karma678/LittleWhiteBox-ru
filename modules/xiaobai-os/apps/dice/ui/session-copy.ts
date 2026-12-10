@@ -21,7 +21,7 @@ export const DICE_SESSION_COPY = {
     unrolled: '检定请求已保留，尚未掷骰。',
     retained: '已暂停等待，骰点已保留。',
     retryCheck: '重试检定',
-    retryContinue: '继续',
+    retryContinue: 'Продолжить',
     cancelContinue: '取消续写',
     reroll: '重掷',
     price: `${DICE_REROLL_COST} 币`,

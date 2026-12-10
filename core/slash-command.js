@@ -13,7 +13,7 @@ export async function executeSlashCommand(command, { signal, rawResult = false }
     try {
         if (signal?.aborted) return '';
         signal?.addEventListener('abort', onAbort, { once: true });
-        if (!command) return { error: "命令为空" };
+        if (!command) return { error: "Пустая команда" };
         if (!command.startsWith('/')) command = '/' + command;
         const { executeSlashCommands, substituteParams } = getContext();
         if (typeof executeSlashCommands !== 'function') throw new Error("executeSlashCommands 函数不可用");

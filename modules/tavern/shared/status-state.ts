@@ -478,7 +478,7 @@ export function deriveRecentStatusFieldDeltas(patches: TavernStructuredStatePatc
 }
 
 function titleForStatusDocument(document: TavernStatusDocument): string {
-    return document.subjects[0]?.name || '状态';
+    return document.subjects[0]?.name || 'Состояния';
 }
 
 async function getStatusRecord(sessionId = ''): Promise<TavernStructuredStateDocumentRecord | null> {

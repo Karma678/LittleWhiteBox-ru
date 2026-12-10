@@ -508,7 +508,7 @@ window.addEventListener("message", ((t) => {
     const t2 = Req.get("extract");
     if (!t2 || t2.id !== e.requestId) return;
     const { btn: s2 } = t2;
-    if (Req.clear("extract"), BtnState.reset(s2, '<i class="fa-solid fa-rotate"></i>'), e.error) return void showResultModal("提取失败", "提取陌路人失败", true, e.error);
+    if (Req.clear("extract"), BtnState.reset(s2, '<i class="fa-solid fa-rotate"></i>'), e.error) return void showResultModal("Извлечение не удалось", "提取陌路人失败", true, e.error);
     if (e.success && Array.isArray(e.strangers)) {
       if (!e.strangers.length) return void showResultModal("提取结果", "没有发现新的陌路人");
       const t3 = [...D.contacts.contacts.map(((t4) => t4.name)), ...D.contacts.strangers.map(((t4) => t4.name))], s3 = e.strangers.filter(((e2) => !t3.includes(e2.name)));

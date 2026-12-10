@@ -1,7 +1,7 @@
 import { parseImageAttachment } from '../../../domains/messages/image-attachment.js';
 
 export function recordKey(node: Element): string {
-    return node.tagName === '消息' ? `message:${node.getAttribute('序号')}` : 'recovery-note';
+    return node.tagName === 'Сообщения' ? `message:${node.getAttribute('序号')}` : 'recovery-note';
 }
 
 export function messageText(node: Element): string {

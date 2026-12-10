@@ -557,7 +557,7 @@ export function bindEbookEvents(options = {}) {
         if (action === 'copy') {
             const copied = await copyText(message.content);
             flashMessageActionButton(messageIndex, action, copied);
-            showToast?.(copied ? '已复制整条消息' : '复制失败');
+            showToast?.(copied ? '已复制整条消息' : 'Не удалось скопировать');
             return;
         }
 

@@ -11,27 +11,27 @@ const V3_URL = 'https://openspeech.bytedance.com/api/v3/tts/unidirectional';
 const FREE_V1_URL = 'https://edgetts.velure.codes';
 
 export const FREE_VOICES = [
-    { key: 'female_1',    name: '晓晓',   tag: '温暖百变', gender: 'female' },
-    { key: 'female_2',    name: '晓伊',   tag: '清冷知性', gender: 'female' },
-    { key: 'female_3',    name: '小北',   tag: '东北甜妹', gender: 'female' },
-    { key: 'female_4',    name: '小妮',   tag: '陕西姑娘', gender: 'female' },
-    { key: 'hk_female_1', name: '曉佳',   tag: '粤语女声', gender: 'female' },
-    { key: 'hk_female_2', name: '曉曼',   tag: '粤语温柔', gender: 'female' },
-    { key: 'hk_male_1',   name: '雲龍',   tag: '粤语男声', gender: 'male' },
-    { key: 'tw_female_1', name: '曉臻',   tag: '台灣女聲', gender: 'female' },
-    { key: 'tw_female_2', name: '曉雨',   tag: '台灣温柔', gender: 'female' },
-    { key: 'tw_male_1',   name: '雲哲',   tag: '台灣男聲', gender: 'male' },
-    { key: 'male_1',      name: '云希',   tag: '少年温暖', gender: 'male' },
-    { key: 'male_2',      name: '云健',   tag: '阳刚有力', gender: 'male' },
-    { key: 'male_3',      name: '云扬',   tag: '专业播报', gender: 'male' },
-    { key: 'male_4',      name: '云夏',   tag: '少年活力', gender: 'male' },
-    { key: 'en_female_1', name: 'Jenny',  tag: '美式甜美', gender: 'female' },
-    { key: 'en_female_2', name: 'Aria',   tag: '美式知性', gender: 'female' },
-    { key: 'en_female_3', name: 'Sonia',  tag: '英式优雅', gender: 'female' },
-    { key: 'en_male_1',   name: 'Guy',    tag: '美式磁性', gender: 'male' },
-    { key: 'en_male_2',   name: 'Ryan',   tag: '英式绅士', gender: 'male' },
-    { key: 'ja_female_1', name: '七海',   tag: '日式温柔', gender: 'female' },
-    { key: 'ja_male_1',   name: '圭太',   tag: '日式少年', gender: 'male' },
+    { key: 'female_1',    name: '晓晓',   tag: 'Тёплый и многогранный', gender: 'female' },
+    { key: 'female_2',    name: '晓伊',   tag: 'Холодная и умная', gender: 'female' },
+    { key: 'female_3',    name: '小北',   tag: 'Сладкая северянка', gender: 'female' },
+    { key: 'female_4',    name: '小妮',   tag: 'Девушка из Шэньси', gender: 'female' },
+    { key: 'hk_female_1', name: '曉佳',   tag: 'Женский голос на кантонском', gender: 'female' },
+    { key: 'hk_female_2', name: '曉曼',   tag: 'Нежный кантонский', gender: 'female' },
+    { key: 'hk_male_1',   name: '雲龍',   tag: 'Мужской голос на кантонском', gender: 'male' },
+    { key: 'tw_female_1', name: '曉臻',   tag: 'Тайваньский женский голос', gender: 'female' },
+    { key: 'tw_female_2', name: '曉雨',   tag: 'Нежный тайваньский', gender: 'female' },
+    { key: 'tw_male_1',   name: '雲哲',   tag: 'Тайваньский мужской голос', gender: 'male' },
+    { key: 'male_1',      name: '云希',   tag: 'Тёплый юношеский', gender: 'male' },
+    { key: 'male_2',      name: '云健',   tag: 'Мужественный и сильный', gender: 'male' },
+    { key: 'male_3',      name: '云扬',   tag: 'Профессиональный диктор', gender: 'male' },
+    { key: 'male_4',      name: '云夏',   tag: 'Юношеская энергия', gender: 'male' },
+    { key: 'en_female_1', name: 'Jenny',  tag: 'Американский сладкий', gender: 'female' },
+    { key: 'en_female_2', name: 'Aria',   tag: 'Американский умный', gender: 'female' },
+    { key: 'en_female_3', name: 'Sonia',  tag: 'Британский элегантный', gender: 'female' },
+    { key: 'en_male_1',   name: 'Guy',    tag: 'Американский бархатный', gender: 'male' },
+    { key: 'en_male_2',   name: 'Ryan',   tag: 'Британский джентльменский', gender: 'male' },
+    { key: 'ja_female_1', name: '七海',   tag: 'Японский нежный', gender: 'female' },
+    { key: 'ja_male_1',   name: '圭太',   tag: 'Японский юношеский', gender: 'male' },
 ];
 
 export const FREE_DEFAULT_VOICE = 'female_1';
@@ -65,7 +65,7 @@ export async function synthesizeV3(params, authHeaders = {}) {
     } = params;
 
     if (!appId || !accessKey || !text || !speaker) {
-        throw new Error('缺少必要参数: appId/accessKey/text/speaker');
+        throw new Error('Не хватает параметров: appId/accessKey/text/speaker');
     }
 
     console.log('[TTS API] V3 request:', {
@@ -91,7 +91,7 @@ export async function synthesizeV3(params, authHeaders = {}) {
     const logid = resp.headers.get('X-Tt-Logid') || '';
     if (!resp.ok) {
         const errText = await resp.text().catch(() => '');
-        throw new Error(`V3 请求失败: ${resp.status} ${errText}${logid ? ` (logid: ${logid})` : ''}`);
+        throw new Error(`Ошибка запроса V3: ${resp.status} ${errText}${logid ? ` (logid: ${logid})` : ''}`);
     }
 
     const reader = resp.body.getReader();
@@ -141,7 +141,7 @@ export async function synthesizeV3(params, authHeaders = {}) {
 
     if (!completed) throw new MediaApiError('invalid_result');
     if (audioChunks.length === 0) {
-        throw new Error(`未收到音频数据${logid ? ` (logid: ${logid})` : ''}`);
+        throw new Error(`Аудиоданные не получены${logid ? ` (logid: ${logid})` : ''}`);
     }
 
     params.onProgress?.({ state: 'complete', receivedBytes });
@@ -164,7 +164,7 @@ export async function synthesizeV3Stream(params, authHeaders = {}, options = {})
     } = params;
 
     if (!appId || !accessKey || !text || !speaker) {
-        throw new Error('缺少必要参数: appId/accessKey/text/speaker');
+        throw new Error('Не хватает параметров: appId/accessKey/text/speaker');
     }
 
     const body = buildTtsV3Body(params);
@@ -179,11 +179,11 @@ export async function synthesizeV3Stream(params, authHeaders = {}, options = {})
     const logid = resp.headers.get('X-Tt-Logid') || '';
     if (!resp.ok) {
         const errText = await resp.text().catch(() => '');
-        throw new Error(`V3 请求失败: ${resp.status} ${errText}${logid ? ` (logid: ${logid})` : ''}`);
+        throw new Error(`Ошибка запроса V3: ${resp.status} ${errText}${logid ? ` (logid: ${logid})` : ''}`);
     }
 
     const reader = resp.body?.getReader();
-    if (!reader) throw new Error('V3 响应流不可用');
+    if (!reader) throw new Error('Поток ответа V3 недоступен');
 
     const decoder = new TextDecoder();
     let usage = null;
@@ -230,7 +230,7 @@ export async function synthesizeFreeV1(params, options = {}) {
     } = params || {};
 
     if (!text) {
-        throw new Error('缺少必要参数: text');
+        throw new Error('Не хватает параметра: text');
     }
 
     const requestBody = {
@@ -256,7 +256,7 @@ export async function synthesizeFreeV1(params, options = {}) {
     if (!res.ok) throw new Error(`TTS HTTP ${res.status}`);
 
     const data = await res.json();
-    if (data.code !== 3000) throw new Error(data.message || 'TTS 合成失败');
+    if (data.code !== 3000) throw new Error(data.message || 'Ошибка синтеза TTS');
 
     return { audioBase64: data.data };
 }

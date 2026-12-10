@@ -184,8 +184,8 @@ const emit = defineEmits<{
       v-if="includeExit"
       type="button"
       class="home-icon-button home-exit-button"
-      title="退出"
-      aria-label="退出"
+      title="Выйти"
+      aria-label="Выйти"
       @click="emit('exit')"
     >
       <svg

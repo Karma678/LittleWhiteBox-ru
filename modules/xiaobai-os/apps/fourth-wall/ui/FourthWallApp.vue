@@ -338,7 +338,7 @@ onBeforeUnmount(() => { unsubscribe(); clearTimeout(previewTimer); });
                 @compositionend="composing = false"
                 @keydown="handleComposerKeydown"
             />
-            <button type="button" :class="{ 'is-stop': isGenerating }" :aria-label="isGenerating ? '停止生成' : '发送'" :disabled="saving" @click="isGenerating ? cancel() : send()">
+            <button type="button" :class="{ 'is-stop': isGenerating }" :aria-label="isGenerating ? '停止生成' : 'Отправить'" :disabled="saving" @click="isGenerating ? cancel() : send()">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <rect v-if="isGenerating" x="5" y="5" width="14" height="14" rx="2" fill="currentColor" />
                     <path v-else d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />

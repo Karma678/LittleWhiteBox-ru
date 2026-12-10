@@ -313,7 +313,7 @@ watch(isMobileActionTrayViewport, (isMobile) => {
             :class="{ 'is-active': chatLayout === 'editor' }"
             @click="chatLayout = 'editor'"
           >
-            记忆
+            Память
           </button>
         </div>
       </div>
@@ -335,7 +335,7 @@ watch(isMobileActionTrayViewport, (isMobile) => {
           aria-label="助手聊天"
           @click="chatFocus = 'manager'"
         >
-          助手
+          Ассистент
         </button>
       </div>
     </header>
@@ -728,7 +728,7 @@ watch(isMobileActionTrayViewport, (isMobile) => {
             type="submit"
             class="primary-action"
             :disabled="!canSendMessage"
-            :aria-label="isCancellingRun ? '正在停止' : isRunning ? '停止' : '发送'"
+            :aria-label="isCancellingRun ? '正在停止' : isRunning ? 'Остановить' : 'Отправить'"
           >
             <span
               class="compose-send-icon"

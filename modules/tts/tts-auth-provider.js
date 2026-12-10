@@ -174,7 +174,7 @@ async function playWithStreaming(messageId, segment, segmentIndex, batchId, para
         const ok = player.enqueue(streamItem);
         if (!ok && !resolved) {
             resolved = true;
-            reject(new Error('播放队列已存在相同任务'));
+            reject(new Error('В очереди воспроизведения уже есть такая же задача'));
         }
     });
 

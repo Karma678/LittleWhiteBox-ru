@@ -181,7 +181,7 @@ async function saveConfigNow(updateConfig) {
     const operation = async () => {
         try {
             assertCurrentLifecycle(operationEpoch);
-            if (!configLoaded || !config) throw new Error('配置尚未成功加载');
+            if (!configLoaded || !config) throw new Error('Настройки ещё не загружены');
             await (await getTextApiRepository()).load();
             let nextConfig = structuredClone(config);
             const updated = typeof updateConfig === 'function' ? updateConfig(nextConfig) : updateConfig;
@@ -209,7 +209,7 @@ async function saveLogsNow(nextLogs) {
     const operationEpoch = lifecycleEpoch;
     try {
         assertCurrentLifecycle(operationEpoch);
-        if (!configLoaded || !config) throw new Error('配置尚未成功加载');
+        if (!configLoaded || !config) throw new Error('Настройки ещё не загружены');
         const normalizedLogs = Array.isArray(nextLogs) ? structuredClone(nextLogs) : [];
         await EnaPlannerStorage.updateAndSave(draft => {
             assertCurrentLifecycle(operationEpoch);

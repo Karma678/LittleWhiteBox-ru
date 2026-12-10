@@ -40,13 +40,13 @@ const format = (value: number) => `${(value / 1000).toFixed(1)}k`;
     <div class="messages-context" @keydown.esc.stop="open = false">
         <button
             type="button" class="messages-context-ring" :class="{ 'is-warning': used >= SUMMARY_TRIGGER }"
-            :style="{ '--context-fill': `${stats ? ratio * 360 : 0}deg` }" :aria-label="stats ? `上下文：约 ${format(used)} / 158k` : '上下文用量'"
-            :aria-expanded="open" title="上下文" @click="open = !open"
+            :style="{ '--context-fill': `${stats ? ratio * 360 : 0}deg` }" :aria-label="stats ? `上下文：约 ${format(used)} / 158k` : 'Использование контекста'"
+            :aria-expanded="open" title="Контекст" @click="open = !open"
         >
             <span>{{ loading ? '…' : failed || !stats ? '—' : '' }}</span>
         </button>
-        <section v-if="open" class="messages-context-popover" aria-label="上下文用量">
-            <header><strong>上下文</strong><button type="button" aria-label="关闭上下文用量" @click="open = false">×</button></header>
+        <section v-if="open" class="messages-context-popover" aria-label="Использование контекста">
+            <header><strong>Контекст</strong><button type="button" aria-label="Скрыть расход контекста" @click="open = false">×</button></header>
             <template v-if="stats">
                 <p class="messages-context-total">约 {{ format(used) }} / 158k</p>
                 <dl>

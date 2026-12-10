@@ -7,7 +7,7 @@ export const CHALLENGE_NAMES: Record<ChallengeTier, string> = { hard: '高难', 
 export const MOVING_COPY = {
     name: '小白搬家', category: '收纳', tagline: '留点空位，把小屋慢慢搬空',
     description: '同类三件打包，空位留给下一步。', entry: '两章 · 3D 解谜', mark: '搬',
-    chapters: '两间小屋', close: 'Свернуть', cancel: 'Отмена', confirm: '确定',
+    chapters: '两间小屋', close: 'Свернуть', cancel: 'Отмена', confirm: 'ОК',
     restart: '重新收拾', undo: '撤回一步', rules: '怎么玩', soundOn: '声音开', soundOff: '声音关',
     soundUnavailable: '当前浏览器不支持游戏声音。', soundFailed: '声音没能打开，可再次尝试。',
     soundSaveFailed: '声音设置没有保存，稍后再试。',

@@ -3,7 +3,7 @@ import { CARD_SKILL } from '../../../card-workspace/assistant-contract.js';
 import { STATE2_SKILL } from '../../state2/skill/contract.js';
 
 export const STATE3_SKILL = Object.freeze({
-    id: 'builtin-state3', title: '变量3.0规则制作',
+    id: 'builtin-state3', title: 'Создание правил переменных 3.0',
     summary: 'Author variable 3.0 definitions and pure functions, execute isolated checks, and save the complete rule bundle through CardFiles.',
     path: 'modules/variables/state3/skill/SKILL.md',
     tools: CARD_SKILL.tools,

@@ -53,10 +53,10 @@ export function tavernCommunicationPayloadFingerprint(payload: TavernCommunicati
     return JSON.stringify(payload);
 }
 
-export function tavernCommunicationPayloadTypeLabel(payload: TavernCommunicationMessagePayload): '文字' | 'Озвучка' | 'Картинка' {
+export function tavernCommunicationPayloadTypeLabel(payload: TavernCommunicationMessagePayload): 'Текст' | 'Озвучка' | 'Картинка' {
     if (payload.type === 'voice') {return 'Озвучка';}
     if (payload.type === 'image') {return 'Картинка';}
-    return '文字';
+    return 'Текст';
 }
 
 export function tavernCommunicationMessageSearchText(message: TavernCommunicationMessageRecord): string {

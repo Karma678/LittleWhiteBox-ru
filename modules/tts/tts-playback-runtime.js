@@ -37,7 +37,7 @@ export function playTransientVoice(text, emotion, callbacks) {
     const run = async () => {
         const facade = window.xiaobaixTts;
         if (!facade?.isEnabled()) {
-            throw new Error('请先启用 TTS 模块');
+            throw new Error('Сначала включите модуль TTS');
         }
         currentOwnership = facade.acquirePlayback(() => {
             if (currentRequestId === requestId) stopTransientVoice();
@@ -68,7 +68,7 @@ export function playTransientVoice(text, emotion, callbacks) {
         };
         audio.onerror = () => {
             if (currentRequestId !== requestId) return;
-            notify('error', { message: '播放失败' });
+            notify('error', { message: 'Ошибка воспроизведения' });
             releaseTransientVoice(requestId);
         };
 
@@ -78,7 +78,7 @@ export function playTransientVoice(text, emotion, callbacks) {
 
     run().catch((error) => {
         if (abortController.signal.aborted || currentRequestId !== requestId) return;
-        notify('error', { message: error?.message || '合成失败' });
+        notify('error', { message: error?.message || 'Ошибка синтеза' });
         releaseTransientVoice(requestId);
     });
 

@@ -9,8 +9,8 @@ export const EXECUTION_ERROR = Object.freeze({
     OPERATION_FAILED: 'operation_failed',
 });
 const EXECUTION_MESSAGES = {
-    unmanaged: '根变量尚未纳入变量 2.0 管理',
-    rejected: '被规则拒绝',
+    unmanaged: 'Корневая переменная ещё не передана под управление переменных 2.0',
+    rejected: 'Отклонено правилом',
 };
 
 export const splitPath = parsePath;
@@ -106,7 +106,7 @@ function createVariableAccess(variables, memory, trackChanges) {
                 for (let index = length; index < parent.length; index++) parent[index] = null;
                 return true;
             }
-            if (!isArrayIndex(key)) throw new Error('数组元素须使用非负整数下标');
+            if (!isArrayIndex(key)) throw new Error('Для элемента массива нужен неотрицательный целочисленный индекс');
             for (let index = parent.length; index < Number(key); index++) parent[index] = null;
             parent[key] = value === undefined ? null : value;
         } else if (value === undefined) {
@@ -345,7 +345,7 @@ export function executeStateOperations(meta, rules, ops, {
         // Records are immutable requests; neither guard coercion nor a later push may mutate them.
         const guarded = validate(op, path, deepClone(op === 'inc' ? delta : value), currentValue);
         if (!guarded.allow) {
-            if (report) failure(EXECUTION_ERROR.RULE_REJECTED, `${guarded.reason || EXECUTION_MESSAGES.rejected}；提交值：${safeJSON(op === 'inc' ? delta : value)}`);
+            if (report) failure(EXECUTION_ERROR.RULE_REJECTED, `${guarded.reason || EXECUTION_MESSAGES.rejected}; отправленное значение: ${safeJSON(op === 'inc' ? delta : value)}`);
             continue;
         }
         if (report && (guarded.note || (op !== 'inc' && safeJSON(value) !== safeJSON(guarded.value)))) {

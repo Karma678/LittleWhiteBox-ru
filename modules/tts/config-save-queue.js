@@ -57,7 +57,7 @@ export function createConfigSaveQueue({
             try {
                 if (currentEpoch() !== operationEpoch) return false;
                 const current = readConfig();
-                if (!loaded() || !current) throw new Error('配置尚未成功加载');
+                if (!loaded() || !current) throw new Error('Настройки ещё не загружены');
 
                 const patch = clone(resolvePatch(clone(current)) || {});
                 const next = merge(current, patch);

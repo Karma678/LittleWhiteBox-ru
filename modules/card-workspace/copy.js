@@ -1,9 +1,9 @@
 export const COPY = Object.freeze({
     title: '编辑角色卡', open: '打开角色卡文件', save: '写回角色卡', saved: '已写回角色卡', assets: '角色卡图片',
     openCurrent: '编辑当前角色卡', openHint: '按名称编辑条目、正则和循环任务',
-    checkRules: '查看规则', testRules: '让助手测试',
+    checkRules: '查看规则', testRules: 'Проверить с помощником',
     testRequest: '请帮我测试当前文件涉及的变量玩法。有错误就修复并重新测试，告诉我结果。',
-    variableFiles: { variables: '变量规则', 'definition.json': '规则定义', functions: '计算函数', tools: '模型工具', scripts: '阶段脚本' },
+    variableFiles: { variables: '变量规则', 'definition.json': '规则定义', functions: '计算函数', tools: 'Инструменты модели', scripts: 'Скрипты этапов' },
     savedLater: '已写回点击时的内容，之后的编辑仍在工作区',
     noCard: '请先打开一张角色卡', changedCard: '当前角色卡已切换，请回到对应角色卡后写回',
     setAvatar: '更换角色卡封面',

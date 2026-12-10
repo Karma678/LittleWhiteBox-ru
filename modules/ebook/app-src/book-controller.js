@@ -757,7 +757,7 @@ export function createBookController(deps = {}) {
 
     async function createNewBook() {
         if (state.isShelfLoading || state.shelfLoadError || state.isBusy) return;
-        const title = prompt('新书名', '新书稿');
+        const title = prompt('新书名', 'Новая рукопись');
         if (title === null) return;
         if (isEditorDirty() && !confirm('当前文件还没保存，确定新建书籍吗？')) return;
         observeBackgroundTask(stopReaderTts({ renderAfter: false }), { source: import.meta.url, operation: "createNewBook" });

@@ -11,13 +11,13 @@ export const INPUT_ERROR = Object.freeze({
     CONFLICTING_OPERATIONS: 'conflicting_operations',
 });
 const MESSAGES = {
-    [INPUT_ERROR.INVALID_JSON]: '状态 JSON 无法解析',
-    [INPUT_ERROR.INVALID_INPUT]: '输入须为含 ops 数组的 JSON 对象，值不能含函数、访问器、循环引用或非有限数字',
-    [INPUT_ERROR.INVALID_OPERATION]: 'op 必须是支持的操作名称字符串',
-    [INPUT_ERROR.MISSING_FIELD]: '缺少必填字段',
-    [INPUT_ERROR.INVALID_PATH]: '路径须使用点路径或方括号路径，根名称两端不能有空白，也不能访问原型链特殊键',
-    [INPUT_ERROR.INVALID_DELTA]: 'delta 必须是有限数字，不能是数字字符串',
-    [INPUT_ERROR.CONFLICTING_OPERATIONS]: '同批下标删除与另一操作的目标重叠或会使其下标移动；本批未执行。请去掉重复删除，或拆成两次提交：先修改，再删除',
+    [INPUT_ERROR.INVALID_JSON]: 'Не удалось разобрать JSON состояния',
+    [INPUT_ERROR.INVALID_INPUT]: 'На входе должен быть JSON-объект с массивом ops; значения не могут содержать функции, аксессоры, циклические ссылки или недопустимые числа',
+    [INPUT_ERROR.INVALID_OPERATION]: 'op должен быть строкой с названием поддерживаемой операции',
+    [INPUT_ERROR.MISSING_FIELD]: 'Не заполнено обязательное поле',
+    [INPUT_ERROR.INVALID_PATH]: 'Путь должен быть точечным или в квадратных скобках; по краям имени корня не должно быть пробелов, а особые ключи прототипа недопустимы',
+    [INPUT_ERROR.INVALID_DELTA]: 'delta должно быть конечным числом, а не строкой с числом',
+    [INPUT_ERROR.CONFLICTING_OPERATIONS]: 'Удаление по индексу пересекается с целью другой операции этой порции или сдвигает её индексы; порция не применена. Уберите повторное удаление или разделите на две отправки: сначала изменение, затем удаление',
 };
 // The input/output boundary owns public names. Persisted requests and events keep executor names.
 const OPERATIONS = Object.freeze({

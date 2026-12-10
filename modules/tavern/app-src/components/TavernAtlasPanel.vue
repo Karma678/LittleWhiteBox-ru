@@ -149,7 +149,7 @@ function isGenericActorKey(value: unknown): boolean {
         || text.startsWith('玩家')
         || text === 'Пользователь'
         || text.startsWith('Пользователь')
-        || text === '你'
+        || text === 'Вы'
         || text === '您';
 }
 
@@ -460,7 +460,7 @@ function handleAtlasWheel(event: WheelEvent) {
             <dd>{{ mapDocumentLabel(selectedLocation) }}</dd>
           </div>
           <div>
-            <dt>人物</dt>
+            <dt>Персонажи</dt>
             <dd>{{ selectedActorLabels.length ? selectedActorLabels.join('、') : '无' }}</dd>
           </div>
         </dl>

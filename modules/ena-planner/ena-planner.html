@@ -21,7 +21,7 @@
       <div class="stats">
         <div class="stat">
           <div class="stat-val" id="ep_badge"><span class="hl">Выключено</span></div>
-          <div class="stat-lbl">状态</div>
+          <div class="stat-lbl">Состояния</div>
         </div>
         <div class="stat">
           <div class="stat-val" id="ep_save_status">就绪</div>
@@ -41,7 +41,7 @@
       <div class="nav-item active" data-view="quickstart">快速开始</div>
       <div class="nav-item" data-view="api">Настройки API</div>
       <div class="nav-item" data-view="prompt">Промпт</div>
-      <div class="nav-item" data-view="context">上下文</div>
+      <div class="nav-item" data-view="context">Контекст</div>
       <div class="nav-item" data-view="debug">调试</div>
     </div>
 
@@ -160,13 +160,13 @@
         </section>
 
         <section class="card">
-          <div class="card-title">日志</div>
+          <div class="card-title">Журнал</div>
           <div class="form-row" style="margin-bottom:16px;">
             <div class="form-group">
               <label class="form-label">持久化日志</label>
               <select id="ep_logs_persist" class="input">
-                <option value="true">是</option>
-                <option value="false">否</option>
+                <option value="true">Да</option>
+                <option value="false">Нет</option>
               </select>
             </div>
             <div class="form-group">
@@ -180,7 +180,7 @@
             <button id="ep_log_clear" class="btn btn-del">清空日志</button>
           </div>
           <div id="ep_log_body" class="log-list">
-            <div class="log-empty">暂无日志</div>
+            <div class="log-empty">Записей пока нет</div>
           </div>
         </section>
       </div>
@@ -200,7 +200,7 @@
           <div class="nav-dot"></div><span>Промпт</span>
         </div>
         <div class="mobile-nav-item" data-view="context">
-          <div class="nav-dot"></div><span>上下文</span>
+          <div class="nav-dot"></div><span>Контекст</span>
         </div>
         <div class="mobile-nav-item" data-view="debug">
           <div class="nav-dot"></div><span>调试</span>

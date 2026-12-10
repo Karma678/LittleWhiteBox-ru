@@ -91,7 +91,7 @@ export const LOCAL_MODELS = {};
 export const ONLINE_PROVIDERS = {
     siliconflow: {
         id: 'siliconflow',
-        name: '硅基流动',
+        name: 'SiliconFlow',
         baseUrl: 'https://api.siliconflow.cn/v1',
     },
 };

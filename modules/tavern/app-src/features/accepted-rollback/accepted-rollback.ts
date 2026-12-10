@@ -189,7 +189,7 @@ function rollbackImpactTargetLabel(targetFloor: number): string {
 }
 
 function joinRollbackTargets(targets: string[]): string {
-    if (targets.length <= 2) {return targets.join('和');}
+    if (targets.length <= 2) {return targets.join('и');}
     return `${targets.slice(0, -1).join('、')}和${targets[targets.length - 1]}`;
 }
 

@@ -293,7 +293,7 @@ export class TtsPlayer {
             try {
                 const mimeType = stream?.mimeType || 'audio/mpeg';
                 if (!MediaSource.isTypeSupported(mimeType)) {
-                    throw new Error(`不支持的流式音频类型: ${mimeType}`);
+                    throw new Error(`Неподдерживаемый тип потокового аудио: ${mimeType}`);
                 }
                 sourceBuffer = mediaSource.addSourceBuffer(mimeType);
                 sourceBuffer.mode = 'sequence';

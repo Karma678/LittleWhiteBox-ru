@@ -119,8 +119,8 @@ watch(activeSettingsWorkspace, (workspace) => {
         <button
           type="button"
           class="settings-icon-tool"
-          title="放弃修改"
-          aria-label="放弃修改"
+          title="Отменить изменения"
+          aria-label="Отменить изменения"
           :disabled="!presetDirty"
           @click="discardPresetChanges"
         >
@@ -315,7 +315,7 @@ watch(activeSettingsWorkspace, (workspace) => {
             >
               <option value="system">Система</option>
               <option value="user">Пользователь</option>
-              <option value="assistant">助手</option>
+              <option value="assistant">Ассистент</option>
             </select>
           </label>
           <label class="preset-text-field">

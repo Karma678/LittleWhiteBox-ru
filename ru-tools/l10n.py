@@ -672,9 +672,14 @@ def merge():
         keep = {}
         for uid, value in load_json(os.path.join(inbox, name), {}).items():
             uid = int(uid) if str(uid).isdigit() else uid
-            if value and uid not in existing and uid not in skip:
-                keep[uid] = value
-                existing[uid] = value
+            if not value or uid in skip:
+                continue
+            if uid in existing:
+                if existing[uid] != value:
+                    print(f'{name}: id {uid} already translated differently, keeping the catalog value')
+                continue
+            keep[uid] = value
+            existing[uid] = value
         if not keep:
             print(f'{name}: nothing new yet, skeleton kept')
             continue

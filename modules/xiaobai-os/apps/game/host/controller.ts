@@ -174,7 +174,7 @@ export function createGameController({
     function activate(context: XiaobaiOsAppActivationContext): GameClientState {
         cancelForeground();
         const chatIdentity = currentChatIdentity();
-        if (!chatIdentity) {throw new Error('请先打开一个聊天');}
+        if (!chatIdentity) {throw new Error('Сначала откройте чат');}
         const current = { chatIdentity, post: context.post };
         activation = current;
         if (!economy.isOpen()) {schedulePreparation(current);}

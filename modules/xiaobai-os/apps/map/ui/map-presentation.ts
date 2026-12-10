@@ -72,7 +72,7 @@ export const MAP_CATEGORY_LABELS: Readonly<Record<MapElementCategory, string>> =
     door: '出入口',
     danger: '危险',
     marker: '标记',
-    actor: '人物',
+    actor: 'Персонажи',
     label: '标注',
     grid: '网格',
     magic: '魔法',
@@ -209,7 +209,7 @@ export const MAP_MOOD_RECIPES: Readonly<Record<MapSceneMood, MapMoodRecipe>> = O
 });
 
 export const MAP_SCALE_LABELS: Readonly<Record<MapLocationScale, string>> = Object.freeze({
-    world: '世界',
+    world: 'Мир',
     region: MAP_BROWSE_COPY.world.unit,
     city: '城市',
     district: '街区',

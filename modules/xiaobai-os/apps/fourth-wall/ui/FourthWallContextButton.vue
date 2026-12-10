@@ -18,7 +18,7 @@ const phases = { counting: '计算中', summarizing: '总结中', saving: '保�
         <button
             type="button" class="fourth-wall-context-ring" :class="{ 'is-warning': stats.usedTokens >= stats.trigger }"
             :aria-label="`上下文：${usageLabel}`"
-            :aria-expanded="open" title="上下文" @click="open = !open"
+            :aria-expanded="open" title="Контекст" @click="open = !open"
         >
             <svg viewBox="0 0 32 32" aria-hidden="true">
                 <circle class="fourth-wall-context-track" cx="16" cy="16" r="13" />
@@ -26,8 +26,8 @@ const phases = { counting: '计算中', summarizing: '总结中', saving: '保�
             </svg>
             <span v-if="busy" class="fourth-wall-context-busy" aria-hidden="true">…</span>
         </button>
-        <section v-if="open" class="fourth-wall-context-popover" aria-label="上下文用量">
-            <header><strong>上下文</strong><button type="button" aria-label="关闭上下文用量" @click="open = false">×</button></header>
+        <section v-if="open" class="fourth-wall-context-popover" aria-label="Использование контекста">
+            <header><strong>Контекст</strong><button type="button" aria-label="Скрыть расход контекста" @click="open = false">×</button></header>
             <p class="fourth-wall-context-total">{{ usageLabel }}</p>
             <dl>
                 <dt>主剧情</dt><dd>{{ format(stats.mainTokens) }}</dd>

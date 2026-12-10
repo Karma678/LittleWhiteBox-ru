@@ -2,7 +2,7 @@ import { CONNECTION_METHOD_LABEL } from '../../../agent-core/ui/settings-markup.
 
 export const COMPOSER_COPY = Object.freeze({
     attach: '添加附件',
-    send: '发送',
+    send: 'Отправить',
     stop: '终止',
     actions: 'Действия',
     modelPicker: `切换模型或${CONNECTION_METHOD_LABEL}`,

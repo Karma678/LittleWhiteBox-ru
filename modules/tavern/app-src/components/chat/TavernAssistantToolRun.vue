@@ -99,7 +99,7 @@ function itemToolCount() {
 function turnStatusLabel() {
     if (props.item.status === 'running') {return '处理中';}
     if (props.item.status === 'error') {return '部分失败';}
-    return '已完成';
+    return 'Выполнено';
 }
 </script>
 

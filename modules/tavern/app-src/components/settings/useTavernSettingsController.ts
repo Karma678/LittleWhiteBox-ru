@@ -782,14 +782,14 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
                 systemPrompt: prompt.system_prompt === true,
                 injectionPosition: Number(prompt.injection_position ?? 0),
                 injectionDepth: Number.isFinite(Number(prompt.injection_depth)) ? Number(prompt.injection_depth) : '',
-                source: prompt.extension ? '扩展' : prompt.system_prompt ? 'Система' : 'Пресет',
+                source: prompt.extension ? 'Расширения' : prompt.system_prompt ? 'Система' : 'Пресет',
                 orderEntry: entry,
                 prompt,
                 listed: true,
                 searchCorpus: normalizedSearchText(buildSearchCorpus([
                     prompt.name || prompt.label || identifier,
                     prompt.role || 'system',
-                    prompt.extension ? '扩展' : prompt.system_prompt ? 'Система' : 'Пресет',
+                    prompt.extension ? 'Расширения' : prompt.system_prompt ? 'Система' : 'Пресет',
                     identifier,
                     prompt.content || '',
                 ])),
@@ -1188,7 +1188,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         globalWorldbookSavingRequestSerial = requestSerial;
         globalWorldbookSelected.value = nextSelected;
         globalWorldbookSaving.value = true;
-        globalWorldbookStatus.value = '正在保存';
+        globalWorldbookStatus.value = 'Сохраняю';
         try {
             const result = await options.requestHost('xb-tavern:set-global-worldbooks', {
                 payload: { selected: nextSelected },
@@ -1309,7 +1309,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             ...patch,
         });
         worldbookEntryDraft.value = next;
-        if (worldbookEntryStatus.value && worldbookEntryStatus.value !== '正在保存') {
+        if (worldbookEntryStatus.value && worldbookEntryStatus.value !== 'Сохраняю') {
             worldbookEntryStatus.value = '';
         }
     }
@@ -1359,7 +1359,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         }
         const requestSerial = ++regexRefreshRequestSerial;
         const nativeCharacterId = String(options.regexNativeCharacterId.value || '').trim();
-        regexStatus.value = '正在读取';
+        regexStatus.value = 'Чтение';
         try {
             const result = await options.requestHost('xb-tavern:list-regex-scripts', {
                 payload: { nativeCharacterId },
@@ -1760,7 +1760,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         const labels: Record<string, string> = {
             system: 'Система',
             user: 'Пользователь',
-            assistant: '助手',
+            assistant: 'Ассистент',
         };
         const key = String(role || 'system').trim();
         return labels[key] || key || 'Система';

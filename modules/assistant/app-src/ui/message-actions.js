@@ -7,7 +7,7 @@ export const MESSAGE_ACTION_COPY = {
     'save-edit': { label: 'Сохранить', title: '保存这条消息的修改' },
     'cancel-edit': { label: 'Отмена', title: '取消本次修改' },
     success: { label: 'Скопировано', title: 'Скопировано' },
-    error: { label: '复制失败', title: '复制失败' },
+    error: { label: 'Не удалось скопировать', title: 'Не удалось скопировать' },
     editor: '编辑消息',
     copied: '已复制整条消息',
     empty: '消息内容不能为空',

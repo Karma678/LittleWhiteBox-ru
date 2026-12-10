@@ -161,7 +161,7 @@ function isGenericActorDisplayName(value: unknown): boolean {
         || text.startsWith('玩家')
         || text === 'Пользователь'
         || text.startsWith('Пользователь')
-        || text === '你'
+        || text === 'Вы'
         || text === '您';
 }
 
@@ -305,14 +305,14 @@ function selectDirectoryMemoryFile(path: string) {
         :class="{ active: chatWorkspacePanel === 'status' }"
         @click="chatWorkspacePanel = 'status'"
       >
-        状态
+        Состояния
       </button>
       <button
         type="button"
         :class="{ active: chatWorkspacePanel === 'memory' }"
         @click="chatWorkspacePanel = 'memory'"
       >
-        记忆
+        Память
       </button>
     </div>
     <section

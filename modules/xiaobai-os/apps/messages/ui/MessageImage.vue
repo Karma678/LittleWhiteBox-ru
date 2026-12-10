@@ -76,6 +76,6 @@ onBeforeUnmount(() => {observer?.disconnect(); unsubscribe(); cancel();});
         <div v-else class="messages-image-placeholder messages-media-unavailable"><MessageIcon name="image" /><span>图片描述</span><small>开启画图后自动加载</small></div>
         <p v-if="description" class="messages-image-caption">{{ description }}</p>
         <small v-if="error" class="messages-media-error" role="status">{{ error }}</small>
-        <AppDialog v-if="viewerOpen" class="messages-image-viewer" aria-label="查看图片" @close="viewerOpen = false"><button aria-label="关闭图片" @click="viewerOpen = false"><MessageIcon name="close" /></button><img v-if="source" :src="source" :alt="description || attachment?.name || 'Картинка'"></AppDialog>
+        <AppDialog v-if="viewerOpen" class="messages-image-viewer" aria-label="Открыть картинку" @close="viewerOpen = false"><button aria-label="关闭图片" @click="viewerOpen = false"><MessageIcon name="close" /></button><img v-if="source" :src="source" :alt="description || attachment?.name || 'Картинка'"></AppDialog>
     </div>
 </template>

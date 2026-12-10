@@ -145,8 +145,8 @@ function exportCurrentPreset() {
         <button
           type="button"
           class="assistant-preset-tool icon-button"
-          title="改名"
-          aria-label="改名"
+          title="Переименовать"
+          aria-label="Переименовать"
           @click="renameCurrentPreset"
         >
           <svg
@@ -187,8 +187,8 @@ function exportCurrentPreset() {
         <button
           type="button"
           class="assistant-preset-tool icon-button"
-          title="新增"
-          aria-label="新增"
+          title="Добавить"
+          aria-label="Добавить"
           @click="createAssistantPreset"
         >
           <svg

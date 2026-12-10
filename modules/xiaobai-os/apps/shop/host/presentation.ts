@@ -9,7 +9,7 @@ import type { ShopActivationView, ShopClientState, ShopClientStatus } from '../t
 
 const CATEGORY_LABELS: Readonly<Record<string, string>> = Object.freeze({
     emotion: '情绪',
-    memory: '记忆',
+    memory: 'Память',
     information: '知悉',
     behavior: '行为',
     scene: 'Сцена',

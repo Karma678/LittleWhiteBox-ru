@@ -103,17 +103,17 @@ const EMBEDDED_HTML = `
     ${['character','global'].map(t=>`
       <div class="vm-section" id="${t}-variables-section">
         <div class="vm-section-header">
-          <div class="vm-section-title"><i class="fa-solid ${t==='character'?'fa-user':'fa-globe'}"></i>${t==='character'?' 本地变量':' 全局变量'}</div>
+          <div class="vm-section-title"><i class="fa-solid ${t==='character'?'fa-user':'fa-globe'}"></i>${t==='character'?' Локальные переменные':' Глобальные переменные'}</div>
           <div class="vm-section-controls">
-            ${[['import','fa-upload','导入变量'],['export','fa-download','导出变量'],['add','fa-plus','添加变量'],['collapse','fa-chevron-down','展开/折叠所有'],['clear-all','fa-trash','清除所有变量']].map(([a,ic,ti])=>`<button class="vm-btn ${a==='clear-all'?'vm-clear-all-btn':''}" data-type="${t}" data-act="${a}" title="${ti}"><i class="fa-solid ${ic}"></i></button>`).join('')}
+            ${[['import','fa-upload','Импортировать переменные'],['export','fa-download','Экспортировать переменные'],['add','fa-plus','Добавить переменную'],['collapse','fa-chevron-down','Развернуть/свернуть все'],['clear-all','fa-trash','Удалить все переменные']].map(([a,ic,ti])=>`<button class="vm-btn ${a==='clear-all'?'vm-clear-all-btn':''}" data-type="${t}" data-act="${a}" title="${ti}"><i class="fa-solid ${ic}"></i></button>`).join('')}
           </div>
         </div>
         <div class="vm-save-status" id="${t}-vm-save-status"><output role="status"></output><button class="vm-btn" data-type="${t}" data-act="retry-save" hidden>${PANEL_COPY.retry}</button></div>
-        <div class="vm-search-container"><input type="text" class="vm-input vm-search-input" id="${t}-vm-search" placeholder="搜索${t==='character'?'本地':'全局'}变量..."></div>
+        <div class="vm-search-container"><input type="text" class="vm-input vm-search-input" id="${t}-vm-search" placeholder="Поиск ${t==='character'?'локальных':'глобальных'} переменных..."></div>
         <div class="vm-list" id="${t}-variables-list"></div>
         <div class="vm-add-form" id="${t}-vm-add-form">
-          <div class="vm-form-row"><label class="vm-form-label">名称:</label><input type="text" class="vm-input vm-form-input" id="${t}-vm-name" placeholder="变量名称"></div>
-          <div class="vm-form-row"><label class="vm-form-label">值:</label><textarea class="vm-textarea vm-form-input" id="${t}-vm-value" placeholder="变量值 (支持JSON格式)"></textarea></div>
+          <div class="vm-form-row"><label class="vm-form-label">Имя:</label><input type="text" class="vm-input vm-form-input" id="${t}-vm-name" placeholder="Имя переменной"></div>
+          <div class="vm-form-row"><label class="vm-form-label">Значение:</label><textarea class="vm-textarea vm-form-input" id="${t}-vm-value" placeholder="Значение переменной (поддерживается JSON)"></textarea></div>
           <div class="vm-form-buttons">
             <button class="vm-btn" data-type="${t}" data-act="save-add"><i class="fa-solid fa-floppy-disk"></i>Сохранить</button>
             <button class="vm-btn" data-type="${t}" data-act="cancel-add">Отмена</button>
@@ -163,16 +163,16 @@ const hasAnyRule = (n) => {
 const ruleTip = (n) => {
   if (!n) return '';
   const lines = [];
-  if (n.ro) lines.push('只读：$ro');
-  if (n.lock) lines.push('结构锁：$lock（禁止增删该层 key/项）');
+  if (n.ro) lines.push('Только чтение: $ro');
+  if (n.lock) lines.push('Блокировка структуры: $lock (запрещает добавлять и удалять ключи/элементы этого уровня)');
 
   if (n.min !== undefined || n.max !== undefined) {
     const a = n.min !== undefined ? n.min : '-∞';
     const b = n.max !== undefined ? n.max : '+∞';
-    lines.push(`范围：$range=[${a},${b}]`);
+    lines.push(`Диапазон: $range=[${a},${b}]`);
   }
-  if (n.step !== undefined) lines.push(`步长：$step=${n.step}`);
-  if (Array.isArray(n.enum) && n.enum.length) lines.push(`枚举：$enum={${n.enum.join(';')}}`);
+  if (n.step !== undefined) lines.push(`Шаг: $step=${n.step}`);
+  if (Array.isArray(n.enum) && n.enum.length) lines.push(`Перечисление: $enum={${n.enum.join(';')}}`);
   return lines.join('\n');
 };
 
@@ -237,7 +237,7 @@ class VariablesPanel {
   removeContainer(){ this.state.container?.remove(); this.state.container=null; }
 
   open(){
-    if(!this.state.isEnabled) return toastr.warning('请先启用变量面板');
+    if(!this.state.isEnabled) return toastr.warning('Сначала включите панель переменных');
     this.createContainer(); this.bindEvents(); this.state.isOpen=true; this.state.container.show();
     this.state.rulesChecksum = JSON.stringify(getRulesTable()||{});
     this.loadVariables(); this.startWatcher();
@@ -360,7 +360,7 @@ class VariablesPanel {
 
   renderVariables(t){
     const c=$(`#${t}-variables-list`).empty(), s=this.store(t), root=Object.entries(s);
-    if(!root.length) c.append('<div class="vm-empty-message">暂无变量</div>');
+    if(!root.length) c.append('<div class="vm-empty-message">Переменных нет</div>');
     else root.forEach(([k,v])=> c.append(this.createVariableItem(t,k,v,0,[k])));
   }
 
@@ -382,8 +382,8 @@ class VariablesPanel {
   createButtons(){
     return [
       ['edit','fa-edit','Изменить'],
-      ['add-child','fa-plus-circle','添加子变量'],
-      ['copy','fa-eye-dropper','复制（长按: 宏，单击: 变量路径）'],
+      ['add-child','fa-plus-circle','Добавить дочернюю переменную'],
+      ['copy','fa-eye-dropper','Копировать (долгое нажатие: макрос, щелчок: путь переменной)'],
       ['delete','fa-trash','Удалить'],
     ].map(([act,ic,ti])=>`<button class="vm-btn" data-act="${act}" title="${ti}"><i class="fa-solid ${ic}"></i></button>`).join('');
   }
@@ -392,8 +392,8 @@ class VariablesPanel {
     const fid=`inline-form-${Date.now()}`;
     const inf=$(`
     <div class="vm-inline-form" id="${fid}" data-type="${t}">
-      <div class="vm-form-row"><label class="vm-form-label">名称:</label><input type="text" class="vm-input vm-form-input inline-name" placeholder="变量名称"></div>
-      <div class="vm-form-row"><label class="vm-form-label">值:</label><textarea class="vm-textarea vm-form-input inline-value" placeholder="变量值 (支持JSON格式)"></textarea></div>
+      <div class="vm-form-row"><label class="vm-form-label">Имя:</label><input type="text" class="vm-input vm-form-input inline-name" placeholder="Имя переменной"></div>
+      <div class="vm-form-row"><label class="vm-form-label">Значение:</label><textarea class="vm-textarea vm-form-input inline-value" placeholder="Значение переменной (поддерживается JSON)"></textarea></div>
       <div class="vm-form-buttons">
         <button class="vm-btn" data-act="inline-save"><i class="fa-solid fa-floppy-disk"></i>Сохранить</button>
         <button class="vm-btn" data-act="inline-cancel">Отмена</button>
@@ -440,10 +440,10 @@ class VariablesPanel {
         cmd = level===0 && !ownsVariable(chat_metadata,path[0]) ? `{{getvar::${path[0]}}}` : `{{xbgetvar::${formatted}}}`;
       }else{
         cmd = `{{getglobalvar::${path[0]}}}`;
-        if(level>0) toastr.info('全局变量宏暂不支持子路径，已复制顶级变量');
+        if(level>0) toastr.info('Макросы глобальных переменных пока не поддерживают вложенные пути; скопирована переменная верхнего уровня');
       }
     }else cmd=formatted;
-    observeBackgroundTask((async()=> (await this.writeClipboard(cmd)) ? toastr.success(`已复制: ${cmd}`) : toastr.error('复制失败'))(), { source: import.meta.url, operation: "handleCopy" });
+    observeBackgroundTask((async()=> (await this.writeClipboard(cmd)) ? toastr.success(`Скопировано: ${cmd}`) : toastr.error('Не удалось скопировать'))(), { source: import.meta.url, operation: "handleCopy" });
   }
 
   editAction(item,action,type,path){
@@ -456,14 +456,14 @@ class VariablesPanel {
         ta.val(this.valueToEditorText(v,type==='character' && ownsVariable(chat_metadata,path[0]))); this.autoResizeTextarea(ta);
       },50);
     }else if(action==='addChild'){
-      inf.find('.inline-name').attr('placeholder',`为 "${path.join('.')}" 添加子变量名称`);
-      inf.find('.inline-value').attr('placeholder','子变量值 (支持JSON格式)');
+      inf.find('.inline-name').attr('placeholder',`Имя дочерней переменной для «${path.join('.')}»`);
+      inf.find('.inline-value').attr('placeholder','Значение дочерней переменной (поддерживается JSON)');
     }
   }
 
   async handleDelete(_item,t,path){
     const n=path[path.length-1];
-    if(!confirm(`确定要删除 "${n}" 吗？`)) return;
+    if(!confirm(`Удалить «${n}»?`)) return;
     try { await this.withPreservedExpansion(t,()=> this.deleteByPathSilently(t,path)); }
     catch(error) { toastr.error(error.message); }
   }
@@ -488,13 +488,13 @@ class VariablesPanel {
   async handleInlineSave(form){
     if(this.savingInProgress) return; this.savingInProgress=true;
     try{
-      if(!form?.length) return toastr.error('表单未找到');
+      if(!form?.length) return toastr.error('Форма не найдена');
       const rawName=form.find('.inline-name').val();
       const rawValue=form.find('.inline-value').val();
       const name= typeof rawName==='string'? rawName.trim() : String(rawName ?? '').trim();
       const value= typeof rawValue==='string'? rawValue.trim() : String(rawValue ?? '').trim();
       const type=form.data('type');
-      if(!name) return form.find('.inline-name').focus(), toastr.error('请输入变量名称');
+      if(!name) return form.find('.inline-name').focus(), toastr.error('Введите имя переменной');
       const {action,path}=this.state.formState;
       const val=this.editorTextToValue(value,type==='character' && ownsVariable(chat_metadata,path[0]));
       const saved=await this.withPreservedExpansion(type,()=>{
@@ -526,8 +526,8 @@ class VariablesPanel {
     this.hideInlineForm();
     $(`#${t}-vm-add-form`).addClass('active');
     const ta = $(`#${t}-vm-value`);
-    $(`#${t}-vm-name`).val('').attr('placeholder','变量名称').focus();
-    ta.val('').attr('placeholder','变量值 (支持JSON格式)');
+    $(`#${t}-vm-name`).val('').attr('placeholder','Имя переменной').focus();
+    ta.val('').attr('placeholder','Значение переменной (поддерживается JSON)');
     if(!ta.data('auto-resize-bound')){ ta.on('input',()=>this.autoResizeTextarea(ta)); ta.data('auto-resize-bound',true); }
   }
   hideAddForm(t){ $(`#${t}-vm-add-form`).removeClass('active'); $(`#${t}-vm-name, #${t}-vm-value`).val(''); this.state.formState={}; }
@@ -539,7 +539,7 @@ class VariablesPanel {
       const rawV=$(`#${t}-vm-value`).val();
       const n= typeof rawN==='string' ? rawN.trim() : String(rawN ?? '').trim();
       const v= typeof rawV==='string' ? rawV.trim() : String(rawV ?? '').trim();
-      if(!n) return toastr.error('请输入变量名称');
+      if(!n) return toastr.error('Введите имя переменной');
       const val=this.editorTextToValue(v,t==='character' && ownsVariable(chat_metadata,n));
       const metadata=getContext().chatMetadata;
       const saved=await this.withPreservedExpansion(t,()=> {
@@ -606,7 +606,7 @@ class VariablesPanel {
   collapseAll(t){ const items=$(`#${t}-variables-list .vm-item`), icon=$(`#${t}-variables-section [data-act="collapse"] i`); const any=items.filter('.expanded').length>0; items.toggleClass('expanded',!any); icon.toggleClass('fa-chevron-up',!any).toggleClass('fa-chevron-down',any); }
 
   async clearAllVariables(t){
-    if(!confirm(`确定要清除所有${t==='character'?'角色':'全局'}变量吗？`)) return;
+    if(!confirm(`Удалить ${t==='character'?'все переменные персонажа':'все глобальные переменные'}?`)) return;
     try { await this.withPreservedExpansion(t,()=>{ const s=this.store(t); Object.keys(s).forEach(k=> delete s[k]); }); }
     catch(error) { toastr.error(error.message); }
   }
@@ -617,14 +617,14 @@ class VariablesPanel {
       try{
         const tgt=e.target;
         const file = (tgt && 'files' in tgt && tgt.files && tgt.files[0]) ? tgt.files[0] : null;
-        if(!file) throw new Error('未选择文件');
+        if(!file) throw new Error('Файл не выбран');
         const txt=await file.text(), v=JSON.parse(txt);
         const saved=await this.withPreservedExpansion(t,()=> {
           Object.entries(v).forEach(([k,val])=> {
             this.vt(t).setter(k,val);
           });
         });
-        if(saved) toastr.success(`成功导入 ${Object.keys(v).length} 个变量`);
+        if(saved) toastr.success(`Импортировано переменных: ${Object.keys(v).length}`);
       }catch(error){ toastr.error(error.message); }
     };
     inp.click();
@@ -633,7 +633,7 @@ class VariablesPanel {
   exportVariables(t){
     const v=Object.fromEntries(Object.entries(this.store(t)).map(([key,value])=>[key,t==='character' && ownsVariable(chat_metadata,key) ? readOwnedVariable(chat_metadata,key) : value])), b=new Blob([JSON.stringify(v,null,2)],{type:'application/json'}), a=document.createElement('a');
     a.href=URL.createObjectURL(b); a.download=`${t}-variables-${new Date().toISOString().split('T')[0]}.json`; a.click();
-    toastr.success('变量已导出');
+    toastr.success('Переменные экспортированы');
   }
 
   saveExpandedStates(t){ const s=new Set(); $(`#${t}-variables-list .vm-item.expanded`).each(function(){ const k=$(this).data('key'); if(k!==undefined) s.add(String(k)); }); return s; }
@@ -739,7 +739,7 @@ export async function initVariablesPanel(){
     return await variablesPanelRuntime.init();
   }catch(e){
     console.error(`[${CONFIG.extensionName}] 加载失败:`,e);
-    toastr?.error?.('Variables Panel加载失败');
+    toastr?.error?.('Не удалось загрузить панель переменных');
     throw e;
   }
 }

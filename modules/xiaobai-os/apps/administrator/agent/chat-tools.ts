@@ -5,7 +5,7 @@ import { ADMINISTRATOR_POLICY as POLICY } from '../domain/policy.js';
 const floor = { type: 'integer', minimum: 0, description: 'SillyTavern floor number, counted from 0 without renumbering.' };
 const chatScope = 'All floors in the current chat are available, including hidden and system messages; each floor uses its currently selected message version.';
 export const ADMINISTRATOR_CHAT_TOOLS: readonly ManagementTool[] = [
-    { effect: 'read', label: '搜索原文', target: a => String(a.query ?? ''), definition: { type: 'function', function: {
+    { effect: 'read', label: 'Поиск по оригиналу', target: a => String(a.query ?? ''), definition: { type: 'function', function: {
         name: 'ChatSearch', description: [
             'Find a literal, case-insensitive phrase in the current chat.',
             chatScope,
@@ -20,7 +20,7 @@ export const ADMINISTRATOR_CHAT_TOOLS: readonly ManagementTool[] = [
             to: { ...floor, description: 'Inclusive end floor in the same numbering. Default last floor.' },
         }, required: ['query'], additionalProperties: false },
     } } },
-    { effect: 'read', label: '读取原文', target: a => `#${a.from}${a.to !== undefined && a.to !== a.from ? `–#${a.to}` : ''}`, definition: { type: 'function', function: {
+    { effect: 'read', label: 'Чтение оригинала', target: a => `#${a.from}${a.to !== undefined && a.to !== a.from ? `–#${a.to}` : ''}`, definition: { type: 'function', function: {
         name: 'ChatRead', description: [
             'Read an inclusive floor range of the current chat.',
             chatScope,

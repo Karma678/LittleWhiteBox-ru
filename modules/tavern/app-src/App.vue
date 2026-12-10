@@ -523,7 +523,7 @@ function normalizeTavernDialogOptions(
     kind: TavernDialogState['kind'],
 ): Omit<TavernDialogState, 'kind' | 'resolve'> {
     const source = typeof options === 'string' ? { message: options } : (options || {});
-    const title = String(source.title || (kind === 'alert' ? 'Примечание' : kind === 'prompt' ? '输入' : '确认操作')).trim();
+    const title = String(source.title || (kind === 'alert' ? 'Примечание' : kind === 'prompt' ? '输入' : 'Подтверждение действия')).trim();
     return {
         title,
         message: String(source.message || '').trim(),
@@ -3716,7 +3716,7 @@ function roleLabel(role = '') {
         return displayableTavernName(userName.value || '', 'User');
     }
     const labels: Record<string, string> = {
-        system: '规则',
+        system: 'Правила',
         tool: '工具结果',
     };
     return labels[role] || role || 'Неизвестно';
@@ -4251,7 +4251,7 @@ async function rerunFromManagerMessage(
         const ok = await confirmTavernDialog({
             title: '重新询问助手',
             message: `从这里重新询问助手会移除后面的 ${ordersToDelete.length} 条记录。继续？`,
-            confirmText: '继续',
+            confirmText: 'Продолжить',
             tone: 'warning',
         });
         if (!ok) {return false;}
@@ -4880,7 +4880,7 @@ async function handleManagerSubmit() {
     managerInputDraft.value = '';
     observeBackgroundTask(nextTick(() => resizeManagerComposeTextarea()), { source: import.meta.url, operation: "handleManagerSubmit" });
     setManagerPendingUserMessage(managerSessionId, text);
-    managerInputStatus.value = '准备中';
+    managerInputStatus.value = 'Подготовка';
     await sendManagerQuestion(managerSessionId, text);
 }
 
@@ -4890,7 +4890,7 @@ async function clearAssistantChatHistory() {
     const confirmed = await confirmTavernDialog({
         title: '清空助手对话',
         message: '清空当前会话里的全部助手聊天记录？已经写入的记忆、地图、状态和任务不会撤销。',
-        confirmText: '清空对话',
+        confirmText: 'Очистить диалог',
         tone: 'danger',
     });
     if (!confirmed || selectedSessionId.value !== sessionId) {return;}

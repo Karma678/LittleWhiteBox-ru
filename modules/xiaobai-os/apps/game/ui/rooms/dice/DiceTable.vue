@@ -55,7 +55,7 @@ function bid(): void {
             </div>
             <span class="dice-hidden-count">5 颗暗骰</span>
         </div>
-        <DiceCall v-if="current" :bid="current" :speaker="current.by === 'dealer' ? '对方' : '你'" />
+        <DiceCall v-if="current" :bid="current" :speaker="current.by === 'dealer' ? 'Другая сторона' : 'Вы'" />
         <div v-else class="dice-first-call">
             <span>你先来</span>
             <p>猜猜两个人的骰子里<br>至少有几个相同的点数？</p>

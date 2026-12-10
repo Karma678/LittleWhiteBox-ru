@@ -8,7 +8,7 @@ export const PLANNER_COPY = Object.freeze({
     test: '请用一句话提出一个剧情发展方向。',
     preview: {
         title: 'Планирование сюжета',
-        actions: { stop: '停止规划', replan: '重新规划', send: '发送', discard: '不操作' },
+        actions: { stop: '停止规划', replan: '重新规划', send: 'Отправить', discard: '不操作' },
         status: { preparing: '正在准备规划…', ready: '正在准备规划…', planning: '正在规划…',
             preview: 'Планирование сюжета', stopped: 'Планирование сюжета', error: 'Планирование сюжета', sending: '正在发送…' },
         failed: '操作失败，请重试。',

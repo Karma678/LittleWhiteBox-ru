@@ -123,7 +123,7 @@ export function createMapController({
     function activate(context: XiaobaiOsAppActivationContext): MapClientState {
         deactivate();
         const chatIdentity = currentChatIdentity();
-        if (!chatIdentity) { throw new Error('请先打开一个聊天'); }
+        if (!chatIdentity) { throw new Error('Сначала откройте чат'); }
         activation = { chatIdentity, post: context.post };
         return buildState(chatIdentity);
     }

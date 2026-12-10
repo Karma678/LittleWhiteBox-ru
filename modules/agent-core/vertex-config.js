@@ -7,7 +7,7 @@ export const VERTEX_LABEL = 'Google Vertex AI';
 export const VERTEX_DEFAULTS = vertexContract.defaults;
 export const VERTEX_AUTH_MODES = vertexContract.authModes;
 export const VERTEX_COPY = Object.freeze({
-    auth: '连接方式', project: '项目 ID', projectPlaceholder: '留空使用 JSON 中的项目',
+    auth: 'Способ подключения', project: '项目 ID', projectPlaceholder: '留空使用 JSON 中的项目',
     location: '区域', account: '服务账号 JSON', chooseFile: '选择 JSON 文件',
     invalidAccount: '请提供有效的 Google 服务账号 JSON（包含 project_id、client_email 和 private_key）。',
     invalidLocation: 'Vertex 区域格式无效。', invalidProject: 'Vertex 项目 ID 格式无效。',

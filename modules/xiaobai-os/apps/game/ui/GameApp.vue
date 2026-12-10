@@ -139,7 +139,7 @@ onBeforeUnmount(() => {
                 :aria-current="page === 'room' && selected === state.activeGame.kind ? 'page' : undefined"
                 @click="resume"
             >
-                继续 <i />
+                Продолжить <i />
             </button>
             <button
                 type="button"

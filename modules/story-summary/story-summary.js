@@ -2668,7 +2668,7 @@ function formatStorySummaryMemoryText(store) {
     const json = cloneSummaryJsonForPortability(store?.json || {});
     const lines = [];
 
-    pushSection(lines, "关键词", (json.keywords || [])
+    pushSection(lines, "Ключевые слова", (json.keywords || [])
         .map((item) => {
             const text = String(item?.text || "").trim();
             if (!text) return "";
@@ -3347,7 +3347,7 @@ async function handleFrameMessage(event) {
 
         case "REQUEST_GENERATE": {
             if (!isStorySummaryEnabledForCurrentChat()) {
-                postToFrame({ type: "SUMMARY_STATUS", statusText: "请先启用当前聊天的剧情总结" });
+                postToFrame({ type: "SUMMARY_STATUS", statusText: "Сначала включите сводку сюжета для текущего чата" });
                 notifyStorySummaryChatState();
                 notifySummaryState();
                 break;
@@ -3524,7 +3524,7 @@ async function handleFrameMessage(event) {
                 input.onchange = async () => {
                     const file = input.files?.[0];
                     if (!file) {
-                        postToFrame({ type: "VECTOR_IMPORT_RESULT", success: false, error: "未选择文件" });
+                        postToFrame({ type: "VECTOR_IMPORT_RESULT", success: false, error: "Файл не выбран" });
                         return;
                     }
 
@@ -3538,7 +3538,7 @@ async function handleFrameMessage(event) {
                             },
                             async (writeSession) => {
                                 if (getContext()?.chatId !== targetChatId) {
-                                    throw new Error('聊天已切换，已取消导入');
+                                    throw new Error('Чат переключён — импорт отменён');
                                 }
                                 return changeRecallData(targetChatId, () => importVectors(file, (status) => {
                                     postToFrame({ type: "VECTOR_IO_STATUS", status });
@@ -3550,7 +3550,7 @@ async function handleFrameMessage(event) {
                             },
                         );
                         if (!result) {
-                            postToFrame({ type: "VECTOR_IMPORT_RESULT", success: false, error: "导入已取消" });
+                            postToFrame({ type: "VECTOR_IMPORT_RESULT", success: false, error: "Импорт отменён" });
                             return;
                         }
                         postToFrame({

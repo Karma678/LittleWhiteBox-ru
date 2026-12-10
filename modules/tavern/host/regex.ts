@@ -283,7 +283,7 @@ export async function listTavernRegexScripts(input: unknown = {}): Promise<Recor
     const nativeCharacter = nativeCharacterId ? await hydrateCharacter(nativeCharacterId) : {};
     return {
         groups: [
-            buildGroup(SCRIPT_TYPES.GLOBAL, 'global', '全局', nativeCharacterId, nativeCharacter),
+            buildGroup(SCRIPT_TYPES.GLOBAL, 'global', 'Глобально', nativeCharacterId, nativeCharacter),
             buildGroup(SCRIPT_TYPES.SCOPED, 'scoped', '当前角色', nativeCharacterId, nativeCharacter),
             buildGroup(SCRIPT_TYPES.PRESET, 'preset', '预设正则', nativeCharacterId, nativeCharacter),
         ],

@@ -403,7 +403,7 @@ watch(() => {
                 </span>
                 <span>
                   <strong>{{ worldbookPreview.keywordCount }}</strong>
-                  <small>关键词</small>
+                  <small>Ключевые слова</small>
                 </span>
                 <span>
                   <strong>{{ worldbookPreview.totalChars }}</strong>
@@ -483,7 +483,7 @@ watch(() => {
                             </label>
                           </div>
                           <label class="worldbook-entry-state-field">
-                            <span>状态</span>
+                            <span>Состояния</span>
                             <select
                               :value="worldbookEntryStateValue(worldbookEntryDraft)"
                               @change="updateWorldbookEntryState"
@@ -563,7 +563,7 @@ watch(() => {
                         </div>
                         <div class="worldbook-entry-key-grid">
                           <label class="worldbook-entry-editor-lines worldbook-entry-keywords-field">
-                            <span>关键词</span>
+                            <span>Ключевые слова</span>
                             <input
                               :value="worldbookEntryKeywordText"
                               type="text"
@@ -617,7 +617,7 @@ watch(() => {
                             :aria-expanded="worldbookDisclosure.isOpen(worldbookAdvancedDisclosureId(worldbookEntryDraft))"
                             @click="worldbookDisclosure.setOpen(worldbookAdvancedDisclosureId(worldbookEntryDraft), !worldbookDisclosure.isOpen(worldbookAdvancedDisclosureId(worldbookEntryDraft)))"
                           >
-                            高级设置
+                            Дополнительные настройки
                           </button>
                           <template v-if="worldbookDisclosure.isOpen(worldbookAdvancedDisclosureId(worldbookEntryDraft))">
                             <div class="worldbook-entry-advanced-grid">
@@ -636,8 +636,8 @@ watch(() => {
                                   @change="patchWorldbookEntryField('caseSensitive', triStateFromEvent($event))"
                                 >
                                   <option value="null">跟随全局</option>
-                                  <option value="true">是</option>
-                                  <option value="false">否</option>
+                                  <option value="true">Да</option>
+                                  <option value="false">Нет</option>
                                 </select>
                               </label>
                               <label>
@@ -647,8 +647,8 @@ watch(() => {
                                   @change="patchWorldbookEntryField('matchWholeWords', triStateFromEvent($event))"
                                 >
                                   <option value="null">跟随全局</option>
-                                  <option value="true">是</option>
-                                  <option value="false">否</option>
+                                  <option value="true">Да</option>
+                                  <option value="false">Нет</option>
                                 </select>
                               </label>
                               <label>
@@ -658,8 +658,8 @@ watch(() => {
                                   @change="patchWorldbookEntryField('useGroupScoring', triStateFromEvent($event))"
                                 >
                                   <option value="null">跟随全局</option>
-                                  <option value="true">是</option>
-                                  <option value="false">否</option>
+                                  <option value="true">Да</option>
+                                  <option value="false">Нет</option>
                                 </select>
                               </label>
                               <label>

@@ -70,7 +70,7 @@ export const COPY = {
     uncollectTitle: '移出作品册？', uncollectBody: '历史收益保留。若不是当前工程，移出后将不再保留这栋建筑，可先保存留影。',
     export: '保存留影', exportName: (tier: Tier) => `小白筑家-${TIER_NAMES[tier]}.png`, exportError: '留影未能保存，请重试。',
     abandon: '放弃工程', abandonTitle: '停止这次建造？', abandonBody: '已到账的奖励保留，开工费不退。未收藏的工程会在下一次开工时替换。',
-    confirm: '确定', cancel: '再想想', close: 'Закрыть', back: '返回当前工程',
+    confirm: 'ОК', cancel: '再想想', close: 'Закрыть', back: '返回当前工程',
     rules: '玩法', ruleItems: ['选楼层和房间，再点地面空位。可前后左右扩建，院路能连通花园和房间；门、楼梯和屋顶自动安排。',
         '每块地的轮廓和预算不同。小院留在地面，露台在楼上；阅读角要远离门口，至少一侧通向户外、小院或露台。点现有房间可以拆改或请小白试住。',
         `开工后连选 ${SUPPLY_ROUNDS} 批建材，每批独立随机 ${SUPPLY_CHOICES} 选 1，不按之前选择调整，也不保证都有露台。已出现的选项会保存，刷新不重抽。拆房退回建材，院路免费。`,

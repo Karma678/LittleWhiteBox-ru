@@ -1,6 +1,6 @@
 export const PANEL_COPY = {
-    saving: 'Сохранение…', saved: '变量已保存', failed: '保存失败，修改仍保留在当前页面', retry: 'Повторить сохранение',
-    unconfirmed: '未能确认变量已保存', missingChat: '请先打开聊天',
-    savedChat: name => `变量已保存到“${name}”`,
-    failedChat: (name, error) => `“${name}”的变量保存失败：${error}`,
+    saving: 'Сохранение…', saved: 'Переменные сохранены', failed: 'Не удалось сохранить; изменения остались на текущей странице', retry: 'Повторить сохранение',
+    unconfirmed: 'Не удалось подтвердить сохранение переменных', missingChat: 'Сначала откройте чат',
+    savedChat: name => `Переменные сохранены в «${name}»`,
+    failedChat: (name, error) => `Не удалось сохранить переменные «${name}»: ${error}`,
 };

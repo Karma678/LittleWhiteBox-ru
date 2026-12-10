@@ -90,7 +90,7 @@ const item = (id?: string) => [...props.state.books.grammar, ...props.state.book
             </div>
         </template>
         <div v-if="stage === 'grading'" class="learning-working" role="status">
-            <template v-if="state.pending?.purpose === 'review-assess'"><span class="learning-working-dot" aria-hidden="true" /><span>正在批改这组复习…</span><button type="button" :disabled="pending" @click="emit('action', 'cancel')">停止</button></template>
+            <template v-if="state.pending?.purpose === 'review-assess'"><span class="learning-working-dot" aria-hidden="true" /><span>正在批改这组复习…</span><button type="button" :disabled="pending" @click="emit('action', 'cancel')">Остановить</button></template>
             <template v-else>
                 <span>{{ copy.ready }}</span>
                 <button type="button" :disabled="disabled || !learningActionAvailable('abandon-review', state)" @click="emit('confirm', 'abandon-review', {}, LEARNING_DISCARD_COPY.review)">放下</button>
@@ -99,7 +99,7 @@ const item = (id?: string) => [...props.state.books.grammar, ...props.state.book
         </div>
         <div v-if="stage === 'complete' && folded" class="learning-row">
             <span class="learning-muted">这组复习已完成</span>
-            <button type="button" :aria-expanded="false" @click="expanded = true">查看结果</button>
+            <button type="button" :aria-expanded="false" @click="expanded = true">Посмотреть результат</button>
         </div>
         <template v-else-if="stage === 'complete'">
             <ul class="learning-review-results">

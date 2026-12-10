@@ -60,7 +60,7 @@ export async function waitForDiceHost(target: DiceTarget, signal: AbortSignal, i
             previous = wait;
         }
         await new Promise<void>((resolve, reject) => {
-            const cancel = () => { globalThis.clearTimeout(timer); reject(new Error('已停止')); };
+            const cancel = () => { globalThis.clearTimeout(timer); reject(new Error('Остановлено')); };
             const timer = globalThis.setTimeout(() => { signal.removeEventListener('abort', cancel); resolve(); }, 40);
             signal.addEventListener('abort', cancel, { once: true });
         });

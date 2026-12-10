@@ -3,7 +3,7 @@ import { applyPatchUpdateToText, patchError } from './apply-patch.js';
 export function buildPatchFailureResult(error) {
     const message = error instanceof Error ? error.message : String(error || 'unknown_error');
     const issue = error?.patchIssue ?? { code: message, message };
-    return { ok: false, phase: 'failed', error: issue.code, issue, summary: '补丁未提交，没有修改任何文件。' };
+    return { ok: false, phase: 'failed', error: issue.code, issue, summary: 'Патч не применён, файлы не изменены.' };
 }
 
 export function runPatchValidationAndApply(parsedPatch, initialState, adapter) {
@@ -77,7 +77,7 @@ export function runPatchValidationAndApply(parsedPatch, initialState, adapter) {
     return {
         ok: true,
         phase: filesChanged ? 'applied' : 'unchanged',
-        summary: filesChanged ? `补丁已应用，涉及 ${filesChanged} 个路径。` : '补丁未产生文件变更。',
+        summary: filesChanged ? `补丁已应用，涉及 ${filesChanged} 个路径。` : 'Патч не изменил файлы.',
         filesChanged,
         ...counts,
         changes,

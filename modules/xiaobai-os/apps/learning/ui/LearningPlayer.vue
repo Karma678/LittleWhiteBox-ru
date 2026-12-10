@@ -13,9 +13,9 @@ function clock(value: number) { return `${Math.floor(value / 60)}:${String(Math.
         <button v-if="!state.voices.enabled" type="button" @click="emit('action', 'tts-settings')">{{ LEARNING_VOICE_COPY.enable }}</button>
         <div v-if="state.media.key" class="learning-row">
             <LearningIcon name="sound" /><span>{{ state.media.status === 'loading' ? '正在生成声音…' : `${clock(state.media.position)} / ${clock(state.media.duration)}` }}</span>
-            <button v-if="state.media.status === 'playing'" type="button" aria-label="暂停" @click="emit('action', 'pause')"><LearningIcon name="pause" /></button>
+            <button v-if="state.media.status === 'playing'" type="button" aria-label="Пауза" @click="emit('action', 'pause')"><LearningIcon name="pause" /></button>
             <button v-else-if="['paused', 'ended', 'blocked'].includes(state.media.status)" type="button" :aria-label="state.media.status === 'ended' ? '再听一遍' : '继续播放'" :disabled="state.busy" @click="emit('action', 'resume')"><LearningIcon name="play" /></button>
-            <button type="button" aria-label="停止" @click="emit('action', 'stop')"><LearningIcon name="stop" /></button>
+            <button type="button" aria-label="Остановить" @click="emit('action', 'stop')"><LearningIcon name="stop" /></button>
             <button v-if="state.media.duration" type="button" @click="emit('action', 'rate', { value: state.media.rate === 1 ? 0.75 : 1 })">{{ state.media.rate }}×</button>
         </div>
         <input v-if="state.media.duration" type="range" min="0" :max="state.media.duration" step="0.1" :value="state.media.position" aria-label="当前声音片段播放位置" @change="emit('action', 'seek', { value: Number(($event.target as HTMLInputElement).value) })">

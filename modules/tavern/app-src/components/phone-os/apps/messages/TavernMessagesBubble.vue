@@ -267,7 +267,7 @@ onBeforeUnmount(() => {
       data-tavern-phone-modal="image-preview"
       role="dialog"
       aria-modal="true"
-      aria-label="图片预览"
+      aria-label="Предпросмотр картинки"
       @click.self="closeImagePreview()"
     >
       <button

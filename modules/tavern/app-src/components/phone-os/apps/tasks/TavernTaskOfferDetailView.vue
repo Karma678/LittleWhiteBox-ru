@@ -55,7 +55,7 @@ const emit = defineEmits<{
             <p>{{ listing.requirements }}</p>
           </section>
           <section>
-            <span>地点</span>
+            <span>Место</span>
             <p>{{ listing.location }}</p>
           </section>
           <section v-if="listing.posture">

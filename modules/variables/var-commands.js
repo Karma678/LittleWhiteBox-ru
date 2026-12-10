@@ -871,15 +871,15 @@ function registerXbGetVarSlashCommand() {
             name: 'xbgetvar',
             returns: 'string',
             helpString: `
-                <div>通过点/中括号路径获取嵌套的本地变量值</div>
-                <div>支持 ["0"] 强制字符串键、[0] 数组索引</div>
-                <div><strong>示例：</strong></div>
+                <div>Получает значение вложенной локальной переменной по точечному пути или пути в квадратных скобках</div>
+                <div>Поддерживает ["0"] как строковый ключ и [0] как индекс массива</div>
+                <div><strong>Примеры:</strong></div>
                 <pre><code>/xbgetvar 人物状态.姓名</code></pre>
                 <pre><code>/xbgetvar A[0].name | /echo {{pipe}}</code></pre>
             `,
             unnamedArgumentList: [
                 SlashCommandArgument.fromProps({
-                    description: '变量路径',
+                    description: 'Путь к переменной',
                     typeList: [ARGUMENT_TYPE.STRING],
                     isRequired: true,
                     acceptsMultiple: false,
@@ -985,21 +985,21 @@ function registerXbSetVarSlashCommand() {
             name: 'xbsetvar',
             returns: 'string',
             helpString: `
-                <div>设置嵌套本地变量</div>
-                <div>支持指令前缀：$ro, $min=, $max=, $list 等</div>
-                <div><strong>示例：</strong></div>
+                <div>Устанавливает вложенную локальную переменную</div>
+                <div>Поддерживает префиксы-директивы: $ro, $min=, $max=, $list и т. п.</div>
+                <div><strong>Примеры:</strong></div>
                 <pre><code>/xbsetvar A.B.C 123</code></pre>
                 <pre><code>/xbsetvar key="$list 情节小结" ["item1"]</code></pre>
             `,
             unnamedArgumentList: [
                 SlashCommandArgument.fromProps({
-                    description: '变量路径或(指令 + 路径)',
+                    description: 'Путь к переменной или (директива + путь)',
                     typeList: [ARGUMENT_TYPE.STRING],
                     isRequired: true,
                     acceptsMultiple: false,
                 }),
                 SlashCommandArgument.fromProps({
-                    description: '要设置的值',
+                    description: 'Значение для записи',
                     typeList: [ARGUMENT_TYPE.STRING],
                     isRequired: false,
                     acceptsMultiple: false,
@@ -1055,9 +1055,9 @@ function registerXbAddVarSlashCommand() {
             name: 'xbaddvar',
             returns: 'string',
             helpString: `
-                <div>通过点路径增加变量值</div>
-                <div>两者都为数字时执行加法，否则执行字符串拼接</div>
-                <div><strong>示例：</strong></div>
+                <div>Увеличивает значение переменной по точечному пути</div>
+                <div>Если оба значения числовые — сложение, иначе конкатенация строк</div>
+                <div><strong>Примеры:</strong></div>
                 <pre><code>/xbaddvar key=人物状态.金币 100</code></pre>
                 <pre><code>/xbaddvar A.B.count 1</code></pre>
                 <pre><code>/xbaddvar 名字 _后缀</code></pre>
@@ -1065,14 +1065,14 @@ function registerXbAddVarSlashCommand() {
             namedArgumentList: [
                 SlashCommandNamedArgument.fromProps({
                     name: 'key',
-                    description: '变量路径',
+                    description: 'Путь к переменной',
                     typeList: [ARGUMENT_TYPE.STRING],
                     isRequired: false,
                 }),
             ],
             unnamedArgumentList: [
                 SlashCommandArgument.fromProps({
-                    description: '路径+增量 或 仅增量',
+                    description: 'Путь + приращение или только приращение',
                     typeList: [ARGUMENT_TYPE.STRING],
                     isRequired: true,
                 }),
@@ -1118,15 +1118,15 @@ function registerXbDelVarSlashCommand() {
             name: 'xbdelvar',
             returns: 'string',
             helpString: `
-                <div>删除变量或深层属性</div>
-                <div><strong>示例：</strong></div>
+                <div>Удаляет переменную или вложенное свойство</div>
+                <div><strong>Примеры:</strong></div>
                 <pre><code>/xbdelvar 临时变量</code></pre>
                 <pre><code>/xbdelvar 角色状态.临时buff</code></pre>
                 <pre><code>/xbdelvar 背包[0]</code></pre>
             `,
             unnamedArgumentList: [
                 SlashCommandArgument.fromProps({
-                    description: '变量路径',
+                    description: 'Путь к переменной',
                     typeList: [ARGUMENT_TYPE.STRING],
                     isRequired: true,
                 }),
@@ -1157,23 +1157,23 @@ function registerXbPushVarSlashCommand() {
             name: 'xbpushvar',
             returns: 'string',
             helpString: `
-                <div>向数组推入值</div>
-                <div>返回新数组长度</div>
-                <div><strong>示例：</strong></div>
+                <div>Добавляет значение в массив</div>
+                <div>Возвращает новую длину массива</div>
+                <div><strong>Примеры:</strong></div>
                 <pre><code>/xbpushvar key=背包 苹果</code></pre>
                 <pre><code>/xbpushvar 角色.技能列表 火球术</code></pre>
             `,
             namedArgumentList: [
                 SlashCommandNamedArgument.fromProps({
                     name: 'key',
-                    description: '数组路径',
+                    description: 'Путь к массиву',
                     typeList: [ARGUMENT_TYPE.STRING],
                     isRequired: false,
                 }),
             ],
             unnamedArgumentList: [
                 SlashCommandArgument.fromProps({
-                    description: '路径+值 或 仅值',
+                    description: 'Путь + значение или только значение',
                     typeList: [ARGUMENT_TYPE.STRING],
                     isRequired: true,
                 }),

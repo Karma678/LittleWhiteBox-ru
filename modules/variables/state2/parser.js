@@ -412,7 +412,7 @@ function parseDataLines(lines) {
             const obj = jsyaml.load(yamlText);
             results.push({ path: pendingPath, op: 'set', value: obj });
         } catch (e) {
-            results.push({ path: pendingPath, op: 'set', value: null, warning: `YAML 解析失败: ${e.message}` });
+            results.push({ path: pendingPath, op: 'set', value: null, warning: `Не удалось разобрать YAML: ${e.message}` });
         } finally {
             pendingPath = null;
             pendingLines = [];
@@ -498,7 +498,7 @@ export function parseInlineValue(raw) {
             const arr = JSON.parse(t.slice(1));
             if (Array.isArray(arr)) return { op: 'push', value: arr };
         } catch (caughtError) { console.warn({ source: import.meta.url, operation: "parseInlineValue" }, caughtError); }
-        return { op: 'set', value: t, warning: '+[] 解析失败' };
+        return { op: 'set', value: t, warning: 'Не удалось разобрать +[]' };
     }
 
     if (t.startsWith('+{')) {
@@ -506,7 +506,7 @@ export function parseInlineValue(raw) {
             const obj = JSON.parse(t.slice(1));
             if (obj && typeof obj === 'object' && !Array.isArray(obj)) return { op: 'push', value: obj };
         } catch (caughtError) { console.warn({ source: import.meta.url, operation: "parseInlineValue" }, caughtError); }
-        return { op: 'set', value: t, warning: '+{} 解析失败' };
+        return { op: 'set', value: t, warning: 'Не удалось разобрать +{}' };
     }
 
     const popD = t.match(/^-"((?:[^"\\]|\\.)*)"\s*$/);
@@ -519,7 +519,7 @@ export function parseInlineValue(raw) {
             const arr = JSON.parse(t.slice(1));
             if (Array.isArray(arr)) return { op: 'pop', value: arr };
         } catch (caughtError) { console.warn({ source: import.meta.url, operation: "parseInlineValue" }, caughtError); }
-        return { op: 'set', value: t, warning: '-[] 解析失败' };
+        return { op: 'set', value: t, warning: 'Не удалось разобрать -[]' };
     }
 
     if (t.startsWith('-{')) {
@@ -527,7 +527,7 @@ export function parseInlineValue(raw) {
             const obj = JSON.parse(t.slice(1));
             if (obj && typeof obj === 'object' && !Array.isArray(obj)) return { op: 'pop', value: obj };
         } catch (caughtError) { console.warn({ source: import.meta.url, operation: "parseInlineValue" }, caughtError); }
-        return { op: 'set', value: t, warning: '-{} 解析失败' };
+        return { op: 'set', value: t, warning: 'Не удалось разобрать -{}' };
     }
 
     if (/^-?\d+(?:\.\d+)?$/.test(t)) return { op: 'set', value: Number(t) };
@@ -542,7 +542,7 @@ export function parseInlineValue(raw) {
 
     if (t.startsWith('{') || t.startsWith('[')) {
         try { return { op: 'set', value: JSON.parse(t) }; }
-        catch { return { op: 'set', value: t, warning: 'JSON 解析失败' }; }
+        catch { return { op: 'set', value: t, warning: 'Не удалось разобрать JSON' }; }
     }
 
     return { op: 'set', value: t };

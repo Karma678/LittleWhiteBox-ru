@@ -568,7 +568,7 @@ function fillVoiceSelect(selectEl) {
     if (mySpeakers.length === 0) {
         const opt = document.createElement('option');
         opt.value = '';
-        opt.textContent = '暂无音色';
+        opt.textContent = 'Голосов пока нет';
         opt.disabled = true;
         selectEl.appendChild(opt);
         return;
@@ -619,7 +619,7 @@ function createMenuElement(speed, isAuto) {
     voiceRow.className = 'xb-tts-row';
     const voiceLabel = document.createElement('span');
     voiceLabel.className = 'xb-tts-label';
-    voiceLabel.textContent = '音色';
+    voiceLabel.textContent = 'Голос';
     voiceRow.appendChild(voiceLabel);
     const voiceSelect = document.createElement('select');
     voiceSelect.className = 'xb-tts-select voice-select';
@@ -631,7 +631,7 @@ function createMenuElement(speed, isAuto) {
     speedRow.className = 'xb-tts-row';
     const speedLabel = document.createElement('span');
     speedLabel.className = 'xb-tts-label';
-    speedLabel.textContent = '语速';
+    speedLabel.textContent = 'Скорость';
     speedRow.appendChild(speedLabel);
     const speedSlider = document.createElement('input');
     speedSlider.type = 'range';
@@ -653,24 +653,24 @@ function createMenuElement(speed, isAuto) {
 
     const usage = document.createElement('span');
     usage.className = 'xb-tts-usage';
-    usage.textContent = '-字';
+    usage.textContent = '- симв.';
     tools.appendChild(usage);
 
     const autoToggle = document.createElement('div');
     autoToggle.className = 'xb-tts-auto-toggle' + (isAuto ? ' on' : '');
-    autoToggle.title = 'AI回复后自动朗读';
+    autoToggle.title = 'Автоматически озвучивать ответы ИИ';
     const autoIndicator = document.createElement('span');
     autoIndicator.className = 'xb-tts-auto-indicator';
     autoToggle.appendChild(autoIndicator);
     const autoText = document.createElement('span');
     autoText.className = 'xb-tts-auto-text';
-    autoText.textContent = '自动朗读';
+    autoText.textContent = 'Автоозвучка';
     autoToggle.appendChild(autoText);
     tools.appendChild(autoToggle);
 
     const settingsBtn = document.createElement('span');
     settingsBtn.className = 'xb-tts-icon-btn settings-btn';
-    settingsBtn.title = 'TTS 设置';
+    settingsBtn.title = 'Настройки TTS';
     settingsBtn.textContent = '⚙';
     tools.appendChild(settingsBtn);
 
@@ -689,7 +689,7 @@ function createCapsuleElement(mode) {
 
     const playBtn = document.createElement('button');
     playBtn.className = 'xb-tts-btn play-btn';
-    playBtn.title = '播放';
+    playBtn.title = 'Играть';
     playBtn.textContent = '▶';
     const autoDot = document.createElement('span');
     autoDot.className = 'xb-tts-auto-dot';
@@ -701,7 +701,7 @@ function createCapsuleElement(mode) {
     info.appendChild(createWaveElement());
     const statusText = document.createElement('span');
     statusText.className = 'xb-tts-status';
-    statusText.textContent = '播放';
+    statusText.textContent = 'Играть';
     info.appendChild(statusText);
     const badge = document.createElement('span');
     badge.className = 'xb-tts-badge';
@@ -711,7 +711,7 @@ function createCapsuleElement(mode) {
 
     const stopBtn = document.createElement('button');
     stopBtn.className = 'xb-tts-btn stop-btn';
-    stopBtn.title = '停止';
+    stopBtn.title = 'Остановить';
     stopBtn.textContent = '■';
     stopBtn.style.display = 'none';
     capsule.appendChild(stopBtn);
@@ -740,7 +740,7 @@ function createCapsuleElement(mode) {
     progressRange.max = '0';
     progressRange.step = '0.1';
     progressRange.value = '0';
-    progressRange.setAttribute('aria-label', '朗读进度');
+    progressRange.setAttribute('aria-label', 'Прогресс озвучки');
     capsule.appendChild(progressRange);
 
     return capsule;
@@ -1065,7 +1065,7 @@ function handleFloatingPlayClick() {
     const messageId = safeGetLastAIMessageId();
     if (messageId < 0) {
         if (typeof toastr !== 'undefined') {
-            toastr.warning('没有可朗读的AI消息');
+            toastr.warning('Нет сообщений ИИ для озвучки');
         }
         return;
     }
@@ -1154,7 +1154,7 @@ function updatePanelStateCore($cache, el, state) {
 
     switch (status) {
         case 'idle':
-            statusText = '播放';
+            statusText = 'Играть';
             break;
         case 'sending':
         case 'queued':
@@ -1163,7 +1163,7 @@ function updatePanelStateCore($cache, el, state) {
             showStop = true;
             break;
         case 'cached':
-            statusText = hasQueue ? `${current}/${total}` : '缓存';
+            statusText = hasQueue ? `${current}/${total}` : 'Кэш';
             break;
         case 'playing':
             statusText = hasQueue ? `${current}/${total}` : '';
@@ -1171,7 +1171,7 @@ function updatePanelStateCore($cache, el, state) {
             showStop = true;
             break;
         case 'paused':
-            statusText = hasQueue ? `${current}/${total}` : '暂停';
+            statusText = hasQueue ? `${current}/${total}` : 'Пауза';
             showStop = true;
             break;
         case 'ended':
@@ -1179,7 +1179,7 @@ function updatePanelStateCore($cache, el, state) {
             playIcon = '↻';
             break;
         case 'blocked':
-            statusText = '受阻';
+            statusText = 'Блокировка';
             break;
         case 'error':
             statusText = (state.error || 'Сбой').slice(0, 8);
@@ -1226,7 +1226,7 @@ function updatePanelStateCore($cache, el, state) {
     }
 
     if (state.textLength && $cache.usageText) {
-        $cache.usageText.textContent = `${state.textLength} 字`;
+        $cache.usageText.textContent = `${state.textLength} симв.`;
     }
 }
 
@@ -1352,7 +1352,7 @@ export function resetFloatingState() {
     floatingEl.dataset.status = 'idle';
     floatingEl.dataset.hasQueue = 'false';
 
-    if ($floatingCache.statusText) $floatingCache.statusText.textContent = '播放';
+    if ($floatingCache.statusText) $floatingCache.statusText.textContent = 'Играть';
     if ($floatingCache.badge) $floatingCache.badge.textContent = '0/0';
     if ($floatingCache.progressInner) $floatingCache.progressInner.style.width = '0%';
     if ($floatingCache.progressRange) {
@@ -1361,7 +1361,7 @@ export function resetFloatingState() {
         $floatingCache.progressRange.disabled = true;
     }
     if ($floatingCache.stopBtn) $floatingCache.stopBtn.style.display = 'none';
-    if ($floatingCache.usageText) $floatingCache.usageText.textContent = '-字';
+    if ($floatingCache.usageText) $floatingCache.usageText.textContent = '- симв.';
 
     if ($floatingCache.playBtn) {
         const dot = $floatingCache.playBtn.querySelector('.xb-tts-auto-dot');

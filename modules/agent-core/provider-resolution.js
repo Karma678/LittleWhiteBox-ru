@@ -59,7 +59,7 @@ export function getProviderLabel(provider = '', labels = {}) {
     if (labels && typeof labels === 'object' && labels[provider]) {
         return labels[provider];
     }
-    return PROVIDER_OPTIONS.find((item) => item.value === provider)?.label || provider || '未配置';
+    return PROVIDER_OPTIONS.find((item) => item.value === provider)?.label || provider || 'Не настроено';
 }
 
 export function getToolModeLabel(providerConfig = {}) {

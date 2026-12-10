@@ -590,7 +590,7 @@ function formatPreviewList(items = [], formatter) {
     const lines = [];
     previewItems.forEach((item) => lines.push(formatter(item)));
     if (items.length > previewItems.length) {
-        lines.push(`……其余 ${items.length - previewItems.length} 项见详细结果`);
+        lines.push(`…ещё ${items.length - previewItems.length} — см. в подробном результате`);
     }
     return lines;
 }
@@ -610,57 +610,57 @@ export function describeToolCall(name, args = {}) {
             if (args.action === SET_CARD_AVATAR_ACTION) return CARD_COPY.setAvatar;
             return args.action === 'save' ? CARD_COPY.save : CARD_COPY.open;
         case TOOL_NAMES.LS:
-            return `查看目录 ${args.path || ''}${args.offset ? `:${args.offset}` : ''}`.trim();
+            return `Просмотр каталога ${args.path || ''}${args.offset ? `:${args.offset}` : ''}`.trim();
         case TOOL_NAMES.GLOB:
-            return `匹配文件 ${args.pattern || ''}${args.path ? ` @ ${args.path}` : ''}`.trim();
+            return `Файлы по шаблону ${args.pattern || ''}${args.path ? ` @ ${args.path}` : ''}`.trim();
         case TOOL_NAMES.GREP:
-            return `搜索内容 ${args.pattern || ''}${args.path ? ` @ ${args.path}` : ''}`.trim();
+            return `Поиск по содержимому ${args.pattern || ''}${args.path ? ` @ ${args.path}` : ''}`.trim();
         case TOOL_NAMES.READ:
-            return `读取文件 ${(args.filePath || args.path || '')}${args.tail ? ` tail:${args.tail}` : args.offset ? `:${args.offset}` : args.startLine ? `:${args.startLine}` : ''}`.trim();
+            return `Чтение файла ${(args.filePath || args.path || '')}${args.tail ? ` tail:${args.tail}` : args.offset ? `:${args.offset}` : args.startLine ? `:${args.startLine}` : ''}`.trim();
         case TOOL_NAMES.WEB_SEARCH:
-            return `联网搜索 ${args.query || ''}`.trim();
+            return `Поиск в интернете: ${args.query || ''}`.trim();
         case TOOL_NAMES.WEB_FETCH:
             return ACTIVITY_COPY.webFetch(Array.isArray(args.urls) ? args.urls : []);
         case TOOL_NAMES.TOOL_RESULT_READ:
             return ACTIVITY_COPY.readResultPage;
         case TOOL_NAMES.WRITE:
-            return `写入文件 ${args.filePath || args.path || ''}`.trim();
+            return `Запись файла ${args.filePath || args.path || ''}`.trim();
         case TOOL_NAMES.APPLY_PATCH:
-            return '应用补丁';
+            return 'Применить патч';
         case TOOL_NAMES.DELETE:
-            return `删除文件 ${args.path || ''}`.trim();
+            return `Удаление файла ${args.path || ''}`.trim();
         case TOOL_NAMES.MOVE:
-            return `移动文件 ${(args.fromPath || '')}${args.toPath ? ` -> ${args.toPath}` : ''}`.trim();
+            return `Перемещение файла ${(args.fromPath || '')}${args.toPath ? ` -> ${args.toPath}` : ''}`.trim();
         case TOOL_NAMES.RUN_SLASH_COMMAND:
-            return `执行斜杠命令 ${args.command || ''}`.trim();
+            return `Выполнение слэш-команды ${args.command || ''}`.trim();
         case TOOL_NAMES.RUN_JAVASCRIPT_API:
-            return `执行 JS API ${args.purpose || args.code || ''}`.trim();
+            return `Выполнение JS API ${args.purpose || args.code || ''}`.trim();
         case TOOL_NAMES.READ_IDENTITY:
-            return '读取身份设定';
+            return 'Чтение настроек личности';
         case TOOL_NAMES.WRITE_IDENTITY:
-            return '写入身份设定';
+            return 'Запись настроек личности';
         case TOOL_NAMES.READ_WORKLOG:
-            return '读取工作记录';
+            return 'Чтение рабочего журнала';
         case TOOL_NAMES.WRITE_WORKLOG:
-            return `写入工作记录 ${args.name || ''}`.trim();
+            return `Запись рабочего журнала ${args.name || ''}`.trim();
         case PLAN_WRITE:
             return ACTIVITY_COPY.planUpdated;
         case TOOL_NAMES.DELEGATE_RUN:
-            return `委托子任务 ${args.task || ''}`.trim();
+            return `Делегирование подзадачи ${args.task || ''}`.trim();
         case TOOL_NAMES.READ_SKILLS_CATALOG:
-            return '读取技能目录';
+            return 'Чтение каталога навыков';
         case TOOL_NAMES.READ_SKILL:
-            return `读取技能 ${args.id || args.filename || ''}`.trim();
+            return `Чтение навыка ${args.id || args.filename || ''}`.trim();
         case TOOL_NAMES.UPDATE_SKILL:
-            return `更新技能 ${args.id || args.filename || args.title || ''}`.trim();
+            return `Обновление навыка ${args.id || args.filename || args.title || ''}`.trim();
         case TOOL_NAMES.GENERATE_SKILL:
             return args.action === 'save'
-                ? `保存技能 ${args.title || args.id || ''}`.trim()
-                : `申请生成技能 ${args.title || ''}`.trim();
+                ? `Сохранение навыка ${args.title || args.id || ''}`.trim()
+                : `Запрос создания навыка ${args.title || ''}`.trim();
         case TOOL_NAMES.DELETE_SKILL:
-            return `删除技能 ${args.id || args.filename || ''}`.trim();
+            return `Удаление навыка ${args.id || args.filename || ''}`.trim();
         default:
-            return `调用工具 ${name}`;
+            return `Вызов инструмента ${name}`;
     }
 }
 
@@ -673,26 +673,26 @@ function formatDelegateToolResult(message, parsed = {}) {
     if (message.toolName !== TOOL_NAMES.DELEGATE_RUN) return null;
     const trace = Array.isArray(parsed.toolTrace) ? parsed.toolTrace : [];
     const lines = [
-        parsed.status ? `子任务状态：${parsed.status}` : '子任务已返回',
-        parsed.summary ? `摘要：${parsed.summary}` : '',
-        Number.isFinite(Number(parsed.rounds)) ? `轮次：${Number(parsed.rounds)}` : '',
-        Number.isFinite(Number(parsed.toolCallCount)) ? `工具调用：${Number(parsed.toolCallCount)}` : '',
-        parsed.error ? `错误：${parsed.error}` : '',
+        parsed.status ? `Статус подзадачи: ${parsed.status}` : 'Подзадача вернула результат',
+        parsed.summary ? `Сводка: ${parsed.summary}` : '',
+        Number.isFinite(Number(parsed.rounds)) ? `Раундов: ${Number(parsed.rounds)}` : '',
+        Number.isFinite(Number(parsed.toolCallCount)) ? `Вызовов инструментов: ${Number(parsed.toolCallCount)}` : '',
+        parsed.error ? `Ошибка: ${parsed.error}` : '',
     ].filter(Boolean);
     const traceLines = trace.map((item) => [
         `- ${item.name || 'tool'}`,
         item.ok === false ? 'Сбой' : 'Успешно',
-        item.args ? `参数：${item.args}` : '',
-        item.error ? `错误：${item.error}` : '',
-        item.summary ? `摘要：${item.summary}` : '',
+        item.args ? `Параметры: ${item.args}` : '',
+        item.error ? `Ошибка: ${item.error}` : '',
+        item.summary ? `Сводка: ${item.summary}` : '',
     ].filter(Boolean).join('；'));
     const diagnostics = parsed.diagnostics && diagnosticPageDisplay(parsed.diagnostics);
     return {
         ...diagnostics,
         summary: lines.join('\n'),
         details: [
-            parsed.result ? `结果：\n${parsed.result}` : '',
-            traceLines.length ? `工具轨迹：\n${traceLines.join('\n')}` : '',
+            parsed.result ? `Результат:\n${parsed.result}` : '',
+            traceLines.length ? `Трассировка инструментов:\n${traceLines.join('\n')}` : '',
             diagnostics?.details,
         ].filter(Boolean).join('\n\n'),
     };
@@ -754,7 +754,7 @@ export function formatToolResultDisplay(message) {
         const issue = parsed.issue;
         const location = [issue?.path, ...[issue?.editIndex, issue?.conflictingEditIndex].filter(Number.isInteger).map(ACTIVITY_COPY.patchEdit)].filter(Boolean).join(' · ');
         return {
-            summary: parsed.summary || '补丁未提交，没有修改任何文件。',
+            summary: parsed.summary || 'Патч не применён, файлы не изменены.',
             details: [
                 location,
                 ACTIVITY_COPY.patchFailure[parsed.error] || parsed.message || issue?.message || parsed.error,
@@ -794,30 +794,30 @@ export function formatToolResultDisplay(message) {
 
     if (parsed.ok === false && parsed.error) {
         const lines = [
-            `工具返回错误：${parsed.error}`,
-            parsed.message ? `说明：${parsed.message}` : '',
-            parsed.suggestion ? `建议：${parsed.suggestion}` : '',
+            `Инструмент вернул ошибку: ${parsed.error}`,
+            parsed.message ? `Пояснение: ${parsed.message}` : '',
+            parsed.suggestion ? `Совет: ${parsed.suggestion}` : '',
         ].filter(Boolean);
         const detailLines = [];
-        if (parsed.path) detailLines.push(`路径：${parsed.path}`);
+        if (parsed.path) detailLines.push(`Путь: ${parsed.path}`);
         if (Array.isArray(parsed.conflictPaths)) detailLines.push(...parsed.conflictPaths);
         if (Number.isFinite(parsed.sizeBytes) && parsed.sizeBytes > 0) {
-            detailLines.push(`大小：${Math.round(parsed.sizeBytes / 1024)} KB`);
+            detailLines.push(`Размер: ${Math.round(parsed.sizeBytes / 1024)} KB`);
         }
         if (Number.isFinite(parsed.lineCount) && parsed.lineCount >= 0) {
-            detailLines.push(`行数：${parsed.lineCount}`);
+            detailLines.push(`Строк: ${parsed.lineCount}`);
         }
         if (Number.isFinite(parsed.entryCount) && parsed.entryCount >= 0) {
-            detailLines.push(`目录项：${parsed.entryCount}`);
+            detailLines.push(`Элементов каталога: ${parsed.entryCount}`);
         }
         if (Number.isFinite(parsed.offset) && parsed.offset > 0) {
             detailLines.push(`offset：${parsed.offset}`);
         }
         if (Array.isArray(parsed.suggestions) && parsed.suggestions.length) {
-            detailLines.push(`候选路径：${parsed.suggestions.join('、')}`);
+            detailLines.push(`Возможные пути: ${parsed.suggestions.join('、')}`);
         }
         if (parsed.raw && parsed.raw !== parsed.error) {
-            detailLines.push(`原始错误：${parsed.raw}`);
+            detailLines.push(`Исходная ошибка: ${parsed.raw}`);
         }
         return {
             summary: lines.join('\n'),
@@ -828,11 +828,11 @@ export function formatToolResultDisplay(message) {
     if (message.toolName === TOOL_NAMES.WEB_SEARCH) {
         const results = Array.isArray(parsed.results) ? parsed.results : [];
         const lines = [
-            `已联网搜索：${parsed.query || ''}`,
-            `结果数：${Number(parsed.count) || results.length || 0}`,
+            `Поиск в интернете выполнен: ${parsed.query || ''}`,
+            `Результатов: ${Number(parsed.count) || results.length || 0}`,
         ];
         if (Number(parsed.maxResults) > 0) {
-            lines.push(`请求上限：${Number(parsed.maxResults)}`);
+            lines.push(`Лимит запроса: ${Number(parsed.maxResults)}`);
         }
         return {
             summary: lines.filter(Boolean).join('\n'),
@@ -842,12 +842,12 @@ export function formatToolResultDisplay(message) {
 
     if (message.toolName === TOOL_NAMES.GLOB) {
         const items = Array.isArray(parsed.items) ? parsed.items : [];
-        const lines = [`glob“${parsed.pattern || ''}”命中 ${parsed.total || 0} 个文件，当前展示 ${items.length} 个。`];
+        const lines = [`glob «${parsed.pattern || ''}»: найдено файлов — ${parsed.total || 0}, показано — ${items.length}.`];
         if (parsed.searchPath) {
-            lines.push(`范围：${parsed.searchPath}`);
+            lines.push(`Область: ${parsed.searchPath}`);
         }
         if (parsed.truncated) {
-            lines.push('结果已截断，可以把模式或路径范围再收窄一点。');
+            lines.push('Результат обрезан; сузьте шаблон или область пути.');
         }
         if (items.length) {
             lines.push('');
@@ -862,24 +862,24 @@ export function formatToolResultDisplay(message) {
 
     if (message.toolName === TOOL_NAMES.LS) {
         const items = Array.isArray(parsed.items) ? parsed.items : [];
-        const lines = [`目录 ${parsed.directoryPath || ''} 下找到 ${parsed.total || 0} 个一级子项，当前展示 ${items.length} 个。`];
+        const lines = [`В каталоге ${parsed.directoryPath || ''} найдено дочерних элементов первого уровня — ${parsed.total || 0}, показано — ${items.length}.`];
         if (Number(parsed.startEntry) > 0 || Number(parsed.endEntry) > 0) {
-            lines.push(`范围：第 ${parsed.startEntry || 0} 项到第 ${parsed.endEntry || 0} 项`);
+            lines.push(`Элементы: с ${parsed.startEntry || 0} по ${parsed.endEntry || 0}`);
         }
         if (parsed.truncated) {
-            lines.push(`还有更多结果；如需继续，可把 offset 设为 ${Number(parsed.nextOffset) || ((Number(parsed.offset) || 1) + items.length)}。`);
+            lines.push(`Есть ещё результаты; чтобы продолжить, укажите offset: ${Number(parsed.nextOffset) || ((Number(parsed.offset) || 1) + items.length)}.`);
         }
         if (items.length) {
             lines.push('');
-            lines.push(...formatPreviewList(items, (item) => `- ${item.publicPath}${item.type === 'directory' ? ' [目录]' : ''}`));
+            lines.push(...formatPreviewList(items, (item) => `- ${item.publicPath}${item.type === 'directory' ? ' [каталог]' : ''}`));
         }
 
         const detailLines = items.map((item) => {
             const meta = [];
-            if (item.type === 'directory') meta.push('目录');
+            if (item.type === 'directory') meta.push('каталог');
             if (item.source) meta.push(item.source);
             if (item.type === 'directory' && Number(item.descendantFileCount) > 0) {
-                meta.push(`包含 ${item.descendantFileCount} 个已索引文件`);
+                meta.push(`Индексированных файлов: ${item.descendantFileCount}`);
             }
             return `- ${item.publicPath}${meta.length ? ` [${meta.join(' | ')}]` : ''}`;
         });
@@ -892,41 +892,41 @@ export function formatToolResultDisplay(message) {
     if (message.toolName === TOOL_NAMES.GREP) {
         const items = Array.isArray(parsed.items) ? parsed.items : [];
         const outputMode = parsed.outputMode || 'content';
-        const lines = [`grep“${parsed.pattern || ''}”模式：${outputMode}。当前展示 ${items.length} 个结果。`];
+        const lines = [`grep «${parsed.pattern || ''}», режим: ${outputMode}. Показано результатов: ${items.length}.`];
         if (parsed.searchPath) {
-            lines.push(`范围：${parsed.searchPath}`);
+            lines.push(`Область: ${parsed.searchPath}`);
         }
         if (parsed.include) {
-            lines.push(`include 限定：${parsed.include}`);
+            lines.push(`Ограничение include: ${parsed.include}`);
         }
         if (parsed.glob && !parsed.include) {
-            lines.push(`glob 限定：${parsed.glob}`);
+            lines.push(`Ограничение glob: ${parsed.glob}`);
         }
         if (Number(parsed.offset) > 0) {
-            lines.push(`偏移：已跳过前 ${parsed.offset} 个结果`);
+            lines.push(`Смещение: пропущено результатов — ${parsed.offset}`);
         }
         if (outputMode === 'content' && Number(parsed.contextLines) > 0) {
-            lines.push(`上下文：前后 ${parsed.contextLines} 行`);
+            lines.push(`Контекст: строк до и после — ${parsed.contextLines}`);
         }
         if (parsed.truncated) {
-            lines.push(`结果仍有剩余；本次已扫描 ${parsed.scannedFiles || 0}/${parsed.candidateFiles || parsed.indexedFiles || 0} 个候选文件。`);
-            lines.push(`如需继续，可把 offset 设为 ${Number(parsed.nextOffset) || ((Number(parsed.offset) || 0) + items.length)}。`);
+            lines.push(`Результаты ещё остались; просканировано кандидатов: ${parsed.scannedFiles || 0} из ${parsed.candidateFiles || parsed.indexedFiles || 0}.`);
+            lines.push(`Чтобы продолжить, укажите offset: ${Number(parsed.nextOffset) || ((Number(parsed.offset) || 0) + items.length)}.`);
         } else if (parsed.searchComplete === false) {
             if (Number.isFinite(parsed.matchesFound)) {
-                lines.push(`已找到 ${parsed.matchesFound} 条，搜索仍在继续。`);
+                lines.push(`Найдено совпадений: ${parsed.matchesFound}; поиск продолжается.`);
             }
         } else if (Number(parsed.candidateFiles) > 0 && parsed.glob) {
-            lines.push(`本次扫描 ${parsed.scannedFiles || 0}/${parsed.candidateFiles} 个候选文件。`);
+            lines.push(`Просканировано файлов-кандидатов: ${parsed.scannedFiles || 0} из ${parsed.candidateFiles}.`);
             if (Number.isFinite(parsed.totalMatches)) {
-                lines.push(`总结果数：${parsed.totalMatches}`);
+                lines.push(`Всего результатов: ${parsed.totalMatches}`);
             }
         } else if (Number.isFinite(parsed.totalMatches)) {
-            lines.push(`总结果数：${parsed.totalMatches}`);
+            lines.push(`Всего результатов: ${parsed.totalMatches}`);
         }
         if (Number(parsed.skippedFiles) > 0) {
-            lines.push(`有 ${parsed.skippedFiles} 个文件读取失败并已跳过。`);
+            lines.push(`Не удалось прочитать файлов (пропущены): ${parsed.skippedFiles}.`);
             if (Array.isArray(parsed.skippedPaths) && parsed.skippedPaths.length) {
-                lines.push(`跳过示例：${parsed.skippedPaths.join('、')}`);
+                lines.push(`Примеры пропущенных: ${parsed.skippedPaths.join('、')}`);
             }
         }
         const detailLines = [];
@@ -934,10 +934,10 @@ export function formatToolResultDisplay(message) {
             lines.push('');
             items.forEach((item) => {
                 if (outputMode === 'count') {
-                    lines.push(`- ${item.path}${Number.isFinite(item.matchCount) ? `（${item.matchCount} 处）` : ''}`);
+                    lines.push(`- ${item.path}${Number.isFinite(item.matchCount) ? ` (совпадений: ${item.matchCount})` : ''}`);
                     detailLines.push(`${item.path}${Number.isFinite(item.matchCount) ? `: ${item.matchCount}` : ''}`);
                 } else if (outputMode === 'files_with_matches') {
-                    lines.push(`- ${item.path}${Number.isFinite(item.matchCount) ? `（${item.matchCount} 处）` : ''}`);
+                    lines.push(`- ${item.path}${Number.isFinite(item.matchCount) ? ` (совпадений: ${item.matchCount})` : ''}`);
                     detailLines.push(item.path);
                 } else {
                     const lineInfo = item.line ? `:${item.line}` : '';
@@ -959,47 +959,47 @@ export function formatToolResultDisplay(message) {
     if (message.toolName === TOOL_NAMES.READ) {
         const isDirectory = parsed.entryType === 'directory' || parsed.contentFormat === 'directory_entries';
         const totalLinesLabel = Number.isFinite(parsed.totalLines)
-            ? `共 ${parsed.totalLines} 行`
+            ? `Всего строк: ${parsed.totalLines}`
             : parsed.totalLinesKnown === false
-                ? '总行数未知（当前为首段预览）'
-                : '总行数未知';
+                ? 'Всего строк неизвестно (сейчас — предпросмотр первого фрагмента)'
+                : 'Всего строк неизвестно';
         const lines = [
-            `${isDirectory ? '已读取目录' : '已读取文件'}：${parsed.path || ''}`,
-            parsed.source ? `来源：${parsed.source}` : '',
+            `${isDirectory ? 'Прочитан каталог' : 'Прочитан файл'}: ${parsed.path || ''}`,
+            parsed.source ? `Источник: ${parsed.source}` : '',
         ];
         if (isDirectory) {
-            lines.push(`范围：第 ${parsed.startEntry || 1} 项到第 ${parsed.endEntry || 0} 项 / 共 ${parsed.totalEntries || 0} 项`);
-            lines.push('格式：目录项列表');
+            lines.push(`Диапазон: элементы ${parsed.startEntry || 1}–${parsed.endEntry || 0} из ${parsed.totalEntries || 0}`);
+            lines.push('Формат: список элементов каталога');
             if (parsed.hasMoreAfter) {
-                lines.push(`后面还有内容；如需继续，可从第 ${parsed.nextOffset} 项继续读。`);
+                lines.push(`Дальше есть содержимое; чтобы продолжить, начните с элемента ${parsed.nextOffset}.`);
             } else {
-                lines.push('当前已是完整读取结果。');
+                lines.push('Это полный результат чтения.');
             }
         } else {
             if (Number.isFinite(Number(parsed.tailLines)) && parsed.tailLines > 0) {
-                lines.push(`范围：末尾 ${Number(parsed.tailLines)} 行 / ${totalLinesLabel}`);
+                lines.push(`Диапазон: последние строк: ${Number(parsed.tailLines)} / ${totalLinesLabel}`);
             } else {
-                lines.push(`范围：第 ${parsed.startLine || 1} 行到第 ${parsed.endLine || 0} 行 / ${totalLinesLabel}`);
+                lines.push(`Диапазон: строки ${parsed.startLine || 1}–${parsed.endLine || 0} / ${totalLinesLabel}`);
             }
             if (parsed.contentFormat === 'numbered_lines') {
                 lines.push(Number.isFinite(Number(parsed.tailLines)) && parsed.tailLines > 0
-                    ? '格式：末尾内容'
-                    : '格式：带行号内容');
+                    ? 'Формат: содержимое с конца'
+                    : 'Формат: содержимое с номерами строк');
             }
             if (parsed.autoChunked) {
-                lines.push('文件较大，当前自动返回首段。');
+                lines.push('Файл большой — автоматически возвращён первый фрагмент.');
             }
             if (parsed.charLimited) {
-                lines.push('当前结果还受输出预算限制，继续读取时请按 nextOffset 往后读。');
+                lines.push('Результат ограничен бюджетом вывода; для продолжения читайте с nextOffset.');
             }
             if (parsed.hasMoreBefore) {
-                lines.push('前面还有内容。');
+                lines.push('Перед этим есть ещё содержимое.');
             }
             if (parsed.hasMoreAfter) {
-                lines.push(`后面还有内容；如需继续，可从第 ${parsed.nextOffset} 行继续读。`);
+                lines.push(`Дальше есть содержимое; чтобы продолжить, читайте со строки ${parsed.nextOffset}.`);
             }
             if (!parsed.hasMoreBefore && !parsed.hasMoreAfter) {
-                lines.push('当前已是完整读取结果。');
+                lines.push('Это полный результат чтения.');
             }
         }
         return {
@@ -1011,11 +1011,11 @@ export function formatToolResultDisplay(message) {
     if (message.toolName === TOOL_NAMES.WRITE) {
         return {
             summary: [
-                `已写入文件：${parsed.path || ''}`,
-                parsed.source ? `来源：${parsed.source}` : '',
-                parsed.mode === 'create' ? '模式：新建' : parsed.mode === 'overwrite' ? '模式：覆盖' : '',
-                Number.isFinite(parsed.totalLines) ? `总行数：${parsed.totalLines}` : '',
-                Number.isFinite(parsed.sizeBytes) ? `大小：${parsed.sizeBytes} bytes` : '',
+                `Файл записан: ${parsed.path || ''}`,
+                parsed.source ? `Источник: ${parsed.source}` : '',
+                parsed.mode === 'create' ? 'Режим: создание' : parsed.mode === 'overwrite' ? 'Режим: перезапись' : '',
+                Number.isFinite(parsed.totalLines) ? `Всего строк: ${parsed.totalLines}` : '',
+                Number.isFinite(parsed.sizeBytes) ? `Размер: ${parsed.sizeBytes} байт` : '',
             ].filter(Boolean).join('\n'),
             details: '',
         };
@@ -1024,18 +1024,18 @@ export function formatToolResultDisplay(message) {
     if (message.toolName === TOOL_NAMES.APPLY_PATCH) {
         const changes = Array.isArray(parsed.changes) ? parsed.changes : [];
         const lines = [
-            parsed.phase === 'unchanged' ? '补丁未产生文件变更。' : `补丁已应用，涉及 ${parsed.filesChanged || changes.length || 0} 个路径`,
-            parsed.editsApplied > 0 ? `内容修改：${parsed.editsApplied} 处` : '',
-            Number.isFinite(parsed.addedCount) && parsed.addedCount > 0 ? `新增：${parsed.addedCount}` : '',
-            Number.isFinite(parsed.updatedCount) && parsed.updatedCount > 0 ? `更新：${parsed.updatedCount}` : '',
-            Number.isFinite(parsed.deletedCount) && parsed.deletedCount > 0 ? `删除：${parsed.deletedCount}` : '',
-            Number.isFinite(parsed.movedCount) && parsed.movedCount > 0 ? `移动：${parsed.movedCount}` : '',
+            parsed.phase === 'unchanged' ? 'Патч не изменил файлы.' : `Патч применён, затронуто путей: ${parsed.filesChanged || changes.length || 0}`,
+            parsed.editsApplied > 0 ? `Изменений содержимого: ${parsed.editsApplied}` : '',
+            Number.isFinite(parsed.addedCount) && parsed.addedCount > 0 ? `Добавлено: ${parsed.addedCount}` : '',
+            Number.isFinite(parsed.updatedCount) && parsed.updatedCount > 0 ? `Обновлено: ${parsed.updatedCount}` : '',
+            Number.isFinite(parsed.deletedCount) && parsed.deletedCount > 0 ? `Удалено: ${parsed.deletedCount}` : '',
+            Number.isFinite(parsed.movedCount) && parsed.movedCount > 0 ? `Перемещено: ${parsed.movedCount}` : '',
         ].filter(Boolean);
-        const labels = { add: '新增', update: '更新', delete: 'Удалить' };
+        const labels = { add: 'Добавить', update: 'Изменить', delete: 'Удалить' };
         const detailLines = changes.map((change) => {
-            if (change.action === 'move') return `- 移动 ${change.fromPath} → ${change.toPath}`;
+            if (change.action === 'move') return `- Переместить ${change.fromPath} → ${change.toPath}`;
             const editCount = change.edits?.length;
-            return `- ${labels[change.action] || change.action} ${change.path || ''}${editCount ? `（${editCount} 处）` : ''}`;
+            return `- ${labels[change.action] || change.action} ${change.path || ''}${editCount ? ` (правок: ${editCount})` : ''}`;
         });
         return {
             summary: lines.join('\n'),
@@ -1046,9 +1046,9 @@ export function formatToolResultDisplay(message) {
     if (message.toolName === TOOL_NAMES.DELETE) {
         return {
             summary: [
-                parsed.mode === 'directory' ? `已删除目录：${parsed.path || ''}` : `已删除文件：${parsed.path || ''}`,
-                parsed.source ? `来源：${parsed.source}` : '',
-                Number.isFinite(parsed.removedCount) && parsed.removedCount > 1 ? `删除数量：${parsed.removedCount}` : '',
+                parsed.mode === 'directory' ? `Каталог удалён: ${parsed.path || ''}` : `Файл удалён: ${parsed.path || ''}`,
+                parsed.source ? `Источник: ${parsed.source}` : '',
+                Number.isFinite(parsed.removedCount) && parsed.removedCount > 1 ? `Удалено: ${parsed.removedCount}` : '',
             ].filter(Boolean).join('\n'),
             details: '',
         };
@@ -1057,11 +1057,11 @@ export function formatToolResultDisplay(message) {
     if (message.toolName === TOOL_NAMES.MOVE) {
         return {
             summary: [
-                parsed.mode === 'directory' ? `已移动目录：${parsed.fromPath || ''}` : `已移动文件：${parsed.fromPath || ''}`,
-                parsed.toPath ? `目标：${parsed.toPath}` : '',
-                parsed.source ? `来源：${parsed.source}` : '',
-                parsed.overwritten ? '模式：覆盖目标' : '模式：移动/重命名',
-                Number.isFinite(parsed.movedCount) && parsed.movedCount > 1 ? `移动数量：${parsed.movedCount}` : '',
+                parsed.mode === 'directory' ? `Каталог перемещён: ${parsed.fromPath || ''}` : `Файл перемещён: ${parsed.fromPath || ''}`,
+                parsed.toPath ? `Назначение: ${parsed.toPath}` : '',
+                parsed.source ? `Источник: ${parsed.source}` : '',
+                parsed.overwritten ? 'Режим: перезапись цели' : 'Режим: перемещение/переименование',
+                Number.isFinite(parsed.movedCount) && parsed.movedCount > 1 ? `Перемещено: ${parsed.movedCount}` : '',
             ].filter(Boolean).join('\n'),
             details: '',
         };
@@ -1074,22 +1074,22 @@ export function formatToolResultDisplay(message) {
         const status = parsed.skipped === true
             ? 'Пропущено'
             : execution.isAborted === true
-                ? '已中止'
+                ? 'Прервано'
                 : parsed.ok === false
                     ? 'Сбой'
                     : 'Успешно';
         const lines = [
-            `已执行斜杠命令：${parsed.command || ''}`,
-            `状态：${status}`,
+            `Слэш-команда выполнена: ${parsed.command || ''}`,
+            `Статус: ${status}`,
         ];
         if (execution.errorMessage) {
-            lines.push(`错误：${execution.errorMessage}`);
+            lines.push(`Ошибка: ${execution.errorMessage}`);
         }
         if (execution.abortReason) {
-            lines.push(`中止原因：${execution.abortReason}`);
+            lines.push(`Причина прерывания: ${execution.abortReason}`);
         }
         if (parsed.note) {
-            lines.push(`说明：${parsed.note}`);
+            lines.push(`Пояснение: ${parsed.note}`);
         }
 
         let details = '';
@@ -1117,52 +1117,52 @@ export function formatToolResultDisplay(message) {
                     ? 'Сбой'
                     : 'Успешно';
         const requestKind = parsed.requestKind === 'inspect'
-            ? '探索只读'
+            ? 'Изучение (только чтение)'
             : parsed.requestKind === 'read'
-                ? '精确只读'
+                ? 'Точное чтение'
                 : parsed.requestKind === 'effect'
-                    ? '执行操作'
+                    ? 'Выполнение действий'
                     : 'Неизвестно';
         const lines = [
-            parsed.code ? `JS API 请求：${parsed.code}` : '',
-            `请求性质：${requestKind}`,
-            `状态：${status}`,
+            parsed.code ? `Запрос JS API: ${parsed.code}` : '',
+            `Характер запроса: ${requestKind}`,
+            `Статус: ${status}`,
         ];
         if (execution.errorMessage) {
-            lines.push(`错误：${execution.errorMessage}`);
+            lines.push(`Ошибка: ${execution.errorMessage}`);
         }
         if (Array.isArray(parsed.calledApis) && parsed.calledApis.length) {
-            lines.push(`代码涉及的调用：${parsed.calledApis.join(', ')}`);
+            lines.push(`Вызовы из кода: ${parsed.calledApis.join(', ')}`);
         } else if (Array.isArray(parsed.usedApis) && parsed.usedApis.length) {
-            lines.push(`使用 API：${parsed.usedApis.join(', ')}`);
+            lines.push(`Использованные API: ${parsed.usedApis.join(', ')}`);
         }
         if (parsed.calledApiSemantics && typeof parsed.calledApiSemantics === 'object') {
             const semanticEntries = Object.entries(parsed.calledApiSemantics)
                 .map(([apiPath, semantic]) => `${apiPath}(${semantic})`)
                 .filter(Boolean);
             if (semanticEntries.length) {
-                lines.push(`判定依据：${semanticEntries.join(', ')}`);
+                lines.push(`Основание: ${semanticEntries.join(', ')}`);
             }
         }
         if (Array.isArray(execution.unavailableApis) && execution.unavailableApis.length) {
-            lines.push(`不可用 API：${execution.unavailableApis.join(', ')}`);
+            lines.push(`Недоступные API: ${execution.unavailableApis.join(', ')}`);
         }
         if (Array.isArray(execution.validationErrors) && execution.validationErrors.length) {
-            lines.push(`校验：${execution.validationErrors.join('；')}`);
+            lines.push(`Проверка: ${execution.validationErrors.join('；')}`);
         }
         if (execution.abortReason) {
-            lines.push(`中止原因：${execution.abortReason}`);
+            lines.push(`Причина прерывания: ${execution.abortReason}`);
         }
         if (parsed.charLimited) {
-            lines.push('当前结果还受输出预算限制；如需继续分析，请先缩小返回内容。');
+            lines.push('Результат ограничен бюджетом вывода; чтобы продолжить анализ, сузьте возвращаемое содержимое.');
         } else if (parsed.truncated) {
-            lines.push('当前结果已截断。');
+            lines.push('Текущий результат обрезан.');
         }
         if (parsed.preflightWarning) {
-            lines.push(`预分析：${parsed.preflightWarning}`);
+            lines.push(`Предпроверка: ${parsed.preflightWarning}`);
         }
         if (parsed.note) {
-            lines.push(`说明：${parsed.note}`);
+            lines.push(`Пояснение: ${parsed.note}`);
         }
         return {
             summary: lines.filter(Boolean).join('\n'),
@@ -1173,8 +1173,8 @@ export function formatToolResultDisplay(message) {
     if (message.toolName === TOOL_NAMES.WRITE_IDENTITY) {
         return {
             summary: [
-                `身份设定已写入 ${parsed.name || 'LittleWhiteBox_Assistant_Identity.md'}`.trim(),
-                parsed.hotUpdated ? '当前会话身份已同步刷新。' : '',
+                `Настройки личности записаны в ${parsed.name || 'LittleWhiteBox_Assistant_Identity.md'}`.trim(),
+                parsed.hotUpdated ? 'Личность в текущем диалоге обновлена.' : '',
             ].filter(Boolean).join('\n'),
             details: '',
         };
@@ -1183,15 +1183,15 @@ export function formatToolResultDisplay(message) {
     if (message.toolName === TOOL_NAMES.READ_IDENTITY) {
         return {
             summary: parsed.exists
-                ? `已读取身份设定：${parsed.name || 'LittleWhiteBox_Assistant_Identity.md'}`
-                : `身份设定还不存在：${parsed.name || 'LittleWhiteBox_Assistant_Identity.md'}`,
+                ? `Настройки личности прочитаны: ${parsed.name || 'LittleWhiteBox_Assistant_Identity.md'}`
+                : `Настроек личности ещё нет: ${parsed.name || 'LittleWhiteBox_Assistant_Identity.md'}`,
             details: parsed.exists ? String(parsed.content || '') : '',
         };
     }
 
     if (message.toolName === TOOL_NAMES.WRITE_WORKLOG) {
         return {
-            summary: `工作记录已写入 ${parsed.name || ''}`.trim(),
+            summary: `Рабочий журнал записан в ${parsed.name || ''}`.trim(),
             details: '',
         };
     }
@@ -1199,17 +1199,17 @@ export function formatToolResultDisplay(message) {
     if (message.toolName === TOOL_NAMES.READ_WORKLOG) {
         return {
             summary: parsed.exists
-                ? `已读取工作记录：${parsed.name || 'LittleWhiteBox_Assistant_Worklog.md'}`
-                : `工作记录还不存在：${parsed.name || 'LittleWhiteBox_Assistant_Worklog.md'}`,
+                ? `Рабочий журнал прочитан: ${parsed.name || 'LittleWhiteBox_Assistant_Worklog.md'}`
+                : `Рабочего журнала ещё нет: ${parsed.name || 'LittleWhiteBox_Assistant_Worklog.md'}`,
             details: parsed.exists ? String(parsed.content || '') : '',
         };
     }
 
     if (message.toolName === TOOL_NAMES.READ_SKILLS_CATALOG) {
         const lines = [
-            `已读取技能目录：${parsed.name || 'LittleWhiteBox_Assistant_Skills.json'}`,
-            `总技能数：${Number(parsed.total) || 0}`,
-            `启用技能：${Number(parsed.enabledCount) || 0}`,
+            `Каталог навыков прочитан: ${parsed.name || 'LittleWhiteBox_Assistant_Skills.json'}`,
+            `Всего навыков: ${Number(parsed.total) || 0}`,
+            `Включено навыков: ${Number(parsed.enabledCount) || 0}`,
         ];
         return {
             summary: lines.join('\n'),
@@ -1221,17 +1221,17 @@ export function formatToolResultDisplay(message) {
         if (parsed.ok === false && parsed.error) {
             return {
                 summary: [
-                    `读取技能失败：${parsed.error}`,
-                    parsed.message ? `说明：${parsed.message}` : '',
+                    `Не удалось прочитать навык: ${parsed.error}`,
+                    parsed.message ? `Пояснение: ${parsed.message}` : '',
                 ].filter(Boolean).join('\n'),
                 details: '',
             };
         }
         return {
             summary: [
-                `已读取技能：${parsed.title || parsed.id || parsed.filename || ''}`.trim(),
-                parsed.filename ? `文件：${parsed.filename}` : '',
-                parsed.summary ? `摘要：${parsed.summary}` : '',
+                `Навык прочитан: ${parsed.title || parsed.id || parsed.filename || ''}`.trim(),
+                parsed.filename ? `Файл: ${parsed.filename}` : '',
+                parsed.summary ? `Сводка: ${parsed.summary}` : '',
                 Array.isArray(parsed.slashTriggers) && parsed.slashTriggers.length ? `Slash：${parsed.slashTriggers.join(', ')}` : '',
             ].filter(Boolean).join('\n'),
             details: String(parsed.content || ''),
@@ -1242,17 +1242,17 @@ export function formatToolResultDisplay(message) {
         if (parsed.ok === false && parsed.error) {
             return {
                 summary: [
-                    `更新技能失败：${parsed.error}`,
-                    parsed.message ? `说明：${parsed.message}` : '',
+                    `Не удалось обновить навык: ${parsed.error}`,
+                    parsed.message ? `Пояснение: ${parsed.message}` : '',
                 ].filter(Boolean).join('\n'),
                 details: '',
             };
         }
         return {
             summary: [
-                `技能已更新：${parsed.title || parsed.id || parsed.filename || ''}`.trim(),
-                parsed.filename ? `文件：${parsed.filename}` : '',
-                parsed.enabled === false ? '状态：已保存但未启用' : '状态：已启用',
+                `Навык обновлён: ${parsed.title || parsed.id || parsed.filename || ''}`.trim(),
+                parsed.filename ? `Файл: ${parsed.filename}` : '',
+                parsed.enabled === false ? 'Статус: сохранён, но не включён' : 'Статус: включён',
             ].filter(Boolean).join('\n'),
             details: parsed.note ? String(parsed.note) : '',
         };
@@ -1262,8 +1262,8 @@ export function formatToolResultDisplay(message) {
         if (parsed.ok === false && parsed.error) {
             return {
                 summary: [
-                    `技能处理失败：${parsed.error}`,
-                    parsed.message ? `说明：${parsed.message}` : '',
+                    `Не удалось обработать навык: ${parsed.error}`,
+                    parsed.message ? `Пояснение: ${parsed.message}` : '',
                 ].filter(Boolean).join('\n'),
                 details: parsed.details ? String(parsed.details) : '',
             };
@@ -1271,8 +1271,8 @@ export function formatToolResultDisplay(message) {
         if (parsed.action === 'propose') {
             return {
                 summary: parsed.approved === false
-                    ? `本次未生成技能：${parsed.title || ''}`.trim()
-                    : `技能生成已获同意：${parsed.title || parsed.id || ''}`.trim(),
+                    ? `Навык не создан: ${parsed.title || ''}`.trim()
+                    : `Создание навыка одобрено: ${parsed.title || parsed.id || ''}`.trim(),
                 details: [
                     parsed.id ? `id: ${parsed.id}` : '',
                     parsed.filename ? `filename: ${parsed.filename}` : '',
@@ -1283,14 +1283,14 @@ export function formatToolResultDisplay(message) {
         if (parsed.action === 'save') {
             return {
                 summary: [
-                    `技能已保存：${parsed.title || parsed.id || ''}`.trim(),
-                    parsed.summary ? `摘要：${parsed.summary}` : '',
-                    parsed.filename ? `文件：${parsed.filename}` : '',
-                    Array.isArray(parsed.triggers) && parsed.triggers.length ? `触发词：${parsed.triggers.join(', ')}` : '',
+                    `Навык сохранён: ${parsed.title || parsed.id || ''}`.trim(),
+                    parsed.summary ? `Сводка: ${parsed.summary}` : '',
+                    parsed.filename ? `Файл: ${parsed.filename}` : '',
+                    Array.isArray(parsed.triggers) && parsed.triggers.length ? `Триггеры: ${parsed.triggers.join(', ')}` : '',
                     Array.isArray(parsed.slashTriggers) && parsed.slashTriggers.length ? `Slash：${parsed.slashTriggers.join(', ')}` : '',
-                    parsed.when_to_use ? `适用时机：${parsed.when_to_use}` : '',
-                    parsed.enabled === false ? '状态：已保存但未启用' : '状态：已启用',
-                    parsed.warning ? `提醒：${parsed.warning}` : '',
+                    parsed.when_to_use ? `Когда использовать: ${parsed.when_to_use}` : '',
+                    parsed.enabled === false ? 'Статус: сохранён, но не включён' : 'Статус: включён',
+                    parsed.warning ? `Предупреждение: ${parsed.warning}` : '',
                 ].filter(Boolean).join('\n'),
                 details: [
                     parsed.note ? String(parsed.note) : '',
@@ -1309,17 +1309,17 @@ export function formatToolResultDisplay(message) {
         if (parsed.ok === false && parsed.error) {
             return {
                 summary: [
-                    `删除技能失败：${parsed.error}`,
-                    parsed.message ? `说明：${parsed.message}` : '',
+                    `Не удалось удалить навык: ${parsed.error}`,
+                    parsed.message ? `Пояснение: ${parsed.message}` : '',
                 ].filter(Boolean).join('\n'),
                 details: '',
             };
         }
         return {
             summary: [
-                `技能已删除：${parsed.title || parsed.id || parsed.filename || ''}`.trim(),
-                parsed.filename ? `文件：${parsed.filename}` : '',
-                parsed.fileDeleted === false ? '正文文件原本不存在，已仅清理目录项' : '正文文件与目录项均已删除',
+                `Навык удалён: ${parsed.title || parsed.id || parsed.filename || ''}`.trim(),
+                parsed.filename ? `Файл: ${parsed.filename}` : '',
+                parsed.fileDeleted === false ? 'Файл навыка уже отсутствовал — очищена только запись в каталоге' : 'Файл навыка и запись в каталоге удалены',
             ].filter(Boolean).join('\n'),
             details: parsed.note ? String(parsed.note) : '',
         };

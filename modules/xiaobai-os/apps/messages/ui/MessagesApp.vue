@@ -235,7 +235,7 @@ onUnmounted(() => {alive = false; threadRequest++; unsubscribe();});
             <span>{{ state.fileState === 'conflict' ? '服务器上的存档已有变化，请选择如何处理。' : '还不确定部分消息是否保存成功，请先检查保存。' }}</span>
             <div class="messages-save-actions">
                 <button :disabled="working || state.operationPending || !!state.busy" @click="operation('messages/confirm')">检查保存</button>
-                <button v-if="state.fileState === 'conflict' || state.recoveryBlocked" :disabled="working || state.operationPending || !!state.busy || state.generationActive" @click="open('adopt')">使用已保存版本</button>
+                <button v-if="state.fileState === 'conflict' || state.recoveryBlocked" :disabled="working || state.operationPending || !!state.busy || state.generationActive" @click="open('adopt')">Использовать сохранённую версию</button>
             </div>
         </div>
         <div v-else-if="unsyncedCount && state.settings.syncNoticeEnabled && !state.busy" class="messages-banner" role="status">

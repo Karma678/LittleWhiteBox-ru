@@ -554,7 +554,7 @@ onUnmounted(() => {
             :class="{ active: chatFocus === 'manager' }"
             @click="chatFocus = 'manager'; closeMobileChatPanel()"
           >
-            助手
+            Ассистент
           </button>
         </div>
         <div class="chat-mobile-action-group">
@@ -681,8 +681,8 @@ onUnmounted(() => {
                 role="menuitem"
                 @click="activeView = 'home'; closeMobileChatPanel()"
               >
-                <span class="chat-app-menu-label-full">返回首页</span>
-                <span class="chat-app-menu-label-mobile">返回首页</span>
+                <span class="chat-app-menu-label-full">На главную</span>
+                <span class="chat-app-menu-label-mobile">На главную</span>
               </button>
             </div>
           </div>
@@ -703,11 +703,11 @@ onUnmounted(() => {
           type="button"
           class="chat-mobile-context-button"
           :class="{ 'is-active': mobileChatPanel === 'workspace' && chatWorkspacePanel === 'memory' }"
-          title="记忆"
-          aria-label="记忆"
+          title="Память"
+          aria-label="Память"
           @click="toggleMobileWorkspacePanel('memory')"
         >
-          记忆
+          Память
         </button>
         <button
           type="button"

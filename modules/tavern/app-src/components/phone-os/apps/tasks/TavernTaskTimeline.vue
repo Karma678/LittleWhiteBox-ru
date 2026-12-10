@@ -20,7 +20,7 @@ const emit = defineEmits<{ (event: 'load-more'): void }>();
 <template>
   <section class="tavern-task-timeline">
     <header>
-      <strong>进展</strong>
+      <strong>Прогресс</strong>
     </header>
     <div
       v-if="loading"

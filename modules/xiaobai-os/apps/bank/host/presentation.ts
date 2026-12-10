@@ -16,10 +16,10 @@ const RISK_LABELS: Readonly<Record<BankRiskView, string>> = Object.freeze({
 
 const STATUS_LABELS: Readonly<Record<BankClientStatus, string>> = Object.freeze({
     ready: '正常',
-    saving: '正在保存',
+    saving: 'Сохраняю',
     unconfirmed: '需要检查保存',
     conflict: '存档有变化',
-    loading: '正在加载',
+    loading: 'Загрузка',
     blocked: '暂时不可用',
 });
 

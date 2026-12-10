@@ -2,7 +2,7 @@ import { bodyBlocks, readRecord, writeRecord, deriveEntryRoots, currentRecord } 
 import { decodeStoredVariable, getRootFromPath } from './executor.js';
 
 export const LEGACY_CONVERSION_ERROR = 'legacy_conversion_failed';
-const MESSAGE = '旧变量记录转换失败，原记录已保留';
+const MESSAGE = 'Не удалось преобразовать старую запись переменных; исходная запись сохранена';
 const OPERATIONS = new Set(['set', 'inc', 'push', 'pop', 'del']);
 
 function conversionError(cause) {

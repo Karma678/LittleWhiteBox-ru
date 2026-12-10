@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>TTS 语音设置</title>
+<title>Настройки озвучки TTS</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
@@ -1233,18 +1233,18 @@ select.input { cursor: pointer; }
 <div class="app-container">
 
     <header class="app-header">
-        <div class="header-logo"><i class="fa-solid fa-microphone"></i><span>TTS 语音</span></div>
+        <div class="header-logo"><i class="fa-solid fa-microphone"></i><span>Озвучка TTS</span></div>
         <div class="header-status">
-            <div id="badge_trial" class="header-badge active"><i class="fa-solid fa-circle"></i><span>试用</span></div>
-            <div id="badge_auth" class="header-badge"><i class="fa-solid fa-circle"></i><span>鉴权</span></div>
+            <div id="badge_trial" class="header-badge active"><i class="fa-solid fa-circle"></i><span>Пробный</span></div>
+            <div id="badge_auth" class="header-badge"><i class="fa-solid fa-circle"></i><span>По ключу</span></div>
         </div>
         <div class="header-spacer"></div>
         <div class="header-toggles">
-            <label class="header-toggle" title="消息楼层内显示播放器">
+            <label class="header-toggle" title="Показывать плеер у сообщений чата">
                 <input type="checkbox" id="showFloorButton" checked>
                 <span>У сообщений</span>
             </label>
-            <label class="header-toggle" title="屏幕固定位置显示播放器">
+            <label class="header-toggle" title="Показывать плеер в фиксированном месте экрана">
                 <input type="checkbox" id="showFloatingButton">
                 <span>Плавающая кнопка</span>
             </label>
@@ -1254,13 +1254,13 @@ select.input { cursor: pointer; }
 
     <div class="app-body">
         <nav class="app-sidebar">
-            <div class="nav-item active" data-view="config"><i class="fa-solid fa-sliders"></i>基础配置</div>
-            <div class="nav-item" data-view="voice"><i class="fa-solid fa-user-astronaut"></i>音色管理</div>
+            <div class="nav-item active" data-view="config"><i class="fa-solid fa-sliders"></i>Основные настройки</div>
+            <div class="nav-item" data-view="voice"><i class="fa-solid fa-user-astronaut"></i>Управление голосами</div>
             <div class="nav-divider"></div>
-            <div class="nav-item" data-view="advanced"><i class="fa-solid fa-gear"></i>高级设置</div>
-            <div class="nav-item" data-view="cache"><i class="fa-solid fa-database"></i>缓存管理</div>
+            <div class="nav-item" data-view="advanced"><i class="fa-solid fa-gear"></i>Дополнительные настройки</div>
+            <div class="nav-item" data-view="cache"><i class="fa-solid fa-database"></i>Управление кэшем</div>
             <div class="nav-divider"></div>
-            <div class="nav-item" data-view="guide"><i class="fa-solid fa-circle-question"></i>使用说明</div>
+            <div class="nav-item" data-view="guide"><i class="fa-solid fa-circle-question"></i>Руководство</div>
         </nav>
 
         <main class="app-main">
@@ -1268,50 +1268,50 @@ select.input { cursor: pointer; }
             <!-- 基础配置 -->
             <div id="view-config" class="view active">
                 <div class="view-header">
-                    <h2 class="view-title">基础配置</h2>
-                    <p class="view-desc">TTS 服务连接与朗读设置</p>
+                    <h2 class="view-title">Основные настройки</h2>
+                    <p class="view-desc">Подключение к сервису TTS и настройки озвучки</p>
                 </div>
 
                 <div class="tip-box" style="margin-bottom: 16px;">
                     <i class="fa-solid fa-info-circle"></i>
                     <div>
-                        <strong>试用音色</strong> — 无需配置，使用插件服务器（21个音色）<br>
-                        <strong>鉴权音色</strong> — 需配置火山引擎 API（200+ 音色 + 复刻）
+                        <strong>Пробные голоса</strong> — без настройки, голоса с сервера плагина (21 голос)<br>
+                        <strong>Голоса по ключу</strong> — нужен API Volcano Engine (200+ голосов и клонирование)
                         <div data-tts-api-hint></div>
                     </div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">鉴权配置（可选）</div>
+                    <div class="card-title">Настройка ключа (необязательно)</div>
                     <div id="apiStatusBox" class="api-status-box not-configured">
                         <div class="api-status-icon"><i class="fa-solid fa-link-slash"></i></div>
                         <div class="api-status-info">
-                            <div class="api-status-title">未配置</div>
-                            <div class="api-status-desc">配置后可使用预设音色库和复刻音色</div>
+                            <div class="api-status-title">Не настроено</div>
+                            <div class="api-status-desc">После настройки доступны библиотека голосов и клонированные голоса</div>
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="form-label">AppID</label>
-                        <input type="text" id="appId" class="input" placeholder="火山引擎 AppID">
+                        <input type="text" id="appId" class="input" placeholder="AppID Volcano Engine">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Access Token</label>
                         <div class="input-row">
-                            <input type="password" id="accessKey" class="input" placeholder="火山引擎 Access Token">
+                            <input type="password" id="accessKey" class="input" placeholder="Access Token Volcano Engine">
                             <button id="toggleKey" class="btn btn-icon"><i class="fa-solid fa-eye"></i></button>
                         </div>
-                        <p class="form-hint">获取方式见「使用说明」页</p>
+                        <p class="form-hint">Способ получения — на странице «Инструкция»</p>
                     </div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">朗读设置</div>
+                    <div class="card-title">Настройки озвучки</div>
                     <div class="checkbox-row">
                         <input type="checkbox" id="autoSpeak" checked>
-                        <label for="autoSpeak">AI 回复后自动朗读</label>
+                        <label for="autoSpeak">Автоматически озвучивать ответы ИИ</label>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">语速</label>
+                        <label class="form-label">Скорость</label>
                         <div class="slider-row">
                             <input type="range" id="speechRate" min="0.5" max="2.0" step="0.1" value="1.0">
                             <span class="slider-val" id="speechRateValue">1.0x</span>
@@ -1320,13 +1320,13 @@ select.input { cursor: pointer; }
                 </div>
 
                 <div class="card">
-                    <div class="card-title">文本过滤</div>
+                    <div class="card-title">Фильтрация текста</div>
                     <div class="form-group">
-                        <label class="form-label">跳过区间</label>
-                        <p class="form-hint" style="margin-bottom: 8px;">遇到「起始」后跳过，直到「结束」。起始或结束可单独留空。</p>
+                        <label class="form-label">Диапазоны пропуска</label>
+                        <p class="form-hint" style="margin-bottom: 8px;">После «Начало» текст пропускается до «Конец». Начало или конец можно оставить пустыми по отдельности.</p>
                         <div class="rules-editor">
                             <div class="rules-header">
-                                <span class="rules-header-title">当前规则</span>
+                                <span class="rules-header-title">Текущие правила</span>
                                 <button class="btn btn-sm" id="addSkipRule"><i class="fa-solid fa-plus"></i> Добавить</button>
                             </div>
                             <div class="rules-list" id="skipRulesList"></div>
@@ -1335,12 +1335,12 @@ select.input { cursor: pointer; }
                     <div class="form-group">
                         <div class="checkbox-row" style="margin-bottom: 8px;">
                             <input type="checkbox" id="readRangesEnabled">
-                            <label for="readRangesEnabled">启用只读区间（仅朗读匹配内容）</label>
+                            <label for="readRangesEnabled">Включить диапазоны чтения (озвучивать только совпадения)</label>
                         </div>
-                        <p class="form-hint" style="margin-bottom: 8px;">起始或结束可单独留空。</p>
+                        <p class="form-hint" style="margin-bottom: 8px;">Начало или конец можно оставить пустыми по отдельности.</p>
                         <div class="rules-editor">
                             <div class="rules-header">
-                                <span class="rules-header-title">只读规则</span>
+                                <span class="rules-header-title">Правила чтения</span>
                                 <button class="btn btn-sm" id="addReadRule"><i class="fa-solid fa-plus"></i> Добавить</button>
                             </div>
                             <div class="rules-list" id="readRulesList"></div>
@@ -1354,31 +1354,31 @@ select.input { cursor: pointer; }
             <!-- 音色管理 -->
             <div id="view-voice" class="view">
                 <div class="view-header">
-                    <h2 class="view-title">音色管理</h2>
-                    <p class="view-desc">将喜欢的音色重命名加入【我的音色】</p>
+                    <h2 class="view-title">Управление голосами</h2>
+                    <p class="view-desc">Переименуйте понравившиеся голоса и добавьте их в «Мои голоса»</p>
                 </div>
 
                 <div class="current-voice-card" id="currentVoiceCard">
-                    <div class="current-voice-label">当前默认音色</div>
+                    <div class="current-voice-label">Текущий голос по умолчанию</div>
                     <div class="current-voice-display">
                         <div class="current-voice-icon"><i class="fa-solid fa-microphone-lines"></i></div>
                         <div class="current-voice-info">
                             <div class="current-voice-name" id="currentVoiceName">не выбран</div>
-                            <div class="current-voice-source" id="currentVoiceSource">请在下方选择音色</div>
+                            <div class="current-voice-source" id="currentVoiceSource">Выберите голос ниже</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="voice-tabs">
                     <button class="voice-tab active" data-panel="myVoice">
-                        <i class="fa-solid fa-star"></i> 我的
+                        <i class="fa-solid fa-star"></i> Мои
                         <span class="voice-tab-count" id="myVoiceCount">0</span>
                     </button>
                     <button class="voice-tab" data-panel="trialVoice">
-                        <i class="fa-solid fa-flask"></i> 试用
+                        <i class="fa-solid fa-flask"></i> Пробный
                     </button>
                     <button class="voice-tab" data-panel="authVoice">
-                        <i class="fa-solid fa-list"></i> 预设库
+                        <i class="fa-solid fa-list"></i> Библиотека
                     </button>
                 </div>
 
@@ -1387,37 +1387,37 @@ select.input { cursor: pointer; }
                     <div class="card">
                         <div class="test-voice-box">
                             <div class="test-voice-row">
-                                <input type="text" id="testTextMy" class="input" value="♪ 我能想到最浪漫的事～♪" placeholder="输入测试文本">
-                                <button class="btn btn-primary" id="testMyVoiceBtn"><i class="fa-solid fa-play"></i> 试听</button>
+                                <input type="text" id="testTextMy" class="input" value="♪ Самое романтичное, что можно представить～♪" placeholder="Введите тестовый текст">
+                                <button class="btn btn-primary" id="testMyVoiceBtn"><i class="fa-solid fa-play"></i> Прослушать</button>
                             </div>
                             <div class="test-voice-status" id="testMyStatus"></div>
                         </div>
                         
                         <p class="form-hint" style="margin-bottom: 12px;">
-                            点击选中设为默认。<span class="source-badge trial">试用</span> 无需配置，<span class="source-badge auth">鉴权</span> 需配置 API
+                            Нажмите, чтобы выбрать и назначить по умолчанию.<span class="source-badge trial">Пробный</span> без настройки,<span class="source-badge auth">По ключу</span> требуется настройка API
                         </p>
                         <div class="voice-list" id="myVoiceList"></div>
                         <div id="myVoiceEmpty" class="rules-empty">
                             <i class="fa-solid fa-inbox" style="font-size: 24px; margin-bottom: 8px; display: block; opacity: 0.5;"></i>
-                            暂无音色，请从「试用」或「预设库」添加
+                            Голосов пока нет. Добавьте из «Пробные» или «Библиотека».
                         </div>
                         
                         <div class="voice-add-form">
-                            <div class="form-label" style="margin-bottom: 8px;">手动添加复刻音色 <span class="source-badge auth">鉴权</span></div>
+                            <div class="form-label" style="margin-bottom: 8px;">Добавить клонированный голос вручную <span class="source-badge auth">По ключу</span></div>
                             <div class="voice-add-row">
                                 <div class="form-group">
-                                    <label class="form-label">音色 ID</label>
-                                    <input type="text" id="newVoiceId" class="input" placeholder="如 S_xxx">
+                                    <label class="form-label">ID голоса</label>
+                                    <input type="text" id="newVoiceId" class="input" placeholder="напр. S_xxx">
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Название</label>
-                                    <input type="text" id="newVoiceName" class="input" placeholder="显示名称">
+                                    <input type="text" id="newVoiceName" class="input" placeholder="Отображаемое название">
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label">复刻版本</label>
+                                    <label class="form-label">Версия клонирования</label>
                                     <select id="newVoiceResourceId" class="input">
-                                        <option value="seed-icl-2.0">复刻 2.0</option>
-                                        <option value="seed-icl-1.0">复刻 1.0</option>
+                                        <option value="seed-icl-2.0">Клонирование 2.0</option>
+                                        <option value="seed-icl-1.0">Клонирование 1.0</option>
                                     </select>
                                 </div>
                                 <button class="btn btn-primary" id="addMySpeakerBtn" style="margin-top: 18px;"><i class="fa-solid fa-plus"></i></button>
@@ -1431,8 +1431,8 @@ select.input { cursor: pointer; }
                     <div class="card">
                         <div class="test-voice-box">
                             <div class="test-voice-row">
-                                <input type="text" id="testTextTrial" class="input" value="咳~♪祝你生日快乐～" placeholder="输入测试文本">
-                                <button class="btn btn-primary" id="testTrialVoiceBtn"><i class="fa-solid fa-play"></i> 试听</button>
+                                <input type="text" id="testTextTrial" class="input" value="Кхм~♪ С днём рождения тебя～" placeholder="Введите тестовый текст">
+                                <button class="btn btn-primary" id="testTrialVoiceBtn"><i class="fa-solid fa-play"></i> Прослушать</button>
                             </div>
                             <div class="test-voice-status" id="testTrialStatus"></div>
                         </div>
@@ -1440,8 +1440,8 @@ select.input { cursor: pointer; }
                         <div class="voice-list" id="trialVoiceList"></div>
                         
                         <div class="preset-save-row">
-                            <input type="text" id="saveAsNameTrial" class="input" placeholder="保存名称（可选）">
-                            <button class="btn btn-primary" id="saveToMyVoiceTrialBtn"><i class="fa-solid fa-plus"></i> 添加到我的音色</button>
+                            <input type="text" id="saveAsNameTrial" class="input" placeholder="Название для сохранения (необязательно)">
+                            <button class="btn btn-primary" id="saveToMyVoiceTrialBtn"><i class="fa-solid fa-plus"></i> Добавить в «Мои голоса»</button>
                         </div>
                     </div>
                 </div>
@@ -1451,117 +1451,117 @@ select.input { cursor: pointer; }
                     <div class="card">
                         <div id="authVoiceNotice" class="tip-box warning" style="margin-bottom: 16px;">
                             <i class="fa-solid fa-exclamation-triangle"></i>
-                            <div>使用预设音色库需要先配置鉴权 API，请前往「基础配置」页面设置。</div>
+                            <div>Для библиотеки голосов сначала настройте ключ API на странице «Основные настройки».</div>
                         </div>
                         
                         <div class="test-voice-box">
                             <div class="test-voice-row">
-                                <input type="text" id="testTextAuth" class="input" value="预备，唱：两只老虎，两只老虎..." placeholder="输入测试文本">
-                                <button class="btn btn-primary" id="testAuthVoiceBtn"><i class="fa-solid fa-play"></i> 试听</button>
+                                <input type="text" id="testTextAuth" class="input" value="Приготовились, поём: два весёлых гуся, два весёлых гуся..." placeholder="Введите тестовый текст">
+                                <button class="btn btn-primary" id="testAuthVoiceBtn"><i class="fa-solid fa-play"></i> Прослушать</button>
                             </div>
                             <div class="test-voice-status" id="testAuthStatus"></div>
                         </div>
                         
                         <div class="voice-search">
-                            <input type="text" id="voiceSearchInput" class="input" placeholder="搜索音色名称...">
+                            <input type="text" id="voiceSearchInput" class="input" placeholder="Поиск по названию голоса...">
                         </div>
                         <div class="voice-filters">
                             <select id="voiceGenderFilter">
-                                <option value="all">全部性别</option>
-                                <option value="female">女声</option>
-                                <option value="male">男声</option>
-                                <option value="other">其他</option>
+                                <option value="all">Любой пол</option>
+                                <option value="female">Женский</option>
+                                <option value="male">Мужской</option>
+                                <option value="other">Другой</option>
                             </select>
                             <select id="voiceModelFilter">
-                                <option value="all">全部模型</option>
+                                <option value="all">Все модели</option>
                                 <option value="tts2">2.0</option>
                                 <option value="tts1">1.0</option>
                             </select>
                             <select id="voiceLangFilter">
-                                <option value="all">全部语种</option>
-                                <option value="zh">中文</option>
-                                <option value="en">英文</option>
-                                <option value="other">日语、西班牙</option>
-                                <option value="multi">多语</option>
+                                <option value="all">Все языки</option>
+                                <option value="zh">Китайский</option>
+                                <option value="en">Английский</option>
+                                <option value="other">Японский, испанский</option>
+                                <option value="multi">Многоязычный</option>
                             </select>
                             <select id="voiceSceneFilter">
-                                <option value="all">全部场景</option>
+                                <option value="all">Все сцены</option>
                             </select>
                         </div>
                         
                         <div class="voice-list" id="authVoiceList"></div>
                         
                         <div class="preset-save-row">
-                            <input type="text" id="saveAsNameAuth" class="input" placeholder="保存名称（可选）">
-                            <button class="btn btn-primary" id="saveToMyVoiceAuthBtn"><i class="fa-solid fa-plus"></i> 添加到我的音色</button>
+                            <input type="text" id="saveAsNameAuth" class="input" placeholder="Название для сохранения (необязательно)">
+                            <button class="btn btn-primary" id="saveToMyVoiceAuthBtn"><i class="fa-solid fa-plus"></i> Добавить в «Мои голоса»</button>
                         </div>
                     </div>
                 </div>
 
-                <button class="btn btn-primary" id="saveVoiceBtn" style="margin-top: 8px;"><i class="fa-solid fa-floppy-disk"></i> 保存音色设置</button>
+                <button class="btn btn-primary" id="saveVoiceBtn" style="margin-top: 8px;"><i class="fa-solid fa-floppy-disk"></i> Сохранить настройки голоса</button>
             </div>
 
             <!-- 高级设置 -->
             <div id="view-advanced" class="view">
                 <div class="view-header">
-                    <h2 class="view-title">高级设置</h2>
-                    <p class="view-desc">计费、缓存与过滤选项（鉴权模式）</p>
+                    <h2 class="view-title">Дополнительные настройки</h2>
+                    <p class="view-desc">Биллинг, кэш и фильтрация (режим с ключом API)</p>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">计费与缓存</div>
+                    <div class="card-title">Биллинг и кэш</div>
                     <div class="checkbox-row">
                         <input type="checkbox" id="usageReturn">
-                        <label for="usageReturn">返回计费用量（text_words）</label>
+                        <label for="usageReturn">Возвращать расход слов (text_words)</label>
                     </div>
                     <div class="checkbox-row">
                         <input type="checkbox" id="serverCacheEnabled">
-                        <label for="serverCacheEnabled">启用火山服务端缓存</label>
+                        <label for="serverCacheEnabled">Включить серверный кэш Volcano Engine</label>
                     </div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">过滤与识别</div>
+                    <div class="card-title">Фильтрация и распознавание</div>
                     <div class="checkbox-row">
                         <input type="checkbox" id="disableMarkdownFilter">
-                        <label for="disableMarkdownFilter">启用 Markdown 过滤</label>
+                        <label for="disableMarkdownFilter">Включить фильтрацию Markdown</label>
                     </div>
                     <div class="checkbox-row">
                         <input type="checkbox" id="useTts11" checked>
-                        <label for="useTts11">启用 1.1 模型（仅对 seed-tts-1.0 生效）</label>
+                        <label for="useTts11">Включить модель 1.1 (только для seed-tts-1.0)</label>
                     </div>
                     <div class="checkbox-row">
                         <input type="checkbox" id="disableEmojiFilter">
-                        <label for="disableEmojiFilter">不过滤 Emoji</label>
+                        <label for="disableEmojiFilter">Не фильтровать Emoji</label>
                     </div>
                     <div class="checkbox-row">
                         <input type="checkbox" id="enableLanguageDetector">
-                        <label for="enableLanguageDetector">启用自动语种识别</label>
+                        <label for="enableLanguageDetector">Включить автоопределение языка</label>
                     </div>
                     <div class="form-group" style="margin-top: 12px;">
-                        <label class="form-label">指定语种</label>
-                        <input type="text" id="explicitLanguage" class="input" placeholder="如：zh-cn / en / crosslingual">
+                        <label class="form-label">Указать язык</label>
+                        <input type="text" id="explicitLanguage" class="input" placeholder="напр.: zh-cn / en / crosslingual">
                     </div>
                     <div class="form-row" style="margin-top: 12px;">
                         <div class="form-group">
-                            <label class="form-label">括号过滤长度</label>
+                            <label class="form-label">Длина фильтра скобок</label>
                             <input type="number" id="maxLengthToFilterParenthesis" class="input" min="0" max="500">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">音高调整</label>
+                            <label class="form-label">Настройка высоты тона</label>
                             <input type="number" id="postProcessPitch" class="input" min="-12" max="12">
                         </div>
                     </div>
                 </div>
 
-                <button class="btn btn-primary" id="saveAdvancedBtn"><i class="fa-solid fa-floppy-disk"></i> 保存高级设置</button>
+                <button class="btn btn-primary" id="saveAdvancedBtn"><i class="fa-solid fa-floppy-disk"></i> Сохранить дополнительные настройки</button>
             </div>
 
             <!-- 缓存管理 -->
             <div id="view-cache" class="view">
                 <div class="view-header">
-                    <h2 class="view-title">缓存管理</h2>
-                    <p class="view-desc">本地音频缓存统计与清理</p>
+                    <h2 class="view-title">Управление кэшем</h2>
+                    <p class="view-desc">Статистика и очистка локального кэша аудио</p>
                 </div>
 
                 <div class="card">
@@ -1569,7 +1569,7 @@ select.input { cursor: pointer; }
                         <div class="stats-group">
                             <div class="stats-item">
                                 <div class="stats-value" id="cacheCount">0</div>
-                                <div class="stats-label">缓存条数</div>
+                                <div class="stats-label">Записей в кэше</div>
                             </div>
                             <div class="stats-item">
                                 <div class="stats-value" id="cacheSize">0 MB</div>
@@ -1577,29 +1577,29 @@ select.input { cursor: pointer; }
                             </div>
                             <div class="stats-item">
                                 <div class="stats-value" id="cacheHits">0</div>
-                                <div class="stats-label">命中</div>
+                                <div class="stats-label">Попадания</div>
                             </div>
                             <div class="stats-item">
                                 <div class="stats-value" id="cacheMisses">0</div>
-                                <div class="stats-label">未命中</div>
+                                <div class="stats-label">Промахи</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">缓存配置</div>
+                    <div class="card-title">Настройки кэша</div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">缓存天数</label>
+                            <label class="form-label">Срок хранения (дней)</label>
                             <input type="number" id="cacheDays" class="input" min="1" max="30">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">最大条数</label>
+                            <label class="form-label">Максимум записей</label>
                             <input type="number" id="cacheMaxEntries" class="input" min="10" max="5000">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">最大容量 (MB)</label>
+                            <label class="form-label">Максимальный объём (МБ)</label>
                             <input type="number" id="cacheMaxMB" class="input" min="10" max="5000">
                         </div>
                     </div>
@@ -1616,74 +1616,74 @@ select.input { cursor: pointer; }
             <!-- 使用说明 -->
             <div id="view-guide" class="view">
                 <div class="view-header">
-                    <h2 class="view-title">使用说明</h2>
-                    <p class="view-desc">配音指令与开通流程</p>
+                    <h2 class="view-title">Руководство</h2>
+                    <p class="view-desc">Директивы озвучки и порядок активации</p>
                 </div>
 
                 <div class="guide-box">
-                    <h3><i class="fa-solid fa-terminal"></i> 配音指令</h3>
-                    <p>格式：<code>[tts:speaker=音色名;emotion=情绪;context=语气提示]</code> 放在正文前一行</p>
-                    <p>speaker、emotion、context 三个参数可任意组合、任意顺序，用分号分隔</p>
-                    <p>每遇到一个新 <code>[tts:...]</code> 块会分段朗读，按顺序播放</p>
-                    <p>未写 <code>speaker=</code> 的块使用当前选中的默认音色</p>
+                    <h3><i class="fa-solid fa-terminal"></i> Директивы озвучки</h3>
+                    <p>Формат:<code>[tts:speaker=имя_голоса;emotion=эмоция;context=подсказка]</code> ставится на строку перед текстом</p>
+                    <p>Параметры speaker, emotion и context можно комбинировать в любом порядке и разделять точкой с запятой</p>
+                    <p>При каждом новом <code>[tts:...]</code> блоке текст читается по частям и воспроизводится по порядку</p>
+                    <p>Для блоков без <code>speaker=</code> используется выбранный по умолчанию голос</p>
                     
-                    <p style="margin-top: 12px;"><strong>音色（speaker）</strong></p>
-                    <p>只能指定"我的音色"中保存的名称。例如保存了名为"小白"的音色，则可用 <code>speaker=小白</code>。</p>
+                    <p style="margin-top: 12px;"><strong>Голос (speaker)</strong></p>
+                    <p>Можно указывать только названия, сохранённые в «Мои голоса». Например, если сохранить голос «Малыш», можно указать <code>speaker=Малыш</code>。</p>
                     
-                    <p style="margin-top: 12px;"><strong>情感（emotion）可用值：</strong></p>
-                    <pre>中文：开心、悲伤、生气、惊讶、恐惧、厌恶、激动、冷漠、中性、沮丧、撒娇、害羞、安慰、鼓励、咆哮、焦急、温柔、讲故事、自然讲述、情感电台、磁性、广告营销、气泡音、低语、新闻播报、娱乐八卦、方言、对话、闲聊、温暖、深情、权威
+                    <p style="margin-top: 12px;"><strong>Доступные значения эмоций (emotion):</strong></p>
+                    <pre>По-китайски: 开心, 悲伤, 生气, 惊讶, 恐惧, 厌恶, 激动, 冷漠, 中性, 沮丧, 撒娇, 害羞, 安慰, 鼓励, 咆哮, 焦急, 温柔, 讲故事, 自然讲述, 情感电台, 磁性, 广告营销, 气泡音, 低语, 新闻播报, 娱乐八卦, 方言, 对话, 闲聊, 温暖, 深情, 权威
 
-英文：happy, sad, angry, surprised, fear, hate, excited, coldness, neutral, depressed, lovey-dovey, shy, comfort, tension, tender, storytelling, radio, magnetic, advertising, vocal-fry, asmr, news, entertainment, dialect, chat, warm, affectionate, authoritative</pre>
+По-английски: happy, sad, angry, surprised, fear, hate, excited, coldness, neutral, depressed, lovey-dovey, shy, comfort, tension, tender, storytelling, radio, magnetic, advertising, vocal-fry, asmr, news, entertainment, dialect, chat, warm, affectionate, authoritative</pre>
                     
-                    <p style="margin-top: 12px;"><strong>语气提示（context）</strong>仅对 seed-tts-2.0 生效：</p>
-                    <p>例如："用更委屈的语气"、"放慢一点，压低音量"</p>
+                    <p style="margin-top: 12px;"><strong>Подсказка интонации (context)</strong>Действует только для seed-tts-2.0:</p>
+                    <p>Например: «говори более обиженным тоном», «помедленнее и тише»</p>
                 </div>
 
                 <div class="guide-box">
-                    <h3><i class="fa-solid fa-user-plus"></i> 复刻音色使用</h3>
+                    <h3><i class="fa-solid fa-user-plus"></i> Использование клонированных голосов</h3>
                     <ol>
-                        <li>在火山官网复刻音色</li>
-                        <li>获取音色ID（格式 <code>S_xxxxxxxx</code>）</li>
-                        <li>在"音色管理" → "我的音色"中添加</li>
+                        <li>Склонируйте голос на сайте Volcano Engine</li>
+                        <li>Получите ID голоса (формат <code>S_xxxxxxxx</code>）</li>
+                        <li>Добавьте: «Управление голосами» → «Мои голоса»</li>
                     </ol>
                 </div>
 
                 <div class="tip-box warning" style="margin-bottom: 16px;">
                     <i class="fa-solid fa-exclamation-triangle"></i>
-                    <div><strong>以下是鉴权模式的开通教程</strong>，试用音色无需配置。</div>
+                    <div><strong>Ниже — инструкция по активации режима с ключом API</strong>, для пробных голосов настройка не требуется.</div>
                 </div>
 
                 <div class="guide-box">
-                    <h3><i class="fa-solid fa-server"></i> 开启 CORS 代理</h3>
+                    <h3><i class="fa-solid fa-server"></i> Включение прокси CORS</h3>
                     <ol>
-                        <li>打开酒馆目录的 config.yaml</li>
-                        <li>将 enableCorsProxy 改为 true 并保存</li>
-                        <li>重启酒馆（重启容器/进程，不是 F5 刷新）</li>
+                        <li>Откройте файл config.yaml в каталоге SillyTavern</li>
+                        <li>Измените enableCorsProxy на true и сохраните файл</li>
+                        <li>Перезапустите SillyTavern (контейнер или процесс, а не обновление страницы по F5)</li>
                     </ol>
                 </div>
 
                 <div class="guide-box">
-                    <h3><i class="fa-solid fa-check-circle"></i> 开通服务（推荐一次性开通全部）</h3>
+                    <h3><i class="fa-solid fa-check-circle"></i> Активация сервиса (рекомендуется активировать всё сразу)</h3>
                     <div class="guide-link">
                         <a href="https://console.volcengine.com/speech/new/setting/activate" target="_blank">https://console.volcengine.com/speech/new/setting/activate</a>
                     </div>
-                    <img class="guide-image" src="开通管理.png" alt="开通管理">
+                    <img class="guide-image" src="开通管理.png" alt="Управление активацией">
                 </div>
 
                 <div class="guide-box">
-                    <h3><i class="fa-solid fa-key"></i> 获取 Access Token / AppID</h3>
+                    <h3><i class="fa-solid fa-key"></i> Получите Access Token / AppID</h3>
                     <div class="guide-link">
                         <a href="https://console.volcengine.com/speech/service/8" target="_blank">https://console.volcengine.com/speech/service/8</a>
                     </div>
-                    <img class="guide-image" src="获取ID和KEY.png" alt="获取ID和KEY">
+                    <img class="guide-image" src="获取ID和KEY.png" alt="Получение ID и KEY">
                 </div>
 
                 <div class="guide-box">
-                    <h3><i class="fa-solid fa-microphone-lines"></i> 声音复刻入口(复刻后去音色库拿ID)</h3>
+                    <h3><i class="fa-solid fa-microphone-lines"></i> Клонирование голоса (после клонирования ID берётся в библиотеке голосов)</h3>
                     <div class="guide-link">
                         <a href="https://console.volcengine.com/speech/new/experience/clone" target="_blank">https://console.volcengine.com/speech/new/experience/clone</a>
                     </div>
-                    <img class="guide-image" src="声音复刻.png" alt="声音复刻">
+                    <img class="guide-image" src="声音复刻.png" alt="Клонирование голоса">
                 </div>
             </div>
 
@@ -1692,11 +1692,11 @@ select.input { cursor: pointer; }
 
     <nav class="mobile-nav">
         <div class="mobile-nav-inner">
-            <div class="mobile-nav-item active" data-view="config"><i class="fa-solid fa-sliders"></i><span>配置</span></div>
-            <div class="mobile-nav-item" data-view="voice"><i class="fa-solid fa-user-astronaut"></i><span>音色</span></div>
-            <div class="mobile-nav-item" data-view="advanced"><i class="fa-solid fa-gear"></i><span>高级</span></div>
-            <div class="mobile-nav-item" data-view="cache"><i class="fa-solid fa-database"></i><span>缓存</span></div>
-            <div class="mobile-nav-item" data-view="guide"><i class="fa-solid fa-circle-question"></i><span>说明</span></div>
+            <div class="mobile-nav-item active" data-view="config"><i class="fa-solid fa-sliders"></i><span>Настройка</span></div>
+            <div class="mobile-nav-item" data-view="voice"><i class="fa-solid fa-user-astronaut"></i><span>Голос</span></div>
+            <div class="mobile-nav-item" data-view="advanced"><i class="fa-solid fa-gear"></i><span>Дополнительно</span></div>
+            <div class="mobile-nav-item" data-view="cache"><i class="fa-solid fa-database"></i><span>Кэш</span></div>
+            <div class="mobile-nav-item" data-view="guide"><i class="fa-solid fa-circle-question"></i><span>Справка</span></div>
         </div>
     </nav>
 

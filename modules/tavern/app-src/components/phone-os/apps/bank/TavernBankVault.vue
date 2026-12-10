@@ -173,7 +173,7 @@ watch(deposits, (nextDeposits) => {
                   <dd>{{ position.remainingRounds > 0 ? `${position.remainingRounds} 回合` : '待结算' }}</dd>
                 </div>
                 <div>
-                  <dt>状态</dt>
+                  <dt>Состояния</dt>
                   <dd>锁定至到期</dd>
                 </div>
               </dl>

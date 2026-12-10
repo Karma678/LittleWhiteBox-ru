@@ -3,16 +3,16 @@ import { buildDossierModel } from './dossier-model.js';
 import { DOSSIER_COPY } from './dossier-copy.js';
 
 export const ARCHIVE_COPY = Object.freeze({
-    allEvents: '全部剧情', allSubjects: '全部对象', unknownRole: '未标注',
-    newest: '最新在前', oldest: '最早在前',
-    search: { story: '搜索剧情', people: '搜索人物', world: '搜索世界' },
-    noResults: '没有找到匹配的内容', noEvents: '还没有剧情记录',
-    noEventsHint: '总结当前聊天后，故事的经过会在这里展开。',
-    noPeople: '暂无人物记录', noFacts: '暂无世界状态', noAliases: '暂无相关别名',
-    eventDetail: '剧情详情', personDetail: '人物档案', editEvents: '编辑剧情',
-    participants: '参与人物', causes: '前因', noTime: '未标注时间', untitled: '未命名事件',
-    noTrajectory: '暂无人物轨迹', disabledChat: '当前聊天已停用',
-    noGraphPeople: '关系图中暂无人物',
+    allEvents: 'Весь сюжет', allSubjects: 'Все объекты', unknownRole: 'Без метки',
+    newest: 'Сначала новые', oldest: 'Сначала старые',
+    search: { story: 'Поиск по сюжету', people: 'Поиск по персонажам', world: 'Поиск по миру' },
+    noResults: 'Ничего не найдено', noEvents: 'Записей о сюжете пока нет',
+    noEventsHint: 'После сводки текущего чата здесь появится ход истории.',
+    noPeople: 'Записей о персонажах пока нет', noFacts: 'Состояний мира пока нет', noAliases: 'Связанных псевдонимов пока нет',
+    eventDetail: 'Детали сюжета', personDetail: 'Профиль персонажа', editEvents: 'Изменить события',
+    participants: 'Участники', causes: 'Причины', noTime: 'Время не указано', untitled: 'Без названия',
+    noTrajectory: 'Траекторий персонажей пока нет', disabledChat: 'Текущий чат отключён',
+    noGraphPeople: 'В графе связей пока нет персонажей',
 });
 
 export function getArchiveStateFacts(data) {

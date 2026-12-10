@@ -30,7 +30,7 @@ import { SUMMARY_EVENT_STYLE_RULES, resolveSummaryStyle, buildSummaryAssistantDo
 
 use([GraphChart, CanvasRenderer]);
 
-const UNANNOTATED_LABEL = '未标注';
+const UNANNOTATED_LABEL = 'Без метки';
 const VECTOR_API_TIMEOUT_NORMALIZERS = {
     embedding: normalizeQueryEmbeddingTimeoutSec,
     rerank: normalizeRerankTimeoutSec,
@@ -52,7 +52,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
     const textApiEditor = mountTextApiSettings(document.getElementById('summary-text-api'), { feature: 'summary', namespace: 'LittleWhiteBox-StoryFrame' });
 
     function formatVectorPackageCounts(result) {
-        return `${result.stateVectorCount} 锚点向量、${result.chunkCount} 片段向量、${result.eventCount} 事件向量`;
+        return `Векторов якорей: ${result.stateVectorCount}, векторов фрагментов: ${result.chunkCount}, векторов событий: ${result.eventCount}`;
     }
 
     function normalizeApiBaseUrl(url) {
@@ -293,10 +293,10 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
     }
 
     const SECTION_META = {
-        keywords: { title: '编辑关键词', hint: '每行一个关键词，格式：关键词|权重（核心/重要/一般）' },
-        events: { title: '编辑事件时间线', hint: '编辑时，每个事件要素都应完整' },
-        characters: { title: '编辑人物关系', hint: '编辑时，每个要素都应完整' },
-        aliases: { title: '编辑别名映射', hint: '别名与角色主名必须不同；确认依据可留空' }
+        keywords: { title: 'Изменить ключевые слова', hint: 'По одному ключевому слову в строке; формат: ключевое слово|вес (核心/重要/一般)' },
+        events: { title: 'Редактирование хронологии событий', hint: 'При редактировании заполняйте все элементы события.' },
+        characters: { title: 'Редактирование связей персонажей', hint: 'При редактировании заполняйте все элементы.' },
+        aliases: { title: 'Редактирование сопоставления псевдонимов', hint: 'Псевдоним должен отличаться от основного имени персонажа; обоснование можно оставить пустым.' }
     };
 
     const TREND_COLORS = {
@@ -589,10 +589,10 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
         label.classList.toggle('is-disabled', !enabled);
 
         const title = !vectorEnabled
-            ? '需先启用向量功能'
+            ? 'Сначала включите векторы'
             : !hideEnabled
-                ? '需先开启“隐藏已总结”'
-                : '开：按最新向量楼层作为隐藏计算锚点\n关：按最新的大总结楼层作为隐藏计算锚点\n提示：若您的第三方模型 API 支持 Context Caching（上下文缓存），关闭此项可提高缓存命中率；开启此项则影响命中，但语义和上下文更自然';
+                ? 'Сначала включите скрытие суммированных сообщений'
+                : 'Вкл.: за опорное сообщение для скрытия берётся последнее сообщение с вектором\nВыкл.: за опорное сообщение для скрытия берётся последнее сообщение основной сводки\nПодсказка: если сторонний API модели поддерживает Context Caching (кеширование контекста), выключение повышает вероятность попадания в кеш; включение на неё влияет, но семантика и контекст получаются естественнее.';
         label.title = title;
         if (info) {
             info.title = title;
@@ -683,7 +683,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
                 if (timeoutMs > 0) {
                     timeoutId = setTimeout(() => {
                         pendingConfigSaveRequests.delete(requestId);
-                        setStatusText(statusEl, `${options.errorPrefix || '保存失败：'}请求超时（>${Math.round(timeoutMs / 1000)}s）`, 'error');
+                        setStatusText(statusEl, `${options.errorPrefix || 'Сохранение не удалось: '}Таймаут запроса (>${Math.round(timeoutMs / 1000)} с)`, 'error');
                         resolve(false);
                     }, timeoutMs);
                 }
@@ -691,7 +691,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
                     resolve,
                     statusId,
                     successMessage: options.successMessage || 'Настройки сохранены',
-                    errorPrefix: options.errorPrefix || '保存失败：',
+                    errorPrefix: options.errorPrefix || 'Сохранение не удалось: ',
                     timeoutId,
                 });
                 postMsg('SAVE_PANEL_CONFIG', { config, requestId });
@@ -746,7 +746,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
         }
 
         const cache = Array.isArray(profile.modelCache) ? profile.modelCache : [];
-        setSelectOptions($(`${prefix}-api-model-select`), cache, '请选择');
+        setSelectOptions($(`${prefix}-api-model-select`), cache, 'Выберите');
         $(`${prefix}-api-model-select`).value = cache.includes(profile.model) ? profile.model : '';
         updateVectorProviderUI(prefix, provider);
     }
@@ -797,7 +797,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
         }
         $(`${prefix}-api-key`).value = profile.key || '';
         $(`${prefix}-api-model-text`).value = profile.model || '';
-        setSelectOptions($(`${prefix}-api-model-select`), cache, '请选择');
+        setSelectOptions($(`${prefix}-api-model-select`), cache, 'Выберите');
         $(`${prefix}-api-model-select`).value = cache.includes(profile.model) ? profile.model : '';
     }
 
@@ -807,20 +807,20 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
         const statusEl = $(`${prefix}-api-connect-status`);
         const btn = $(`${prefix}-btn-connect`);
         if (!pv.canFetch) {
-            statusEl.textContent = '当前渠道不支持自动拉取模型';
+            statusEl.textContent = 'Этот канал не поддерживает автоматический список моделей';
             return;
         }
 
         const baseUrl = $(`${prefix}-api-url`).value.trim();
         const apiKey = $(`${prefix}-api-key`).value.trim();
         if (!apiKey) {
-            statusEl.textContent = '请先填写 API KEY';
+            statusEl.textContent = 'Сначала укажите API KEY';
             return;
         }
 
         btn.disabled = true;
-        btn.textContent = '连接中...';
-        statusEl.textContent = '连接中...';
+        btn.textContent = 'Подключение...';
+        statusEl.textContent = 'Подключение...';
 
         try {
             let models = null;
@@ -830,7 +830,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
                 });
                 if (models?.length) break;
             }
-            if (!models?.length) throw new Error('未获取到模型列表');
+            if (!models?.length) throw new Error('Список моделей не получен');
 
             const allModels = [...new Set(models)];
             const filteredModels = filterVectorModelsByPurpose(prefix, allModels);
@@ -839,20 +839,20 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
             apiCfg.providers = normalizeProviderProfiles(prefix, apiCfg);
             apiCfg.providers[provider] ||= createDefaultProviderProfile(provider, VECTOR_API_DEFAULT_MODELS[prefix]);
             apiCfg.providers[provider].modelCache = filteredModels;
-            setSelectOptions($(`${prefix}-api-model-select`), apiCfg.providers[provider].modelCache, '请选择');
+            setSelectOptions($(`${prefix}-api-model-select`), apiCfg.providers[provider].modelCache, 'Выберите');
             $(`${prefix}-api-model-select-row`).classList.remove('hidden');
             if (!$(`${prefix}-api-model-text`).value.trim()) {
                 $(`${prefix}-api-model-text`).value = filteredModels[0];
                 $(`${prefix}-api-model-select`).value = filteredModels[0];
             }
             statusEl.textContent = filteredModels.length === allModels.length
-                ? `拉取成功：${filteredModels.length} 个模型`
-                : `拉取成功：共 ${allModels.length} 个，已筛出 ${filteredModels.length} 个适合当前用途的模型`;
+                ? `Успешно: моделей — ${filteredModels.length}`
+                : `Успешно: всего моделей — ${allModels.length}, подходящих для текущей задачи — ${filteredModels.length}`;
         } catch (e) {
-            statusEl.textContent = '拉取失败：' + (e.message || '请检查 URL 和 KEY');
+            statusEl.textContent = 'Не удалось получить список: ' + (e.message || 'Проверьте URL и KEY');
         } finally {
             btn.disabled = false;
-            btn.textContent = '连接 / 拉取模型列表';
+            btn.textContent = 'Подключиться / получить список моделей';
         }
     }
 
@@ -997,8 +997,8 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
         if (extraWrap && extra) {
             if (empty > 0 || fail > 0) {
                 const parts = [];
-                if (empty > 0) parts.push(`空 ${empty}`);
-                if (fail > 0) parts.push(`失败 ${fail}`);
+                if (empty > 0) parts.push(`Пустых: ${empty}`);
+                if (fail > 0) parts.push(`Сбоев: ${fail}`);
                 extra.textContent = parts.join(' · ');
                 extraWrap.style.display = '';
                 if (extraSep) extraSep.style.display = '';
@@ -1071,20 +1071,20 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
     function initAnchorUI() {
         $('btn-anchor-generate').onclick = () => {
             if (anchorGenerating || vectorGenerating) return;
-            updateAnchorProgress(0, 0, '检查锚点缺漏...');
+            updateAnchorProgress(0, 0, 'Проверка пропусков якорей...');
             postMsg('ANCHOR_GENERATE');
         };
 
         $('btn-anchor-clear').onclick = async () => {
             if (anchorGenerating || vectorGenerating) return;
-            if (await showConfirm('清空锚点', '清空所有记忆锚点？（L0 向量也会一并清除）')) {
+            if (await showConfirm('Очистить якоря', 'Очистить все якоря памяти? (векторы L0 также будут удалены)')) {
                 postMsg('ANCHOR_CLEAR');
             }
         };
 
         $('btn-anchor-cancel').onclick = () => {
             $('btn-anchor-cancel').disabled = true;
-            $('btn-anchor-cancel').textContent = '停止中...';
+            $('btn-anchor-cancel').textContent = 'Остановка...';
             postMsg('ANCHOR_CANCEL');
         };
     }
@@ -1107,7 +1107,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
                 if (!input || !btn) return;
                 const show = input.type === 'password';
                 input.type = show ? 'text' : 'password';
-                btn.textContent = show ? '隐藏' : '显示';
+                btn.textContent = show ? 'Скрыть' : 'Показать';
             };
 
             $(`${prefix}-api-provider`).onchange = e => {
@@ -1147,49 +1147,49 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
 
         $('btn-gen-vectors').onclick = () => {
             if (vectorGenerating || anchorGenerating) return;
-            updateVectorProgress({ current: 0, total: 0, message: '准备重建向量...' });
+            updateVectorProgress({ current: 0, total: 0, message: 'Подготовка к пересборке векторов...' });
             postMsg('VECTOR_GENERATE', { config: getVectorConfig() });
         };
 
         $('btn-repair-vectors').onclick = () => {
             if (vectorGenerating || anchorGenerating) return;
-            updateVectorProgress({ current: 0, total: 0, message: '检查向量缺漏...' });
+            updateVectorProgress({ current: 0, total: 0, message: 'Проверка пропусков векторов...' });
             postMsg('VECTOR_REPAIR', { config: getVectorConfig() });
         };
 
         $('btn-clear-vectors').onclick = async () => {
             if (vectorGenerating || anchorGenerating) return;
-            if (await showConfirm('清空向量', '确定清空所有向量数据？')) {
+            if (await showConfirm('Очистить векторы', 'Удалить все данные векторов?')) {
                 postMsg('VECTOR_CLEAR');
             }
         };
 
         $('btn-cancel-vectors').onclick = () => {
             $('btn-cancel-vectors').disabled = true;
-            $('btn-cancel-vectors').textContent = '停止中...';
+            $('btn-cancel-vectors').textContent = 'Остановка...';
             postMsg('VECTOR_CANCEL_GENERATE');
         };
 
         $('btn-export-vectors').onclick = () => {
             $('btn-export-vectors').disabled = true;
-            $('vector-io-status').textContent = '导出中...';
+            $('vector-io-status').textContent = 'Экспорт...';
             postMsg('VECTOR_EXPORT');
         };
 
         $('btn-import-vectors').onclick = () => {
             $('btn-import-vectors').disabled = true;
-            $('vector-io-status').textContent = '导入中...';
+            $('vector-io-status').textContent = 'Импорт...';
             postMsg('VECTOR_IMPORT_PICK');
         };
         $('btn-backup-server').onclick = () => {
             $('btn-backup-server').disabled = true;
-            $('server-io-status').textContent = '备份中...';
+            $('server-io-status').textContent = 'Создание резервной копии...';
             postMsg('VECTOR_BACKUP_SERVER');
         };
 
         $('btn-restore-server').onclick = () => {
             $('btn-restore-server').disabled = true;
-            $('server-io-status').textContent = '恢复中...';
+            $('server-io-status').textContent = 'Восстановление...';
             postMsg('VECTOR_RESTORE_SERVER');
         };
 
@@ -1435,7 +1435,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
         const wc = { '核心': 'p', '重要': 's', high: 'p', medium: 's' };
         setHtml($('keywords-cloud'), kw.length
             ? kw.map(k => `<span class="tag ${wc[k.weight] || wc[k.level] || ''}">${h(k.text)}</span>`).join('')
-            : '<div class="empty">暂无关键词</div>');
+            : '<div class="empty">Ключевых слов пока нет</div>');
     }
 
     function getCssVar(name, fallback) {
@@ -1830,7 +1830,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
      * 显示通用确认弹窗
      * @returns {Promise<boolean>}
      */
-    function showConfirm(title, message, okText = '执行', cancelText = 'Отмена') {
+    function showConfirm(title, message, okText = 'Выполнить', cancelText = 'Отмена') {
         return new Promise(resolve => {
             const modal = $('confirm-modal');
             const titleEl = $('confirm-title');
@@ -1882,16 +1882,16 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
             content.classList.remove('recall-empty');
         } else {
             setHtml(content, `<div class="recall-empty">
-            暂无召回日志<br><br>
-            当 AI 生成回复时，系统会自动进行记忆召回。<br><br>
-            召回日志将显示：<br>
-            • [L0] Query Understanding - 意图识别<br>
-            • [L1] Constraints - 硬约束注入<br>
-            • [L2] Narrative Retrieval - 事件召回<br>
-            • [L3] Evidence Assembly - 证据装配<br>
-            • [L4] Prompt Formatting - 格式化<br>
-            • [Budget] Token 预算使用情况<br>
-            • [Quality] 质量指标与潜在问题
+            Журнал извлечения пуст<br><br>
+            При генерации ответа ИИ система автоматически извлекает воспоминания.<br><br>
+            В журнале извлечения отобразятся:<br>
+            • [L0] Query Understanding — распознавание замысла<br>
+            • [L1] Constraints — внедрение жёстких ограничений<br>
+            • [L2] Narrative Retrieval — извлечение событий<br>
+            • [L3] Evidence Assembly — сбор доказательств<br>
+            • [L4] Prompt Formatting — форматирование<br>
+            • [Budget] расход бюджета токенов<br>
+            • [Quality] показатели качества и возможные проблемы
         </div>`);
         }
     }
@@ -1943,21 +1943,21 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
             const id = ev.id || `evt-${++maxId}`;
             return `<div class="struct-item event-item" data-id="${h(id)}">
                 <div class="struct-row">
-                    <input type="text" class="event-title" placeholder="事件标题" value="${h(ev.title || '')}">
-                    <input type="text" class="event-time" placeholder="时间标签" value="${h(ev.timeLabel || '')}">
+                    <input type="text" class="event-title" placeholder="Заголовок события" value="${h(ev.title || '')}">
+                    <input type="text" class="event-time" placeholder="Метка времени" value="${h(ev.timeLabel || '')}">
                 </div>
                 <div class="struct-row">
-                    <textarea class="event-summary" rows="2" placeholder="一句话描述">${h(ev.summary || '')}</textarea>
+                    <textarea class="event-summary" rows="2" placeholder="Краткое описание">${h(ev.summary || '')}</textarea>
                 </div>
                 <div class="struct-row">
-                    <input type="text" class="event-participants" placeholder="人物（顿号分隔）" value="${h((ev.participants || []).join('、'))}">
+                    <input type="text" class="event-participants" placeholder="Персонажи (через запятую)" value="${h((ev.participants || []).join('、'))}">
                 </div>
                 <div class="struct-row">
-                    <label class="event-memory-role-field">记忆作用<select class="event-memory-role">${memoryRoleOptions(ev.memoryRole)}</select></label>
+                    <label class="event-memory-role-field">Роль в памяти<select class="event-memory-role">${memoryRoleOptions(ev.memoryRole)}</select></label>
                 </div>
                 <div class="struct-actions"><span>ID：${h(id)}</span></div>
             </div>`;
-        }).join('') + '<div style="margin-top:8px"><button type="button" class="btn btn-sm" id="event-add">＋ 新增事件</button></div>');
+        }).join('') + '<div style="margin-top:8px"><button type="button" class="btn btn-sm" id="event-add">＋ Добавить событие</button></div>');
 
         es.querySelectorAll('.event-item').forEach(addDeleteHandler);
 
@@ -1972,11 +1972,11 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
             div.className = 'struct-item event-item';
             div.dataset.id = nid;
             setHtml(div, `
-                <div class="struct-row"><input type="text" class="event-title" placeholder="事件标题"><input type="text" class="event-time" placeholder="时间标签"></div>
-                <div class="struct-row"><textarea class="event-summary" rows="2" placeholder="一句话描述"></textarea></div>
-                <div class="struct-row"><input type="text" class="event-participants" placeholder="人物（顿号分隔）"></div>
+                <div class="struct-row"><input type="text" class="event-title" placeholder="Заголовок события"><input type="text" class="event-time" placeholder="Метка времени"></div>
+                <div class="struct-row"><textarea class="event-summary" rows="2" placeholder="Краткое описание"></textarea></div>
+                <div class="struct-row"><input type="text" class="event-participants" placeholder="Персонажи (через запятую)"></div>
                 <div class="struct-row">
-                    <label class="event-memory-role-field">记忆作用<select class="event-memory-role">${memoryRoleOptions()}</select></label>
+                    <label class="event-memory-role-field">Роль в памяти<select class="event-memory-role">${memoryRoleOptions()}</select></label>
                 </div>
                 <div class="struct-actions"><span>ID：${h(nid)}</span></div>
             `);
@@ -1994,25 +1994,25 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
         setHtml(es, `
             <div class="struct-item" id="relation-graph-choices"></div>
             <div class="struct-item">
-                <div class="struct-row"><strong>主要人物资料</strong></div>
+                <div class="struct-row"><strong>Данные основных персонажей</strong></div>
                 <div id="char-main-list">
                     ${(main.length ? main : ['']).map(n => `<div class="struct-row char-main-item"><input type="text" class="char-main-name" placeholder="Имя персонажа" value="${h(n || '')}"></div>`).join('')}
                 </div>
-                <div style="margin-top:8px"><button type="button" class="btn btn-sm" id="char-main-add">＋ 新增角色</button></div>
+                <div style="margin-top:8px"><button type="button" class="btn btn-sm" id="char-main-add">＋ Добавить персонажа</button></div>
             </div>
             <div class="struct-item">
-                <div class="struct-row"><strong>人物关系</strong></div>
+                <div class="struct-row"><strong>Связи персонажей</strong></div>
                 <div id="char-rel-list">
                     ${(rels.length ? rels : [{ from: '', to: '', label: '', trend: '' }]).map(r => `
                         <div class="struct-row char-rel-item">
-                            <input type="text" class="char-rel-from" placeholder="角色 A" value="${h(r.from || '')}">
-                            <input type="text" class="char-rel-to" placeholder="角色 B" value="${h(r.to || '')}">
-                            <input type="text" class="char-rel-label" placeholder="关系" value="${h(r.label || '')}">
+                            <input type="text" class="char-rel-from" placeholder="Персонаж A" value="${h(r.from || '')}">
+                            <input type="text" class="char-rel-to" placeholder="Персонаж B" value="${h(r.to || '')}">
+                            <input type="text" class="char-rel-label" placeholder="Связи" value="${h(r.label || '')}">
                             <select class="char-rel-trend">${relationTrendOptions(r.trend)}</select>
                         </div>
                     `).join('')}
                 </div>
-                <div style="margin-top:8px"><button type="button" class="btn btn-sm" id="char-rel-add">＋ 新增关系</button></div>
+                <div style="margin-top:8px"><button type="button" class="btn btn-sm" id="char-rel-add">＋ Добавить связь</button></div>
             </div>
         `);
 
@@ -2022,7 +2022,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
         $('char-main-add').onclick = () => {
             const div = document.createElement('div');
             div.className = 'struct-row char-main-item';
-            setHtml(div, '<input type="text" class="char-main-name" placeholder="角色名">');
+            setHtml(div, '<input type="text" class="char-main-name" placeholder="Имя персонажа">');
             addDeleteHandler(div);
             $('char-main-list').appendChild(div);
         };
@@ -2031,9 +2031,9 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
             const div = document.createElement('div');
             div.className = 'struct-row char-rel-item';
             setHtml(div, `
-                <input type="text" class="char-rel-from" placeholder="角色 A">
-                <input type="text" class="char-rel-to" placeholder="角色 B">
-                <input type="text" class="char-rel-label" placeholder="关系">
+                <input type="text" class="char-rel-from" placeholder="Персонаж A">
+                <input type="text" class="char-rel-to" placeholder="Персонаж B">
+                <input type="text" class="char-rel-label" placeholder="Связи">
                 <select class="char-rel-trend">${relationTrendOptions()}</select>
             `);
             addDeleteHandler(div);
@@ -2047,18 +2047,18 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
         const renderItem = alias => `
             <div class="struct-item alias-edit-item">
                 <div class="struct-row">
-                    <input type="text" class="alias-edit-from" placeholder="别名、称号或译名" value="${h(alias.from || '')}">
-                    <input type="text" class="alias-edit-to" placeholder="角色主名" value="${h(alias.to || '')}">
+                    <input type="text" class="alias-edit-from" placeholder="Псевдоним, титул или перевод имени" value="${h(alias.from || '')}">
+                    <input type="text" class="alias-edit-to" placeholder="Основное имя персонажа" value="${h(alias.to || '')}">
                 </div>
                 <div class="struct-row">
-                    <input type="text" class="alias-edit-evidence" placeholder="确认依据（可选）" value="${h(alias.evidence || '')}">
+                    <input type="text" class="alias-edit-evidence" placeholder="Обоснование (необязательно)" value="${h(alias.evidence || '')}">
                 </div>
-                <div class="struct-actions"><span>别名映射</span></div>
+                <div class="struct-actions"><span>Сопоставление псевдонимов</span></div>
             </div>`;
 
         setHtml(es, `
             <div id="alias-edit-list">${list.map(renderItem).join('')}</div>
-            <div style="margin-top:8px"><button type="button" class="btn btn-sm" id="alias-add">＋ 新增映射</button></div>
+            <div style="margin-top:8px"><button type="button" class="btn btn-sm" id="alias-add">＋ Добавить сопоставление</button></div>
         `);
         es.querySelectorAll('.alias-edit-item').forEach(addDeleteHandler);
         $('alias-add').onclick = () => {
@@ -2167,7 +2167,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
                 evidence: item.querySelector('.alias-edit-evidence').value.trim(),
             })).filter(alias => alias.from || alias.to || alias.evidence);
             if (parsed.some(alias => !alias.from || !alias.to)) {
-                throw new Error('每条映射都要填写别名和角色主名');
+                throw new Error('В каждом сопоставлении нужно указать псевдоним и основное имя персонажа');
             }
         }
         return parsed;
@@ -2179,7 +2179,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
         try {
             parsed = readEditorData();
         } catch (e) {
-            $('editor-err').textContent = `格式错误: ${e.message}`;
+            $('editor-err').textContent = `Ошибка формата: ${e.message}`;
             $('editor-err').classList.add('visible');
             return;
         }
@@ -2369,7 +2369,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
                         setStatusText(statusEl, pending.successMessage, 'success');
                         pending.resolve(true);
                     } else {
-                        setStatusText(statusEl, `${pending.errorPrefix}${d.error || '未知错误'}`, 'error');
+                        setStatusText(statusEl, `${pending.errorPrefix}${d.error || 'Неизвестная ошибка'}`, 'error');
                         pending.resolve(false);
                     }
                 } else if (d.success && d.config) {
@@ -2409,9 +2409,9 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
             case 'VECTOR_EXPORT_RESULT':
                 $('btn-export-vectors').disabled = false;
                 if (d.success) {
-                    $('vector-io-status').textContent = `导出成功: ${d.filename} (${(d.size / 1024 / 1024).toFixed(2)}MB)`;
+                    $('vector-io-status').textContent = `Экспорт выполнен: ${d.filename} (${(d.size / 1024 / 1024).toFixed(2)} МБ)`;
                 } else {
-                    $('vector-io-status').textContent = '导出失败: ' + (d.error || 'Неизвестная ошибка');
+                    $('vector-io-status').textContent = 'Экспорт не удался: ' + (d.error || 'Неизвестная ошибка');
                 }
                 break;
 
@@ -2438,7 +2438,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
             case 'VECTOR_IMPORT_RESULT':
                 $('btn-import-vectors').disabled = false;
                 if (d.success) {
-                    let msg = `导入成功: ${formatVectorPackageCounts(d)}`;
+                    let msg = `Импорт выполнен: ${formatVectorPackageCounts(d)}`;
                     if (d.warnings?.length) {
                         msg += '\n⚠️ ' + d.warnings.join('\n⚠️ ');
                     }
@@ -2452,23 +2452,23 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
             case 'VECTOR_BACKUP_RESULT':
                 $('btn-backup-server').disabled = false;
                 if (d.success) {
-                    $('server-io-status').textContent = `☁️ 备份成功: ${(d.size / 1024 / 1024).toFixed(2)}MB (${formatVectorPackageCounts(d)})`;
+                    $('server-io-status').textContent = `☁️ Резервная копия создана: ${(d.size / 1024 / 1024).toFixed(2)} МБ (${formatVectorPackageCounts(d)})`;
                 } else {
-                    $('server-io-status').textContent = '备份失败: ' + (d.error || 'Неизвестная ошибка');
+                    $('server-io-status').textContent = 'Ошибка резервного копирования: ' + (d.error || 'Неизвестная ошибка');
                 }
                 break;
 
             case 'VECTOR_RESTORE_RESULT':
                 $('btn-restore-server').disabled = false;
                 if (d.success) {
-                    let msg = `☁️ 恢复成功: ${formatVectorPackageCounts(d)}`;
+                    let msg = `☁️ Восстановлено: ${formatVectorPackageCounts(d)}`;
                     if (d.warnings?.length) {
                         msg += '\n⚠️ ' + d.warnings.join('\n⚠️ ');
                     }
                     $('server-io-status').textContent = msg;
                     postMsg('REQUEST_VECTOR_STATS');
                 } else {
-                    $('server-io-status').textContent = '恢复失败: ' + (d.error || 'Неизвестная ошибка');
+                    $('server-io-status').textContent = 'Восстановление не удалось: ' + (d.error || 'Неизвестная ошибка');
                 }
                 break;
 
@@ -2567,13 +2567,13 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
             if (action === 'rollback') {
                 const currentUpTo = cleanActionState.summarizedUpTo || 0;
                 const rollbackMessage = cleanActionState.rollbackWillResetBoundary
-                    ? '确定回退首次总结吗？首次总结生成的内容会被撤销；人工修改不会被覆盖，存在冲突时将拒绝回退。聊天记录不会删除。'
-                    : `确定回退上一次总结吗？将把已总结楼层从 ${currentUpTo} 回退到 ${cleanActionState.rollbackTargetSummarizedUpTo}。聊天记录不会删除。`;
-                if (await showConfirm('回退一次', rollbackMessage, '回退', 'Отмена')) {
+                    ? 'Откатить первую сводку? Созданное первой сводкой будет отменено; ручные правки не перезаписываются, при конфликтах откат будет отклонён. История чата не удаляется.'
+                    : `Откатить последнюю сводку? Суммированные сообщения: было ${currentUpTo}, станет ${cleanActionState.rollbackTargetSummarizedUpTo}. История чата не удаляется.`;
+                if (await showConfirm('Откатить на шаг', rollbackMessage, 'Откатить', 'Отмена')) {
                     postMsg('REQUEST_ROLLBACK_ONCE');
                 }
             } else if (action === 'clear') {
-                if (await showConfirm('Очистить всё', '确定要清空本聊天的所有总结、关键词及人物关系数据吗？聊天记录不会删除。此操作不可撤销。', '清空', 'Отмена')) {
+                if (await showConfirm('Очистить всё', 'Удалить все сводки, ключевые слова и связи персонажей этого чата? История чата не удаляется. Действие необратимо.', 'Очистить', 'Отмена')) {
                     postMsg('REQUEST_CLEAR');
                 }
             }

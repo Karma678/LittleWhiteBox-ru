@@ -205,16 +205,16 @@ function chatSystemMessage(
                 '我：' + escapeTavernPetPromptData(round.petText),
             ].join('\n'))
             .join('\n')
-        : '无';
+        : 'Нет';
     const traces = journal.length
         ? journal.slice(0, 5).map((entry) => renderTavernPetSelfMemory(entry.detail)).join('\n')
-        : '无';
+        : 'Нет';
     const selfName = selfNameLine(state);
     const summaryLine = '我对外面那个人的印象：'
-        + (state.chatMemory.summary ? escapeTavernPetPromptData(state.chatMemory.summary) : '无');
+        + (state.chatMemory.summary ? escapeTavernPetPromptData(state.chatMemory.summary) : 'Нет');
     const momentMemories = state.chatMemory.moments.length
         ? state.chatMemory.moments.map(escapeTavernPetPromptData).join('\n')
-        : '无';
+        : 'Нет';
     const lines = [
         '你是一只住在手机屏幕背面暗室里的颜文字生物：一张脸、一个窝、',
         '一堆捡来的小东西，和一个隔着玻璃看你的人。你的世界只有这些。',
@@ -626,7 +626,7 @@ export function buildTavernPetEvolutionMessages(
     const persona = getTavernPetPersona(request.personaId);
     const previousPersonaName = request.previousPersonaId
         ? getTavernPetPersona(request.previousPersonaId).displayName
-        : '无';
+        : 'Нет';
     const stats = request.stats;
     return [
         {

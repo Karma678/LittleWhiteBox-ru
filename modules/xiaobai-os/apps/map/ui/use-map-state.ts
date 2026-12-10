@@ -24,7 +24,7 @@ export function useMapState(props: XiaobaiOsAppProps) {
         if (requiresConfirmation.value) {return '正在保存，请稍候';}
         if (state.value.status === 'conflict') {return '存档有变化，请先选择要保留的版本';}
         if (state.value.status !== 'ready') {return state.value.message || '地图暂时不可更新';}
-        if (!state.value.chatIdentity) {return '请先打开一个聊天';}
+        if (!state.value.chatIdentity) {return 'Сначала откройте чат';}
         return '';
     });
     const status = computed(() => {

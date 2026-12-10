@@ -17,7 +17,7 @@ export function renderPrivateMessages(messages: readonly ChatMessage[], root: Pa
         const xml = new DOMParser().parseFromString(message.mes, 'application/xml');
         if (xml.querySelector('parsererror') || xml.documentElement.tagName !== '私人信息') {return;}
         const nodes = Array.from(xml.documentElement.children);
-        if (nodes.some(node => node.tagName !== '消息' && node.tagName !== '补录说明')) {return;}
+        if (nodes.some(node => node.tagName !== 'Сообщения' && node.tagName !== '补录说明')) {return;}
         const view = sameSegment ? previous.view : createMessageRecordView(target.ownerDocument);
         view.update(nodes, target);
         views.set(target, { segmentId: marker.segmentId, source: message.mes, view });

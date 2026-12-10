@@ -4,7 +4,7 @@ import { SETTINGS_COPY as S } from '../../app-src/ui/settings-menu.js';
 const COPY = {
     off: 'Выключено', standard: 'Включено', custom: '已开启 · 自定义要求',
     unsupported: '当前预设不支持交付',
-    unsaved: '有未保存的修改', saved: '已保存，下轮生效', unavailable: '设置不可用',
+    unsaved: 'Есть несохранённые изменения', saved: '已保存，下轮生效', unavailable: '设置不可用',
     loadError: reason => `无法读取设置：${reason}。可恢复默认后保存。`,
     saveError: reason => `保存失败：${reason}。修改已保留。`,
 };
@@ -25,7 +25,7 @@ export function deliveryPanelMarkup() {
                 <textarea id="xb-assistant-delivery-requirements" rows="6"></textarea>
                 <button data-delivery-default type="button">恢复默认要求</button>
                 <p>开启或关闭此功能、修改工作要求，都会改变发给模型的开头提示，影响缓存复用。建议在同一个任务中保持设置不变。</p>
-                <div class="xb-assistant-delivery-actions"><button data-delivery-save type="button">Сохранить</button><button data-delivery-discard type="button">放弃修改</button></div>
+                <div class="xb-assistant-delivery-actions"><button data-delivery-save type="button">Сохранить</button><button data-delivery-discard type="button">Отменить изменения</button></div>
                 <small data-delivery-note role="status" aria-live="polite"></small>
             </div>
         </section>

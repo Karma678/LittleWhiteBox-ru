@@ -78,7 +78,7 @@ const emit = defineEmits<{
             <strong>{{ task.assignee?.name || '尚未选定执行人' }}</strong>
           </div>
           <div v-else>
-            <span>地点</span>
+            <span>Место</span>
             <strong>{{ task.location }}</strong>
           </div>
         </div>
@@ -87,7 +87,7 @@ const emit = defineEmits<{
           <div v-if="task.requirements">
             <dt>要求</dt><dd>{{ task.requirements }}</dd>
           </div>
-          <div><dt>地点</dt><dd>{{ task.location }}</dd></div>
+          <div><dt>Место</dt><dd>{{ task.location }}</dd></div>
           <div v-if="task.posture">
             <dt>介入</dt><dd>{{ task.posture }}</dd>
           </div>

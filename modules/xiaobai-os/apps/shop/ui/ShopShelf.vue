@@ -11,7 +11,7 @@ const query = ref('');
 const shelfItems = computed(() => props.catalog.filter(item => item.onShelf));
 const categories = computed(() => {
     const found = new Map(shelfItems.value.map(item => [item.category, item.categoryLabel]));
-    return [{ id: 'all', label: '全部' }, ...Array.from(found, ([id, label]) => ({ id, label }))];
+    return [{ id: 'all', label: 'Все' }, ...Array.from(found, ([id, label]) => ({ id, label }))];
 });
 const visibleItems = computed(() => {
     const text = query.value.trim().toLocaleLowerCase('zh-CN');

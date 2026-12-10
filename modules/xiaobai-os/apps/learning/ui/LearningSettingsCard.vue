@@ -6,7 +6,7 @@ import { LEARNING_FLOW_COPY as copy } from './learning-copy.js';
 
 const props = defineProps<{ state: LearningClientState; disabled: boolean; onboarding?: boolean }>();
 const emit = defineEmits<{ action: [name: string, input?: Record<string, unknown>] }>();
-const explanationLanguages = [['zh-CN', '中文'], ['en', 'English'], ['ja', '日本語'], ['ko', '한국어']] as const;
+const explanationLanguages = [['zh-CN', 'Китайский'], ['en', 'English'], ['ja', '日本語'], ['ko', '한국어']] as const;
 const settings = computed(() => props.state.profile?.settings ?? null);
 const session = useLearningUiSession().settings;
 const form = session.form;

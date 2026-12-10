@@ -21,7 +21,7 @@ function dateTime(value: number): string {
                 <p v-if="detail.task.hook" class="tasks-hint">{{ detail.task.hook }}</p>
                 <div class="tasks-contract-reward"><span>委托报酬<strong><small>¤</small> {{ taskMoney(detail.task.reward) }}</strong></span><span class="tasks-seal">{{ detail.task.source === 'received' ? '终端委托' : '我的委托' }}</span></div>
                 <div class="tasks-party-line"><span>发布者<strong>{{ taskIssuer(detail.task) }}</strong></span><TaskIcon name="next" /><span>执行者<strong>{{ detail.task.assignee?.displayName || '等待选人' }}</strong></span></div>
-                <dl class="tasks-facts"><div v-if="detail.task.requirements"><dt>要求</dt><dd>{{ detail.task.requirements }}</dd></div><div><dt>地点</dt><dd>{{ detail.task.location }}</dd></div><div v-if="detail.task.timing"><dt>时机</dt><dd>{{ detail.task.timing }}</dd></div><div v-if="detail.task.risk" class="is-risk"><dt>风险</dt><dd>{{ detail.task.risk }}</dd></div></dl>
+                <dl class="tasks-facts"><div v-if="detail.task.requirements"><dt>要求</dt><dd>{{ detail.task.requirements }}</dd></div><div><dt>Место</dt><dd>{{ detail.task.location }}</dd></div><div v-if="detail.task.timing"><dt>时机</dt><dd>{{ detail.task.timing }}</dd></div><div v-if="detail.task.risk" class="is-risk"><dt>风险</dt><dd>{{ detail.task.risk }}</dd></div></dl>
             </details>
             <div v-if="detail.task.status === 'active' || detail.task.status === 'recruiting'" class="tasks-withdraw">
                 <button type="button" class="tasks-text-button is-danger" :disabled="busy || Boolean(disabledReason)" @click="$emit('cancel', detail.task)">{{ detail.task.source === 'received' ? '放弃任务' : '取消委托并退回报酬' }}</button>

@@ -14,10 +14,10 @@ export const SERVICE_ERROR = Object.freeze({
     LEGACY_CONVERSION_FAILED: LEGACY_CONVERSION_ERROR,
 });
 const MESSAGES = {
-    [SERVICE_ERROR.NO_CHAT]: '请先打开有消息的聊天',
-    [SERVICE_ERROR.INVALID_FLOOR]: '目标消息不存在',
-    [SERVICE_ERROR.NOTIFY_FAILED]: '变量已更新，但更新通知未完成',
-    [SERVICE_ERROR.SAVE_FAILED]: '变量已更新，但聊天保存未完成',
+    [SERVICE_ERROR.NO_CHAT]: 'Сначала откройте чат с сообщениями',
+    [SERVICE_ERROR.INVALID_FLOOR]: 'Целевое сообщение не найдено',
+    [SERVICE_ERROR.NOTIFY_FAILED]: 'Переменные обновлены, но уведомление об обновлении не завершено',
+    [SERVICE_ERROR.SAVE_FAILED]: 'Переменные обновлены, но сохранение чата не завершено',
 };
 const ERROR_VAR = 'LWB_STATE_ERRORS';
 let runtimes = new WeakMap();

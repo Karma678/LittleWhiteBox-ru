@@ -20,7 +20,7 @@ export function buildDiffRows(originalText = '', currentText = '') {
             kind: 'context',
             leftLineNumber: '',
             rightLineNumber: '',
-            text: `Diff 已降级显示：文件较大（${left.length} -> ${right.length} 行），为避免界面卡顿仅展示前 ${MAX_DIFF_PREVIEW_LINES} 行预览。`,
+            text: `Diff показан в сокращённом виде: файл большой (строк: ${left.length} -> ${right.length}), поэтому ради плавности интерфейса показаны только первые ${MAX_DIFF_PREVIEW_LINES} строк.`,
         });
 
         const previewOriginal = left.slice(0, MAX_DIFF_PREVIEW_LINES);
@@ -61,7 +61,7 @@ export function buildDiffRows(originalText = '', currentText = '') {
                 kind: 'context',
                 leftLineNumber: '',
                 rightLineNumber: '',
-                text: '其余内容已省略。可切换到“当前”或“原始”继续查看全文。',
+                text: 'Остальное содержимое опущено. Чтобы увидеть весь текст, переключитесь на текущую или исходную версию.',
             });
         }
         return previewRows;

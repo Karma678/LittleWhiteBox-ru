@@ -64,7 +64,7 @@ export function buildWebSearchTracePayload(result = {}) {
         .map((item) => String(item?.title || '').trim())
         .filter(Boolean);
     if (topTitles.length) {
-        payload.push({ label: '命中', text: topTitles.join('；') });
+        payload.push({ label: 'Попадания', text: topTitles.join('；') });
     }
     return payload;
 }

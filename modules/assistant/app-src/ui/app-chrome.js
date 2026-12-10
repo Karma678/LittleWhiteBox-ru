@@ -206,7 +206,7 @@ export function renderAppChrome(root, state, options = {}) {
 
     const toggleKey = root.querySelector('#xb-assistant-toggle-key');
     const apiKeyInput = root.querySelector('#xb-assistant-api-key');
-    toggleKey.textContent = apiKeyInput.type === 'password' ? '显示' : '隐藏';
+    toggleKey.textContent = apiKeyInput.type === 'password' ? 'Показать' : 'Скрыть';
 }
 
 export function applySidebarLayout(root, state) {

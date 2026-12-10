@@ -101,7 +101,7 @@ function coerceType(node, payload) {
 
     const finalType = getValueType(finalPayload);
     if (node.typeLock !== finalType) {
-        return { allow: false, reason: `类型不匹配，期望 ${node.typeLock}，实际 ${finalType}` };
+        return { allow: false, reason: `Несовпадение типа: ожидается ${node.typeLock}, получено ${finalType}` };
     }
 
     return { allow: true, value: finalPayload };
@@ -129,7 +129,7 @@ function validateScalarConstraints(node, payload) {
         return {
             allow: true,
             value: v,
-            note: clamped ? `超出范围，已限制到 ${v}` : undefined,
+            note: clamped ? `Вне диапазона, ограничено до ${v}` : undefined,
         };
     }
 
@@ -137,7 +137,7 @@ function validateScalarConstraints(node, payload) {
     if (node?.enum?.length) {
         const s = String(payload ?? '');
         if (!node.enum.includes(s)) {
-            return { allow: false, reason: `枚举不匹配，允许：${node.enum.join(' / ')}` };
+            return { allow: false, reason: `Значение не из перечисления; допустимо: ${node.enum.join(' / ')}` };
         }
     }
 
@@ -153,7 +153,7 @@ function validateSetSubtree(absPath, payload, currentValue) {
     let note = coerced.note;
 
     if (node?.ro && safeJSONForCompare(value) !== safeJSONForCompare(currentValue)) {
-        return { allow: false, reason: '只读字段' };
+        return { allow: false, reason: 'Поле только для чтения' };
     }
 
     const constrained = validateScalarConstraints(node, value);
@@ -180,19 +180,19 @@ function validateSetSubtree(absPath, payload, currentValue) {
         if (node?.allowedKeys && Array.isArray(node.allowedKeys)) {
             for (const key of keys) {
                 if (!node.allowedKeys.includes(key)) {
-                    return { allow: false, reason: '字段不在结构模板中' };
+                    return { allow: false, reason: 'Поля нет в шаблоне структуры' };
                 }
             }
             for (const key of node.allowedKeys) {
                 if (!Object.prototype.hasOwnProperty.call(value, key)) {
-                    return { allow: false, reason: `缺少模板字段：${key}` };
+                    return { allow: false, reason: `Нет поля шаблона: ${key}` };
                 }
             }
         } else if (node && node.typeLock === 'object' && !node.objectExt && !node.allowedKeys && !node.hasWildcard) {
             const cur = isPlainObject(currentValue) ? currentValue : {};
             for (const key of keys) {
                 if (!Object.prototype.hasOwnProperty.call(cur, key)) {
-                    return { allow: false, reason: '父层结构已锁定，不允许新增字段' };
+                    return { allow: false, reason: 'Структура родительского уровня заблокирована: добавлять поля нельзя' };
                 }
             }
         }
@@ -266,12 +266,12 @@ export function validate(op, absPath, payload, currentValue) {
     if (parentNode?.allowedKeys && Array.isArray(parentNode.allowedKeys)) {
         if (isNewKey && (op === 'set' || op === 'push')) {
             if (!parentNode.allowedKeys.includes(lastSeg)) {
-                return { allow: false, reason: '字段不在结构模板中' };
+                return { allow: false, reason: 'Поля нет в шаблоне структуры' };
             }
         }
         if (op === 'del') {
             if (parentNode.allowedKeys.includes(lastSeg)) {
-                return { allow: false, reason: '模板定义的字段不能删除' };
+                return { allow: false, reason: 'Поле, заданное шаблоном, нельзя удалить' };
             }
         }
     }
@@ -280,14 +280,14 @@ export function validate(op, absPath, payload, currentValue) {
     if (parentNode && parentNode.typeLock === 'object') {
         if (!parentNode.objectExt && !parentNode.allowedKeys && !parentNode.hasWildcard) {
             if (isNewKey && (op === 'set' || op === 'push')) {
-                return { allow: false, reason: '父层结构已锁定，不允许新增字段' };
+                return { allow: false, reason: 'Структура родительского уровня заблокирована: добавлять поля нельзя' };
             }
         }
     }
 
     // ===== 3. $ro 只读：直接 set 只读路径保持旧行为，无条件拒绝 =====
     if (node?.ro && op === 'set') {
-        return { allow: false, reason: '只读字段' };
+        return { allow: false, reason: 'Поле только для чтения' };
     }
 
     // ===== 4. 类型锁定 / set 子树深度校验 =====
@@ -298,23 +298,23 @@ export function validate(op, absPath, payload, currentValue) {
     // ===== 5. 数组扩展检查 / push 元素深度校验 =====
     if (op === 'push') {
         if (node?.typeLock && node.typeLock !== 'array') {
-            return { allow: false, reason: `类型不匹配，期望 array，实际 ${node.typeLock}` };
+            return { allow: false, reason: `Несовпадение типа: ожидается array, получено ${node.typeLock}` };
         }
         if (node && node.typeLock === 'array' && !node.arrayGrow) {
-            return { allow: false, reason: '数组不允许扩展' };
+            return { allow: false, reason: 'Массив нельзя расширять' };
         }
         return validatePushSubtree(absPath, payload, currentValue);
     }
 
     // ===== 6. $ro 只读 =====
     if (node?.ro && op === 'inc') {
-        return { allow: false, reason: '只读字段' };
+        return { allow: false, reason: 'Поле только для чтения' };
     }
 
     // ===== 7. inc 操作：step / range 限制 =====
     if (op === 'inc') {
         const delta = Number(payload);
-        if (!Number.isFinite(delta)) return { allow: false, reason: 'delta 不是数字' };
+        if (!Number.isFinite(delta)) return { allow: false, reason: 'delta не является числом' };
 
         const cur = Number(currentValue) || 0;
         let d = delta;
@@ -326,7 +326,7 @@ export function validate(op, absPath, payload, currentValue) {
             if (d > node.step) d = node.step;
             if (d < -node.step) d = -node.step;
             if (d !== before) {
-                noteParts.push(`超出步长限制，已限制到 ${d >= 0 ? '+' : ''}${d}`);
+                noteParts.push(`Превышен предел шага, ограничено до ${d >= 0 ? '+' : ''}${d}`);
             }
         }
 
@@ -337,7 +337,7 @@ export function validate(op, absPath, payload, currentValue) {
         if (node?.min !== undefined) next = Math.max(next, node.min);
         if (node?.max !== undefined) next = Math.min(next, node.max);
         if (next !== beforeClamp) {
-            noteParts.push(`超出范围，已限制到 ${next}`);
+            noteParts.push(`Вне диапазона, ограничено до ${next}`);
         }
 
         return {

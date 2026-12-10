@@ -6,10 +6,10 @@ import { digest } from './digest.js';
 const object = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value);
 const json = (value: unknown) => JSON.stringify(value, null, 2);
 export const CARD_FILES_COPY = Object.freeze({
-    invalid: '变量定义需要是 JSON 对象，函数文件需要是文本。未写回角色卡。',
-    missing: '请先在工作区创建 variables/definition.json。',
-    conflict: '变量定义包已在酒馆中改变，未覆盖。请重新读取定义及函数文件后再修改。',
-    invalidRules: '规则检查未通过，未写回角色卡。',
+    invalid: 'Определение переменных должно быть JSON-объектом, файл функций — текстовым. В карточку персонажа ничего не записано.',
+    missing: 'Сначала создайте в рабочей области variables/definition.json.',
+    conflict: 'Пакет определения переменных изменился в SillyTavern и не был перезаписан. Перечитайте файлы определения и функций, затем повторите правку.',
+    invalidRules: 'Проверка правил не пройдена; в карточку персонажа ничего не записано.',
 });
 
 export function locateVariableFile(relative: string) {

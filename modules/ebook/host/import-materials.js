@@ -159,7 +159,7 @@ async function formatWorldbookSource() {
 export async function buildImportMaterial(kind = '') {
     switch (kind) {
         case 'chat':
-            return { path: 'book/sources/chat.md', label: '当前聊天', content: formatChatSource() };
+            return { path: 'book/sources/chat.md', label: 'Текущий чат', content: formatChatSource() };
         case 'character':
             return { path: 'book/sources/character.md', label: '角色信息', content: formatCharacterSource() };
         case 'summary':

@@ -12,9 +12,9 @@ export const TAVERN_TASK_GRADE_ORDER: readonly TavernTaskGrade[] = ['E', 'D', 'C
 export function tavernTaskStatusLabel(status: TavernTaskStatus): string {
     if (status === 'recruiting') {return '招募中';}
     if (status === 'active') {return 'Выполняется';}
-    if (status === 'completed') {return '已完成';}
+    if (status === 'completed') {return 'Выполнено';}
     if (status === 'failed') {return '已失败';}
-    return '已撤回';
+    return 'Отозвано';
 }
 
 export function tavernTaskStatusTone(status: TavernTaskStatus): TavernTaskTone {
@@ -38,7 +38,7 @@ export function tavernTaskRewardLabel(reward: number): string {
 }
 
 export function tavernTaskGradeLabel(grade: TavernTaskGrade): string {
-    return grade === 'CUSTOM' ? '自定义' : grade;
+    return grade === 'CUSTOM' ? 'Свой вариант' : grade;
 }
 
 export function tavernTaskTimestampLabel(timestamp: number): string {

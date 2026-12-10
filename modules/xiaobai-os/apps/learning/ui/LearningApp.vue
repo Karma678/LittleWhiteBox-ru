@@ -383,7 +383,7 @@ async function exportData() {
                                 </template>
                             </LearningProcess>
                             <p v-if="workProcess && !isLearningPreparation({ kind: workProcess.turn.purpose ?? 'talk' }) && learningTurnNotice(workProcess.turn, state.workbenchStorage, state.storage)" class="learning-turn-notice" :class="{ 'is-error': workProcess.turn.status === 'failed' }" role="status">{{ learningTurnNotice(workProcess.turn, state.workbenchStorage, state.storage) }}</p>
-                            <div v-if="state.busy && workProcess?.turn.status !== 'running'" class="learning-working" role="status"><span class="learning-working-dot" aria-hidden="true" /><span>{{ state.message || copy.working }}</span><button type="button" :disabled="pending" @click="request('cancel')">停止</button></div>
+                            <div v-if="state.busy && workProcess?.turn.status !== 'running'" class="learning-working" role="status"><span class="learning-working-dot" aria-hidden="true" /><span>{{ state.message || copy.working }}</span><button type="button" :disabled="pending" @click="request('cancel')">Остановить</button></div>
                             <LearningWorkbench
                                 v-if="page === 'home'" :state="state" :disabled="!writable" :pending="pending" :preparation-in-process="!!workProcess && isLearningPreparation({ kind: workProcess.turn.purpose ?? 'talk' })"
                                 @action="workAction" @confirm="askConfirm" @present="present" @go="go" @ask="askTeacher" @assistant="openAssistant" @record="openRecord"
@@ -417,9 +417,9 @@ async function exportData() {
                                 <section>
                                     <h2>语伴的声音</h2><p v-if="!state.voices.enabled" class="learning-muted">{{ copy.voiceDisabled }}</p>
                                     <form v-else @submit.prevent="request('voice', { voice: { voiceId: voice, language: voiceLanguage, speed: Number(speed) } })">
-                                        <label>音色<select v-model="voice"><option v-for="item in state.voices.voices" :key="item.id" :value="item.id" :disabled="!item.available">{{ item.name }}{{ item.available ? '' : '（暂不可用）' }}</option></select></label>
+                                        <label>Голос<select v-model="voice"><option v-for="item in state.voices.voices" :key="item.id" :value="item.id" :disabled="!item.available">{{ item.name }}{{ item.available ? '' : '（暂不可用）' }}</option></select></label>
                                         <label>发音语言<input v-model="voiceLanguage" type="text" maxlength="80" placeholder="en / ja"></label>
-                                        <label>语速<select v-model="speed"><option :value="0.75">0.75×</option><option :value="1">1×</option><option :value="1.25">1.25×</option></select></label>
+                                        <label>Скорость<select v-model="speed"><option :value="0.75">0.75×</option><option :value="1">1×</option><option :value="1.25">1.25×</option></select></label>
                                         <button type="submit" :disabled="!canRequest('voice') || !state.profile">保存声音设置</button>
                                     </form><button type="button" @click="request('tts-settings')">{{ state.voices.enabled ? LEARNING_VOICE_COPY.settings : LEARNING_VOICE_COPY.enable }}</button><small>已听过的题保留原声音，新偏好用于之后的题目。</small>
                                 </section>

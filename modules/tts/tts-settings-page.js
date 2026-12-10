@@ -23,27 +23,27 @@ let activeSaveBtn = null;
 let pendingSaveRequest = null;
 
 const TRIAL_VOICES = [
-    { key: 'female_1',    name: '晓晓',   tag: '温暖百变', gender: 'female' },
-    { key: 'female_2',    name: '晓伊',   tag: '清冷知性', gender: 'female' },
-    { key: 'female_3',    name: '小北',   tag: '东北甜妹', gender: 'female' },
-    { key: 'female_4',    name: '小妮',   tag: '陕西姑娘', gender: 'female' },
-    { key: 'hk_female_1', name: '曉佳',   tag: '粤语女声', gender: 'female' },
-    { key: 'hk_female_2', name: '曉曼',   tag: '粤语温柔', gender: 'female' },
-    { key: 'hk_male_1',   name: '雲龍',   tag: '粤语男声', gender: 'male' },
-    { key: 'tw_female_1', name: '曉臻',   tag: '台灣女聲', gender: 'female' },
-    { key: 'tw_female_2', name: '曉雨',   tag: '台灣温柔', gender: 'female' },
-    { key: 'tw_male_1',   name: '雲哲',   tag: '台灣男聲', gender: 'male' },
-    { key: 'male_1',      name: '云希',   tag: '少年温暖', gender: 'male' },
-    { key: 'male_2',      name: '云健',   tag: '阳刚有力', gender: 'male' },
-    { key: 'male_3',      name: '云扬',   tag: '专业播报', gender: 'male' },
-    { key: 'male_4',      name: '云夏',   tag: '少年活力', gender: 'male' },
-    { key: 'en_female_1', name: 'Jenny',  tag: '美式甜美', gender: 'female' },
-    { key: 'en_female_2', name: 'Aria',   tag: '美式知性', gender: 'female' },
-    { key: 'en_female_3', name: 'Sonia',  tag: '英式优雅', gender: 'female' },
-    { key: 'en_male_1',   name: 'Guy',    tag: '美式磁性', gender: 'male' },
-    { key: 'en_male_2',   name: 'Ryan',   tag: '英式绅士', gender: 'male' },
-    { key: 'ja_female_1', name: '七海',   tag: '日式温柔', gender: 'female' },
-    { key: 'ja_male_1',   name: '圭太',   tag: '日式少年', gender: 'male' },
+    { key: 'female_1',    name: '晓晓',   tag: 'Тёплый и многогранный', gender: 'female' },
+    { key: 'female_2',    name: '晓伊',   tag: 'Холодная и умная', gender: 'female' },
+    { key: 'female_3',    name: '小北',   tag: 'Сладкая северянка', gender: 'female' },
+    { key: 'female_4',    name: '小妮',   tag: 'Девушка из Шэньси', gender: 'female' },
+    { key: 'hk_female_1', name: '曉佳',   tag: 'Женский голос на кантонском', gender: 'female' },
+    { key: 'hk_female_2', name: '曉曼',   tag: 'Нежный кантонский', gender: 'female' },
+    { key: 'hk_male_1',   name: '雲龍',   tag: 'Мужской голос на кантонском', gender: 'male' },
+    { key: 'tw_female_1', name: '曉臻',   tag: 'Тайваньский женский голос', gender: 'female' },
+    { key: 'tw_female_2', name: '曉雨',   tag: 'Нежный тайваньский', gender: 'female' },
+    { key: 'tw_male_1',   name: '雲哲',   tag: 'Тайваньский мужской голос', gender: 'male' },
+    { key: 'male_1',      name: '云希',   tag: 'Тёплый юношеский', gender: 'male' },
+    { key: 'male_2',      name: '云健',   tag: 'Мужественный и сильный', gender: 'male' },
+    { key: 'male_3',      name: '云扬',   tag: 'Профессиональный диктор', gender: 'male' },
+    { key: 'male_4',      name: '云夏',   tag: 'Юношеская энергия', gender: 'male' },
+    { key: 'en_female_1', name: 'Jenny',  tag: 'Американский сладкий', gender: 'female' },
+    { key: 'en_female_2', name: 'Aria',   tag: 'Американский умный', gender: 'female' },
+    { key: 'en_female_3', name: 'Sonia',  tag: 'Британский элегантный', gender: 'female' },
+    { key: 'en_male_1',   name: 'Guy',    tag: 'Американский бархатный', gender: 'male' },
+    { key: 'en_male_2',   name: 'Ryan',   tag: 'Британский джентльменский', gender: 'male' },
+    { key: 'ja_female_1', name: '七海',   tag: 'Японский нежный', gender: 'female' },
+    { key: 'ja_male_1',   name: '圭太',   tag: 'Японский юношеский', gender: 'male' },
 ];
 const TRIAL_VOICE_KEYS = new Set(TRIAL_VOICES.map(v => v.key));
 
@@ -104,7 +104,7 @@ function requestSaveConfig(form, btn = null) {
             if (!pendingSaveRequest || pendingSaveRequest.requestId !== requestId) return;
             pendingSaveRequest = null;
             handleSaveResult(false);
-            post('xb-tts:toast', { type: 'error', message: '保存超时（3秒）' });
+            post('xb-tts:toast', { type: 'error', message: 'Таймаут сохранения (3 с)' });
         }, 3000),
     };
 
@@ -138,14 +138,14 @@ function isInMyList(value) {
 
 function renderRulesList(listEl, rules, type) {
     if (!rules?.length) {
-        listEl.innerHTML = `<div class="rules-empty">暂无规则</div>`;
+        listEl.innerHTML = `<div class="rules-empty">Правил пока нет</div>`;
         return;
     }
     listEl.innerHTML = DOMPurify.sanitize(rules.map((rule, idx) => `
         <div class="rule-item" data-idx="${idx}">
-            <input type="text" class="rule-input rule-start" value="${escapeHtml(rule.start || '')}" placeholder="起始（可为空）">
+            <input type="text" class="rule-input rule-start" value="${escapeHtml(rule.start || '')}" placeholder="Начало (можно пустое)">
             <span class="rule-arrow">→</span>
-            <input type="text" class="rule-input rule-end" value="${escapeHtml(rule.end || '')}" placeholder="结束（可为空）">
+            <input type="text" class="rule-input rule-end" value="${escapeHtml(rule.end || '')}" placeholder="Конец (можно пустое)">
             <button class="rule-delete" data-type="${type}" data-idx="${idx}"><i class="fa-solid fa-times"></i></button>
         </div>
     `).join(''));
@@ -201,7 +201,7 @@ function detectTags(value, model) {
     const tags = [];
     if (model === 'tts2') tags.push('2.0');
     if (model === 'tts1') tags.push('1.0');
-    if (String(value).includes('emo')) tags.push('多情感');
+    if (String(value).includes('emo')) tags.push('Мультиэмоции');
     return tags;
 }
 
@@ -210,7 +210,7 @@ function buildAuthVoiceList() {
         const value = item.value;
         const name = item.name || value;
         const gender = detectGenderByValue(value);
-        const genderLabel = gender === 'female' ? '女' : gender === 'male' ? '男' : '其他';
+        const genderLabel = gender === 'female' ? 'Ж' : gender === 'male' ? 'М' : 'Другой';
         const model = detectModel(value);
         const scene = String(item.scene || '').trim();
         const tags = detectTags(value, model);
@@ -248,15 +248,15 @@ function updateApiStatus() {
     if (configured) {
         box.className = 'api-status-box configured';
         icon.className = 'fa-solid fa-link';
-        title.textContent = '已配置';
-        desc.textContent = '可使用预设音色库和复刻音色';
+        title.textContent = 'Настроено';
+        desc.textContent = 'Доступны библиотека голосов и клонированные голоса';
         badge.className = 'header-badge active';
         $('authVoiceNotice').style.display = 'none';
     } else {
         box.className = 'api-status-box not-configured';
         icon.className = 'fa-solid fa-link-slash';
-        title.textContent = '未配置';
-        desc.textContent = '配置后可使用预设音色库和复刻音色';
+        title.textContent = 'Не настроено';
+        desc.textContent = 'После настройки доступны библиотека голосов и клонированные голоса';
         badge.className = 'header-badge';
         $('authVoiceNotice').style.display = 'flex';
     }
@@ -268,27 +268,27 @@ function updateCurrentVoiceDisplay() {
     
     if (!selectedVoiceValue) {
         nameEl.innerHTML = 'не выбран';
-        sourceEl.textContent = '请在下方选择音色';
+        sourceEl.textContent = 'Выберите голос ниже';
         return;
     }
     
     const myVoice = mySpeakers.find(s => s.value === selectedVoiceValue);
     const source = myVoice?.source || getVoiceSource(selectedVoiceValue);
     const sourceBadge = source === 'free' 
-        ? '<span class="source-badge trial">试用</span>' 
-        : '<span class="source-badge auth">鉴权</span>';
+        ? '<span class="source-badge trial">Пробный</span>' 
+        : '<span class="source-badge auth">По ключу</span>';
     
     if (myVoice) {
         nameEl.innerHTML = DOMPurify.sanitize(`${escapeHtml(myVoice.name)} ${sourceBadge}`);
-        sourceEl.textContent = '我的音色';
+        sourceEl.textContent = 'Мои голоса';
     } else if (source === 'free') {
         const tv = TRIAL_VOICES.find(v => v.key === selectedVoiceValue);
         nameEl.innerHTML = DOMPurify.sanitize(`${escapeHtml(tv?.name || selectedVoiceValue)} ${sourceBadge}`);
-        sourceEl.textContent = tv?.tag || '试用音色';
+        sourceEl.textContent = tv?.tag || 'Пробные голоса';
     } else {
         const av = authVoiceList.find(v => v.value === selectedVoiceValue);
         nameEl.innerHTML = DOMPurify.sanitize(`${escapeHtml(av?.name || selectedVoiceValue)} ${sourceBadge}`);
-        sourceEl.textContent = '预设音色（建议先添加到我的音色）';
+        sourceEl.textContent = 'Голоса из библиотеки (сначала добавьте в «Мои голоса»)';
     }
 }
 
@@ -319,8 +319,8 @@ function renderMyVoiceList() {
         const source = s.source || getVoiceSource(s.value);
         const canPlay = source === 'free' || authOk;
         const sourceBadge = source === 'free' 
-            ? '<span class="source-badge trial">试用</span>' 
-            : '<span class="source-badge auth">鉴权</span>';
+            ? '<span class="source-badge trial">Пробный</span>' 
+            : '<span class="source-badge auth">По ключу</span>';
         
         return `
         <div class="voice-item${isSelected ? ' selected' : ''}${isEditing ? ' editing' : ''}${!canPlay ? ' disabled' : ''}" 
@@ -328,15 +328,15 @@ function renderMyVoiceList() {
             <div class="voice-item-radio"></div>
             <div class="voice-item-info">
                 <div class="voice-item-name">${escapeHtml(s.name || s.value)} ${sourceBadge}</div>
-                <div class="voice-item-meta">${!canPlay ? '需配置鉴权' : escapeHtml(s.value.slice(0, 25))}</div>
+                <div class="voice-item-meta">${!canPlay ? 'Нужен ключ' : escapeHtml(s.value.slice(0, 25))}</div>
                 <div class="voice-item-edit-form">
-                    <input type="text" class="input voice-edit-input" value="${escapeHtml(s.name || '')}" placeholder="输入新名称">
+                    <input type="text" class="input voice-edit-input" value="${escapeHtml(s.name || '')}" placeholder="Введите новое название">
                     <button class="btn btn-xs btn-primary voice-edit-save"><i class="fa-solid fa-check"></i></button>
                     <button class="btn btn-xs voice-edit-cancel"><i class="fa-solid fa-times"></i></button>
                 </div>
             </div>
             <div class="voice-item-actions">
-                <button class="btn btn-xs voice-rename-btn" data-value="${escapeHtml(s.value)}" title="改名">
+                <button class="btn btn-xs voice-rename-btn" data-value="${escapeHtml(s.value)}" title="Переименовать">
                     <i class="fa-solid fa-pen"></i>
                 </button>
                 <button class="btn btn-xs btn-danger voice-delete-btn" data-value="${escapeHtml(s.value)}" title="Удалить">
@@ -354,7 +354,7 @@ function bindMyVoiceEvents(listEl) {
         item.addEventListener('click', e => {
             if (e.target.closest('button') || e.target.closest('input')) return;
             if (item.classList.contains('disabled')) {
-                post('xb-tts:toast', { type: 'error', message: '请先配置鉴权 API' });
+                post('xb-tts:toast', { type: 'error', message: 'Сначала настройте ключ API' });
                 return;
             }
             if (editingVoiceValue) return;
@@ -401,7 +401,7 @@ function bindMyVoiceEvents(listEl) {
             e.stopPropagation();
             const value = btn.dataset.value;
             const item = mySpeakers.find(s => s.value === value);
-            if (confirm(`删除「${item?.name || value}」？`)) {
+            if (confirm(`Удалить «${item?.name || value}»?`)) {
                 mySpeakers = mySpeakers.filter(s => s.value !== value);
                 if (selectedVoiceValue === value) {
                     selectedVoiceValue = mySpeakers[0]?.value || '';
@@ -425,8 +425,8 @@ function renderTrialVoiceList() {
         <div class="voice-item${isSelected ? ' selected' : ''}${inMy ? ' in-my-list' : ''}" data-value="${v.key}">
             <div class="voice-item-radio"></div>
             <div class="voice-item-info">
-                <div class="voice-item-name">${escapeHtml(v.name)}${inMy ? ' <span class="source-badge trial">已添加</span>' : ''}</div>
-                <div class="voice-item-meta">${escapeHtml(v.tag)} · ${v.gender === 'female' ? '女' : '男'}</div>
+                <div class="voice-item-name">${escapeHtml(v.name)}${inMy ? ' <span class="source-badge trial">Добавлено</span>' : ''}</div>
+                <div class="voice-item-meta">${escapeHtml(v.tag)} · ${v.gender === 'female' ? 'Ж' : 'М'}</div>
             </div>
         </div>`;
     }).join(''));
@@ -457,7 +457,7 @@ function renderAuthVoiceList() {
 
     const listEl = $('authVoiceList');
     if (!list.length) {
-        listEl.innerHTML = '<div class="rules-empty">没有匹配的音色</div>';
+        listEl.innerHTML = '<div class="rules-empty">Нет подходящих голосов</div>';
         return;
     }
 
@@ -468,7 +468,7 @@ function renderAuthVoiceList() {
         <div class="voice-item${isSelected ? ' selected' : ''}${inMy ? ' in-my-list' : ''}" data-value="${escapeHtml(item.value)}">
             <div class="voice-item-radio"></div>
             <div class="voice-item-info">
-                <div class="voice-item-name">${escapeHtml(item.name)}${inMy ? ' <span class="source-badge auth">已添加</span>' : ''}</div>
+                <div class="voice-item-name">${escapeHtml(item.name)}${inMy ? ' <span class="source-badge auth">Добавлено</span>' : ''}</div>
                 <div class="voice-item-meta">${escapeHtml(item.genderLabel)}${formatTagLabel(item.tags)}</div>
             </div>
         </div>`;
@@ -588,19 +588,19 @@ function collectForm() {
 // ═══════════════════════════════════════════════════════════════════════════
 
 function doTestVoice(speaker, source, textElId, statusElId) {
-    const text = $(textElId)?.value?.trim() || '你好，这是一段测试语音。';
+    const text = $(textElId)?.value?.trim() || 'Привет, это тестовая озвучка.';
     
     if (!speaker) {
-        setTestStatus(statusElId, 'error', '请先选择一个音色');
+        setTestStatus(statusElId, 'error', 'Сначала выберите голос');
         return;
     }
     
     if (source === 'auth' && !isAuthConfigured()) {
-        setTestStatus(statusElId, 'error', '请先配置鉴权 API');
+        setTestStatus(statusElId, 'error', 'Сначала настройте ключ API');
         return;
     }
     
-    setTestStatus(statusElId, 'playing', '正在合成...');
+    setTestStatus(statusElId, 'playing', 'Синтез...');
     
     const speakerItem = mySpeakers.find(s => s.value === speaker);
     const resolvedResourceId = speakerItem?.resourceId;
@@ -650,14 +650,14 @@ window.addEventListener('message', ev => {
         case 'xb-tts:button-mode-save-error':
             $('showFloorButton').checked = payload?.showFloorButton !== false;
             $('showFloatingButton').checked = payload?.showFloatingButton === true;
-            post('xb-tts:toast', { type: 'error', message: payload?.message || '显示设置保存失败' });
+            post('xb-tts:toast', { type: 'error', message: payload?.message || 'Не удалось сохранить настройки отображения' });
             break;
         case 'xb-tts:test-done':
-            ['testMyStatus', 'testTrialStatus', 'testAuthStatus'].forEach(id => setTestStatus(id, 'playing', '播放中...'));
+            ['testMyStatus', 'testTrialStatus', 'testAuthStatus'].forEach(id => setTestStatus(id, 'playing', 'Воспроизведение...'));
             setTimeout(() => ['testMyStatus', 'testTrialStatus', 'testAuthStatus'].forEach(id => setTestStatus(id, '', '')), 3000);
             break;
         case 'xb-tts:test-error': {
-            const errMsg = '失败: ' + (payload || 'Неизвестная ошибка');
+            const errMsg = 'Ошибка: ' + (payload || 'Неизвестная ошибка');
             ['testMyStatus', 'testTrialStatus', 'testAuthStatus'].forEach(id => setTestStatus(id, 'error', errMsg));
             break;
         }
@@ -677,7 +677,7 @@ function initializePage() {
     
     const scenes = new Set();
     authVoiceList.forEach(item => { if (item.scene) scenes.add(item.scene); });
-    $('voiceSceneFilter').innerHTML = DOMPurify.sanitize('<option value="all">全部场景</option>' + 
+    $('voiceSceneFilter').innerHTML = DOMPurify.sanitize('<option value="all">Все сцены</option>' + 
         Array.from(scenes).sort((a, b) => a.localeCompare(b, 'zh-Hans-CN')).map(s => `<option value="${s}">${s}</option>`).join(''));
 
     $$('.nav-item, .mobile-nav-item').forEach(item => item.addEventListener('click', () => switchView(item.dataset.view)));
@@ -743,7 +743,7 @@ function initializePage() {
     });
 
     $('saveToMyVoiceTrialBtn').addEventListener('click', () => {
-        if (!selectedTrialVoiceValue) { post('xb-tts:toast', { type: 'error', message: '请先选择一个音色' }); return; }
+        if (!selectedTrialVoiceValue) { post('xb-tts:toast', { type: 'error', message: 'Сначала выберите голос' }); return; }
         const tv = TRIAL_VOICES.find(v => v.key === selectedTrialVoiceValue);
         const name = $('saveAsNameTrial').value.trim() || tv?.name || selectedTrialVoiceValue;
         
@@ -763,11 +763,11 @@ function initializePage() {
         $('panel-myVoice').classList.add('active');
         
         requestSaveConfig(collectForm());
-        post('xb-tts:toast', { type: 'success', message: `已添加：${name}` });
+        post('xb-tts:toast', { type: 'success', message: `Добавлено: ${name}` });
     });
 
     $('saveToMyVoiceAuthBtn').addEventListener('click', () => {
-        if (!selectedAuthVoiceValue) { post('xb-tts:toast', { type: 'error', message: '请先选择一个音色' }); return; }
+        if (!selectedAuthVoiceValue) { post('xb-tts:toast', { type: 'error', message: 'Сначала выберите голос' }); return; }
         const av = authVoiceList.find(v => v.value === selectedAuthVoiceValue);
         const name = $('saveAsNameAuth').value.trim() || av?.name || selectedAuthVoiceValue;
         
@@ -787,14 +787,14 @@ function initializePage() {
         $('panel-myVoice').classList.add('active');
         
         requestSaveConfig(collectForm());
-        post('xb-tts:toast', { type: 'success', message: `已添加：${name}` });
+        post('xb-tts:toast', { type: 'success', message: `Добавлено: ${name}` });
     });
 
     $('addMySpeakerBtn').addEventListener('click', () => {
         const id = $('newVoiceId').value.trim();
         const name = $('newVoiceName').value.trim();
         const resourceId = $('newVoiceResourceId').value;
-        if (!id) { post('xb-tts:toast', { type: 'error', message: '请输入音色ID' }); return; }
+        if (!id) { post('xb-tts:toast', { type: 'error', message: 'Введите ID голоса' }); return; }
         
         if (!isInMyList(id)) {
             mySpeakers.push({ name: name || id, value: id, source: 'auth', resourceId });
@@ -806,7 +806,7 @@ function initializePage() {
         renderMyVoiceList();
         updateCurrentVoiceDisplay();
         requestSaveConfig(collectForm());
-        post('xb-tts:toast', { type: 'success', message: `已添加：${name || id}` });
+        post('xb-tts:toast', { type: 'success', message: `Добавлено: ${name || id}` });
     });
 
     ['saveConfigBtn', 'saveVoiceBtn', 'saveAdvancedBtn', 'saveCacheBtn'].forEach(id => {

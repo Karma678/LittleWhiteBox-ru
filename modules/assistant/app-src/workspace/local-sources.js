@@ -787,7 +787,7 @@ export function createLocalSourcesManager(deps) {
                     lastPercent = percent;
                     setImportProgress?.({
                         active: true,
-                        label: options.mode === 'directory' ? '正在导入文件夹到工作区' : '正在导入文件到工作区',
+                        label: options.mode === 'directory' ? 'Импорт папки в рабочую область' : 'Импорт файлов в рабочую область',
                         detail: totalFiles > 0
                             ? `${processedFiles}/${totalFiles}${suffix ? ` · ${suffix}` : ''}`
                             : (suffix || ''),
@@ -849,7 +849,7 @@ export function createLocalSourcesManager(deps) {
                                 : 0;
                             setImportProgress?.({
                                 active: true,
-                                label: options.mode === 'directory' ? '正在导入文件夹到工作区' : '正在导入文件到工作区',
+                                label: options.mode === 'directory' ? 'Импорт папки в рабочую область' : 'Импорт файлов в рабочую область',
                                 detail: `${processedFiles}/${totalFiles} · ${file.name || candidatePath} ${filePercent}%`,
                                 percent: overallPercent,
                             });
@@ -925,13 +925,13 @@ export function createLocalSourcesManager(deps) {
             showWorkspaceOperationError(result);
             return;
         }
-        showToast?.('已移除工作区根');
+        showToast?.('Корень рабочей области удалён');
     }
 
     async function downloadWorkspaceItem(filename, loadBlob) {
         try {
             downloadBlob(await loadBlob(), filename);
-            showToast?.(`已下载 ${filename}`);
+            showToast?.(`Скачано: ${filename}`);
             return true;
         } catch (error) {
             console.warn({ source: import.meta.url, operation: 'downloadWorkspaceItem' }, error);
@@ -966,7 +966,7 @@ export function createLocalSourcesManager(deps) {
     function downloadAllLocalSources() {
         const sources = getDisplaySources();
         if (!sources.length) {
-            showToast?.('没有可下载的工作区内容');
+            showToast?.('В рабочей области нет содержимого для скачивания');
             return false;
         }
         const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
@@ -976,7 +976,7 @@ export function createLocalSourcesManager(deps) {
     function downloadLocalFile(targetPath) {
         const match = findLocalFileByPath(getDisplaySources(), targetPath);
         if (!match) {
-            showToast?.('目标文件不存在');
+            showToast?.('Целевой файл не существует');
             return false;
         }
         return downloadWorkspaceItem(match.file.name, () => readDownloadBlob(match.file));
@@ -1000,7 +1000,7 @@ export function createLocalSourcesManager(deps) {
             showWorkspaceOperationError(error);
             return false;
         }
-        showToast?.('已清空工作区');
+        showToast?.('Рабочая область очищена');
         return true;
     }
 
@@ -1115,11 +1115,11 @@ export function createLocalSourcesManager(deps) {
     async function restoreLocalFile(targetPath) {
         const match = findLocalFileByPath(state.localSources, targetPath);
         if (!match) {
-            showToast?.('目标文件不存在');
+            showToast?.('Целевой файл не существует');
             return false;
         }
         if (!hasOriginalSnapshot(match.file)) {
-            showToast?.('这个文件没有可恢复的原始快照');
+            showToast?.('У этого файла нет исходного снимка для восстановления');
             return false;
         }
         const result = await callWorkspaceHostTool(TOOL_NAMES.WRITE, {
@@ -1130,7 +1130,7 @@ export function createLocalSourcesManager(deps) {
             path: match.file.path,
         });
         if (!result || result.ok === false) {
-            showToast?.(`恢复失败：${String(result?.error || 'workspace_write_failed')}`);
+            showToast?.(`Не удалось восстановить: ${String(result?.error || 'workspace_write_failed')}`);
             return false;
         }
         return true;
@@ -1140,18 +1140,18 @@ export function createLocalSourcesManager(deps) {
         const defaultDirectoryPath = resolveCreateTargetDirectoryPath(targetPath);
         const defaultPath = `${defaultDirectoryPath}new-file.txt`;
 
-        const enteredPath = window.prompt('输入要新建的工作区文件路径', formatWorkspacePromptPath(defaultPath));
+        const enteredPath = window.prompt('Введите путь к новому файлу рабочей области', formatWorkspacePromptPath(defaultPath));
         if (enteredPath === null) return false;
 
         const normalizedPath = normalizeWorkspacePromptFilePath(enteredPath);
         if (!normalizedPath) {
-            showToast?.('请输入有效的工作区文本文件路径');
+            showToast?.('Укажите допустимый путь к текстовому файлу рабочей области');
             return false;
         }
 
         const existing = findLocalFileByPath(state.localSources, normalizedPath);
         if (existing) {
-            showToast?.('目标文件已存在，请改用重命名或编辑');
+            showToast?.('Целевой файл уже существует — используйте переименование или редактирование');
             return false;
         }
         const result = await callWorkspaceHostTool(TOOL_NAMES.WRITE, {
@@ -1162,7 +1162,7 @@ export function createLocalSourcesManager(deps) {
             path: normalizedPath,
         });
         if (!result || result.ok === false) {
-            showToast?.(`新建失败：${String(result?.error || 'workspace_write_failed')}`);
+            showToast?.(`Не удалось создать: ${String(result?.error || 'workspace_write_failed')}`);
             return false;
         }
         primeWorkspaceSelection(normalizedPath, { viewerMode: 'current' });
@@ -1172,16 +1172,16 @@ export function createLocalSourcesManager(deps) {
     async function createLocalDirectoryAt(targetPath = '') {
         const defaultDirectoryPath = resolveCreateTargetDirectoryPath(targetPath);
         const defaultPath = `${defaultDirectoryPath}new-folder/`;
-        const enteredPath = window.prompt('输入要新建的工作区目录路径', formatWorkspacePromptPath(defaultPath));
+        const enteredPath = window.prompt('Введите путь к новому каталогу рабочей области', formatWorkspacePromptPath(defaultPath));
         if (enteredPath === null) return false;
 
         const normalizedPath = normalizeWorkspacePromptDirectoryPath(enteredPath);
         if (!normalizedPath) {
-            showToast?.('请输入有效的工作区目录路径');
+            showToast?.('Укажите допустимый путь к каталогу рабочей области');
             return false;
         }
         if (findLocalDirectoryByPath(state.localSources, normalizedPath) || findLocalFileByPath(state.localSources, normalizedPath)) {
-            showToast?.('目标目录已存在，请换一个路径');
+            showToast?.('Целевой каталог уже существует — выберите другой путь');
             return false;
         }
         try {
@@ -1192,11 +1192,11 @@ export function createLocalSourcesManager(deps) {
                 path: normalizedPath,
             });
             if (!result || result.ok === false) {
-                showToast?.(`新建目录失败：${String(result?.error || 'workspace_write_failed')}`);
+                showToast?.(`Не удалось создать каталог: ${String(result?.error || 'workspace_write_failed')}`);
                 return false;
             }
         } catch (error) {
-            showToast?.(`新建目录失败：${String(error?.message || error || 'workspace_write_failed')}`);
+            showToast?.(`Не удалось создать каталог: ${String(error?.message || error || 'workspace_write_failed')}`);
             return false;
         }
         primeWorkspaceSelection(normalizedPath);
@@ -1208,11 +1208,11 @@ export function createLocalSourcesManager(deps) {
         const directoryMatch = fileMatch ? null : findLocalDirectoryByPath(state.localSources, targetPath);
         const currentPath = fileMatch?.file.path || directoryMatch?.directoryPath || '';
         if (!currentPath) {
-            showToast?.('没有找到要重命名的目标');
+            showToast?.('Не найден объект для переименования');
             return false;
         }
 
-        const enteredPath = window.prompt('输入新的工作区路径', formatWorkspacePromptPath(currentPath));
+        const enteredPath = window.prompt('Введите новый путь в рабочей области', formatWorkspacePromptPath(currentPath));
         if (enteredPath === null) return false;
         const image = fileMatch?.file.kind === 'image' ? fileMatch.file : null;
         const normalizedInput = normalizeLocalSourcePath(enteredPath);
@@ -1224,7 +1224,7 @@ export function createLocalSourcesManager(deps) {
             return false;
         }
         if (!normalizedNextPath) {
-            showToast?.(`请输入有效的工作区${fileMatch ? '文件' : '目录'}路径`);
+            showToast?.(`Укажите допустимый путь к ${fileMatch ? 'файлу' : 'каталогу'} рабочей области`);
             return false;
         }
         if (normalizedNextPath === currentPath) return false;
@@ -1254,7 +1254,7 @@ export function createLocalSourcesManager(deps) {
         const directoryMatch = fileMatch ? null : findLocalDirectoryByPath(state.localSources, targetPath);
         const currentPath = fileMatch?.file.path || directoryMatch?.directoryPath || '';
         if (!currentPath) {
-            showToast?.('没有找到要删除的目标');
+            showToast?.('Не найден объект для удаления');
             return false;
         }
 
@@ -1281,7 +1281,7 @@ export function createLocalSourcesManager(deps) {
                 || selectWorkspaceFile(targetPath, selectionOptions)
                 || selectWorkspaceDirectory(targetPath, selectionOptions);
             if (!opened) {
-                showToast?.(`没有找到 ${displayCardWorkspacePath(targetPath)}`);
+                showToast?.(`Не найдено: ${displayCardWorkspacePath(targetPath)}`);
                 return false;
             }
         } else {

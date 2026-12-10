@@ -6,7 +6,7 @@ import { parseModelArcProgress } from './arc-progress.js';
 
 const FACT_PREDICATE_ALIASES = new Map([
     ['当前位置', '位置'], ['当前所在地', '位置'], ['所在位置', '位置'],
-    ['所在地', '位置'], ['当前状态', '状态'],
+    ['所在地', '位置'], ['当前状态', 'Состояния'],
 ]);
 // Accept one extra cause beyond the prompt's target; never truncate valid links.
 const MAX_DIRECT_CAUSES = 3;

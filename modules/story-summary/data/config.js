@@ -378,13 +378,13 @@ function cloneConfig(value) {
 
 function assertSummaryConfigPersisted(expected, actual) {
     if (!actual || typeof actual !== "object") {
-        throw new Error("保存后读取配置失败");
+        throw new Error("Не удалось прочитать конфигурацию после сохранения");
     }
     if (actual.memoryMaintenanceEnabled !== expected.memoryMaintenanceEnabled) {
         throw new Error('memory_maintenance_setting_not_saved');
     }
     if (actual.prompts.summaryStyle !== expected.prompts.summaryStyle) {
-        throw new Error('写作要求未保存，请重试');
+        throw new Error('Требования к письму не сохранены — повторите попытку');
     }
 
 }

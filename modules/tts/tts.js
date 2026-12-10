@@ -598,7 +598,7 @@ async function speakSingleFreeSegment(messageId, segment, segmentIndex, batchId)
         });
     } catch (err) {
         state.status = 'error';
-        state.error = err?.message || '合成失败';
+        state.error = err?.message || 'Ошибка синтеза';
         updateTtsPanel(messageId, state);
     }
 }
@@ -680,12 +680,12 @@ async function speakMessage(messageId, { mode = 'manual' } = {}) {
 
     const needsAuth = resolvedSegments.some(s => s.resolvedSource === 'auth');
     if (needsAuth && !isAuthConfigured()) {
-        toastr?.warning?.('部分音色需要配置鉴权 API，将仅播放免费音色');
+        toastr?.warning?.('Часть голосов требует ключа API; будут озвучены только бесплатные голоса');
         const freeOnly = resolvedSegments.filter(s => s.resolvedSource === 'free');
         if (!freeOnly.length) {
             const state = ensureMessageState(messageId);
             state.status = 'error';
-            state.error = '所有音色均需要鉴权';
+            state.error = 'Для всех голосов требуется ключ API';
             updateTtsPanel(messageId, state);
             return;
         }
@@ -1088,7 +1088,7 @@ async function loadConfig(epoch = lifecycleEpoch) {
         config = null;
         configLoaded = false;
         console.error('[TTS] 配置加载失败:', error);
-        toastr?.error?.('无法读取 TTS 配置，已禁止保存，请稍后重试');
+        toastr?.error?.('Не удалось прочитать настройки TTS. Сохранение заблокировано, повторите позже.');
         throw error;
     }
 }
@@ -1248,7 +1248,7 @@ async function handleIframeMessage(ev) {
                 postToIframe(iframe, {
                     type: 'xb-tts:button-mode-save-error',
                     payload: {
-                        message: '显示设置保存失败',
+                        message: 'Не удалось сохранить настройки отображения',
                         showFloorButton: config.showFloorButton,
                         showFloatingButton: config.showFloatingButton,
                     },
@@ -1279,7 +1279,7 @@ async function handleIframeMessage(ev) {
             const stats = await getCacheStatsSafe();
             if (!isCurrentLifecycle(messageEpoch)) return;
             postToIframe(iframe, { type: 'xb-tts:cache-stats', payload: stats });
-            postToIframe(iframe, { type: 'xb-tts:toast', payload: { type: 'success', message: `已清理 ${removed} 条` } });
+            postToIframe(iframe, { type: 'xb-tts:toast', payload: { type: 'success', message: `Удалено записей: ${removed}` } });
             break;
         }
         case 'xb-tts:cache-clear-all': {
@@ -1288,7 +1288,7 @@ async function handleIframeMessage(ev) {
             const stats = await getCacheStatsSafe();
             if (!isCurrentLifecycle(messageEpoch)) return;
             postToIframe(iframe, { type: 'xb-tts:cache-stats', payload: stats });
-            postToIframe(iframe, { type: 'xb-tts:toast', payload: { type: 'success', message: '已清空全部' } });
+            postToIframe(iframe, { type: 'xb-tts:toast', payload: { type: 'success', message: 'Всё очищено' } });
             break;
         }
     }
@@ -1297,7 +1297,7 @@ async function handleIframeMessage(ev) {
 async function handleTestSpeak(payload, iframe, operationEpoch) {
     try {
         const { text, speaker, source, resourceId } = payload;
-        const testText = text || '你好，这是一段测试语音。';
+        const testText = text || 'Привет, это тестовая озвучка.';
         
         if (source === 'free') {
             const { synthesizeFreeV1 } = await import('./tts-api.js');
@@ -1320,7 +1320,7 @@ async function handleTestSpeak(payload, iframe, operationEpoch) {
             if (!isAuthConfigured()) {
                 postToIframe(iframe, { 
                     type: 'xb-tts:test-error', 
-                    payload: '请先配置 AppID 和 Access Token' 
+                    payload: 'Сначала укажите AppID и Access Token' 
                 });
                 return;
             }
@@ -1525,11 +1525,11 @@ export async function initTts() {
         closeSettings,
         player,
         createPlayer: () => {
-            if (!isCurrentLifecycle(initEpoch) || !isModuleEnabled()) throw new Error('TTS 模块未启用');
+            if (!isCurrentLifecycle(initEpoch) || !isModuleEnabled()) throw new Error('Модуль TTS не включён');
             return new TtsPlayer({ ownership });
         },
         acquirePlayback: (interrupt) => {
-            if (!isCurrentLifecycle(initEpoch) || !isModuleEnabled()) throw new Error('TTS 模块未启用');
+            if (!isCurrentLifecycle(initEpoch) || !isModuleEnabled()) throw new Error('Модуль TTS не включён');
             return ownership.register(interrupt);
         },
         playTransient: playTransientVoice,
@@ -1558,7 +1558,7 @@ export async function initTts() {
                 player.enqueue({ id: 'manual-' + Date.now(), audioBlob, text });
             } else {
                 if (!isAuthConfigured()) {
-                    toastr?.error?.('请先配置鉴权 API');
+                    toastr?.error?.('Сначала настройте ключ API');
                     return;
                 }
                 
@@ -1597,7 +1597,7 @@ export function installTtsPublicApi() {
 
 async function synthesizeForExternal(text, options = {}) {
     if (!isModuleEnabled()) {
-        throw new Error('TTS 模块未启用');
+        throw new Error('Модуль TTS не включён');
     }
 
     const snapshot = structuredClone(config);

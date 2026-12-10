@@ -82,7 +82,7 @@ async function handleSaveConfig(request: SaveRequest): Promise<void> {
             panelState.configFormSyncPending = true;
         }
         panelState.configSave = { status: 'success', requestId: '', error: '' };
-        panelState.inlineToastText = '设置已保存';
+        panelState.inlineToastText = 'Настройки сохранены';
     } catch (error) {
         panel.completePresetSave(request.requestId, { ok: false });
         const message = describeError(error);

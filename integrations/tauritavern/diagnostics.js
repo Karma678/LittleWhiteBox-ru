@@ -8,5 +8,5 @@ export const TAURITAVERN_MESSAGES = Object.freeze({
     unavailableChatSurface: version => `TauriTavern ChatSurface participant v${version} API is unavailable`,
     decoratorCleanupFailed: 'LittleWhiteBox managed decorator mount and cleanup failed',
     customTemplateUnsupported: 'LittleWhiteBox bounded ChatSurface does not support custom template iframes',
-    settingsFrozen: 'TauriTavern bounded ChatSurface 当前会话已冻结此设置；请先关闭聊天虚拟化并重新加载。',
+    settingsFrozen: 'В этой сессии TauriTavern (bounded ChatSurface) зафиксировала эту настройку; сначала выключите виртуализацию чата и перезагрузите.',
 });

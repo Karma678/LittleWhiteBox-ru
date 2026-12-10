@@ -1,7 +1,7 @@
 // Only the UI/runtime use this synthetic timing. Persist the established timing
 // plus an extension marker so released readers have a deliberate fallback.
 export const PRESET_START_TIMING = 'preset_enter';
-export const PRESET_START_LABEL = '随预设启用';
+export const PRESET_START_LABEL = 'При активации пресета';
 
 export function getTaskTriggerTiming(task, scope) {
     const timing = task?.triggerTiming;
@@ -18,7 +18,7 @@ export function setTaskTriggerTiming(task, timing, scope) {
     delete extra.presetStart;
     if (scope === 'preset' && timing === PRESET_START_TIMING) {
         if (task?.x !== undefined && task.x !== null && !isRecord) {
-            throw new Error('此任务的扩展字段 x 不是对象，无法添加随预设启用标记；原内容未修改。');
+            throw new Error('Поле расширения x этой задачи не является объектом, поэтому метку «При активации пресета» добавить нельзя; исходное содержимое не изменено.');
         }
         // Released editors label interval=0 as manual even for chat_changed.
         // The interval is unused by both event timings; keep their UI truthful.

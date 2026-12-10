@@ -76,9 +76,9 @@ export function recordRecallFallback(diagnostics, stage, error) {
 export function formatRecallDiagnostics(diagnostics, { status, reason = '', error = null }) {
     const d = diagnostics;
     const outcome = status === 'success' && d.fallbacks.length ? 'degraded' : status;
-    const labels = { success: 'Успешно', degraded: '降级完成', empty: '空结果', failed: 'Сбой', cancelled: 'Отменено' };
+    const labels = { success: 'Успешно', degraded: 'Частично успешно', empty: 'Пустой результат', failed: 'Сбой', cancelled: 'Отменено' };
     const lines = [
-        '[Recall Result] 本轮召回',
+        '[Recall Result] Поиск в текущем ходе',
         `status: ${outcome} (${labels[outcome] || outcome})`,
         `chat: ${d.chatId || '-'} | type: ${d.type || 'normal'}`,
         `stage: ${d.stage}`,
@@ -97,12 +97,12 @@ export function formatRecallDiagnostics(diagnostics, { status, reason = '', erro
 
 export function formatRecallReuseDiagnostics(diagnostics, memory) {
     return [
-        '[Recall Reuse] 复用本轮记忆',
+        '[Recall Reuse] Повторное использование памяти этого хода',
         `chat: ${diagnostics.chatId || '-'} | type: ${diagnostics.type || 'normal'}`,
-        `来源楼层: ${memory.sourceIndex + 1}`,
+        `Сообщение-источник: ${memory.sourceIndex + 1}`,
         `elapsed: ${Math.max(0, Math.round((diagnostics.finishedAt ?? performance.now()) - diagnostics.startedAt))}ms`,
-        '本次未执行召回、嵌入或重排。',
-        '--- 来源召回报告（以下状态及耗时属于首次召回） ---',
+        'В этом ходе поиск, эмбеддинги и переранжирование не выполнялись.',
+        '--- Отчёт о поиске источников (статусы и задержки ниже — от первого поиска) ---',
         memory.report,
     ].join('\n');
 }

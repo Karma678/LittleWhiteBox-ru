@@ -269,7 +269,7 @@ function buildCurrentStateMessage(layers: TavernTaskPromptLayers): XbTavernMessa
 
 function knownNamesBlock(names: string[]): string {
     const values = names.map((name) => cleanText(name)).filter(Boolean);
-    return values.length ? values.map((name) => `- ${name}`).join('\n') : '无';
+    return values.length ? values.map((name) => `- ${name}`).join('\n') : 'Нет';
 }
 
 function boardTaskDataMessage(input: {

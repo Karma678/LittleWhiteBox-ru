@@ -505,13 +505,13 @@ function isPlanToolName(name = '') {
 function formatPlanStatusLabel(status = '') {
     switch (String(status || '').trim()) {
         case 'pending':
-            return '待办';
+            return 'Ожидает';
         case 'in_progress':
             return 'Выполняется';
         case 'blocked':
             return '阻塞';
         case 'completed':
-            return '已完成';
+            return 'Выполнено';
         case 'failed':
             return 'Сбой';
         case 'cancelled':
@@ -816,7 +816,7 @@ function getBookChapterCount(book = {}, state = {}) {
     if (book.id && book.id === state.book?.id) {
         return getChapterFiles(state.files).filter((file) => {
             const content = String(file.content || '').trim();
-            return content && content !== '从这里开始写正文。';
+            return content && content !== 'Начните писать текст здесь.';
         }).length;
     }
     return 0;
@@ -1070,7 +1070,7 @@ function renderBookEntryShell(options = {}) {
 function getFileGroup(path = '') {
     return STUDIO_FILE_SECTIONS.find((group) => group.matches(path)) || {
         key: 'other',
-        title: '其他',
+        title: 'Другой',
         description: '当前书里的其他文件',
         badge: 'Файл',
         empty: '没有其他文件。',
@@ -1452,7 +1452,7 @@ export function collectAgentRenderUnits(state = {}) {
         return `
             <div class="xb-msg xb-msg-${escapeHtml(message.role)}${message.error ? ' is-error' : ''}${message.streaming ? ' is-streaming' : ''}${isEditing ? ' is-editing' : ''}" data-message-index="${messageIndex}">
                 <div class="xb-msg-head">
-                    <div class="xb-msg-role">${message.role === 'user' ? '你' : 'Электронная книга'}</div>
+                    <div class="xb-msg-role">${message.role === 'user' ? 'Вы' : 'Электронная книга'}</div>
                     ${renderMessageActions(message, messageIndex)}
                 </div>
                 ${isEditing ? '' : renderThoughtDetails(message, {
@@ -1575,7 +1575,7 @@ function renderStudioShell(options = {}) {
             : !stripEbookImageMarkers(state.editorContent)
                 ? '当前章节没有正文'
                 : '为当前章节生成配图';
-    const drawButtonText = state.isDrawingChapter ? '停止' : '配图';
+    const drawButtonText = state.isDrawingChapter ? 'Остановить' : '配图';
     const drawProgressText = state.drawProgressText ? ` · ${state.drawProgressText}` : '';
 
     return `
@@ -1584,7 +1584,7 @@ function renderStudioShell(options = {}) {
                 <div class="xb-mobile-segment" aria-label="工作台视图">
                     <span class="xb-mobile-segment-slider"></span>
                     <button type="button" class="xb-mobile-segment-button${layoutClass !== 'focus-agent' ? ' is-active' : ''}" data-studio-layout="focus-editor">Изменить</button>
-                    <button type="button" class="xb-mobile-segment-button${layoutClass === 'focus-agent' ? ' is-active' : ''}" data-studio-layout="focus-agent">助手</button>
+                    <button type="button" class="xb-mobile-segment-button${layoutClass === 'focus-agent' ? ' is-active' : ''}" data-studio-layout="focus-agent">Ассистент</button>
                 </div>
                 <div class="xb-mobile-agent-actions">
                     <button type="button" class="xb-mobile-agent-action" data-entry-link title="返回书本入口" aria-label="返回书本入口">↩</button>
@@ -1603,7 +1603,7 @@ function renderStudioShell(options = {}) {
                     <div class="xb-workspace-controller">
                         <button type="button" class="xb-layout-button${layoutClass === 'focus-editor' ? ' is-active' : ''}" data-studio-layout="focus-editor">Изменить</button>
                         <button type="button" class="xb-layout-button${layoutClass === 'balanced' ? ' is-active' : ''}" data-studio-layout="balanced">平衡</button>
-                        <button type="button" class="xb-layout-button${layoutClass === 'focus-agent' ? ' is-active' : ''}" data-studio-layout="focus-agent">助手</button>
+                        <button type="button" class="xb-layout-button${layoutClass === 'focus-agent' ? ' is-active' : ''}" data-studio-layout="focus-agent">Ассистент</button>
                     </div>
                 </div>
                 <section class="xb-panel xb-files-panel">
@@ -1613,7 +1613,7 @@ function renderStudioShell(options = {}) {
             <section class="xb-studio-workbench">
                 <main class="xb-editor">
                     <header class="xb-editor-head">
-                        <button id="xb-mobile-file-picker" class="xb-mobile-file-picker" type="button" title="打开文件目录" aria-label="打开文件目录">
+                        <button id="xb-mobile-file-picker" class="xb-mobile-file-picker" type="button" title="Открыть панель файлов" aria-label="Открыть панель файлов">
                             <span aria-hidden="true">☰</span>
                             <strong>${escapeHtml(formatFileTitle(state.selectedPath || 'book/chapters/001.md'))}</strong>
                             <em aria-hidden="true">⌄</em>
@@ -1645,7 +1645,7 @@ function renderStudioShell(options = {}) {
                         </div>
                         <div class="xb-agent-toolbar">
                             <div class="xb-agent-context-meter" title="${escapeHtml(renderConversationContextMeterTitle(state, providerConfig))}">${escapeHtml(renderConversationContextMeterLabel(state, providerConfig))}</div>
-                            <button id="xb-agent-clear" type="button" ${state.isBusy || !canClearConversation ? 'disabled' : ''}>清空对话</button>
+                            <button id="xb-agent-clear" type="button" ${state.isBusy || !canClearConversation ? 'disabled' : ''}>Очистить диалог</button>
                             <button id="xb-agent-open-settings" type="button">API配置</button>
                         </div>
                     </header>
@@ -1680,7 +1680,7 @@ function renderStudioShell(options = {}) {
                                 <div class="xb-compose-hint" id="xb-compose-hint">Enter 发送 · Shift+Enter 换行</div>
                             </div>
                             <div class="xb-agent-compose-actions">
-                                <button type="submit" class="${state.isBusy ? 'is-busy' : ''}" title="${state.isCancellingRun ? '正在停止' : state.isBusy ? '停止' : '发送'}" aria-label="${state.isCancellingRun ? '正在停止' : state.isBusy ? '停止' : '发送'}" ${sendButtonAttr}>${state.isCancellingRun ? '…' : state.isBusy ? '■' : '➤'}</button>
+                                <button type="submit" class="${state.isBusy ? 'is-busy' : ''}" title="${state.isCancellingRun ? '正在停止' : state.isBusy ? 'Остановить' : 'Отправить'}" aria-label="${state.isCancellingRun ? '正在停止' : state.isBusy ? 'Остановить' : 'Отправить'}" ${sendButtonAttr}>${state.isCancellingRun ? '…' : state.isBusy ? '■' : '➤'}</button>
                             </div>
                         </div>
                     </form>
@@ -1787,7 +1787,7 @@ function renderReaderShell(options = {}) {
             <nav class="xb-reader-edge" aria-label="阅读器操作">
                 <div class="xb-reader-edge-actions">
                     <button class="xb-reader-edge-button" id="xb-entry-link" title="返回入口" aria-label="返回入口">←</button>
-                    <button class="xb-reader-edge-button xb-reader-index-toggle" id="xb-reader-index-toggle" type="button" title="目录" aria-label="目录">☰</button>
+                    <button class="xb-reader-edge-button xb-reader-index-toggle" id="xb-reader-index-toggle" type="button" title="каталог" aria-label="каталог">☰</button>
                     <button class="xb-reader-edge-button xb-reader-tts-toggle${ttsActive ? ' is-active' : ''}" id="xb-reader-tts-toggle" type="button" title="${escapeHtml(ttsTitle)}" aria-label="${escapeHtml(ttsTitle)}" ${ttsDisabledAttr}>${escapeHtml(ttsLabel)}</button>
                     <button class="xb-reader-edge-button xb-reader-theme-toggle" id="xb-theme-toggle" type="button" title="${escapeHtml(themeToggleTitle)}" aria-label="${escapeHtml(themeToggleTitle)}">${themeToggleIcon}</button>
                 </div>
@@ -1795,7 +1795,7 @@ function renderReaderShell(options = {}) {
             </nav>
             <main class="xb-reader-main">
                 <aside class="xb-reader-nav">
-                    <div class="xb-reader-index-title">目录</div>
+                    <div class="xb-reader-index-title">каталог</div>
                     <div class="xb-reader-chapters">
                         ${renderReaderChapterButtons(chapters, activePath)}
                     </div>
@@ -1826,7 +1826,7 @@ function renderReaderShell(options = {}) {
             <button class="xb-reader-toc-scrim" id="xb-reader-index-scrim" type="button" title="收起目录" aria-label="收起目录"></button>
             <aside class="xb-reader-toc-sheet" aria-label="章节目录">
                 <button class="xb-reader-toc-handle" id="xb-reader-index-close" type="button" title="收起目录" aria-label="收起目录"></button>
-                <div class="xb-reader-index-title">目录</div>
+                <div class="xb-reader-index-title">каталог</div>
                 <div class="xb-reader-chapters">
                     ${renderReaderChapterButtons(chapters, activePath)}
                 </div>

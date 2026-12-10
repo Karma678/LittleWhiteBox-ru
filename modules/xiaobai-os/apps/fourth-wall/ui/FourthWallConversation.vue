@@ -182,6 +182,6 @@ watch(() => [props.generation.text, props.generation.thinking, props.generation.
                 </div>
             </div>
         </article>
-        <button v-if="!followLatest" type="button" class="fourth-wall-latest" :disabled="loading" @click="load('latest')">回到最新 ↓</button>
+        <button v-if="!followLatest" type="button" class="fourth-wall-latest" :disabled="loading" @click="load('latest')">К последним ↓</button>
     </section>
 </template>

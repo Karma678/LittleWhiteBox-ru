@@ -47,7 +47,7 @@ const ask = (name: string, input: Record<string, unknown>, text: string) => emit
         <div v-if="state.dueCount && !reviewOpen" class="learning-due">
             <span>{{ LEARNING_DUE_LABEL(state.dueCount) }}</span>
             <span v-if="state.pending?.purpose === 'review-prepare'" class="learning-working" role="status">
-                <span class="learning-working-dot" aria-hidden="true" /><span>正在出题…</span><button type="button" :disabled="pending" @click="emit('action', 'cancel')">停止</button>
+                <span class="learning-working-dot" aria-hidden="true" /><span>正在出题…</span><button type="button" :disabled="pending" @click="emit('action', 'cancel')">Остановить</button>
             </span>
             <button v-else-if="!state.blockedReview" type="button" class="learning-primary" :disabled="blocked('start-review')" @click="emit('action', 'start-review')">{{ copy.review }}</button>
         </div>

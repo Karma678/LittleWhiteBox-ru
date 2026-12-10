@@ -388,7 +388,7 @@ const U = {
         observer.observe(document.body, { childList: true });
         editorDisposers.add(dispose);
     },
-    mini(innerHTML, title = '编辑器') {
+    mini(innerHTML, title = 'Редактор') {
         const wrap = U.el('div', 'lwb-ve-overlay'), modal = U.el('div', 'lwb-ve-modal'); modal.style.maxWidth = '720px'; modal.style.pointerEvents = 'auto'; modal.style.zIndex = '10010'; wrap.appendChild(modal);
         const header = U.el('div', 'lwb-ve-header', `<span>${title}</span><span class="lwb-ve-close">✕</span>`), body = U.el('div', 'lwb-ve-body', innerHTML), footer = U.el('div', 'lwb-ve-footer');
         const btnCancel = U.el('button', 'lwb-ve-btn', 'Отмена'), btnOk = U.el('button', 'lwb-ve-btn primary', 'Сгенерировать');
@@ -423,13 +423,13 @@ function buildSTscriptFromActions(actionList) {
 
 const UI = {
     getEventBlockHTML() {
-        return `<div class="lwb-ve-event-title">事件 #<span class="lwb-ve-idx"></span><span class="lwb-ve-close" title="删除事件" style="margin-left:auto;">✕</span></div><div class="lwb-ve-section"><div class="lwb-ve-label">执行条件</div><div class="lwb-ve-condgroups"></div><button type="button" class="lwb-ve-btn lwb-ve-add-group"><i class="fa-solid fa-plus"></i>添加条件小组</button></div><div class="lwb-ve-section"><div class="lwb-ve-label">将显示世界书内容（可选）</div><textarea class="lwb-ve-text lwb-ve-display" placeholder="例如：&lt;Info&gt;……&lt;/Info&gt;"></textarea></div><div class="lwb-ve-section"><div class="lwb-ve-label">将执行stscript命令或JS代码（可选）</div><textarea class="lwb-ve-text lwb-ve-js" placeholder="stscript:/setvar key=foo 1 | /run SomeQR 或 直接JS"></textarea><div style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap;"><button type="button" class="lwb-ve-btn lwb-ve-gen-st">常用st控制</button></div></div>`;
+        return `<div class="lwb-ve-event-title">Событие #<span class="lwb-ve-idx"></span><span class="lwb-ve-close" title="Удалить событие" style="margin-left:auto;">✕</span></div><div class="lwb-ve-section"><div class="lwb-ve-label">Условия выполнения</div><div class="lwb-ve-condgroups"></div><button type="button" class="lwb-ve-btn lwb-ve-add-group"><i class="fa-solid fa-plus"></i>Добавить группу условий</button></div><div class="lwb-ve-section"><div class="lwb-ve-label">Покажет содержимое лорбука (необязательно)</div><textarea class="lwb-ve-text lwb-ve-display" placeholder="Например: &lt;Info&gt;……&lt;/Info&gt;"></textarea></div><div class="lwb-ve-section"><div class="lwb-ve-label">Выполнит команду stscript или JS-код (необязательно)</div><textarea class="lwb-ve-text lwb-ve-js" placeholder="stscript:/setvar key=foo 1 | /run SomeQR или чистый JS"></textarea><div style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap;"><button type="button" class="lwb-ve-btn lwb-ve-gen-st">Частые команды ST</button></div></div>`;
     },
     getConditionRowHTML() {
-        return `<select class="lwb-ve-input lwb-ve-mini lwb-ve-lop" style="display:none;"><option value="||">或</option><option value="&&" selected>和</option></select><select class="lwb-ve-input lwb-ve-mini lwb-ve-ctype"><option value="vv">比较值</option><option value="vvv">比较变量</option></select><input class="lwb-ve-input lwb-ve-var" placeholder="变量名称"/><select class="lwb-ve-input lwb-ve-mini lwb-ve-op"><option value="==">等于</option><option value="!=">不等于</option><option value=">=">大于或等于</option><option value="<=">小于或等于</option><option value=">">大于</option><option value="<">小于</option></select><span class="lwb-ve-vals"><span class="lwb-ve-valwrap"><input class="lwb-ve-input lwb-ve-val" placeholder="值"/></span></span><span class="lwb-ve-varrhs" style="display:none;"><span class="lwb-ve-valvarwrap"><input class="lwb-ve-input lwb-ve-valvar" placeholder="变量B名称"/></span></span><button type="button" class="lwb-ve-btn ghost lwb-ve-del">Удалить</button>`;
+        return `<select class="lwb-ve-input lwb-ve-mini lwb-ve-lop" style="display:none;"><option value="||">или</option><option value="&&" selected>и</option></select><select class="lwb-ve-input lwb-ve-mini lwb-ve-ctype"><option value="vv">Сравнить со значением</option><option value="vvv">Сравнить с переменной</option></select><input class="lwb-ve-input lwb-ve-var" placeholder="Имя переменной"/><select class="lwb-ve-input lwb-ve-mini lwb-ve-op"><option value="==">равно</option><option value="!=">не равно</option><option value=">=">больше или равно</option><option value="<=">меньше или равно</option><option value=">">больше</option><option value="<">меньше</option></select><span class="lwb-ve-vals"><span class="lwb-ve-valwrap"><input class="lwb-ve-input lwb-ve-val" placeholder="Значение"/></span></span><span class="lwb-ve-varrhs" style="display:none;"><span class="lwb-ve-valvarwrap"><input class="lwb-ve-input lwb-ve-valvar" placeholder="Имя переменной B"/></span></span><button type="button" class="lwb-ve-btn ghost lwb-ve-del">Удалить</button>`;
     },
     makeConditionGroup() {
-        const g = U.el('div', 'lwb-ve-condgroup', `<div class="lwb-ve-group-title"><select class="lwb-ve-input lwb-ve-mini lwb-ve-group-lop" style="display:none;"><option value="&&">和</option><option value="||">或</option></select><span class="lwb-ve-group-name">小组</span><span style="flex:1 1 auto;"></span><button type="button" class="lwb-ve-btn ghost lwb-ve-del-group">删除小组</button></div><div class="lwb-ve-conds"></div><button type="button" class="lwb-ve-btn lwb-ve-add-cond"><i class="fa-solid fa-plus"></i>添加条件</button>`);
+        const g = U.el('div', 'lwb-ve-condgroup', `<div class="lwb-ve-group-title"><select class="lwb-ve-input lwb-ve-mini lwb-ve-group-lop" style="display:none;"><option value="&&">и</option><option value="||">или</option></select><span class="lwb-ve-group-name">Группа</span><span style="flex:1 1 auto;"></span><button type="button" class="lwb-ve-btn ghost lwb-ve-del-group">Удалить группу</button></div><div class="lwb-ve-conds"></div><button type="button" class="lwb-ve-btn lwb-ve-add-cond"><i class="fa-solid fa-plus"></i>Добавить условие</button>`);
         const conds = g.querySelector('.lwb-ve-conds');
         g.querySelector('.lwb-ve-add-cond')?.addEventListener('click', () => { try { UI.addConditionRow(conds, {}); } catch (caughtError) { console.warn({ source: import.meta.url, operation: "makeConditionGroup" }, caughtError); } });
         g.querySelector('.lwb-ve-del-group')?.addEventListener('click', () => g.remove());
@@ -471,7 +471,7 @@ const UI = {
             const element = UI.makeConditionGroup(); groupWrap.appendChild(element);
             const operator = element.querySelector('.lwb-ve-group-lop');
             operator.style.display = index ? '' : 'none'; operator.value = group.operator || '&&';
-            element.querySelector('.lwb-ve-group-name').textContent = `${index + 1} 小组`;
+            element.querySelector('.lwb-ve-group-name').textContent = `Группа ${index + 1}`;
             group.rows.forEach(row => UI.addConditionRow(element.querySelector('.lwb-ve-conds'), row));
         });
     },
@@ -480,7 +480,7 @@ const UI = {
         block.querySelector('.lwb-ve-idx').textContent = index;
         block.querySelector('.lwb-ve-event-title .lwb-ve-close')?.addEventListener('click', () => { if (onRemove) onRemove(); else block.remove(); });
         const groupWrap = block.querySelector('.lwb-ve-condgroups'), addGroupBtn = block.querySelector('.lwb-ve-add-group');
-        const refreshGroupOpsAndNames = () => { U.qa(groupWrap, '.lwb-ve-condgroup').forEach((g, i) => { const glop = g.querySelector('.lwb-ve-group-lop'); if (glop) { glop.style.display = i === 0 ? 'none' : ''; if (i > 0 && !glop.value) glop.value = '&&'; } const nm = g.querySelector('.lwb-ve-group-name'); if (nm) nm.textContent = ('ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i] || (i + 1)) + ' 小组'; }); };
+        const refreshGroupOpsAndNames = () => { U.qa(groupWrap, '.lwb-ve-condgroup').forEach((g, i) => { const glop = g.querySelector('.lwb-ve-group-lop'); if (glop) { glop.style.display = i === 0 ? 'none' : ''; if (i > 0 && !glop.value) glop.value = '&&'; } const nm = g.querySelector('.lwb-ve-group-name'); if (nm) nm.textContent = ('ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i] || (i + 1)) + ' — группа'; }); };
         const createGroup = () => { const g = UI.makeConditionGroup(); UI.addConditionRow(g.querySelector('.lwb-ve-conds'), {}); g.querySelector('.lwb-ve-del-group')?.addEventListener('click', () => { g.remove(); refreshGroupOpsAndNames(); }); return g; };
         addGroupBtn.addEventListener('click', () => { groupWrap.appendChild(createGroup()); refreshGroupOpsAndNames(); });
         groupWrap.appendChild(createGroup()); refreshGroupOpsAndNames();
@@ -490,8 +490,8 @@ const UI = {
     refreshEventIndices(eventsWrap) {
         U.qa(eventsWrap, '.lwb-ve-event').forEach(el => {
             const idxEl = el.querySelector('.lwb-ve-idx'); if (!idxEl) return;
-            idxEl.style.cursor = 'pointer'; idxEl.title = '点击修改显示名称';
-            if (!idxEl.dataset.clickbound) { idxEl.dataset.clickbound = '1'; idxEl.addEventListener('click', () => { const cur = idxEl.textContent || '', name = prompt('输入事件显示名称：', cur) ?? ''; if (name) idxEl.textContent = name; }); }
+            idxEl.style.cursor = 'pointer'; idxEl.title = 'Щёлкните, чтобы изменить имя';
+            if (!idxEl.dataset.clickbound) { idxEl.dataset.clickbound = '1'; idxEl.addEventListener('click', () => { const cur = idxEl.textContent || '', name = prompt('Название события:', cur) ?? ''; if (name) idxEl.textContent = name; }); }
         });
     },
     processEventBlock(block) {
@@ -523,7 +523,7 @@ const UI = {
 
 export function openVarEditor(entryEl, uid) {
     const textarea = (uid ? document.getElementById('world_entry_content_' + uid) : null) || entryEl?.querySelector?.('textarea[name="content"]');
-    if (!textarea) { U.toast.warn('未找到内容输入框，请先展开该条目的编辑抽屉'); return; }
+    if (!textarea) { U.toast.warn('Поле ввода содержимого не найдено. Сначала разверните панель редактирования этой записи'); return; }
     let model;
     try { model = createEventDocument(String(textarea.value || '')); }
     catch (error) { reportEventError(VAREVENT_COPY.conditionError, {}, error); return; }
@@ -531,14 +531,14 @@ export function openVarEditor(entryEl, uid) {
     let active = model.groups[0], views = new Map();
     const overlay = U.el('div', 'lwb-ve-overlay'), modal = U.el('div', 'lwb-ve-modal');
     overlay.appendChild(modal);
-    const header = U.el('div', 'lwb-ve-header', '<span>条件规则编辑器</span><span class="lwb-ve-close">✕</span>');
+    const header = U.el('div', 'lwb-ve-header', '<span>Редактор условий</span><span class="lwb-ve-close">✕</span>');
     const tabs = U.el('div', 'lwb-ve-tabs'), body = U.el('div', 'lwb-ve-body'), footer = U.el('div', 'lwb-ve-footer');
     const cancel = U.el('button', 'lwb-ve-btn', 'Отмена'), save = U.el('button', 'lwb-ve-btn primary', 'Подтверждение');
     footer.append(cancel, save); modal.append(header, tabs, body, footer); U.drag(modal, overlay, header);
     const page = U.el('div', 'lwb-ve-page active'), eventList = U.el('div');
     page.appendChild(eventList); body.appendChild(page);
     const toolbar = U.el('div', 'lwb-ve-toolbar');
-    const addEvent = U.el('button', 'lwb-ve-btn', '添加事件'), bump = U.el('button', 'lwb-ve-btn', 'bump数值映射设置');
+    const addEvent = U.el('button', 'lwb-ve-btn', 'Добавить событие'), bump = U.el('button', 'lwb-ve-btn', 'Настройка сопоставления bump');
     toolbar.append(addEvent, bump); body.appendChild(toolbar);
     bump.addEventListener('click', () => openBumpAliasBuilder(null));
     const wi = document.getElementById('WorldInfo'), wiIcon = document.getElementById('WIDrawerIcon');
@@ -567,16 +567,16 @@ export function openVarEditor(entryEl, uid) {
         tabs.replaceChildren(); eventList.replaceChildren(); views = new Map();
         model.groups.forEach((group, index) => {
             const tab = U.el('div', 'lwb-ve-tab' + (group === active ? ' active' : ''));
-            tab.textContent = '组 ' + (index + 1);
+            tab.textContent = 'Группа ' + (index + 1);
             tab.addEventListener('click', () => { flush(); active = group; render(); });
             tabs.appendChild(tab);
         });
         const controls = U.el('div'); controls.style.marginLeft = 'auto';
-        const add = U.el('button', 'lwb-ve-btn', '+组'), remove = U.el('button', 'lwb-ve-btn ghost', '-组');
+        const add = U.el('button', 'lwb-ve-btn', '+ группа'), remove = U.el('button', 'lwb-ve-btn ghost', '- группа');
         controls.append(add, remove); tabs.appendChild(controls);
         add.addEventListener('click', () => { flush(); active = newEventGroup(); model.groups.push(active); render(); });
         remove.addEventListener('click', () => {
-            if (model.groups.length === 1) { U.toast.warn('至少保留一组'); return; }
+            if (model.groups.length === 1) { U.toast.warn('Должна остаться хотя бы одна группа'); return; }
             flush(); const index = model.groups.indexOf(active); model.groups.splice(index, 1);
             active = model.groups[Math.min(index, model.groups.length - 1)]; render();
         });
@@ -634,17 +634,17 @@ export function openVarEditor(entryEl, uid) {
 
 export function openActionBuilder(block) {
     const TYPES = [
-        { value: 'var.set', label: '变量: set', template: `<input class="lwb-ve-input" placeholder="变量名 key"/><input class="lwb-ve-input" placeholder="值 value"/>` },
-        { value: 'var.bump', label: '变量: bump(+/-)', template: `<input class="lwb-ve-input" placeholder="变量名 key"/><input class="lwb-ve-input" placeholder="增量(整数，可负) delta"/>` },
-        { value: 'var.del', label: '变量: del', template: `<input class="lwb-ve-input" placeholder="变量名 key"/>` },
-        { value: 'wi.enableUID', label: '世界书: 启用条目(UID)', template: `<input class="lwb-ve-input" placeholder="世界书文件名 file（必填）"/><input class="lwb-ve-input" placeholder="条目UID（必填）"/>` },
-        { value: 'wi.disableUID', label: '世界书: 禁用条目(UID)', template: `<input class="lwb-ve-input" placeholder="世界书文件名 file（必填）"/><input class="lwb-ve-input" placeholder="条目UID（必填）"/>` },
-        { value: 'wi.setContentUID', label: '世界书: 设置内容(UID)', template: `<input class="lwb-ve-input" placeholder="世界书文件名 file（必填）"/><input class="lwb-ve-input" placeholder="条目UID（必填）"/><textarea class="lwb-ve-text" rows="3" placeholder="内容 content（可多行）"></textarea>` },
-        { value: 'wi.createContent', label: '世界书: 新建条目(仅内容)', template: `<input class="lwb-ve-input" placeholder="世界书文件名 file（必填）"/><input class="lwb-ve-input" placeholder="条目 key（建议填写）"/><textarea class="lwb-ve-text" rows="4" placeholder="新条目内容 content（可留空）"></textarea>` },
-        { value: 'qr.run', label: '快速回复（/run）', template: `<input class="lwb-ve-input" placeholder="预设名（可空） preset"/><input class="lwb-ve-input" placeholder="标签（label，必填）"/>` },
-        { value: 'custom.st', label: '自定义ST命令', template: `<textarea class="lwb-ve-text" rows="4" placeholder="每行一条斜杠命令"></textarea>` },
+        { value: 'var.set', label: 'Переменная: set', template: `<input class="lwb-ve-input" placeholder="Имя переменной key"/><input class="lwb-ve-input" placeholder="Значение value"/>` },
+        { value: 'var.bump', label: 'Переменная: bump(+/-)', template: `<input class="lwb-ve-input" placeholder="Имя переменной key"/><input class="lwb-ve-input" placeholder="Приращение (целое, может быть отрицательным) delta"/>` },
+        { value: 'var.del', label: 'Переменная: del', template: `<input class="lwb-ve-input" placeholder="Имя переменной key"/>` },
+        { value: 'wi.enableUID', label: 'Лорбук: включить запись (UID)', template: `<input class="lwb-ve-input" placeholder="Имя файла лорбука file (обязательно)"/><input class="lwb-ve-input" placeholder="UID записи (обязательно)"/>` },
+        { value: 'wi.disableUID', label: 'Лорбук: отключить запись (UID)', template: `<input class="lwb-ve-input" placeholder="Имя файла лорбука file (обязательно)"/><input class="lwb-ve-input" placeholder="UID записи (обязательно)"/>` },
+        { value: 'wi.setContentUID', label: 'Лорбук: задать содержимое (UID)', template: `<input class="lwb-ve-input" placeholder="Имя файла лорбука file (обязательно)"/><input class="lwb-ve-input" placeholder="UID записи (обязательно)"/><textarea class="lwb-ve-text" rows="3" placeholder="Содержимое content (может быть многострочным)"></textarea>` },
+        { value: 'wi.createContent', label: 'Лорбук: создать запись (только содержимое)', template: `<input class="lwb-ve-input" placeholder="Имя файла лорбука file (обязательно)"/><input class="lwb-ve-input" placeholder="Ключ записи key (желательно заполнить)"/><textarea class="lwb-ve-text" rows="4" placeholder="Содержимое новой записи content (можно оставить пустым)"></textarea>` },
+        { value: 'qr.run', label: 'Быстрый ответ (/run)', template: `<input class="lwb-ve-input" placeholder="Имя пресета preset (можно пусто)"/><input class="lwb-ve-input" placeholder="Метка label (обязательно)"/>` },
+        { value: 'custom.st', label: 'Своя команда ST', template: `<textarea class="lwb-ve-text" rows="4" placeholder="По одной slash-команде в строке"></textarea>` },
     ];
-    const ui = U.mini(`<div class="lwb-ve-section"><div class="lwb-ve-label">添加动作</div><div id="lwb-action-list"></div><button type="button" class="lwb-ve-btn" id="lwb-add-action">+动作</button></div>`, '常用st控制');
+    const ui = U.mini(`<div class="lwb-ve-section"><div class="lwb-ve-label">Добавить действие</div><div id="lwb-action-list"></div><button type="button" class="lwb-ve-btn" id="lwb-add-action">+ действие</button></div>`, 'Частые команды ST');
     const list = ui.body.querySelector('#lwb-action-list'), addBtn = ui.body.querySelector('#lwb-add-action');
     const addRow = (presetType) => {
         const row = U.el('div', 'lwb-ve-row');
@@ -675,12 +675,12 @@ export function openActionBuilder(block) {
 }
 
 export function openBumpAliasBuilder(block) {
-    const ui = U.mini(`<div class="lwb-ve-section"><div class="lwb-ve-label">bump数值映射（每行一条：变量名(可空) | 短语或 /regex/flags | 数值）</div><div id="lwb-bump-list"></div><button type="button" class="lwb-ve-btn" id="lwb-add-bump">+映射</button></div>`, 'bump数值映射设置');
+    const ui = U.mini(`<div class="lwb-ve-section"><div class="lwb-ve-label">Сопоставление bump (по строке: имя переменной (можно пусто) | фраза или /regex/flags | число)</div><div id="lwb-bump-list"></div><button type="button" class="lwb-ve-btn" id="lwb-add-bump">+ сопоставление</button></div>`, 'Настройка сопоставления bump');
     const list = ui.body.querySelector('#lwb-bump-list'), addBtn = ui.body.querySelector('#lwb-add-bump');
-    const addRow = (scope = '', phrase = '', val = '1') => { const row = U.el('div', 'lwb-ve-row', `<input class="lwb-ve-input" placeholder="变量名(可空=全局)" value="${scope}"/><input class="lwb-ve-input" placeholder="短语 或 /regex(例：/她(很)?开心/i)" value="${phrase}"/><input class="lwb-ve-input" placeholder="数值(整数，可负)" value="${val}"/><button type="button" class="lwb-ve-btn ghost lwb-ve-del">Удалить</button>`); row.querySelector('.lwb-ve-del').addEventListener('click', () => row.remove()); list.appendChild(row); };
+    const addRow = (scope = '', phrase = '', val = '1') => { const row = U.el('div', 'lwb-ve-row', `<input class="lwb-ve-input" placeholder="Имя переменной (пусто = глобальная)" value="${scope}"/><input class="lwb-ve-input" placeholder="Фраза или /regex (пример: /она(очень)?рада/i)" value="${phrase}"/><input class="lwb-ve-input" placeholder="Число (целое, может быть отрицательным)" value="${val}"/><button type="button" class="lwb-ve-btn ghost lwb-ve-del">Удалить</button>`); row.querySelector('.lwb-ve-del').addEventListener('click', () => row.remove()); list.appendChild(row); };
     addBtn.addEventListener('click', () => addRow());
     try { const store = getBumpAliasStore() || {}; const addFromBucket = (scope, bucket) => { let n = 0; for (const [phrase, val] of Object.entries(bucket || {})) { addRow(scope, phrase, String(val)); n++; } return n; }; let prefilled = 0; if (store._global) prefilled += addFromBucket('', store._global); for (const [scope, bucket] of Object.entries(store || {})) if (scope !== '_global') prefilled += addFromBucket(scope, bucket); if (prefilled === 0) addRow(); } catch { addRow(); }
-    ui.btnOk.addEventListener('click', async () => { try { const rows = U.qa(list, '.lwb-ve-row'), items = rows.map(r => { const ins = U.qa(r, '.lwb-ve-input').map(i => i.value); return { scope: (ins[0] || '').trim(), phrase: (ins[1] || '').trim(), val: Number(ins[2] || 0) }; }).filter(x => x.phrase), next = {}; for (const it of items) { const bucket = it.scope ? (next[it.scope] ||= {}) : (next._global ||= {}); bucket[it.phrase] = Number.isFinite(it.val) ? it.val : 0; } await setBumpAliasStore(next); U.toast.ok('Bump 映射已保存到角色卡'); ui.wrap.remove(); } catch (caughtError) { console.warn({ source: import.meta.url, operation: "openBumpAliasBuilder" }, caughtError); } });
+    ui.btnOk.addEventListener('click', async () => { try { const rows = U.qa(list, '.lwb-ve-row'), items = rows.map(r => { const ins = U.qa(r, '.lwb-ve-input').map(i => i.value); return { scope: (ins[0] || '').trim(), phrase: (ins[1] || '').trim(), val: Number(ins[2] || 0) }; }).filter(x => x.phrase), next = {}; for (const it of items) { const bucket = it.scope ? (next[it.scope] ||= {}) : (next._global ||= {}); bucket[it.phrase] = Number.isFinite(it.val) ? it.val : 0; } await setBumpAliasStore(next); U.toast.ok('Сопоставления bump сохранены в карточку персонажа'); ui.wrap.remove(); } catch (caughtError) { console.warn({ source: import.meta.url, operation: "openBumpAliasBuilder" }, caughtError); } });
 }
 
 function tryInjectButtons(root) {
@@ -688,7 +688,7 @@ function tryInjectButtons(root) {
     scope.querySelectorAll?.('.world_entry .alignitemscenter.flex-container .editor_maximize')?.forEach((maxBtn) => {
         const container = maxBtn.parentElement; if (!container || container.querySelector('.lwb-var-editor-button')) return;
         const entry = container.closest('.world_entry'), uid = entry?.getAttribute('data-uid') || entry?.dataset?.uid || (window?.jQuery ? window.jQuery(entry).data('uid') : undefined);
-        const btn = U.el('div', 'right_menu_button interactable lwb-var-editor-button'); btn.title = '条件规则编辑器'; btn.innerHTML = '<i class="fa-solid fa-pen-ruler"></i>';
+        const btn = U.el('div', 'right_menu_button interactable lwb-var-editor-button'); btn.title = 'Редактор условий'; btn.innerHTML = '<i class="fa-solid fa-pen-ruler"></i>';
         btn.addEventListener('click', () => openVarEditor(entry || undefined, uid)); container.insertBefore(btn, maxBtn.nextSibling);
     });
 }

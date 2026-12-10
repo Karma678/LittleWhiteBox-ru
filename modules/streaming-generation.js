@@ -1418,7 +1418,7 @@ class StreamingGeneration {
             { name: 'net', description: '联网 on/off', typeList: [ARGUMENT_TYPE.STRING], enumList: ['on','off'] },
             { name: 'apiurl', description: '自定义后端URL', typeList: [ARGUMENT_TYPE.STRING] },
             { name: 'apipassword', description: '后端密码', typeList: [ARGUMENT_TYPE.STRING] },
-            { name: 'model', description: '模型名', typeList: [ARGUMENT_TYPE.STRING] },
+            { name: 'model', description: 'Имя модели', typeList: [ARGUMENT_TYPE.STRING] },
             { name: 'position', description: '插入位置：bottom/history', typeList: [ARGUMENT_TYPE.STRING], enumList: ['bottom', 'history'] },
             { name: 'temperature', description: '温度', typeList: [ARGUMENT_TYPE.STRING] },
             { name: 'presence_penalty', description: '存在惩罚', typeList: [ARGUMENT_TYPE.STRING] },

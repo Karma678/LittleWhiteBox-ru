@@ -1534,11 +1534,18 @@ function renderCharacterReference(char) {
     const file = char.novelReferenceFile;
     const save = referenceSaves.get(char.id);
     const disabled = save?.pending ? ' aria-disabled="true"' : '';
+    const strength = Number.isFinite(char.novelReferenceStrength) ? char.novelReferenceStrength : 1;
     return `
         <span class="form-label">${REF_COPY.label}</span>
         <img ${file ? `src="${escapeHtml(characterReferenceUrl(file))}"` : 'hidden'} alt="${REF_COPY.label}">
         <button type="button" class="btn btn-sm" data-action="pick-reference"${disabled}>${file ? REF_COPY.replace : REF_COPY.add}</button>
         <button type="button" class="btn btn-sm" data-action="remove-reference"${disabled}${file ? '' : ' hidden'}>${REF_COPY.remove}</button>
+        <span class="nd-ref-strength">
+            <span class="nd-ref-strength-label">${REF_COPY.strength}</span>
+            <input type="range" class="nd-reference-strength" min="0" max="5" step="0.1" value="${strength}"
+                   title="${escapeHtml(REF_COPY.strengthHint)}" aria-label="${REF_COPY.strength}" aria-valuetext="${strength}">
+            <output class="nd-reference-strength-value">${strength.toFixed(1)}</output>
+        </span>
         <input type="file" class="nd-character-reference-input" accept="${CHARACTER_REFERENCE_FORMATS}" hidden>
         <small class="form-hint">${REF_COPY.cost}</small>
         <span class="status-text ${save?.pending ? '' : 'error'}" role="status">${escapeHtml(save?.text || '')}</span>`;
@@ -5830,6 +5837,26 @@ function initializePage() {
         event.target.value = '';
         const id = event.target.closest('.char-card')?.dataset.id;
         if (file && id) observeBackgroundTask(saveCharacterReference(id, file), { source: import.meta.url, operation: 'uploadCharacterReference' });
+    });
+    // Ползунок силы референса — часть карточки, а не формы: сохраняем отдельным сообщением с задержкой.
+    const strengthSaves = new Map();
+    $('nd_char_list').addEventListener('input', event => {
+        const slider = event.target.closest?.('.nd-reference-strength');
+        if (!slider) return;
+        const id = slider.closest('.char-card')?.dataset.id;
+        if (!id) return;
+        const value = Math.min(5, Math.max(0, Number(slider.value)));
+        const text = value.toFixed(1);
+        const output = slider.closest('.nd-ref-strength')?.querySelector('output');
+        if (output) output.textContent = text;
+        slider.setAttribute('aria-valuetext', text);
+        const char = state.characterTags.find(item => item.id === id);
+        if (char) char.novelReferenceStrength = value;
+        clearTimeout(strengthSaves.get(id));
+        strengthSaves.set(id, setTimeout(() => {
+            strengthSaves.delete(id);
+            postToParent({ type: 'SAVE_CHARACTER_REFERENCE_STRENGTH', characterId: id, strength: value });
+        }, 300));
     });
     $('nd_char_list').addEventListener('click', e => {
         const groupBtn = e.target.closest('[data-group-action]');

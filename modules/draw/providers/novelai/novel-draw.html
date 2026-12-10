@@ -759,6 +759,11 @@ body:has(#view-gallery.active #nd_batch.btn-primary) .gallery-notice { top: calc
 .nd-character-reference .status-text:empty, .nd-character-reference [hidden], #nd_reference_priority[hidden],
 #nd_reference_priority_status:empty { display: none; }
 .nd-character-reference [aria-disabled="true"] { opacity: .5; cursor: wait; }
+/* Компактный ползунок силы референса: своя строка внутри ряда, значение справа. */
+.nd-ref-strength { display: flex; align-items: center; gap: 8px; flex: 1 1 100%; font-size: 11px; color: var(--text-secondary); }
+.nd-ref-strength .nd-ref-strength-label { flex: 0 0 auto; }
+.nd-ref-strength input[type="range"] { flex: 1 1 auto; min-width: 80px; height: 18px; margin: 0; accent-color: var(--accent); }
+.nd-ref-strength output { flex: 0 0 2.4em; text-align: end; font-variant-numeric: tabular-nums; color: var(--text-primary); }
 #nd_reference_priority select { width: auto; }
 .nd-vibe-group-bar {
     display: flex;

@@ -17,12 +17,12 @@ function createUpstreamError(result) {
 
 async function execute({ owner, context, item, signal }) {
     const { key, insecure } = context;
-    const { transport, url, characterReferenceFile } = item.request;
+    const { transport, url, characterReferenceFile, characterReferenceStrength } = item.request;
     let { payload } = item.request;
     if (characterReferenceFile) {
         const bytes = await readReferenceFile(owner, characterReferenceFile, signal);
         const { createIdentifier } = await import('../../../../../shared/common/identifier.js');
-        payload = references.withCharacterReference(payload, bytes, createIdentifier(webcrypto));
+        payload = references.withCharacterReference(payload, bytes, createIdentifier(webcrypto), characterReferenceStrength);
     }
     const result = transport === 'msgpack-stream'
         ? await generateV5ImageBuffer({ url, key, payload, insecure, signal })
@@ -54,8 +54,13 @@ function normalize(context, items, { parseTimeout, parseUrl }) {
         if (characterReferenceFile !== undefined && !references.isCharacterReferenceFile(characterReferenceFile)) {
             return { error: `items[${index}].request.characterReferenceFile is invalid` };
         }
+        const rawStrength = request.characterReferenceStrength;
+        if (rawStrength !== undefined && (typeof rawStrength !== 'number' || !Number.isFinite(rawStrength))) {
+            return { error: `items[${index}].request.characterReferenceStrength is invalid` };
+        }
         normalized.push({ kind: request.transport, request: { transport: request.transport, url, payload: request.payload,
-            ...(characterReferenceFile ? { characterReferenceFile } : {}) }, timeout });
+            ...(characterReferenceFile ? { characterReferenceFile } : {}),
+            ...(characterReferenceFile && rawStrength !== undefined ? { characterReferenceStrength: rawStrength } : {}) }, timeout });
     }
     return { context: { key, insecure: context?.insecure === true }, items: normalized };
 }

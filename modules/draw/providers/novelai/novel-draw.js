@@ -1908,7 +1908,8 @@ async function executePreparedNovelRequest(prepared, requestConfig, signal) {
         if (signal?.aborted) throw new NovelDrawError('Отменено', ErrorType.ABORTED);
         const payload = prepared.characterReferenceFile
             ? characterReferenceContract.withCharacterReference(prepared.payload,
-                await loadCharacterReference(prepared.characterReferenceFile, controller.signal), createIdentifier())
+                await loadCharacterReference(prepared.characterReferenceFile, controller.signal), createIdentifier(),
+                prepared.characterReferenceStrength)
             : prepared.payload;
         if (requestConfig.sendMode === 'backend') {
             if (prepared.isV5) {
@@ -2029,6 +2030,7 @@ async function runNovelImageBatch({
             legacyBaseUrl: requestConfig.apiBaseUrl,
             payload: item.request.payload,
             characterReferenceFile: item.request.characterReferenceFile,
+            characterReferenceStrength: item.request.characterReferenceStrength,
             transport: item.request.transport,
             isV5: item.request.transport === 'msgpack-stream',
         }))
@@ -4589,6 +4591,19 @@ async function handleFrameMessage(event) {
             } finally {
                 releaseReference?.();
             }
+            break;
+        }
+
+        case 'SAVE_CHARACTER_REFERENCE_STRENGTH': {
+            const strength = Number(data.strength);
+            const characterId = String(data.characterId || '');
+            if (!characterId || !Number.isFinite(strength)) break;
+            const value = Math.min(5, Math.max(0, Math.round(strength * 10) / 10));
+            const ok = await updateSharedSettingsPersistent(settings => {
+                const character = settings.characterTags.find(item => item.id === characterId);
+                if (character) character.novelReferenceStrength = value;
+            }, '', { notify: false });
+            if (!ok) console.error('[NovelDraw] 保存参考图强度失败');
             break;
         }
 

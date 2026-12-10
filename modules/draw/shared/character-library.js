@@ -114,12 +114,20 @@ function stripLocalEnabled(character) {
     delete rest.enabled;
     delete rest.formDisabled;
     delete rest.novelReferenceFile;
+    delete rest.novelReferenceStrength;
     return {
         ...rest,
         ...(Array.isArray(rest.outfits) ? { outfits: stripNamedTagEnabled(rest.outfits) } : {}),
         ...(Array.isArray(rest.dynamicStates) ? { dynamicStates: stripNamedTagEnabled(rest.dynamicStates) } : {}),
         ...(Array.isArray(rest.forms) ? { forms: stripFormsEnabled(rest.forms) } : {}),
     };
+}
+
+/** 参考图强度：V5 的 Strength 滑块可到 5（1 在中间）且允许负值，保存在角色上；缺省由发送端决定（1）。 */
+export function normalizeReferenceStrength(value) {
+    const number = Number(value);
+    if (!Number.isFinite(number)) return undefined;
+    return Math.min(5, Math.max(-5, Math.round(number * 10) / 10));
 }
 
 /** 白名单规范化单个角色；groupId、locked 缺省时不保存该键。 */
@@ -148,6 +156,10 @@ export function normalizeCharacter(raw, { id } = {}) {
         ...(groupId ? { groupId } : {}),
         ...(char.locked === true ? { locked: true } : {}),
         ...(novelCharacterReference.isCharacterReferenceFile(char.novelReferenceFile) ? { novelReferenceFile: char.novelReferenceFile } : {}),
+        ...(novelCharacterReference.isCharacterReferenceFile(char.novelReferenceFile)
+            && normalizeReferenceStrength(char.novelReferenceStrength) !== undefined
+            ? { novelReferenceStrength: normalizeReferenceStrength(char.novelReferenceStrength) }
+            : {}),
     };
 }
 

@@ -278,6 +278,7 @@ function selectImageReferences(continuityChars, knownById, recipe) {
     const [id] = candidates;
     return id === undefined ? { vibeReferences: vibes } : {
         vibeReferences: [], characterReferenceFile: knownById.get(id).novelReferenceFile,
+        characterReferenceStrength: knownById.get(id).novelReferenceStrength,
     };
 }
 
@@ -309,7 +310,7 @@ export function compile(scenePlan, generationRecipe) {
     const prepared = tasks.map((task, index) => {
         const promptData = compileNovelPromptForTask(task, recipe);
         const continuityChars = withLibraryIdentity(task);
-        const { vibeReferences, characterReferenceFile } = selectImageReferences(continuityChars, knownById, recipe);
+        const { vibeReferences, characterReferenceFile, characterReferenceStrength } = selectImageReferences(continuityChars, knownById, recipe);
         const image = compileNovelImageRequest({
             ...promptData, orientation: task.orientation, params: recipe.params, vibeReferences,
         }, recipe, normalizeSeed(recipe.seeds[index], index));
@@ -330,6 +331,8 @@ export function compile(scenePlan, generationRecipe) {
         return { artifact, item: { request: {
             transport: image.transport, url: image.apiUrl, payload: image.payload,
             ...(characterReferenceFile ? { characterReferenceFile } : {}),
+            ...(characterReferenceFile && Number.isFinite(characterReferenceStrength)
+                ? { characterReferenceStrength } : {}),
         }, timeout } };
     });
     return {

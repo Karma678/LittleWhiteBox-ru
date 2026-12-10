@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { compile, getPotentialNovelReferenceFiles, getSelectedNovelReferenceFiles } from '../compiler.js';
+import contract from '../character-reference-contract.cjs';
 import { resolvePresetVibes } from '../vibe.js';
 import { exportPreset, parsePresetData } from '../cloud-presets.js';
 import { detectPresentCharacters } from '../../../shared/present-characters.js';
@@ -120,4 +121,23 @@ test('saving a Vibe library retains its originals and encodings, and a preset sh
     const exported = exportPreset(preset, null, { interactive: false });
     assert.equal(JSON.stringify(exported).includes(first), false);
     assert.equal(parsePresetData(exported, () => 'import-id').preset.vibe.preferCharacterReference, true);
+});
+
+// Acceptance: the per-character Strength slider reaches the request and is clamped by model.
+// Cost: rejected paid requests (V4.5 > 1) or a slider that silently does nothing.
+test('reference strength travels with the character and clamps per model', () => {
+    const styled = { ...library.characters[1], novelReferenceStrength: 2.5 };
+    const batch = compile([tasks[1]], { ...recipe, knownCharacters: [styled] });
+    assert.equal(batch.items[0].request.characterReferenceStrength, 2.5);
+    const v5 = contract.withCharacterReference({ parameters: { model: 'nai-diffusion-5-full' } }, 'data', 'key', 2.5);
+    assert.deepEqual(v5.parameters.director_reference_strength_values, [2.5]);
+    const negative = contract.withCharacterReference({ parameters: { model: 'nai-diffusion-5-full' } }, 'data', 'key', -3);
+    assert.deepEqual(negative.parameters.director_reference_strength_values, [-3]);
+    const v45 = contract.withCharacterReference({ parameters: { model: 'nai-diffusion-4-5-full' } }, 'data', 'key', 2.5);
+    assert.deepEqual(v45.parameters.director_reference_strength_values, [1]);
+    const fallback = contract.withCharacterReference({ parameters: { model: 'nai-diffusion-5-full' } }, 'data', 'key', undefined);
+    assert.deepEqual(fallback.parameters.director_reference_strength_values, [1]);
+    assert.equal(normalizeCharacterLibrary({ characters: [
+        { id: 'x', name: 'X', novelReferenceFile: first, novelReferenceStrength: 3.4 },
+    ] }).characters[0].novelReferenceStrength, 3.4);
 });

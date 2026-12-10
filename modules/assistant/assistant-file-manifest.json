@@ -3926,7 +3926,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/compiler.js",
       "relativePath": "modules/draw/providers/novelai/compiler.js",
       "extension": ".js",
-      "sizeBytes": 15320
+      "sizeBytes": 16211
     },
     {
       "source": "littlewhitebox",
@@ -4101,7 +4101,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/tests/character-reference.test.js",
       "relativePath": "modules/draw/providers/novelai/tests/character-reference.test.js",
       "extension": ".js",
-      "sizeBytes": 10193
+      "sizeBytes": 11446
     },
     {
       "source": "littlewhitebox",

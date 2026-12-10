@@ -12,13 +12,13 @@ import type {
 import { gameInfo } from '../catalog.js';
 
 const OUTCOME_LABELS: Readonly<Record<string, string>> = Object.freeze({
-    'player-win': '你赢了',
-    'dealer-win': '对方赢了',
-    'cashed-out': '收手离桌',
-    busted: '翻到了炸弹',
-    cleared: '全部拿下',
-    failed: '这一步没过',
-    capped: '满载而归',
+    'player-win': 'Победа',
+    'dealer-win': 'Победа соперника',
+    'cashed-out': 'Выигрыш забран',
+    busted: 'Бомба',
+    cleared: 'Всё собрано',
+    failed: 'Шаг не пройден',
+    capped: 'Выигрыш по максимуму',
 });
 
 function resolveStatus(
@@ -29,22 +29,22 @@ function resolveStatus(
         return { status: 'loading', message: '' };
     }
     if (view.writeState === 'conflict') {
-        return { status: 'conflict', message: '服务器上的游戏记录与当前内容不同，请重新打开酒馆后继续。' };
+        return { status: 'conflict', message: 'Запись игры на сервере отличается от текущей. Переоткройте таверну и продолжите.' };
     }
     if (view.writeState === 'unconfirmed') {
-        return { status: 'unconfirmed', message: '还不确定上一局是否保存成功，检查保存后才能继续玩。' };
+        return { status: 'unconfirmed', message: 'Неизвестно, сохранилась ли прошлая партия — проверьте сохранение, чтобы продолжить игру.' };
     }
     if (view.writeState === 'saving') {
-        return { status: 'saving', message: '正在保存这一局，请稍候…' };
+        return { status: 'saving', message: 'Сохраняю партию, подождите…' };
     }
     if (view.writeState === 'failed' && view.pendingCommit) {
-        return { status: 'save-failed', message: '本局结果尚未保存。请重试保存后再继续游戏。' };
+        return { status: 'save-failed', message: 'Результат партии не сохранён. Повторите сохранение и продолжайте игру.' };
     }
     if (view.writeState === 'failed') {
-        return { status: 'blocked', message: '游戏数据暂时无法读取，请稍后重试。' };
+        return { status: 'blocked', message: 'Данные игры сейчас недоступны — повторите позже.' };
     }
     if (!economyReady) {
-        return { status: 'blocked', message: '钱包还未开通，请重新加载。' };
+        return { status: 'blocked', message: 'Кошелёк ещё не открыт — перезагрузите.' };
     }
     return { status: 'ready', message: '' };
 }

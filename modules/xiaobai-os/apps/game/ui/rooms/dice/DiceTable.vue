@@ -40,60 +40,54 @@ function bid(): void {
 }
 </script>
 <template>
-    <section class="dice-table" aria-label="大话骰牌桌">
-        <p class="dice-stake">本局筹码 ¤ {{ game.bet }}</p>
+    <section class="dice-table" aria-label="Стол для блефа на костях">
+        <p class="dice-stake">Ставка: ¤ {{ game.bet }}</p>
         <div class="dice-opponent">
             <span class="dice-cup" aria-hidden="true" />
             <div>
-                <strong>对面那位</strong><small>{{
-                    busy
-                        ? '正琢磨怎么接你的话…'
-                        : current
-                            ? '轮到你了，跟着叫，还是开？'
-                            : '骰子摇好了，你先叫。'
-                }}</small>
+                <strong>Соперник</strong><small>{{ busy ? 'Думает, как ответить на вашу ставку…' : current ? 'Ваш ход: поддержать ставку или вскрыть?' : 'Кости брошены — называйте первым.' }}</small>
             </div>
-            <span class="dice-hidden-count">5 颗暗骰</span>
+            <span class="dice-hidden-count">5 закрытых костей</span>
         </div>
         <DiceCall v-if="current" :bid="current" :speaker="current.by === 'dealer' ? 'Другая сторона' : 'Вы'" />
         <div v-else class="dice-first-call">
-            <span>你先来</span>
-            <p>猜猜两个人的骰子里<br>至少有几个相同的点数？</p>
+            <span>Ваш ход</span>
+            <p>Угадайте, сколько у вас двоих<br>костей хотя бы с одинаковой гранью?</p>
         </div>
         <div class="dice-own-hand">
             <small>Твои кости</small>
             <div class="game-dice-row">
                 <Die v-for="(die, index) in game.playerDice" :key="index" :value="die" :delay="index * 45" />
             </div>
-            <p><span class="dice-wild-dot" />一点百搭，开盅时也算你叫的点数</p>
+            <p><span class="dice-wild-dot" />Единица — джокер: при вскрытии считается названной гранью.</p>
         </div>
         <div v-if="game.legalActions.includes('bid')" class="dice-builder">
             <div class="dice-builder-label">
-                <strong>这一口，你叫</strong><span>至少 {{ count }} 颗</span>
+                <strong>Этот ход — ваш</strong><span>Минимум костей: {{ count }}</span>
             </div>
             <div class="dice-number-picker">
                 <button
                     type="button"
-                    aria-label="少叫一个"
+                    aria-label="Меньше на одну"
                     :disabled="Boolean(disabledReason) || count === counts[0]"
                     @click="changeCount(-1)"
                 >
                     −
-                </button><strong>{{ count }}<small>个</small></strong><button
+                </button><strong>{{ count }}<small> шт.</small></strong><button
                     type="button"
-                    aria-label="多叫一个"
+                    aria-label="Больше на одну"
                     :disabled="Boolean(disabledReason) || count === counts.at(-1)"
                     @click="changeCount(1)"
                 >
                     +
                 </button>
             </div>
-            <div class="dice-face-picker" role="group" aria-label="叫哪个点数">
+            <div class="dice-face-picker" role="group" aria-label="Какую грань назвать">
                 <button
                     v-for="option in [2, 3, 4, 5, 6] as const"
                     :key="option"
                     type="button"
-                    :aria-label="option + '点'"
+                    :aria-label="option + ' очков'"
                     :aria-pressed="face === option"
                     :disabled="Boolean(disabledReason) || !faces.includes(option)"
                     @click="face = option"
@@ -108,7 +102,7 @@ function bid(): void {
                     :disabled="Boolean(disabledReason) || !faces.includes(face)"
                     @click="bid"
                 >
-                    叫{{ diceCall({ count, face }) }}
+                    Назвать: {{ diceCall({ count, face }) }}
                 </button><button
                     v-if="game.legalActions.includes('challenge')"
                     type="button"
@@ -116,27 +110,27 @@ function bid(): void {
                     :disabled="Boolean(disabledReason)"
                     @click="$emit('challenge')"
                 >
-                    开盅<small>不信他有这么多</small>
+                    Вскрыть<small>Не верю, что столько есть</small>
                 </button>
             </div>
         </div>
         <div v-else class="dice-last-call">
-            <p>已经叫到头了，开盅见分晓。</p>
+            <p>Дальше называть некуда — вскрываем.</p>
             <button
                 type="button"
                 class="game-primary-action"
                 :disabled="Boolean(disabledReason)"
                 @click="$emit('challenge')"
             >
-                开盅
+                Вскрыть
             </button>
         </div>
         <details class="game-small-rules">
-            <summary>规则与叫骰记录</summary>
-            <p>数量更多，或数量相同而点数更大，都算加叫。一点只作百搭，不能单独叫。</p>
+            <summary>Правила и история ставок</summary>
+            <p>Ставка больше, если костей названо больше или столько же, но грань старше. Единица — только джокер, отдельно её не называют.</p>
             <ol class="dice-call-history">
                 <li v-for="(call, index) in game.bids" :key="index">
-                    <span>{{ call.by === 'player' ? '你' : '对方' }}</span><strong>{{ diceCall(call) }}</strong>
+                    <span>{{ call.by === 'player' ? 'Вы' : 'Соперник' }}</span><strong>{{ diceCall(call) }}</strong>
                 </li>
             </ol>
         </details>

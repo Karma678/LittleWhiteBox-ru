@@ -19,7 +19,7 @@ const OBJECT_FALLBACKS: Readonly<Record<MapObjectIcon, string>> = {
     chair: '椅', stool: '凳', bench: '长凳', sofa: '沙发', bed: '床', table: '桌', counter: '台', shelf: '架', cabinet: '柜', chest: '箱', barrel: '桶',
     stove: '灶', refrigerator: '冰箱', sink: '水槽', toilet: '厕', bathtub: '浴缸', terminal: '终端', machine: '机械', 'vending-machine': '售货', car: '车',
     column: '柱', partition: '屏风', fence: '围栏', 'door-open': '门', ladder: '梯', statue: '雕像', well: '井', fountain: '喷泉', bridge: '桥', tent: '帐篷',
-    tree: '树', 'potted-plant': '盆栽', rock: '石', light: '灯', fire: '火', flag: '旗', sign: '牌',
+    tree: '树', 'potted-plant': 'Растение в горшке', rock: '石', light: '灯', fire: '火', flag: '旗', sign: '牌',
 };
 
 export interface MapElementRecipe {
@@ -215,7 +215,7 @@ export const MAP_SCALE_LABELS: Readonly<Record<MapLocationScale, string>> = Obje
     district: '街区',
     building: '建筑',
     floor: 'Этаж',
-    room: '房间',
+    room: 'Комнаты',
     outdoor: '户外',
 });
 

@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import type { GameKind } from '../types.js';
 import { gameRoom } from './room-catalog.js';
-const COPY = { balance: (amount: number) => `可用 ${amount.toLocaleString('zh-CN')} 小白币` };
+const COPY = { balance: (amount: number) => `Доступно 小白-монет: ${amount.toLocaleString('zh-CN')}` };
 const props = defineProps<{
     kind: GameKind;
     minimum: number;
@@ -25,9 +25,9 @@ const reason = computed(
         bet.value < props.minimum ||
         bet.value > props.maximum ||
         bet.value % props.step !== 0
-            ? `请选择 ${props.minimum}–${props.maximum}，每次 ${props.step} 小白币。`
+            ? `Выберите от ${props.minimum} до ${props.maximum}, шаг — ${props.step} 小白-монет.`
             : props.balance < bet.value
-              ? '小白币不够，换个小一点的筹码吧。'
+              ? '小白-монет не хватает — выберите ставку поменьше.'
               : ''),
 );
 </script>
@@ -40,12 +40,12 @@ const reason = computed(
             <li v-for="rule in rules" :key="rule">{{ rule }}</li>
         </ol>
         <div v-if="otherGame" class="game-entry-blocked">
-            <p>还有一局{{ otherGame }}没结束，可以先逛逛，玩完再来。</p>
-            <button type="button" class="game-primary-action" @click="$emit('resume')">继续那一局</button>
+            <p>Ещё идёт партия «{{ otherGame }}» — можно пока осмотреться и вернуться позже.</p>
+            <button type="button" class="game-primary-action" @click="$emit('resume')">Продолжить ту партию</button>
         </div>
         <div v-else class="game-entry-stake">
-            <h3>{{ minimum === maximum ? '本局入场' : '本局筹码' }}</h3>
-            <div v-if="minimum !== maximum" class="game-stake-chips" aria-label="选择下注">
+            <h3>{{ minimum === maximum ? 'Вход в партию' : 'Ставка в партии' }}</h3>
+            <div v-if="minimum !== maximum" class="game-stake-chips" aria-label="Выбрать ставку">
                 <button
                     v-for="chip in chips"
                     :key="chip"
@@ -56,13 +56,13 @@ const reason = computed(
                     <span>{{ chip }}</span>
                 </button>
             </div>
-            <label v-if="minimum !== maximum" class="game-stake-input"><span>自选</span><input
+            <label v-if="minimum !== maximum" class="game-stake-input"><span>Своя</span><input
                 v-model.number="bet"
                 type="number"
                 :min="minimum"
                 :max="maximum"
                 :step="step"
-                aria-label="本局下注"
+                aria-label="Ставка в партии"
             ><span>小白-монет</span></label>
             <p class="game-entry-balance">{{ COPY.balance(balance) }}</p>
             <button
@@ -71,7 +71,7 @@ const reason = computed(
                 :disabled="Boolean(reason)"
                 @click="$emit('start', bet)"
             >
-                下注 {{ bet || '—' }} · 开始
+                Ставка {{ bet || '—' }} · Начать
             </button>
             <p v-if="reason" class="game-inline-note" role="status">{{ reason }}</p>
         </div>

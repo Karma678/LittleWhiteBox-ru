@@ -576,7 +576,7 @@ export function createFourthWallController({
               },
               async commit(captured: CommentaryCaptured, text: string, signal: AbortSignal): Promise<void> {
                   if (identityKey(getChatIdentity()) !== captured.chatIdentity) {
-                      throw new Error('聊天已切换');
+                      throw new Error('Чат сменился');
                   }
                   const prefixes: Record<FourthWallCommentaryKind, string> = {
                       ai_message: '(glanced at the last line) ',

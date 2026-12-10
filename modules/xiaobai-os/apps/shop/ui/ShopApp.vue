@@ -94,7 +94,7 @@ function readableError(error: unknown): string {
     if (message.includes('shop_parameters_invalid')) {return '请检查填写内容与字数后重试。';}
     if (message.includes('shop_action_conflict')) {return '这次使用已经记录，不能修改填写内容后重试。请返回查看效果是否已生效。';}
     if (message.includes('shop_activation_not_active') || message.includes('shop_activation_missing')) {return '这份效果状态已变化，请返回查看。';}
-    if (message.includes('聊天已切换') || message.includes('app_inactive')) {return '聊天或应用已切换，请重新打开商店。';}
+    if (message.includes('Чат сменился') || message.includes('app_inactive')) {return '聊天或应用已切换，请重新打开商店。';}
     if (message.includes('shop_main_generation_active')) {return '故事正在继续，请等回复结束。';}
     if (message.includes('shop_revision_conflict') || message.includes('shop_event_id_conflict')) {
         return '商店状态已变化，请关闭确认框后重试。';

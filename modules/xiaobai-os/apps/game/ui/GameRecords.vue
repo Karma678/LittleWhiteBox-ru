@@ -30,7 +30,7 @@ function formatTime(value: number): string {
             <div>
                 <h2 id="game-records-title">Журнал</h2>
             </div>
-            <small>{{ total }} 局</small>
+            <small>Партий: {{ total }}</small>
         </header>
 
         <div v-if="records.length" class="game-record-list">
@@ -51,12 +51,12 @@ function formatTime(value: number): string {
                         }}</time>
                     </header>
                     <div class="game-record-money">
-                        <span>下注 ¤ {{ record.amountIn }}</span>
-                        <span>拿回 ¤ {{ record.payout }}</span>
+                        <span>Ставка: ¤ {{ record.amountIn }}</span>
+                        <span>Выплата: ¤ {{ record.payout }}</span>
                         <strong>{{ record.net > 0 ? '+' : '' }}{{ record.net }}</strong>
                     </div>
                     <details>
-                        <summary>本局详情</summary>
+                        <summary>Детали партии</summary>
                         <component :is="gameRoom(record.game).record" :detail="record.detail" />
                     </details>
                 </div>
@@ -64,7 +64,7 @@ function formatTime(value: number): string {
         </div>
         <div v-else class="game-record-empty">
             <span aria-hidden="true">◇</span>
-            <p>暂无游戏记录</p>
+            <p>Записей пока нет</p>
         </div>
 
         <p v-if="error" class="game-inline-error" role="status">{{ error }}</p>
@@ -75,7 +75,7 @@ function formatTime(value: number): string {
             :disabled="loadingMore"
             @click="$emit('loadMore')"
         >
-            {{ loadingMore ? '正在翻阅…' : '更多记录' }}
+            {{ loadingMore ? 'Загружаю…' : 'Больше записей' }}
         </button>
     </section>
 </template>

@@ -4,7 +4,7 @@ Files covered: `modules/agent-core/*` (config, model list, provider resolution,
 reasoning, vertex, adapters, runtime, tools, ui, web), `modules/card-workspace/`
 (copy, assistant-contract), `modules/ena-planner/`, `modules/text-api/`.
 
-Result: **352 of 399 units translated, 47 left empty**; `l10n.py check` reports
+Result: **351 of 399 units translated, 48 left empty**; `l10n.py check` reports
 0 problems, and a simulation of `apply`'s `validate()` over every occurrence of
 every non-empty value reports 0 problems too.
 

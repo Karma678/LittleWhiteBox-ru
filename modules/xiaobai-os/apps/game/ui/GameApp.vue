@@ -55,7 +55,7 @@ async function loadRoom(): Promise<void> {
         }
     } catch {
         if (generation === loadGeneration) {
-            roomError.value = '这个游戏暂时没能打开，再试一次吧。';
+            roomError.value = 'Игра пока не открылась — попробуйте ещё раз.';
         }
     } finally {
         if (generation === loadGeneration) {
@@ -120,18 +120,18 @@ onBeforeUnmount(() => {
 <template>
     <main class="game-app" :class="{ 'game-app-standalone': standaloneRoom }">
         <header v-if="!standaloneRoom" class="game-header">
-            <h1>{{ page === 'room' ? room?.name : '游戏' }}</h1>
-            <div class="game-funds" aria-label="可用小白币">
+            <h1>{{ page === 'room' ? room?.name : 'Игра' }}</h1>
+            <div class="game-funds" aria-label="Доступные 小白-монеты">
                 <strong>¤ {{ funds.balance.toLocaleString('zh-CN') }}</strong>
             </div>
         </header>
-        <nav v-if="!standaloneRoom" class="game-nav" aria-label="游戏页面">
+        <nav v-if="!standaloneRoom" class="game-nav" aria-label="Страница игры">
             <button
                 type="button"
                 :aria-current="page === 'lobby' ? 'page' : undefined"
                 @click="leave('lobby')"
             >
-                大厅
+                Лобби
             </button>
             <button
                 v-if="state.activeGame"
@@ -150,9 +150,9 @@ onBeforeUnmount(() => {
             </button>
         </nav>
         <aside v-if="!standaloneRoom && (state.message || error || state.generationActive)" class="game-notice" role="status">
-            <p>{{ error || state.message || '故事正在回复，等回复结束就能继续玩。' }}</p>
+            <p>{{ error || state.message || 'История ещё отвечает; когда закончит, можно продолжить игру.' }}</p>
             <button v-if="needsSave" type="button" :disabled="busy" @click="client.confirmSave">
-                {{ reading ? '正在检查…' : state.status === 'save-failed' ? '重试保存' : '检查保存' }}
+                {{ reading ? 'Проверяю…' : state.status === 'save-failed' ? 'Повторить сохранение' : 'Проверить сохранение' }}
             </button>
             <button
                 v-else-if="failed"
@@ -160,7 +160,7 @@ onBeforeUnmount(() => {
                 :disabled="busy || state.generationActive"
                 @click="client.retry"
             >
-                重试这次操作
+                Повторить действие
             </button>
             <button
                 v-if="!needsSave && state.status !== 'conflict'"
@@ -183,10 +183,10 @@ onBeforeUnmount(() => {
                 @load-more="client.loadMore"
             />
             <template v-else-if="page === 'room'">
-                <div v-if="roomLoading" class="game-empty" role="status"><p>正在摆好桌面…</p></div>
+                <div v-if="roomLoading" class="game-empty" role="status"><p>Готовлю стол…</p></div>
                 <div v-else-if="roomError" class="game-empty" role="status">
                     <p>{{ roomError }}</p>
-                    <button type="button" @click="loadRoom">重新打开</button>
+                    <button type="button" @click="loadRoom">Открыть заново</button>
                 </div>
                 <component
                     :is="roomComponent"

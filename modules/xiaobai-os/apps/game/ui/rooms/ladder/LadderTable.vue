@@ -15,9 +15,9 @@ const judging = ref(false);
 const fell = ref(false);
 let timer: ReturnType<typeof setTimeout> | undefined;
 const choices = {
-    safe: { name: '稳着走', mark: '—' },
-    medium: { name: '跨一步', mark: '↗' },
-    risky: { name: '大胆跃', mark: '↟' },
+    safe: { name: 'Осторожно', mark: '—' },
+    medium: { name: 'Шаг вперёд', mark: '↗' },
+    risky: { name: 'Смелый прыжок', mark: '↟' },
 };
 function judge(land: () => void): void {
     clearTimeout(timer);
@@ -70,14 +70,14 @@ onBeforeUnmount(() => clearTimeout(timer));
 <template>
     <section class="ladder-table">
         <header class="room-heading">
-            <small>本局筹码 ¤ {{ game.bet }}</small>
+            <small>Ставка: ¤ {{ game.bet }}</small>
         </header>
         <div class="ladder-landscape" :class="{ 'is-climbing': stepping || judging, 'is-fallen': fell }">
             <div class="ladder-prize">
-                <span>{{ settlement && !judging ? '这一局，拿回' : shown.canCashOut ? '现在收手，带走' : '走过第一层就能收手' }}</span>
-                <strong>{{ settlement && !judging ? '¤ ' + settlement.record.payout : shown.canCashOut ? '¤ ' + shown.cashoutAmount : '从这里出发' }}</strong>
+                <span>{{ settlement && !judging ? 'Итог партии:' : shown.canCashOut ? 'Забрать сейчас:' : 'Забрать можно после первого этажа' }}</span>
+                <strong>{{ settlement && !judging ? '¤ ' + settlement.record.payout : shown.canCashOut ? '¤ ' + shown.cashoutAmount : 'Старт отсюда' }}</strong>
             </div>
-            <div class="ladder-stairs" aria-label="五层阶梯">
+            <div class="ladder-stairs" aria-label="Лестница из пяти этажей">
                 <div
                     v-for="floor in 5"
                     :key="floor"
@@ -97,15 +97,7 @@ onBeforeUnmount(() => clearTimeout(timer));
                 ><i /></span>
             </div>
             <p role="status">
-                {{
-                    stepping || judging
-                        ? '迈出这一步，看看能不能站稳…'
-                        : fell
-                            ? '这一步没站稳，下局再来。'
-                            : shown.completedFloors === 5
-                                ? '五层登顶！'
-                                : '已走过 ' + shown.completedFloors + ' 层 / 共 5 层'
-                }}
+                {{ stepping || judging ? 'Шагаю — посмотрим, устою ли…' : fell ? 'Увы, не вышло. В следующий раз.' : shown.completedFloors === 5 ? 'Все пять этажей пройдены!' : 'Пройдено этажей: ' + shown.completedFloors + ' / 5' }}
             </p>
         </div>
         <GameResult
@@ -119,8 +111,8 @@ onBeforeUnmount(() => clearTimeout(timer));
         />
         <template v-else-if="!settlement">
             <div class="ladder-next">
-                <h3>第 {{ shown.completedFloors + 1 }} 层，怎么走？</h3>
-                <p>成功继续向上，失败本局归零。</p>
+                <h3>Этаж {{ shown.completedFloors + 1 }}: как пойдёте?</h3>
+                <p>Успех — идёте выше; неудача — партия обнуляется.</p>
             </div>
             <div class="ladder-paths">
                 <button
@@ -131,7 +123,7 @@ onBeforeUnmount(() => clearTimeout(timer));
                     :disabled="disabled"
                     @click="$emit('step', option.choice)"
                 >
-                    <i aria-hidden="true">{{ choices[option.choice].mark }}</i><strong>{{ choices[option.choice].name }}</strong><span>{{ option.successProbabilityBps / 100 }}% 能走过</span><small>走过后拿回</small><b>¤ {{ option.successAmount }}</b>
+                    <i aria-hidden="true">{{ choices[option.choice].mark }}</i><strong>{{ choices[option.choice].name }}</strong><span>{{ option.successProbabilityBps / 100 }}% — пройти</span><small>Выплата при успехе</small><b>¤ {{ option.successAmount }}</b>
                 </button>
             </div>
             <button
@@ -140,7 +132,7 @@ onBeforeUnmount(() => clearTimeout(timer));
                 :disabled="disabled || !shown.canCashOut"
                 @click="$emit('cashOut')"
             >
-                {{ shown.canCashOut ? '就到这里，带走 ¤ ' + shown.cashoutAmount : '走过第一层后，可以收手' }}
+                {{ shown.canCashOut ? 'Остановиться и забрать ¤ ' + shown.cashoutAmount : 'Забрать можно после первого этажа' }}
             </button>
         </template>
     </section>

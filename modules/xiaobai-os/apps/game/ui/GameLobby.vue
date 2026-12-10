@@ -18,12 +18,12 @@ const visible = computed(() =>
 <template>
     <section class="game-lobby">
         <button v-if="activeGame" type="button" class="game-continue" @click="$emit('open', activeGame.kind)">
-            <img :src="gameRoom(activeGame.kind).artwork" alt=""><span><small>Выполняется</small><strong>{{ gameRoom(activeGame.kind).name }}</strong></span><b>继续 →</b>
+            <img :src="gameRoom(activeGame.kind).artwork" alt=""><span><small>Выполняется</small><strong>{{ gameRoom(activeGame.kind).name }}</strong></span><b>Продолжить →</b>
         </button>
         <label class="game-search"><svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="10.5" cy="10.5" r="6.5" />
-            <path d="m16 16 4 4" /></svg><input v-model="search" type="search" placeholder="找个游戏" aria-label="搜索游戏"></label>
-        <nav class="game-categories" aria-label="游戏分类">
+            <path d="m16 16 4 4" /></svg><input v-model="search" type="search" placeholder="Найти игру" aria-label="Поиск игры"></label>
+        <nav class="game-categories" aria-label="Категории игр">
             <button
                 v-for="item in categories"
                 :key="item"
@@ -55,8 +55,8 @@ const visible = computed(() =>
             </button>
         </div>
         <div v-if="!visible.length" class="game-empty">
-            <h3>没找到这个游戏</h3>
-            <p>换个名字，或者看看其他分类。</p>
+            <h3>Игра не найдена</h3>
+            <p>Попробуйте другое название или другую категорию.</p>
             <button
                 type="button"
                 @click="
@@ -64,7 +64,7 @@ const visible = computed(() =>
                     category = 'Все';
                 "
             >
-                查看全部
+                Показать все
             </button>
         </div>
     </section>

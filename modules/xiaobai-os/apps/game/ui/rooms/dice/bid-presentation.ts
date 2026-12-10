@@ -1,7 +1,7 @@
 import type { GameDiceBidView, GameDiceBidFace, GameDieFace } from '../../../types.js';
-const NUMBERS = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+const NUMBERS = ['ноль', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять', 'десять'];
 export function diceCall(bid: Pick<GameDiceBidView, 'count' | 'face'>): string {
-    return `${NUMBERS[bid.count] || bid.count}个${NUMBERS[bid.face]}`;
+    return `${NUMBERS[bid.count] || bid.count} × ${NUMBERS[bid.face]}`;
 }
 export function availableFaces(bids: GameDiceBidView[], count: number): GameDiceBidFace[] {
     return bids.filter(bid => bid.count === count).map(bid => bid.face);

@@ -43,10 +43,10 @@ onMounted(() => {
 onBeforeUnmount(() => timers.forEach(clearTimeout));
 </script>
 <template>
-    <section class="dice-showdown" aria-label="开盅结果">
+    <section class="dice-showdown" aria-label="Результат вскрытия">
         <DiceCall :bid="detail.finalBid" :speaker="detail.finalBid.by === 'player' ? 'Вы' : 'Другая сторона'" />
         <div class="dice-reveal-hand">
-            <span>对方的骰子</span>
+            <span>Кости соперника</span>
             <div class="game-dice-row">
                 <Die
                     v-for="(die, index) in detail.dealerDice"
@@ -70,9 +70,7 @@ onBeforeUnmount(() => timers.forEach(clearTimeout));
             </div>
         </div>
         <p v-if="counted" class="dice-verdict">
-            合起来{{ enough ? '有' : '只有'
-            }}<strong>{{ diceCall({ count: detail.matchingDiceCount, face: detail.finalBid.face }) }}</strong>，{{ enough ? '够数' : '不够' }}。<small>包含 {{ wildcard }} 颗百搭的一点 ·
-                {{ detail.challenger === 'player' ? '你开的盅' : '对方开的盅' }}</small>
+            В сумме {{ enough ? 'набралось' : 'набралось только' }}<strong>{{ diceCall({ count: detail.matchingDiceCount, face: detail.finalBid.face }) }}</strong> — {{ enough ? 'этого хватает' : 'этого мало' }}.<small>Джокеров-единиц: {{ wildcard }} · {{ detail.challenger === 'player' ? 'вскрытие ваше' : 'вскрытие соперника' }}</small>
         </p>
         <GameResult
             v-if="revealed"
@@ -83,6 +81,6 @@ onBeforeUnmount(() => timers.forEach(clearTimeout));
             @again="$emit('again')"
             @lobby="$emit('lobby')"
         />
-        <button v-else type="button" class="game-skip-reveal" @click="finish">直接看结果</button>
+        <button v-else type="button" class="game-skip-reveal" @click="finish">Показать результат сразу</button>
     </section>
 </template>

@@ -4,7 +4,7 @@ import { movingFault, type MovingData, type MovingReceipt } from './domain.js';
 
 const PREFIX = 'moving:';
 const RESERVE = 'counterparty:game:moving';
-const LEDGER_COPY = { fee: '小白搬家 · 挑战报名', prize: '小白搬家 · 挑战通关', first: '小白搬家 · 首次通关' };
+const LEDGER_COPY = { fee: 'Переезд 小白 · Вход в испытание', prize: 'Переезд 小白 · Прохождение испытания', first: 'Переезд 小白 · Первое прохождение' };
 
 export function movingLegs(receipt: MovingReceipt): EconomyActionLeg[] {
     const leg = (kind: keyof typeof LEDGER_COPY, actionId: string, amount: number): EconomyActionLeg => ({

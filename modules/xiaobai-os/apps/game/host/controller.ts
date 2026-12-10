@@ -64,24 +64,24 @@ function requireInteger(value: unknown, name: string, minimum = 0): number {
 }
 
 function requireCas(payload: UnknownRecord): { expectedRevision: number; expectedEventId: string } {
-    const expectedRevision = requireInteger(payload.expectedRevision, '游戏状态版本');
-    if (typeof payload.expectedEventId !== 'string') {throw new Error('游戏状态版本无效');}
+    const expectedRevision = requireInteger(payload.expectedRevision, 'версия состояния игры');
+    if (typeof payload.expectedEventId !== 'string') {throw new Error('Недействительная версия состояния игры');}
     const expectedEventId = payload.expectedEventId;
-    if ((expectedRevision === 0) !== (expectedEventId === '')) {throw new Error('游戏状态版本无效');}
-    if (expectedEventId) {requireString(expectedEventId, '游戏事件标识');}
+    if ((expectedRevision === 0) !== (expectedEventId === '')) {throw new Error('Недействительная версия состояния игры');}
+    if (expectedEventId) {requireString(expectedEventId, 'идентификатор события игры');}
     return { expectedRevision, expectedEventId };
 }
 
 function requireDiceBid(value: unknown): GameBidDiceCommand['bid'] {
-    if (!isRecord(value)) {throw new Error('骰局叫数无效');}
-    const count = requireInteger(value.count, '骰子数量', 1);
-    const face = requireInteger(value.face, '骰子点数', 2);
-    if (count > 10 || face > 6) {throw new Error('骰局叫数无效');}
+    if (!isRecord(value)) {throw new Error('Недействительная ставка в костях');}
+    const count = requireInteger(value.count, 'количество костей', 1);
+    const face = requireInteger(value.face, 'грань кости', 2);
+    if (count > 10 || face > 6) {throw new Error('Недействительная ставка в костях');}
     return { count, face: face as GameDiceBidFace };
 }
 
 function requireLadderChoice(value: unknown): GameLadderChoice {
-    if (value !== 'safe' && value !== 'medium' && value !== 'risky') {throw new Error('阶梯选择无效');}
+    if (value !== 'safe' && value !== 'medium' && value !== 'risky') {throw new Error('Недействительный выбор на лестнице');}
     return value;
 }
 
@@ -107,17 +107,17 @@ export function createGameController({
     }
 
     function assertActivation(payload: UnknownRecord = {}): GameActivation {
-        if (!activation) {throw new Error('游戏 APP 未激活');}
+        if (!activation) {throw new Error('Игра не активирована');}
         const current = currentChatIdentity();
         if (!current || current !== activation.chatIdentity
             || typeof payload.chatIdentity !== 'string' || payload.chatIdentity !== current) {
-            throw new Error('聊天已切换，请重新打开游戏');
+            throw new Error('Чат сменился — откройте игру заново');
         }
         return activation;
     }
 
     function assertSameActivation(expected: GameActivation, payload: UnknownRecord): void {
-        if (assertActivation(payload) !== expected) {throw new Error('游戏页面已切换，请重试');}
+        if (assertActivation(payload) !== expected) {throw new Error('Страница игры сменилась — повторите');}
     }
 
     function buildState(chatIdentity: string): GameClientState {
@@ -136,7 +136,7 @@ export function createGameController({
     }
 
     function emitState(current = activation): GameClientState {
-        if (!current) {throw new Error('游戏 APP 未激活');}
+        if (!current) {throw new Error('Игра не активирована');}
         const state = buildState(current.chatIdentity);
         current.post('game/state', { state });
         return state;
@@ -163,7 +163,7 @@ export function createGameController({
             }).catch((error) => {
                 if (preparation !== pending || activation !== current || currentChatIdentity() !== current.chatIdentity) {return;}
                 console.error('[LittleWhiteBox] 游戏数据准备失败', error);
-                preparation = { activation: current, error: '游戏数据暂时无法读取，请稍后重试。' };
+                preparation = { activation: current, error: 'Данные игры сейчас недоступны — повторите позже.' };
                 emitState(current);
             });
         };
@@ -192,7 +192,7 @@ export function createGameController({
         payload: UnknownRecord,
         task: () => Promise<T>,
     ): Promise<{ value: T; state: GameClientState }> {
-        if (busy) {throw new Error('已有游戏操作正在处理');}
+        if (busy) {throw new Error('Другое действие игры уже выполняется');}
         busy = true;
         try {
             const value = await task();
@@ -200,7 +200,7 @@ export function createGameController({
             return { value, state: buildState(current.chatIdentity) };
         } catch (error) {
             if (game.getWriteState() === 'failed' && game.hasPendingSave()) {
-                throw Object.assign(new Error('本局结果尚未保存。请重试保存后再继续游戏。'), {
+                throw Object.assign(new Error('Результат партии не сохранён. Повторите сохранение и продолжайте игру.'), {
                     code: 'game_save_pending',
                     retryable: true,
                     cause: error,
@@ -222,7 +222,7 @@ export function createGameController({
     function gameCommand(payload: UnknownRecord): GameCommand {
         return {
             ...serviceCommand(payload),
-            gameId: requireString(payload.gameId, '赌局'),
+            gameId: requireString(payload.gameId, 'идентификатор партии'),
         };
     }
 
@@ -243,14 +243,14 @@ export function createGameController({
             return { confirmation: result.value.status, state: result.state };
         }
         if (message.type === 'game/records/load-more') {
-            if (busy) {throw new Error('已有游戏操作正在处理');}
-            const offset = requireInteger(payload.offset, '记录页码', 1);
+            if (busy) {throw new Error('Другое действие игры уже выполняется');}
+            const offset = requireInteger(payload.offset, 'смещение записей', 1);
             return presentGameRecords(game.readCurrent({ activityOffset: offset, activityLimit: RECORD_PAGE_SIZE }));
         }
         if (message.type === 'game/dice/start') {
             const input: GameStartDiceCommand = {
                 ...serviceCommand(payload),
-                bet: requireInteger(payload.bet, '下注', 1),
+                bet: requireInteger(payload.bet, 'ставка', 1),
             };
             return (await runExclusive(current, payload, () => game.startDice(input))).state;
         }
@@ -280,7 +280,7 @@ export function createGameController({
         if (message.type === 'game/ladder/start') {
             const input: GameStartLadderCommand = {
                 ...serviceCommand(payload),
-                bet: requireInteger(payload.bet, '下注', 1),
+                bet: requireInteger(payload.bet, 'ставка', 1),
             };
             return (await runExclusive(current, payload, () => game.startLadder(input))).state;
         }
@@ -295,7 +295,7 @@ export function createGameController({
             const input = gameCommand(payload);
             return (await runExclusive(current, payload, () => game.cashOutLadder(input))).state;
         }
-        throw new Error('未知的游戏操作');
+        throw new Error('Неизвестное действие игры');
     }
 
     function handleExternalState(): void {
@@ -308,7 +308,7 @@ export function createGameController({
         try {
             emitState(current);
         } catch {
-            current.post('game/error', { message: '游戏状态暂时无法读取，请重新打开。' });
+            current.post('game/error', { message: 'Состояние игры сейчас недоступно — откройте заново.' });
         }
     }
 

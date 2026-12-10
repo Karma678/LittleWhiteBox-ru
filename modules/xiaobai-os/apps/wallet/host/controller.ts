@@ -95,7 +95,7 @@ function resolveStatus(
     if (writeState === 'failed') {
         return { status: 'blocked', message: '钱包数据暂时无法读取，请稍后重试。' };
     }
-    if (!opened) { return { status: 'blocked', message: '钱包还未开通，请重新加载。' }; }
+    if (!opened) { return { status: 'blocked', message: 'Кошелёк ещё не открыт — перезагрузите.' }; }
     return { status: 'ready', message: '' };
 }
 

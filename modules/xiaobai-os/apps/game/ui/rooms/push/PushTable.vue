@@ -76,11 +76,11 @@ onBeforeUnmount(() => clearTimeout(timer));
 <template>
     <section class="push-table">
         <header class="room-heading">
-            <small>本局筹码 ¤ {{ game.bet }}</small>
+            <small>Ставка: ¤ {{ game.bet }}</small>
         </header>
         <div class="push-felt">
             <div class="push-pot">
-                <span>{{ settlement && !turning ? '这一局，拿回' : '现在收手，带走' }}</span><strong>¤ {{ shown.cashoutAmount }}</strong>
+                <span>{{ settlement && !turning ? 'Итог партии:' : 'Забрать сейчас:' }}</span><strong>¤ {{ shown.cashoutAmount }}</strong>
             </div>
             <div class="push-card-stage">
                 <div class="push-deck" aria-hidden="true"><i /><i /><i /></div>
@@ -89,29 +89,19 @@ onBeforeUnmount(() => clearTimeout(timer));
                     :class="{ 'is-turning': turning, 'is-revealed': face, 'is-waiting': drawing }"
                 >
                     <div class="push-card-inner">
-                        <span class="push-card-back" aria-hidden="true"><b>金</b></span>
+                        <span class="push-card-back" aria-hidden="true"><b>¤</b></span>
                         <span
                             class="push-card-face"
                             :class="{ 'is-bomb': face === 'bomb' }"
                             aria-hidden="true"
-                        ><b>{{ face === 'bomb' ? '✹' : '¤' }}</b><small>{{ face === 'bomb' ? '炸弹' : '+50' }}</small></span>
+                        ><b>{{ face === 'bomb' ? '✹' : '¤' }}</b><small>{{ face === 'bomb' ? 'Бомба' : '+50' }}</small></span>
                     </div>
                 </div>
             </div>
             <p class="push-table-talk" role="status">
-                {{
-                    drawing
-                        ? '牌还没亮，稍等一下…'
-                        : turning
-                            ? '翻开看看…'
-                            : face === 'bomb'
-                                ? '哎呀，是炸弹。'
-                                : face === 'coin'
-                                    ? '是金币！还要再来一张吗？'
-                                    : '牌已洗好，翻一张试试手气。'
-                }}
+                {{ drawing ? 'Карта ещё не открыта, подождите…' : turning ? 'Открываем…' : face === 'bomb' ? 'Ох, бомба.' : face === 'coin' ? 'Золотая! Ещё одну?' : 'Карты перетасованы — тяните на удачу.' }}
             </p>
-            <div class="push-coins" :aria-label="'已找到 ' + shown.revealedCoins + ' 张金币'">
+            <div class="push-coins" :aria-label="'Найдено золотых: ' + shown.revealedCoins">
                 <span
                     v-for="n in 7"
                     :key="n"
@@ -131,12 +121,12 @@ onBeforeUnmount(() => clearTimeout(timer));
         />
         <template v-else-if="!settlement">
             <div class="push-odds">
-                <span>还剩 <b>{{ shown.remainingCards }}</b> 张牌，其中
-                    <b>{{ shown.remainingBombs }}</b> 张炸弹</span><small>下一张翻到炸弹的概率 {{ risk }}%</small>
+                <span>Осталось <b>{{ shown.remainingCards }}</b> карт, из них
+                    <b>{{ shown.remainingBombs }}</b> с бомбами</span><small>Вероятность бомбы на следующей карте: {{ risk }}%</small>
             </div>
             <div class="room-actions">
                 <button type="button" class="game-primary-action" :disabled="disabled" @click="$emit('draw')">
-                    {{ shown.revealedCoins ? '再翻一张' : '翻第一张' }}
+                    {{ shown.revealedCoins ? 'Ещё карту' : 'Первая карта' }}
                 </button>
                 <button
                     type="button"
@@ -144,10 +134,10 @@ onBeforeUnmount(() => clearTimeout(timer));
                     :disabled="disabled || !game.legalActions.includes('cash-out')"
                     @click="$emit('cashOut')"
                 >
-                    收手，拿走 ¤ {{ shown.cashoutAmount }}
+                    Забрать ¤ {{ shown.cashoutAmount }}
                 </button>
             </div>
-            <p class="game-help">每张金币 +50；翻到炸弹，本局归零。</p>
+            <p class="game-help">Каждая золотая карта: +50; попадётся бомба — партия обнуляется.</p>
         </template>
     </section>
 </template>

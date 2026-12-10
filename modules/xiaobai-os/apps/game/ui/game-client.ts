@@ -8,13 +8,13 @@ interface Request { endpoint: string; payload: Record<string, unknown>; action: 
 function errorCode(error: unknown): string {return error && typeof error === 'object' && 'code' in error ? String(error.code) : '';}
 function readableError(error: unknown): string {
     const message = error instanceof Error ? error.message : String(error);
-    if (message.includes('economy_insufficient_funds') || message.includes('cannot be overdrawn')) {return '小白币不够了，换个小一点的筹码吧。';}
-    if (message.includes('game_dice_bid_not_higher')) {return '这次要叫得比对方更大一些。';}
-    if (message.includes('game_revision_conflict') || message.includes('game_event_id_conflict')) {return '本局已有变化，请重新加载后继续。';}
-    if (message.includes('game_main_generation_active')) {return '故事正在回复，等回复结束就能继续玩。';}
-    if (message.includes('聊天已切换')) {return '聊天已切换，请重新打开游戏。';}
-    if (message === 'host_request_timeout') {return '暂时没收到结果。可以重试这次操作，不会重复下注或重新抽取结果。';}
-    return '这次操作没能完成，请重试。';
+    if (message.includes('economy_insufficient_funds') || message.includes('cannot be overdrawn')) {return '小白-монет не хватает — выберите ставку поменьше.';}
+    if (message.includes('game_dice_bid_not_higher')) {return 'Ставку нужно назвать выше предыдущей.';}
+    if (message.includes('game_revision_conflict') || message.includes('game_event_id_conflict')) {return 'В партии появились изменения — перезагрузите и продолжайте.';}
+    if (message.includes('game_main_generation_active')) {return 'История ещё отвечает; когда закончит, можно продолжить игру.';}
+    if (message.includes('Чат сменился')) {return 'Чат сменился — откройте игру заново.';}
+    if (message === 'host_request_timeout') {return 'Результат не пришёл. Можно повторить действие — повторной ставки или нового розыгрыша не будет.';}
+    return 'Действие не удалось — повторите.';
 }
 
 /** Shared connection and confirmed-result handoff. No game rules, page routing or reveal timers. */
@@ -38,10 +38,10 @@ export function createGameClient(bridge: XiaobaiOsAppProps['bridge'], initial: G
     const needsSave = computed(() => ['unconfirmed', 'save-failed'].includes(state.value.status));
     const busy = computed(() => reading.value || Boolean(inFlight.value));
     const disabledReason = computed(() => {
-        if (busy.value) {return '上一项操作还在进行，请稍候。';}
-        if (state.value.status !== 'ready') {return state.value.message || '游戏正在准备，请稍候。';}
-        if (failed.value) {return '请先重试这次操作，或重新加载本局结果。';}
-        if (state.value.generationActive) {return '故事正在回复，等回复结束就能继续玩。';}
+        if (busy.value) {return 'Предыдущее действие ещё выполняется, подождите.';}
+        if (state.value.status !== 'ready') {return state.value.message || 'Игра готовится, подождите.';}
+        if (failed.value) {return 'Сначала повторите действие или перезагрузите результат партии.';}
+        if (state.value.generationActive) {return 'История ещё отвечает; когда закончит, можно продолжить игру.';}
         return '';
     });
     const funds = computed(() => heldFunds.value ?? { balance: state.value.balance, lockedAmount: state.value.lockedAmount });
@@ -68,7 +68,7 @@ export function createGameClient(bridge: XiaobaiOsAppProps['bridge'], initial: G
     function pendingSave(code: string): boolean {
         const status = code === 'game_save_pending' ? 'save-failed' : code === 'storage_unconfirmed' ? 'unconfirmed' : code === 'storage_conflict' ? 'conflict' : null;
         if (!status) {return false;}
-        state.value = { ...state.value, status, message: status === 'save-failed' ? '这局还没保存好，请重试保存后继续。' : status === 'unconfirmed' ? '还不确定是否保存成功，请先检查保存。' : '服务器上的游戏记录与当前内容不同，请重新打开酒馆后继续。' };
+        state.value = { ...state.value, status, message: status === 'save-failed' ? 'Партия ещё не сохранена — повторите сохранение и продолжайте.' : status === 'unconfirmed' ? 'Неизвестно, сохранилось ли; сначала проверьте сохранение.' : 'Запись игры на сервере отличается от текущей. Переоткройте таверну и продолжите.' };
         return true;
     }
     async function send(request: Request): Promise<boolean> {
@@ -134,7 +134,7 @@ export function createGameClient(bridge: XiaobaiOsAppProps['bridge'], initial: G
     const unsubscribe = bridge.subscribe(message => {
         if (disposed) {return;}
         if (message.type === 'game/state') {pushed += 1; apply((message.payload as { state: GameClientState }).state);}
-        else if (message.type === 'game/error') {error.value = '游戏暂时无法读取，请重新打开。';}
+        else if (message.type === 'game/error') {error.value = 'Сейчас игра недоступна — откройте заново.';}
     });
     return {
         state, settlement, funds, inFlight, reading, loadingMore, busy, error, recordsError, failed,

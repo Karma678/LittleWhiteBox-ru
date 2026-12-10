@@ -7,13 +7,12 @@ defineProps<{ detail: GameRecordDetailView }>();
 <template>
     <div v-if="detail.kind === 'dice'" class="dice-record">
         <p>
-            {{ detail.finalBid.by === 'player' ? '你' : '对方' }}叫{{ diceCall(detail.finalBid) }} ·
-            {{ detail.challenger === 'player' ? '你' : '对方' }}开盅
+            {{ detail.finalBid.by === 'player' ? 'Ваша' : 'Соперника' }} ставка {{ diceCall(detail.finalBid) }} · {{ detail.challenger === 'player' ? 'вскрываете вы' : 'вскрывает соперник' }}
         </p>
         <p>
-            实际有{{ diceCall({ count: detail.matchingDiceCount, face: detail.finalBid.face }) }}（一点百搭）
+            Фактически есть {{ diceCall({ count: detail.matchingDiceCount, face: detail.finalBid.face }) }} (единица — джокер)
         </p>
-        <span>对方的骰子</span>
+        <span>Кости соперника</span>
         <div class="game-dice-row">
             <Die
                 v-for="(die, i) in detail.dealerDice"

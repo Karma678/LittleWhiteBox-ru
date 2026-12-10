@@ -127,7 +127,7 @@ watch(() => props.value, roll);
         class="game-die"
         :class="{ 'is-hit': highlight }"
         role="img"
-        :aria-label="`骰子 ${value} 点`"
+        :aria-label="`Кость: ${value}`"
     >
         <div class="game-die-stage">
             <div ref="cube" class="game-die-cube">

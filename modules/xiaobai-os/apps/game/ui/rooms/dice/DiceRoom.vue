@@ -24,8 +24,8 @@ const opening = computed(() => props.inFlight?.endpoint === 'game/dice/challenge
     />
     <section v-else-if="opening" class="dice-opening" role="status">
         <span class="dice-cup is-shaking" aria-hidden="true" />
-        <h2>开盅见分晓</h2>
-        <p>结果确认后，双方一起亮骰。</p>
+        <h2>Вскрываем — и всё ясно</h2>
+        <p>После подтверждения обе стороны открывают кости.</p>
     </section>
     <DiceTable
         v-else-if="game"
@@ -46,11 +46,7 @@ const opening = computed(() => props.inFlight?.endpoint === 'game/dice/challenge
         :balance="state.balance"
         :disabled-reason="disabledReason"
         :other-game="state.activeGame ? gameInfo(state.activeGame.kind).name : ''"
-        :rules="[
-            '每人五颗骰子，只能看自己的。轮流叫「几个几」，叫的是两个人合起来至少有这么多。',
-            '一点百搭；叫数只能越来越大。不信对方，就开盅：不够数，叫的人输；够数，开的人输。',
-            '赢了拿回下注的 1.8 倍（含本金）；输了，本局筹码归对方。',
-        ]"
+        :rules="[ 'У каждого пять костей, и видеть можно только свои. По очереди называйте, сколько костей какой грани есть у вас двоих вместе.', 'Единица — джокер; ставки могут только расти. Не верите сопернику — вскрывайте: если костей меньше, проиграл назвавший; если хватает — проиграл вскрывший.', 'При победе возвращается 1,8 ставки (включая саму ставку); при проигрыше ставка уходит сопернику.' ]"
         @start="(bet) => $emit('action', { endpoint: 'game/dice/start', payload: { bet } })"
         @resume="$emit('resume')"
     />

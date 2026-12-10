@@ -544,7 +544,7 @@ export function useTavernPetController(options: TavernPetControllerOptions) {
             ? [{ face: '◌', text: 'В тёмной комнате ничего нет.', motion: 'none' as const }]
             : current.phase === 'egg'
                 ? [
-                    { face: '(🥚)', text: '……咚。', motion: 'shake' as const },
+                    { face: '(🥚)', text: '…Тук.', motion: 'shake' as const },
                     { face: '(🥚)', text: '(Внутри скорлупы что-то шевельнулось)', motion: 'bounce' as const },
                     { face: '(🥚)', text: '( •̀ _ •́ )?', motion: 'stare' as const },
                 ]
@@ -714,13 +714,13 @@ export function useTavernPetController(options: TavernPetControllerOptions) {
     }
 
     function showEggChatResponse(): void {
-        const replies = ['……咚。', '(Внутри скорлупы что-то шевельнулось)', '( •̀ _ •́ )?', 'Оно не поняло и лишь чуть повернуло скорлупу.'];
+        const replies = ['…Тук.', '(Внутри скорлупы что-то шевельнулось)', '( •̀ _ •́ )?', 'Оно не поняло и лишь чуть повернуло скорлупу.'];
         const text = replies[Math.floor(Math.random() * replies.length)];
         temporaryUtterance.value = {
             key: `pet-egg-reply:${Date.now()}`,
             face: '(🥚)',
             text,
-            motion: text === '……咚。' ? 'shake' : 'bounce',
+            motion: text === '…Тук.' ? 'shake' : 'bounce',
         };
         armMurmur('');
     }

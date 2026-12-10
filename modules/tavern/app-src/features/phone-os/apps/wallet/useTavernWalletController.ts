@@ -17,9 +17,9 @@ export interface TavernWalletControllerOptions {
 
 function walletErrorText(error: unknown): string {
     const message = error instanceof Error ? error.message : String(error || 'economy_wallet_load_failed');
-    if (message.startsWith('economy_session_missing')) {return '这段剧情已经不存在。';}
-    if (message.startsWith('economy_account_state_invalid')) {return '钱包账本状态异常，暂时无法读取。';}
-    return '钱包暂时无法读取，请稍后重试。';
+    if (message.startsWith('economy_session_missing')) {return 'Этого сюжетного фрагмента больше не существует.';}
+    if (message.startsWith('economy_account_state_invalid')) {return 'Состояние журнала кошелька некорректно, пока не удаётся его прочитать.';}
+    return 'Кошелёк пока не удаётся прочитать, повторите позже.';
 }
 
 export function useTavernWalletController(options: TavernWalletControllerOptions) {

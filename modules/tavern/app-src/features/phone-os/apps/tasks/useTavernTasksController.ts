@@ -147,9 +147,9 @@ export function useTavernTasksController(options: TavernTasksControllerOptions) 
     ))));
     const interactionBlockedReason = computed(() => {
         if (!currentSessionId()) {return 'Сначала откройте чат.';}
-        if (options.chatRunning.value || options.chatCancelling.value) {return '角色正在回复，任务终端暂时锁定。';}
-        if (options.memoryEditorMode.value === 'edit') {return '请先退出记忆编辑，再操作任务终端。';}
-        if (options.characterArchiveBusy.value) {return '角色档案正在同步，任务终端暂时锁定。';}
+        if (options.chatRunning.value || options.chatCancelling.value) {return 'Персонаж отвечает, терминал задач временно заблокирован.';}
+        if (options.memoryEditorMode.value === 'edit') {return 'Сначала выйдите из редактирования памяти, затем работайте с терминалом задач.';}
+        if (options.characterArchiveBusy.value) {return 'Профиль персонажа синхронизируется, терминал задач временно заблокирован.';}
         return '';
     });
 
@@ -289,7 +289,7 @@ export function useTavernTasksController(options: TavernTasksControllerOptions) 
         const blocked = interactionBlockedReason.value;
         const sessionId = currentSessionId();
         if (blocked || !sessionId || boardRefreshing.value || dataLoading.value) {
-            boardError.value = blocked || (dataLoading.value ? '任务数据仍在读取，请稍候。' : '');
+            boardError.value = blocked || (dataLoading.value ? 'Данные задач ещё загружаются, подождите.' : '');
             return;
         }
         boardRequest?.controller.abort();
@@ -368,7 +368,7 @@ export function useTavernTasksController(options: TavernTasksControllerOptions) 
         const operationSessionId = String(sessionId || '').trim();
         if (!operationSessionId || operationSessionId !== currentSessionId()) {return null;}
         if (blocked || actionKey.value) {
-            actionError.value = blocked || '另一项任务操作仍在处理。';
+            actionError.value = blocked || 'Другая операция с задачей ещё выполняется.';
             return null;
         }
         const requestSequence = ++actionRequestSequence;
@@ -437,12 +437,12 @@ export function useTavernTasksController(options: TavernTasksControllerOptions) 
         const draft = cloneSerializable(publishDraft.value);
         if (!sessionId) {return null;}
         if (!draft.title.trim() || !draft.objective.trim() || !draft.location.trim()) {
-            actionError.value = '标题、目标与地点必须填写完整。';
+            actionError.value = 'Название, цель и место должны быть заполнены.';
             return null;
         }
         const reward = Number(draft.reward);
         if (!Number.isSafeInteger(reward) || reward <= 0) {
-            actionError.value = '报酬必须是正整数。';
+            actionError.value = 'Награда должна быть положительным целым числом.';
             return null;
         }
         const tags = normalizeTags(draft.tags);
@@ -485,7 +485,7 @@ export function useTavernTasksController(options: TavernTasksControllerOptions) 
         const blocked = interactionBlockedReason.value;
         const sessionId = currentSessionId();
         if (blocked || !sessionId || candidateTaskId.value) {
-            candidateError.value = blocked || '另一份招募请求仍在处理中。';
+            candidateError.value = blocked || 'Другой запрос на набор ещё выполняется.';
             return null;
         }
         candidateRequest?.controller.abort();
@@ -676,7 +676,7 @@ export function useTavernTasksController(options: TavernTasksControllerOptions) 
                 timelineHasMore.value = versions.length === TASK_TIMELINE_PAGE_SIZE;
             })
             .catch(() => {
-                if (stillCurrent()) {timelineError.value = '记录暂时无法加载，请稍后重试。';}
+                if (stillCurrent()) {timelineError.value = 'Записи пока не загружаются, повторите позже.';}
             })
             .finally(() => {
                 if (stillCurrent()) {timelineLoading.value = false;}

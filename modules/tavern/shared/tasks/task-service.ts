@@ -657,7 +657,7 @@ export async function acceptTavernTaskListing(input: AcceptTavernTaskListingInpu
             ...(listing.posture ? { posture: listing.posture } : {}),
             ...(listing.timing ? { timing: listing.timing } : {}),
             hook: listing.hook,
-            progressSummary: '已接取任务',
+            progressSummary: 'Задача принята',
             resultSummary: '',
             candidates: [],
             sourceBoardId: boardId,
@@ -675,8 +675,8 @@ export async function acceptTavernTaskListing(input: AcceptTavernTaskListingInpu
             toAccountId: escrowAccountId,
             amount: listing.reward,
             kind: 'task_escrow',
-            title: `托管 · ${listing.title}`,
-            note: '任务终端已锁定委托报酬。',
+            title: `Эскроу · ${listing.title}`,
+            note: 'Терминал задач заблокировал награду за заказ.',
             sourceDomain: 'tasks',
             sourceId: taskId,
             anchorOrder,
@@ -746,7 +746,7 @@ export async function publishTavernTask(input: PublishTavernTaskInput): Promise<
             risk,
             grade,
             tags,
-            progressSummary: '等待应征者',
+            progressSummary: 'Ожидает исполнителей',
             resultSummary: '',
             candidates: [],
             anchorOrder,
@@ -760,8 +760,8 @@ export async function publishTavernTask(input: PublishTavernTaskInput): Promise<
             toAccountId: escrowAccountId,
             amount: reward,
             kind: 'task_escrow',
-            title: `发布任务 · ${title}`,
-            note: '玩家发布任务并锁定报酬。',
+            title: `Публикация заказа · ${title}`,
+            note: 'Игрок опубликовал заказ и заблокировал награду.',
             sourceDomain: 'tasks',
             sourceId: taskId,
             anchorOrder,
@@ -880,7 +880,7 @@ async function selectCandidateInCurrentTransaction(input: SelectTavernTaskCandid
             risk: normalizedCandidate.risk,
         },
         candidates: [],
-        progressSummary: `${normalizedCandidate.name} 已接取任务`,
+        progressSummary: `${normalizedCandidate.name}: задача принята`,
     });
     await appendVersionInTransaction(current, version);
     return { version: clone(version), changed: true };
@@ -929,15 +929,15 @@ async function cancelTaskInCurrentTransaction(input: CancelTavernTaskInput): Pro
         anchorOrder,
         idempotencyKey: refundIdempotencyKey(taskId),
         kind: 'task_refund',
-        title: `撤回任务 · ${current.title}`,
-        note: '任务尚未选定承接者，托管报酬退回玩家。',
+        title: `Отзыв заказа · ${current.title}`,
+        note: 'Исполнитель ещё не выбран: награда из эскроу возвращена игроку.',
         sourceDomain: 'tasks',
         sourceId: taskId,
     }, { touchSessionOnCreate: false });
     const version = buildNextVersion(current, actionId, anchorOrder, {
         status: 'cancelled',
         candidates: [],
-        resultSummary: '玩家撤回了任务。',
+        resultSummary: 'Игрок отозвал заказ.',
     });
     await appendVersionInTransaction(current, version);
     return { version: clone(version), changed: true };
@@ -1051,7 +1051,7 @@ async function completeTaskInCurrentTransaction(
         toAccountId: taskAssigneeAccountId(current),
         amount: current.reward,
         kind: 'task_reward',
-        title: `任务完成 · ${current.title}`,
+        title: `Задача завершена · ${current.title}`,
         note: resultSummary,
         sourceDomain: 'tasks',
         sourceId: taskId,
@@ -1063,7 +1063,7 @@ async function completeTaskInCurrentTransaction(
     const version = buildNextVersion(current, actionId, anchorOrder, {
         status: 'completed',
         resultSummary,
-        progressSummary: current.progressSummary || '任务已完成',
+        progressSummary: current.progressSummary || 'Задача завершена',
     }, now(), options.resultVersionId ? normalizeVersionId(options.resultVersionId) : undefined);
     await appendVersionInTransaction(current, version);
     return { version: clone(version), changed: true };
@@ -1115,7 +1115,7 @@ async function failTaskInCurrentTransaction(
         anchorOrder,
         idempotencyKey: refundIdempotencyKey(taskId),
         kind: 'task_refund',
-        title: `任务失败 · ${current.title}`,
+        title: `Задача провалена · ${current.title}`,
         note: resultSummary,
         sourceDomain: 'tasks',
         sourceId: taskId,

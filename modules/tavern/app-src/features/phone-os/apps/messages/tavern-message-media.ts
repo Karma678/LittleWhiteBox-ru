@@ -34,7 +34,7 @@ export function releasedTavernMessageImageState(
 ): TavernMessageImageState | null {
     if (!current || current.status === 'idle' || current.status === 'ready') {return null;}
     if (current.status === 'error') {return current;}
-    return { status: 'error', error: '图片生成已停止，点击重试可继续' };
+    return { status: 'error', error: 'Генерация картинки остановлена, нажмите «Повторить», чтобы продолжить' };
 }
 
 export function shouldEnsureTavernMessageImage(

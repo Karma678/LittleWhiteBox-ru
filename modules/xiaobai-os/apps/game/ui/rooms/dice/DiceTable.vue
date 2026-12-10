@@ -61,7 +61,7 @@ function bid(): void {
             <p>猜猜两个人的骰子里<br>至少有几个相同的点数？</p>
         </div>
         <div class="dice-own-hand">
-            <small>你的骰子</small>
+            <small>Твои кости</small>
             <div class="game-dice-row">
                 <Die v-for="(die, index) in game.playerDice" :key="index" :value="die" :delay="index * 45" />
             </div>

@@ -93,11 +93,11 @@ export function useTavernBankController(options: TavernBankControllerOptions) {
 
     const interactionBlockedReason = computed(() => {
         if (!currentSessionId()) {return 'Сначала откройте чат.';}
-        if (options.acceptedRollbackBusy.value) {return '剧情楼层正在回滚，银行暂时停止落账。';}
-        if (options.memoryEditorMode.value === 'edit') {return '请先退出记忆编辑，再操作银行。';}
-        if (options.characterArchiveBusy.value) {return '角色档案正在同步，银行暂时闭门。';}
-        if (loading.value) {return '金库仍在清点，请稍候。';}
-        if (loadError.value) {return '金库状态读取失败，请先重试。';}
+        if (options.acceptedRollbackBusy.value) {return 'Сообщения сюжета откатываются, банк временно не проводит операции.';}
+        if (options.memoryEditorMode.value === 'edit') {return 'Сначала выйдите из редактирования памяти, затем работайте с банком.';}
+        if (options.characterArchiveBusy.value) {return 'Профиль персонажа синхронизируется, банк временно закрыт.';}
+        if (loading.value) {return 'Хранилище ещё пересчитывается, подождите.';}
+        if (loadError.value) {return 'Не удалось прочитать состояние хранилища, сначала повторите попытку.';}
         return '';
     });
 
@@ -195,15 +195,15 @@ export function useTavernBankController(options: TavernBankControllerOptions) {
     function notifyMaturitySettlements(records: readonly TavernBankActivityRecord[]): void {
         const settlements = records.flatMap((record) => {
             if (record.detail.kind === 'deposit' && record.detail.outcome === 'matured') {
-                return [`${getTavernBankDepositProduct(record.detail.productId).name} ${record.payout} 币`];
+                return [`«${getTavernBankDepositProduct(record.detail.productId).name}» ${record.payout} монет`];
             }
             if (record.detail.kind === 'fund') {
-                return [`${getTavernBankFundProduct(record.detail.productId).name} ${record.payout} 币`];
+                return [`«${getTavernBankFundProduct(record.detail.productId).name}» ${record.payout} монет`];
             }
             return [];
         });
         if (settlements.length) {
-            options.showToast?.(`银行到账：${settlements.join('；')}。`, { durationMs: 5200 });
+            options.showToast?.(`Поступления из банка: ${settlements.join('; ')}.`, { durationMs: 5200 });
         }
     }
 
@@ -218,7 +218,7 @@ export function useTavernBankController(options: TavernBankControllerOptions) {
     function actionBlockedReason(): string {
         const blocked = interactionBlockedReason.value;
         if (blocked) {return blocked;}
-        if (busyAction.value) {return '上一笔操作仍在提交。';}
+        if (busyAction.value) {return 'Предыдущая операция ещё отправляется.';}
         return '';
     }
 
@@ -246,7 +246,7 @@ export function useTavernBankController(options: TavernBankControllerOptions) {
             await refreshBank();
             if (!ownsMutation()) {return;}
             try {await options.wallet.refreshAfterEconomyDomainChange();} catch {
-                if (ownsMutation()) {status.value = '钱包显示仍未刷新，重新打开钱包会再次读取。';}
+                if (ownsMutation()) {status.value = 'Отображение кошелька не обновилось; при повторном открытии он прочитается заново.';}
             }
         }
     }
@@ -294,7 +294,7 @@ export function useTavernBankController(options: TavernBankControllerOptions) {
                 await options.wallet.refreshAfterEconomyDomainChange();
             } catch {
                 if (ownsMutation()) {
-                    status.value = '操作已提交，但钱包显示刷新失败；重新打开钱包会再次读取。';
+                    status.value = 'Операция отправлена, но кошелёк не обновился; при повторном открытии он прочитается заново.';
                     options.showToast?.(status.value, { tone: 'warning', durationMs: 4200 });
                 }
             }
@@ -325,7 +325,7 @@ export function useTavernBankController(options: TavernBankControllerOptions) {
             ...mutationBoundary(currentSessionId(), boundary, actionId),
             productId,
             amount,
-        }), '已存入定期。');
+        }), 'Срочный вклад оформлен.');
     }
 
     async function withdrawDeposit(positionId: string): Promise<TavernBankMutationResult | null> {
@@ -339,8 +339,8 @@ export function useTavernBankController(options: TavernBankControllerOptions) {
             ));
             if (settledActivity && settledActivity.detail.kind === 'deposit') {
                 options.showToast?.(settledActivity.detail.outcome === 'matured'
-                    ? '定期已到期，本息已入账。'
-                    : '已提前支取。');
+                    ? 'Срок вклада истёк, сумма с процентами зачислена.'
+                    : 'Досрочно снято.');
             }
         }
         return result;
@@ -351,14 +351,14 @@ export function useTavernBankController(options: TavernBankControllerOptions) {
             ...mutationBoundary(currentSessionId(), boundary, actionId),
             productId,
             amount,
-        }), '已买入理财。');
+        }), 'Инвестиции куплены.');
     }
 
     function startDice(bet: number) {
         return runAction('dice-start', 'dice-start', (boundary, actionId) => startTavernBankDiceGame({
             ...mutationBoundary(currentSessionId(), boundary, actionId),
             bet,
-        }), '骰局开桌。');
+        }), 'Стол для блефа открыт.');
     }
 
     function bidDice(gameId: string, count: number, face: number) {
@@ -373,13 +373,13 @@ export function useTavernBankController(options: TavernBankControllerOptions) {
         return runAction('dice-challenge', `dice-challenge:${gameId}`, (boundary, actionId) => challengeTavernBankDiceGame({
             ...mutationBoundary(currentSessionId(), boundary, actionId),
             gameId,
-        }), '开牌！');
+        }), 'Вскрываем!');
     }
 
     function startPush() {
         return runAction('push-start', 'push-start', (boundary, actionId) => startTavernBankPushGame(
             mutationBoundary(currentSessionId(), boundary, actionId),
-        ), '翻倍或收手，开局。');
+        ), 'Удвой или забери — игра началась.');
     }
 
     function drawPush(gameId: string) {
@@ -393,14 +393,14 @@ export function useTavernBankController(options: TavernBankControllerOptions) {
         return runAction('push-cash-out', `push-cash-out:${gameId}`, (boundary, actionId) => cashOutTavernBankPushGame({
             ...mutationBoundary(currentSessionId(), boundary, actionId),
             gameId,
-        }), '已收手。');
+        }), 'Забрано.');
     }
 
     function startLadder(bet: number) {
         return runAction('ladder-start', 'ladder-start', (boundary, actionId) => startTavernBankLadderGame({
             ...mutationBoundary(currentSessionId(), boundary, actionId),
             bet,
-        }), '风险阶梯，起步。');
+        }), 'Лестница риска начата.');
     }
 
     function stepLadder(gameId: string, choice: TavernBankLadderChoice) {
@@ -415,7 +415,7 @@ export function useTavernBankController(options: TavernBankControllerOptions) {
         return runAction('ladder-cash-out', `ladder-cash-out:${gameId}`, (boundary, actionId) => cashOutTavernBankLadderGame({
             ...mutationBoundary(currentSessionId(), boundary, actionId),
             gameId,
-        }), '已落袋为安。');
+        }), 'Выигрыш забран.');
     }
 
     async function refreshAfterBankDomainChange(

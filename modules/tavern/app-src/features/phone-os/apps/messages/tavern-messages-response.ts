@@ -85,5 +85,5 @@ export function parseTavernPhoneReply(value: unknown): TavernPhoneReplyPayload {
         const payload = parseTavernPhoneReplyObject(parsed);
         if (payload) {return payload;}
     }
-    throw new Error('对方没有返回符合消息协议的合法 JSON 回复。');
+    throw new Error('Собеседник не вернул корректный JSON-ответ по протоколу сообщений.');
 }

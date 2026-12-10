@@ -68,6 +68,12 @@ SKIP_PREFIXES = (
     'modules/variables/state3/definition/example.ts',
     # Default writing templates of the e-book app: they are content for the writing model.
     'modules/ebook/shared/book-templates.js',
+    # 小白OS prompt builders and prototype documents (content for the model, not UI chrome).
+    'modules/xiaobai-os/apps/messages/prompt/',
+    'modules/xiaobai-os/apps/tasks/generation/board-prompt.ts',
+    'modules/xiaobai-os/apps/learning/agent/prompt.ts',
+    'modules/xiaobai-os/apps/fourth-wall/domain/prompt.ts',
+    'modules/xiaobai-os/docs/prototypes/',
 )
 KEYWORDS = {'return', 'case', 'typeof', 'instanceof', 'in', 'of', 'new', 'delete', 'void', 'do', 'else', 'yield', 'await', 'throw'}
 TAG_RE = re.compile(r'<(/?)([A-Za-z][\w:.-]*)')

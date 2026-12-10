@@ -387,7 +387,7 @@ async function settleDuePositions(context: MutationContext): Promise<void> {
     const dueDeposits = context.state.openDeposits.filter((position) => position.maturityTurn <= context.currentTurn);
     const dueFunds = context.state.openInvestments.filter((position) => position.maturityTurn <= context.currentTurn);
     for (const position of dueDeposits) {
-        await context.postCredit(position.id, position.maturityAmount, '存单到期结算', `bank:settle:${position.id}`, 'bank_settlement');
+        await context.postCredit(position.id, position.maturityAmount, 'Погашение вклада', `bank:settle:${position.id}`, 'bank_settlement');
         context.activities.push(activityBase({
             sessionId: context.sessionId,
             sourceId: position.id,
@@ -399,7 +399,7 @@ async function settleDuePositions(context: MutationContext): Promise<void> {
         context.settledPositionIds.push(position.id);
     }
     for (const position of dueFunds) {
-        await context.postCredit(position.id, position.settlementAmount, '理财到期结算', `bank:settle:${position.id}`, 'bank_settlement');
+        await context.postCredit(position.id, position.settlementAmount, 'Погашение инвестиции', `bank:settle:${position.id}`, 'bank_settlement');
         context.activities.push(activityBase({
             sessionId: context.sessionId,
             sourceId: position.id,
@@ -707,7 +707,7 @@ export async function openTavernBankDeposit(input: OpenTavernBankDepositInput, o
         await postBankDebit(context, {
             sourceId: positionId,
             amount,
-            title: '存入定期',
+            title: 'Открыть вклад',
             kind: 'bank_deposit_lock',
             idempotencyKey: `bank:lock:${positionId}`,
         });
@@ -734,7 +734,7 @@ export async function withdrawTavernBankDepositEarly(input: WithdrawTavernBankDe
         }
         if (index < 0) {throwTavernBankError('bank_game_action_invalid', 'deposit-missing');}
         const [position] = context.state.openDeposits.splice(index, 1);
-        await context.postCredit(position.id, position.earlyWithdrawalAmount, '存单提前支取', `bank:settle:${position.id}`, 'bank_settlement');
+        await context.postCredit(position.id, position.earlyWithdrawalAmount, 'Досрочное снятие вклада', `bank:settle:${position.id}`, 'bank_settlement');
         context.activities.push(activityBase({
             sessionId: context.sessionId,
             sourceId: position.id,
@@ -762,7 +762,7 @@ export async function openTavernBankFund(input: OpenTavernBankFundInput, options
         await postBankDebit(context, {
             sourceId: positionId,
             amount: principal,
-            title: '买入理财',
+            title: 'Покупка инвестиции',
             kind: 'bank_fund_lock',
             idempotencyKey: `bank:lock:${positionId}`,
         });
@@ -799,7 +799,7 @@ export async function startTavernBankDiceGame(input: StartTavernBankDiceGameInpu
         await postBankDebit(context, {
             sourceId: game.id,
             amount: game.bet,
-            title: '骰局下注',
+            title: 'Блеф на костях: ставка',
             kind: 'bank_wager',
             idempotencyKey: `bank:wager:${game.id}`,
         });
@@ -822,7 +822,7 @@ export async function bidTavernBankDiceGame(input: BidTavernBankDiceGameInput, o
         const settledGame = { ...game, bids: [...game.bids, normalizedBid] };
         appendDiceActivity(context, settledGame, response.settlement);
         if (response.settlement.payout > 0) {
-            await context.postCredit(gameId, response.settlement.payout, '骰局获胜', `bank:payout:${gameId}`, 'bank_payout');
+            await context.postCredit(gameId, response.settlement.payout, 'Блеф на костях: выигрыш', `bank:payout:${gameId}`, 'bank_payout');
         }
         context.state.activeGame = undefined;
         return { kind: 'dice-bid', gameId, bid };
@@ -836,7 +836,7 @@ export async function challengeTavernBankDiceGame(input: ChallengeTavernBankDice
         const settlement = resolveTavernBankDiceChallenge(game, 'player');
         appendDiceActivity(context, game, settlement);
         if (settlement.payout > 0) {
-            await context.postCredit(gameId, settlement.payout, '骰局获胜', `bank:payout:${gameId}`, 'bank_payout');
+            await context.postCredit(gameId, settlement.payout, 'Блеф на костях: выигрыш', `bank:payout:${gameId}`, 'bank_payout');
         }
         context.state.activeGame = undefined;
         return { kind: 'dice-challenge', gameId };
@@ -856,7 +856,7 @@ export async function startTavernBankPushGame(input: StartTavernBankPushGameInpu
         await postBankDebit(context, {
             sourceId: game.id,
             amount: game.bet,
-            title: '翻倍或收手入场',
+            title: 'Удвой или забери: вход',
             kind: 'bank_wager',
             idempotencyKey: `bank:wager:${game.id}`,
         });
@@ -879,7 +879,7 @@ async function finishPushGame(
         detail: { kind: 'push', outcome: transition.outcome, revealedCoins: transition.revealedCoins },
     }));
     if (transition.payout > 0) {
-        await context.postCredit(game.id, transition.payout, '翻倍或收手结算', `bank:payout:${game.id}`, 'bank_payout');
+        await context.postCredit(game.id, transition.payout, 'Удвой или забери: итог', `bank:payout:${game.id}`, 'bank_payout');
     }
     context.state.activeGame = undefined;
 }
@@ -937,7 +937,7 @@ async function finishLadderGame(
         detail: { kind: 'ladder', outcome: transition.outcome, steps: ladderActivitySteps(game, 'step' in transition ? transition : null) },
     }));
     if (transition.payout > 0) {
-        await context.postCredit(game.id, transition.payout, '风险阶梯结算', `bank:payout:${game.id}`, 'bank_payout');
+        await context.postCredit(game.id, transition.payout, 'Лестница риска: итог', `bank:payout:${game.id}`, 'bank_payout');
     }
     context.state.activeGame = undefined;
 }
@@ -957,7 +957,7 @@ export async function startTavernBankLadderGame(input: StartTavernBankLadderGame
         await postBankDebit(context, {
             sourceId: game.id,
             amount: game.bet,
-            title: '风险阶梯下注',
+            title: 'Лестница риска: ставка',
             kind: 'bank_wager',
             idempotencyKey: `bank:wager:${game.id}`,
         });

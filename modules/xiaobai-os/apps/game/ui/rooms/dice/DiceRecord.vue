@@ -23,7 +23,7 @@ defineProps<{ detail: GameRecordDetailView }>();
                 :highlight="diceMatch(die, detail.finalBid.face)"
             />
         </div>
-        <span>你的骰子</span>
+        <span>Твои кости</span>
         <div class="game-dice-row">
             <Die
                 v-for="(die, i) in detail.playerDice"

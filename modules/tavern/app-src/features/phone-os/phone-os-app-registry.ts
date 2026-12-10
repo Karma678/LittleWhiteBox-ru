@@ -118,8 +118,8 @@ export function createTavernPhoneAppRegistry(input: {
         },
         {
             id: TAVERN_PHONE_PET_APP_ID,
-            name: '不明物',
-            shortName: '不明物',
+            name: 'Неопознанное',
+            shortName: 'Неопознанное',
             iconComponent: markRaw(TavernPetIcon),
             accent: '#87916f',
             chromeTone: 'dark',

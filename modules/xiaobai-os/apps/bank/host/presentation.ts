@@ -69,7 +69,7 @@ function activityView(
     const products = detail.kind === 'deposit' ? view.products.deposits : view.products.funds;
     const productName = products.find((product) => product.id === detail.productId)?.name || detail.productId;
     const resultLabel = detail.kind === 'deposit'
-        ? detail.outcome === 'matured' ? '到期兑付' : 'Досрочно'
+        ? detail.outcome === 'matured' ? 'Выплата в срок' : 'Досрочно'
         : `到期收益 ${bpsLabel(detail.resolvedReturnBps)}`;
     return {
         id: activity.id,

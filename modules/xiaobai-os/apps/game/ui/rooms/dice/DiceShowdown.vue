@@ -58,7 +58,7 @@ onBeforeUnmount(() => timers.forEach(clearTimeout));
             </div>
         </div>
         <div class="dice-reveal-hand">
-            <span>你的骰子</span>
+            <span>Твои кости</span>
             <div class="game-dice-row">
                 <Die
                     v-for="(die, index) in detail.playerDice"

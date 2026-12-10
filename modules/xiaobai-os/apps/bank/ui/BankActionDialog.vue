@@ -11,7 +11,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ cancel: []; confirm: [amount?: number] }>();
 const amount = ref(props.product ? String(props.product.minAmount) : '');
-const title = computed(() => props.mode === 'deposit-open' ? '存入定期' : props.mode === 'fund-open' ? '申购理财' : 'Досрочно');
+const title = computed(() => props.mode === 'deposit-open' ? 'Открыть вклад' : props.mode === 'fund-open' ? '申购理财' : 'Досрочно');
 const amountValue = computed(() => /^\d+$/.test(amount.value.trim()) ? Number(amount.value) : 0);
 const validationMessage = computed(() => {
     if (props.mode === 'withdraw') {return '';}

@@ -82,8 +82,8 @@ function normalizeText(value: unknown, limit = 4000): string {
 
 function phoneReplyErrorText(error: unknown): string {
     const message = error instanceof Error ? error.message : String(error || 'communication_reply_failed');
-    if (message === 'communication_reply_request_pending') {return '对方仍在回复上一条消息。';}
-    if (message === 'communication_reply_completion_not_applied') {return '这次回复请求已失效，请重新获取。';}
+    if (message === 'communication_reply_request_pending') {return 'Собеседник ещё отвечает на предыдущее сообщение.';}
+    if (message === 'communication_reply_completion_not_applied') {return 'Этот запрос на ответ устарел, запросите снова.';}
     return message;
 }
 
@@ -142,11 +142,11 @@ export function useTavernMessagesController(options: TavernPhoneControllerOption
     ));
     const sendBlockedReason = computed(() => {
         if (!options.selectedSessionId.value) {return 'Сначала откройте чат.';}
-        if (options.chatRunning.value || options.chatCancelling.value) {return '角色正在回复，暂时不能发送手机消息。';}
-        if (options.memoryEditorMode.value === 'edit') {return '请先退出记忆编辑，再发送手机消息。';}
-        if (options.characterArchiveBusy.value) {return '角色档案正在同步，暂时不能发送手机消息。';}
-        if (activeThread.value?.replyRequest?.status === 'pending') {return '对方正在回复上一条消息。';}
-        if (isSending.value) {return '正在等待对方回复。';}
+        if (options.chatRunning.value || options.chatCancelling.value) {return 'Персонаж отвечает, пока нельзя отправлять сообщения с телефона.';}
+        if (options.memoryEditorMode.value === 'edit') {return 'Сначала выйдите из редактирования памяти, затем отправляйте сообщения с телефона.';}
+        if (options.characterArchiveBusy.value) {return 'Профиль персонажа синхронизируется, пока нельзя отправлять сообщения с телефона.';}
+        if (activeThread.value?.replyRequest?.status === 'pending') {return 'Собеседник отвечает на предыдущее сообщение.';}
+        if (isSending.value) {return 'Ждём ответа собеседника.';}
         return '';
     });
     const canSend = computed(() => !sendBlockedReason.value && !!draft.value.trim() && !!activeThreadId.value);
@@ -402,7 +402,7 @@ export function useTavernMessagesController(options: TavernPhoneControllerOption
                 status.value = payload.result === 'unavailable'
                     ? 'Сейчас связаться не удаётся'
                     : payload.result === 'silent'
-                        ? '对方暂时没有回复'
+                        ? 'Собеседник пока не ответил'
                         : '';
             }
         } catch (error) {
@@ -497,7 +497,7 @@ export function useTavernMessagesController(options: TavernPhoneControllerOption
             updateVoiceState(key, {
                 status: 'error',
                 error: timedOut
-                    ? '语音准备超时，请重新播放'
+                    ? 'Подготовка озвучки превысила таймаут, воспроизведите снова'
                     : error instanceof Error ? error.message.replace(/^xb-tavern:voice-play:\s*/, '') : 'Не удалось воспроизвести озвучку',
             });
         } finally {
@@ -530,7 +530,7 @@ export function useTavernMessagesController(options: TavernPhoneControllerOption
         if (message.payload.type !== 'image') {return;}
         const key = tavernCommunicationMediaKey(message);
         abortImageRequestsForKey(key);
-        updateImageState(key, { status: 'error', error: '已取消图片生成' });
+        updateImageState(key, { status: 'error', error: 'Генерация картинки отменена' });
     }
 
     async function ensureImageAsset(message: TavernCommunicationMessageRecord, force = false) {
@@ -556,7 +556,7 @@ export function useTavernMessagesController(options: TavernPhoneControllerOption
                 ? response.result as Record<string, unknown>
                 : {};
             const base64 = String(result.base64 || '').trim();
-            if (!base64) {throw new Error('图片生成结果为空');}
+            if (!base64) {throw new Error('Генерация картинки вернула пустой результат');}
             const url = /^data:image\//i.test(base64) ? base64 : `data:image/png;base64,${base64}`;
             updateImageState(key, { status: 'ready', url });
         } catch (error) {
@@ -565,10 +565,10 @@ export function useTavernMessagesController(options: TavernPhoneControllerOption
             updateImageState(key, {
                 status: 'error',
                 error: timedOut
-                    ? '图片生成超时，请重试'
+                    ? 'Генерация картинки превысила таймаут, повторите'
                     : error instanceof Error
                     ? error.message.replace(/^xb-tavern:inline-image-generate:\s*/, '')
-                    : '图片生成失败',
+                    : 'Не удалось сгенерировать картинку',
             });
         } finally {
             clearTimeout(timeoutId);
@@ -618,7 +618,7 @@ export function useTavernMessagesController(options: TavernPhoneControllerOption
         const contact = activeContact.value;
         const thread = activeThread.value;
         if (blocked || !contact || !thread || thread.replyRequest?.status !== 'failed') {
-            status.value = blocked || '当前消息线程已经变化，无法重试。';
+            status.value = blocked || 'Текущий диалог изменился, повторить нельзя.';
             return;
         }
         const task = createSendTask(contact, thread);

@@ -124,14 +124,14 @@ export async function executeTavernTaskTool(
 ): Promise<TavernTaskToolResult> {
     const name = String(toolName || '').trim();
     if (!isTavernTaskToolName(name)) {
-        return { ok: false, changed: false, summary: `${name || 'Task tool'} 不可用。`, error: 'task_tool_not_available' };
+        return { ok: false, changed: false, summary: `${name || 'Task tool'} недоступен.`, error: 'task_tool_not_available' };
     }
     if (options?.caller !== 'auto') {
-        return { ok: false, changed: false, summary: '任务写工具只允许自动维护使用。', error: 'task_tool_not_allowed' };
+        return { ok: false, changed: false, summary: 'Инструменты записи задач доступны только автоматическому обслуживанию.', error: 'task_tool_not_allowed' };
     }
     const actionId = String(options.actionId || '').trim();
     if (!actionId) {
-        return { ok: false, changed: false, summary: '缺少任务 actionId。', error: 'task_action_required' };
+        return { ok: false, changed: false, summary: 'Не указан actionId задачи.', error: 'task_action_required' };
     }
     const taskId = String(args.taskId || '').trim();
     const expectedRevision = Number(args.revision ?? args.expectedRevision);
@@ -158,8 +158,8 @@ export async function executeTavernTaskTool(
             revision: result.version.revision,
             status: result.version.status,
             summary: result.changed
-                ? `${result.version.title} 的任务状态已更新。`
-                : `${result.version.title} 没有新的任务变化。`,
+                ? `Статус задачи «${result.version.title}» обновлён.`
+                : `По задаче «${result.version.title}» нет новых изменений.`,
         };
     } catch (error) {
         const code = error instanceof TavernTaskError ? error.code : 'task_tool_failed';
@@ -167,7 +167,7 @@ export async function executeTavernTaskTool(
             ok: false,
             changed: false,
             taskId: taskId || undefined,
-            summary: `任务工具失败：${code}`,
+            summary: `Ошибка инструмента задач: ${code}`,
             error: code,
         };
     }

@@ -50,15 +50,15 @@ export interface TavernBankFundProductRow {
 }
 
 const RISK_LABELS: Record<TavernBankFundProduct['riskLevel'], string> = {
-    low: '低波动',
-    medium: '中波动',
-    high: '高波动',
+    low: 'Низкая волатильность',
+    medium: 'Средняя волатильность',
+    high: 'Высокая волатильность',
 };
 
 const LADDER_CHOICE_LABELS: Record<TavernBankLadderChoice, string> = {
-    safe: '稳健',
-    medium: '进取',
-    risky: '搏命',
+    safe: 'Осмотрительный',
+    medium: 'Дерзкий',
+    risky: 'Отчаянный',
 };
 
 export const TAVERN_BANK_DICE_BET_META = Object.freeze({
@@ -112,8 +112,8 @@ export function projectTavernBankDepositWithdrawalQuote(
     return {
         matured,
         amount,
-        amountLabel: `${amount} 币`,
-        actionLabel: matured ? '领取本息' : 'Досрочно',
+        amountLabel: `${amount} монет`,
+        actionLabel: matured ? 'Получить с процентами' : 'Досрочно',
     };
 }
 
@@ -200,19 +200,19 @@ export const TAVERN_BANK_DICE_PAYOUT_LABEL = `x${(
 ).toFixed(1)}`;
 
 function lockLabel(rounds: number): string {
-    return `锁定 ${rounds} 个主回合`;
+    return `Блокировка · ${rounds} осн. ходов`;
 }
 
 function amountLabel(min: number, max: number): string {
-    return `${min} ~ ${max} 小白币`;
+    return `${min} ~ ${max} 小白-монет`;
 }
 
 export function projectTavernBankDepositProducts(): TavernBankDepositProductRow[] {
     return listTavernBankDepositProducts().map((product) => ({
         product,
         lockLabel: lockLabel(product.lockRounds),
-        interestLabel: `到期利息 ${tavernBankBpsPercentLabel(product.interestBps)}`,
-        penaltyLabel: `提前支取扣 ${tavernBankBpsPercentLabel(-product.earlyPenaltyBps)}`,
+        interestLabel: `Проценты к сроку ${tavernBankBpsPercentLabel(product.interestBps)}`,
+        penaltyLabel: `Штраф за досрочное снятие ${tavernBankBpsPercentLabel(-product.earlyPenaltyBps)}`,
         amountLabel: amountLabel(product.minAmount, product.maxAmount),
     }));
 }
@@ -222,7 +222,7 @@ export function projectTavernBankFundProducts(): TavernBankFundProductRow[] {
         product,
         lockLabel: lockLabel(product.lockRounds),
         riskLabel: RISK_LABELS[product.riskLevel],
-        returnLabel: `到期回报 ${tavernBankBpsPercentLabel(product.returnRangeBps.min)} ~ ${tavernBankBpsPercentLabel(product.returnRangeBps.max)}`,
+        returnLabel: `Доход к сроку: ${tavernBankBpsPercentLabel(product.returnRangeBps.min)} ~ ${tavernBankBpsPercentLabel(product.returnRangeBps.max)}`,
         amountLabel: amountLabel(product.minAmount, product.maxAmount),
     }));
 }
@@ -241,9 +241,9 @@ export interface TavernBankActivityRow {
 function activityTitle(detail: TavernBankActivityDetail): string {
     switch (detail.kind) {
         case 'deposit':
-            return '存单结算';
+            return 'Расчёт по вкладу';
         case 'fund':
-            return '理财到期';
+            return 'Инвестиции: срок истёк';
         case 'dice':
             return 'Блеф на костях';
         case 'push':
@@ -251,31 +251,31 @@ function activityTitle(detail: TavernBankActivityDetail): string {
         case 'ladder':
             return 'Лестница риска';
         default:
-            return '银行活动';
+            return 'Операция банка';
     }
 }
 
 function activityOutcomeLabel(detail: TavernBankActivityDetail): string {
     switch (detail.kind) {
         case 'deposit':
-            return detail.outcome === 'matured' ? '到期兑付' : 'Досрочно';
+            return detail.outcome === 'matured' ? 'Выплата в срок' : 'Досрочно';
         case 'fund':
-            return `回报 ${tavernBankBpsPercentLabel(detail.resolvedReturnBps)}`;
+            return `Доходность ${tavernBankBpsPercentLabel(detail.resolvedReturnBps)}`;
         case 'dice':
-            return detail.result === 'player-win' ? '你赢了这局' : '庄家赢了这局';
+            return detail.result === 'player-win' ? 'Ты выиграл эту партию' : 'Дилер выиграл эту партию';
         case 'push':
             return detail.outcome === 'cashed-out'
-                ? `收手 · 揭开 ${detail.revealedCoins} 金币`
+                ? `Забрал · открыто ${detail.revealedCoins} золотых`
                 : detail.outcome === 'cleared'
-                    ? `清盘 · 揭开 ${detail.revealedCoins} 金币`
-                    : `踩雷 · 揭开 ${detail.revealedCoins} 金币`;
+                    ? `Всё вскрыто · открыто ${detail.revealedCoins} золотых`
+                    : `Бомба · открыто ${detail.revealedCoins} золотых`;
         case 'ladder':
             return detail.outcome === 'cashed-out'
                 ? 'Забрать и уйти'
                 : detail.outcome === 'failed'
-                    ? '跌落阶梯'
+                    ? 'Падение с лестницы'
                     : detail.outcome === 'capped'
-                        ? '触顶封顶'
+                        ? 'Потолок достигнут'
                         : 'Вершина · всё забрано';
         default:
             return '';
@@ -296,53 +296,53 @@ function activityGameWon(detail: TavernBankActivityDetail): boolean | null {
 }
 
 function signedAmountLabel(value: number): string {
-    return `${value > 0 ? '+' : value < 0 ? '-' : ''}${Math.abs(value)} 币`;
+    return `${value > 0 ? '+' : value < 0 ? '-' : ''}${Math.abs(value)} монет`;
 }
 
 function activityEvidenceRows(record: TavernBankActivityRecord): Array<{ label: string; value: string }> {
     const rows = [
-        { label: '投入', value: `${record.amountIn} 币` },
-        { label: '返还', value: `${record.payout} 币` },
-        { label: '净额', value: signedAmountLabel(record.net) },
+        { label: 'Вложено', value: `${record.amountIn} монет` },
+        { label: 'Возврат', value: `${record.payout} монет` },
+        { label: 'Чистая сумма', value: signedAmountLabel(record.net) },
     ];
     const detail = record.detail;
     switch (detail.kind) {
         case 'deposit':
             rows.push(
-                { label: '产品', value: getTavernBankDepositContract(detail.productId).name },
-                { label: '方式', value: detail.outcome === 'matured' ? '到期兑付' : 'Досрочно' },
+                { label: 'Продукт', value: getTavernBankDepositContract(detail.productId).name },
+                { label: 'Способ', value: detail.outcome === 'matured' ? 'Выплата в срок' : 'Досрочно' },
             );
             break;
         case 'fund':
             rows.push(
-                { label: '产品', value: getTavernBankFundContract(detail.productId).name },
-                { label: '实现回报', value: tavernBankBpsPercentLabel(detail.resolvedReturnBps) },
+                { label: 'Продукт', value: getTavernBankFundContract(detail.productId).name },
+                { label: 'Фактическая доходность', value: tavernBankBpsPercentLabel(detail.resolvedReturnBps) },
             );
             break;
         case 'dice':
             rows.push(
-                { label: '你的骰子', value: detail.playerDice.join(' · ') },
-                { label: '庄家骰子', value: detail.dealerDice.join(' · ') },
+                { label: 'Твои кости', value: detail.playerDice.join(' · ') },
+                { label: 'Кости дилера', value: detail.dealerDice.join(' · ') },
                 {
-                    label: '终注',
-                    value: `${detail.finalBid.by === 'player' ? '你' : '庄家'}叫 ${detail.finalBid.count} 个 ${detail.finalBid.face}`,
+                    label: 'Финальная ставка',
+                    value: `${detail.finalBid.by === 'player' ? 'Ты' : 'Дилер'}: ${detail.finalBid.count} × ${detail.finalBid.face}`,
                 },
                 {
-                    label: '叫注过程',
+                    label: 'Ход торгов',
                     value: detail.bids.map((bid) => (
-                        `${bid.by === 'player' ? '你' : '庄家'} ${bid.count}×${bid.face}`
+                        `${bid.by === 'player' ? 'Ты' : 'Дилер'} ${bid.count}×${bid.face}`
                     )).join(' → '),
                 },
             );
             break;
         case 'push':
-            rows.push({ label: '翻开金币', value: `${detail.revealedCoins} 枚` });
+            rows.push({ label: 'Открыто золотых', value: `${detail.revealedCoins} шт.` });
             break;
         case 'ladder':
             rows.push({
-                label: '完整路线',
+                label: 'Весь путь',
                 value: detail.steps.map((step) => (
-                    `${step.floor}层 ${tavernBankLadderChoiceLabel(step.choice)}${step.success ? ` ${step.amountAfterStep}币` : ' 失守'}`
+                    `${step.floor} ур. ${tavernBankLadderChoiceLabel(step.choice)}${step.success ? ` ${step.amountAfterStep} монет` : ' · провал'}`
                 )).join(' → '),
             });
             break;

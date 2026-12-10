@@ -32,14 +32,14 @@ export interface TavernShopInventoryRow {
 }
 
 const CATEGORY_LABELS: Record<TavernShopCategory, string> = {
-    emotion: '心绪之物',
-    memory: '记忆之物',
-    information: '耳目之物',
-    behavior: '性情之物',
-    scene: '境界之物',
-    ultimate: '镇店之物',
-    'world-cognition': '众目之物',
-    physics: '造化之物',
+    emotion: 'Предмет настроения',
+    memory: 'Предмет памяти',
+    information: 'Предмет сведений',
+    behavior: 'Предмет характера',
+    scene: 'Предмет сцены',
+    ultimate: 'Сокровище лавки',
+    'world-cognition': 'Предмет познания мира',
+    physics: 'Предмет мироздания',
 };
 
 export function tavernShopCategoryLabel(category: TavernShopCategory): string {
@@ -48,10 +48,10 @@ export function tavernShopCategoryLabel(category: TavernShopCategory): string {
 
 export function tavernShopDurationLabel(item: TavernShopItem): string {
     if (item.duration.kind === 'turns') {
-        return item.duration.rounds === 1 ? '一次性 · 下一主回合' : `${item.duration.rounds} 个主回合`;
+        return item.duration.rounds === 1 ? 'Одноразовый · следующий основной ход' : `Основных ходов: ${item.duration.rounds}`;
     }
-    if (item.duration.kind === 'manual') {return '持续生效 · 可关闭';}
-    return '永久生效 · 不可关闭';
+    if (item.duration.kind === 'manual') {return 'Действует постоянно · можно отключить';}
+    return 'Действует навсегда · отключить нельзя';
 }
 
 function parameterSummary(item: TavernShopItem, activation: TavernShopActivation): string {
@@ -97,7 +97,7 @@ export function projectTavernShopInventory(
                 activation,
                 parameterSummary: parameterSummary(item, activation),
                 durationLabel: item.duration.kind === 'turns'
-                    ? `剩余 ${Math.max(0, Number(remainingRounds) || 0)} 个主回合`
+                    ? `Осталось основных ходов: ${Math.max(0, Number(remainingRounds) || 0)}`
                     : tavernShopDurationLabel(item),
                 remainingRounds,
                 finalRound: remainingRounds === 1,

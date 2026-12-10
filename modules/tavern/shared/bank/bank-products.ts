@@ -25,7 +25,7 @@ function freezeFundProduct(product: TavernBankFundProduct): TavernBankFundProduc
 export const TAVERN_BANK_DEPOSIT_CONTRACTS: readonly TavernBankDepositProduct[] = Object.freeze([
     freezeDepositProduct({
         id: 'short-term',
-        name: '短期存单',
+        name: 'Краткосрочный вклад',
         lockRounds: 10,
         interestBps: 600,
         earlyPenaltyBps: 300,
@@ -34,7 +34,7 @@ export const TAVERN_BANK_DEPOSIT_CONTRACTS: readonly TavernBankDepositProduct[] 
     }),
     freezeDepositProduct({
         id: 'mid-term',
-        name: '中期存单',
+        name: 'Среднесрочный вклад',
         lockRounds: 25,
         interestBps: 1_800,
         earlyPenaltyBps: 500,
@@ -43,7 +43,7 @@ export const TAVERN_BANK_DEPOSIT_CONTRACTS: readonly TavernBankDepositProduct[] 
     }),
     freezeDepositProduct({
         id: 'long-term',
-        name: '长期存单',
+        name: 'Долгосрочный вклад',
         lockRounds: 50,
         interestBps: 4_500,
         earlyPenaltyBps: 1_000,
@@ -56,8 +56,8 @@ export const TAVERN_BANK_DEPOSIT_CONTRACTS: readonly TavernBankDepositProduct[] 
 export const TAVERN_BANK_FUND_CONTRACTS: readonly TavernBankFundProduct[] = Object.freeze([
     freezeFundProduct({
         id: 'steady-fund',
-        name: '稳健基金',
-        description: '小幅波动，稳步前行。',
+        name: 'Стабильный фонд',
+        description: 'Небольшие колебания, уверенное движение вперёд.',
         lockRounds: 20,
         returnRangeBps: { min: -500, max: 2_000 },
         riskLevel: 'low',
@@ -66,8 +66,8 @@ export const TAVERN_BANK_FUND_CONTRACTS: readonly TavernBankFundProduct[] = Obje
     }),
     freezeFundProduct({
         id: 'growth-fund',
-        name: '成长基金',
-        description: '回报与波动都更明显。',
+        name: 'Фонд роста',
+        description: 'И доходность, и колебания заметнее.',
         lockRounds: 30,
         returnRangeBps: { min: -2_000, max: 5_000 },
         riskLevel: 'medium',
@@ -76,8 +76,8 @@ export const TAVERN_BANK_FUND_CONTRACTS: readonly TavernBankFundProduct[] = Obje
     }),
     freezeFundProduct({
         id: 'venture-fund',
-        name: '风险基金',
-        description: '高波动，收益在到期前不揭晓。',
+        name: 'Венчурный фонд',
+        description: 'Высокая волатильность: доход не раскрывается до истечения срока.',
         lockRounds: 40,
         returnRangeBps: { min: -5_000, max: 15_000 },
         riskLevel: 'high',

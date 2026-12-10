@@ -1,7 +1,7 @@
 import type { TaskRecord, TasksPresentation } from '../types.js';
 
 export const taskStatusLabel = {
-    recruiting: '招募中', active: 'Выполняется', completed: 'Выполнено', failed: '未完成', cancelled: 'Отменено',
+    recruiting: 'Идёт набор', active: 'Выполняется', completed: 'Выполнено', failed: '未完成', cancelled: 'Отменено',
 } as const;
 
 export function taskMoney(value: number): string {

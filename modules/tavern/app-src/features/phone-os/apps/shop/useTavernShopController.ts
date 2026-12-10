@@ -83,12 +83,12 @@ export function useTavernShopController(options: TavernShopControllerOptions) {
     )]);
     const interactionBlockedReason = computed(() => {
         if (!currentSessionId()) {return 'Сначала откройте чат.';}
-        if (options.chatRunning.value || options.chatCancelling.value) {return '角色正在回复，商店暂时打烊。';}
-        if (options.phoneSending.value) {return '私人消息正在等待回复，暂时不能改变生效规则。';}
-        if (options.memoryEditorMode.value === 'edit') {return '请先退出记忆编辑，再操作商店。';}
-        if (options.characterArchiveBusy.value) {return '角色档案正在同步，商店暂时打烊。';}
-        if (loading.value) {return '背包仍在清点，请稍候。';}
-        if (loadError.value) {return '背包状态读取失败，请先重试。';}
+        if (options.chatRunning.value || options.chatCancelling.value) {return 'Персонаж отвечает, магазин временно закрыт.';}
+        if (options.phoneSending.value) {return 'Личное сообщение ждёт ответа, пока нельзя менять правила действия.';}
+        if (options.memoryEditorMode.value === 'edit') {return 'Сначала выйдите из редактирования памяти, затем работайте с магазином.';}
+        if (options.characterArchiveBusy.value) {return 'Профиль персонажа синхронизируется, магазин временно закрыт.';}
+        if (loading.value) {return 'Рюкзак ещё пересчитывается, подождите.';}
+        if (loadError.value) {return 'Не удалось прочитать состояние рюкзака, сначала повторите попытку.';}
         return '';
     });
 
@@ -153,17 +153,17 @@ export function useTavernShopController(options: TavernShopControllerOptions) {
     function purchaseBlockedReason(item: TavernShopItem): string {
         const blocked = interactionBlockedReason.value;
         if (blocked) {return blocked;}
-        if (busyAction.value) {return '上一笔交易仍在提交。';}
+        if (busyAction.value) {return 'Предыдущая покупка ещё отправляется.';}
         const row = shelfItems.value.find((candidate) => candidate.item.id === item.id);
-        if (row?.purchaseLimitReached) {return '已经拥有这件永久道具。';}
-        if (options.wallet.balanceLoading.value) {return '钱包余额正在读取。';}
-        if (!options.wallet.balanceReady.value || options.wallet.balanceError.value) {return '钱包暂时无法确认余额。';}
-        if (options.wallet.balance.value < item.price) {return `还差 ${item.price - options.wallet.balance.value} 小白币。`;}
+        if (row?.purchaseLimitReached) {return 'Этот постоянный предмет уже есть.';}
+        if (options.wallet.balanceLoading.value) {return 'Баланс кошелька загружается.';}
+        if (!options.wallet.balanceReady.value || options.wallet.balanceError.value) {return 'Кошелёк пока не может подтвердить баланс.';}
+        if (options.wallet.balance.value < item.price) {return `Не хватает 小白-монет: ${item.price - options.wallet.balance.value}.`;}
         return '';
     }
 
     function activationBlockedReason(): string {
-        return interactionBlockedReason.value || (busyAction.value ? '上一笔交易仍在提交。' : '');
+        return interactionBlockedReason.value || (busyAction.value ? 'Предыдущая покупка ещё отправляется.' : '');
     }
 
     async function createIntent(
@@ -214,7 +214,7 @@ export function useTavernShopController(options: TavernShopControllerOptions) {
     ): Promise<TavernShopActionIntent | null> {
         actionError.value = '';
         if (item.duration.kind !== 'manual') {
-            actionError.value = '这个效果不能手动关闭。';
+            actionError.value = 'Этот эффект нельзя отключить вручную.';
             return null;
         }
         const blocked = activationBlockedReason();
@@ -244,7 +244,7 @@ export function useTavernShopController(options: TavernShopControllerOptions) {
             await refreshShop();
         } else if (uiError.kind === 'wallet') {
             try {await options.wallet.refreshAfterEconomyDomainChange();} catch {
-                status.value = '钱包显示仍未刷新，重新打开钱包会再次读取。';
+                status.value = 'Отображение кошелька не обновилось; при повторном открытии он прочитается заново.';
             }
         }
     }
@@ -283,7 +283,7 @@ export function useTavernShopController(options: TavernShopControllerOptions) {
                     await options.wallet.refreshAfterEconomyDomainChange();
                 } catch {
                     if (!ownsMutation()) {return result;}
-                    status.value = '道具已经购入，但钱包显示刷新失败；重新打开钱包会再次读取。';
+                    status.value = 'Предмет куплен, но кошелёк не обновился; при повторном открытии он прочитается заново.';
                     options.showToast?.(status.value, { tone: 'warning', durationMs: 4200 });
                 }
             }
@@ -301,7 +301,7 @@ export function useTavernShopController(options: TavernShopControllerOptions) {
 
     async function purchase(intent: TavernShopActionIntent): Promise<TavernShopPurchaseResult | null> {
         if (intent.kind !== 'purchase') {return null;}
-        return await runAction(intent, () => purchaseTavernShopItem(intent), '已购入，道具已放进背包。', true);
+        return await runAction(intent, () => purchaseTavernShopItem(intent), 'Куплено, предмет в рюкзаке.', true);
     }
 
     async function activate(
@@ -309,7 +309,7 @@ export function useTavernShopController(options: TavernShopControllerOptions) {
         parameters: Record<string, unknown>,
     ): Promise<TavernShopActivateResult | null> {
         if (intent.kind !== 'activate') {return null;}
-        return await runAction(intent, () => activateTavernShopItem({ ...intent, parameters }), '道具已经生效。', false);
+        return await runAction(intent, () => activateTavernShopItem({ ...intent, parameters }), 'Предмет активирован.', false);
     }
 
     async function deactivate(intent: TavernShopActionIntent): Promise<TavernShopDeactivateResult | null> {
@@ -317,7 +317,7 @@ export function useTavernShopController(options: TavernShopControllerOptions) {
         return await runAction(intent, () => deactivateTavernShopItem({
             ...intent,
             activationId: intent.activationId!,
-        }), intent.itemId === 'era-gate' ? '已回到主时间线。' : '道具已经关闭。', false);
+        }), intent.itemId === 'era-gate' ? 'Вы вернулись в основную линию времени.' : 'Предмет отключён.', false);
     }
 
     async function refreshAfterShopDomainChange(): Promise<void> {

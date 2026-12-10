@@ -28,10 +28,10 @@ function partyLabel(party: TavernTaskParty | undefined): string {
 }
 
 function statusLabel(status: TavernTaskStatus): string {
-    if (status === 'recruiting') {return '招募中';}
+    if (status === 'recruiting') {return 'Идёт набор';}
     if (status === 'active') {return 'Выполняется';}
     if (status === 'completed') {return 'Выполнено';}
-    if (status === 'failed') {return '已失败';}
+    if (status === 'failed') {return 'Провалено';}
     return 'Отозвано';
 }
 

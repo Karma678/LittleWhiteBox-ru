@@ -38,6 +38,6 @@ export function formatTavernWalletTransactionAnchor(
     transaction: TavernEconomyTransactionRecord,
 ): string {
     const time = walletTimeFormatter.format(new Date(transaction.createdAt));
-    if (transaction.anchorOrder < 0) {return `会话开户 · ${time}`;}
-    return `第 ${transaction.anchorOrder} 楼 · ${time}`;
+    if (transaction.anchorOrder < 0) {return `Счёт сессии открыт · ${time}`;}
+    return `Сообщение ${transaction.anchorOrder} · ${time}`;
 }

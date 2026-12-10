@@ -23,5 +23,9 @@
  "9940@modules/tts/tts-text.js": "=",
  "2967@modules/tavern/app-src/components/phone-os/apps/tasks": "Задачи",
  "9933@modules/tavern/app-src/components/phone-os/apps/bank/TavernBankVault.vue": "Состояние",
- "13485@modules/tavern/shared/pet/pet-view.ts": "радость"
+ "13485@modules/tavern/shared/pet/pet-view.ts": "радость",
+ "5631@modules/story-summary/vector/retrieval/entity-lexicon.js": "=",
+ "4136@modules/story-summary/vector/retrieval/entity-lexicon.js": "=",
+ "2752@modules/story-summary/vector/retrieval/entity-lexicon.js": "=",
+ "9933@modules/story-summary/generate/summary-result.js": "="
 }

@@ -167,7 +167,7 @@ const REGEX_GROUP_BATCH_SIZE = 60;
 const assistantPresetSections: AssistantPresetSectionRow[] = [
     { key: 'statePrompt', label: 'Глобальная память', summary: 'Правила вывода глобального состояния' },
     { key: 'characterPrompt', label: 'Память персонажа', summary: 'Правила вывода долговременного состояния персонажей' },
-    { key: 'statusPrompt', label: '状态栏', summary: 'Каркас панели состояния и правила обновления' },
+    { key: 'statusPrompt', label: 'Панель состояния', summary: 'Каркас панели состояния и правила обновления' },
 ];
 
 const placementLabels: Record<string, string> = {

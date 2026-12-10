@@ -1102,23 +1102,23 @@
 		assetTaskRequired: "这个文件不是专用图片任务，请为图片指定新的任务文件。",
 		assetKey: "图片键需以英文字母或数字开头，最多 80 字符；可用英文字母、数字、点、下划线和连字符。",
 		folders: {
-			cards: "角色卡",
+			cards: "Карточка персонажа",
 			assets: "角色卡图片",
 			world_book: "Лорбук",
-			regex: "正则",
+			regex: "Регулярные выражения",
 			tasks: "Регулярные задачи",
-			message: "开场白"
+			message: "Пролог"
 		},
 		fields: {
 			"design.md": "设计方案",
 			"card.json": "Материалы персонажа",
-			"description.md": "角色描述",
+			"description.md": "Описание персонажа",
 			"personality.md": "性格",
 			"scenario.md": "Сцена",
 			"mes_example.md": "对话示例",
 			"system_prompt.md": "系统提示",
 			"post_history_instructions.md": "历史后提示",
-			"creator_notes.md": "作者备注"
+			"creator_notes.md": "Заметки создателя"
 		},
 		greeting: (e) => e === 0 ? "首条开场白" : `备选开场白 ${e}`,
 		greetingGap: "新开场白请接在现有序号之后",

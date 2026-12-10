@@ -15,7 +15,7 @@ import {
 
 const EMOTION_LABELS = Object.freeze({
     calm: 'Спокойствие',
-    happy: '高兴',
+    happy: 'радость',
     aggrieved: 'Обида',
     resentful: 'Затаённая злоба',
     excited: 'Азарт',

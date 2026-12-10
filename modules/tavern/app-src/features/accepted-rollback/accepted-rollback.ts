@@ -189,7 +189,7 @@ function rollbackImpactTargetLabel(targetFloor: number): string {
 }
 
 function joinRollbackTargets(targets: string[]): string {
-    if (targets.length <= 2) {return targets.join('и');}
+    if (targets.length <= 2) {return targets.join(' и ');}
     return `${targets.slice(0, -1).join('、')} и ${targets[targets.length - 1]}`;
 }
 
@@ -198,7 +198,7 @@ export function rollbackImpactLines(impact: AcceptedStateRollbackImpact): string
     const lines: string[] = [];
     const restoreTargets: string[] = [];
     if (impact.memory.changed) {restoreTargets.push('Память сессии');}
-    if (impact.status.changed) {restoreTargets.push('状态栏');}
+    if (impact.status.changed) {restoreTargets.push('Панель состояния');}
     if (impact.communications.changed) {restoreTargets.push('Личные сообщения');}
     if (impact.tasks.changed) {restoreTargets.push('Состояние задач');}
     if (impact.shop.changed) {restoreTargets.push('Инвентарь и эффекты предметов');}

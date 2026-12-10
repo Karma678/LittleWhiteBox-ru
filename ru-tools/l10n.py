@@ -842,6 +842,7 @@ def dist_apply():
         return sorted(norm_ids.get(norm_js(raw) if kind == 'js' else norm_markup(raw), set()))
 
     catalog, skip = load_catalog(), load_skip()
+    overrides = load_overrides()
     stats, unknown, errors, changed = collections.Counter(), collections.Counter(), [], []
     for dirpath, _dirs, filenames in os.walk(DIST_DIR):
         for name in sorted(filenames):
@@ -866,7 +867,10 @@ def dist_apply():
                     continue
                 finals = []
                 for uid in candidates:
-                    new = catalog.get(uid)
+                    override = override_for(overrides, uid, rel)
+                    if override == '=':
+                        continue
+                    new = override if override is not None else catalog.get(uid)
                     if not new:
                         continue
                     if kind == 'js':

@@ -173,7 +173,7 @@ watch(deposits, (nextDeposits) => {
                   <dd>{{ position.remainingRounds > 0 ? `Ходов: ${position.remainingRounds}` : 'Ожидает расчёта' }}</dd>
                 </div>
                 <div>
-                  <dt>Состояния</dt>
+                  <dt>Состояние</dt>
                   <dd>Заблокировано до погашения</dd>
                 </div>
               </dl>

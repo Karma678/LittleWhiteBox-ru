@@ -1153,9 +1153,9 @@ export async function updatePreviewSavedUrl(imgId, savedUrl) {
 
 export async function savePreviewImage(imgId, filePrefix = 'draw') {
     const preview = await getPreview(imgId);
-    if (!preview) throw new Error('图片缓存不存在');
+    if (!preview) throw new Error('Кэш картинки не найден');
     if (preview.savedUrl) return preview.savedUrl;
-    if (!preview.base64) throw new Error('图片缓存不存在');
+    if (!preview.base64) throw new Error('Кэш картинки не найден');
     const charName = preview.characterName || getChatCharacterName();
     const image = getBase64ImagePayload(preview.base64);
     const url = await saveImageToServer({ base64: image.base64, charName, fileName: `${filePrefix}_${imgId}`, format: image.format });
@@ -1573,7 +1573,7 @@ function createGalleryOverlay() {
     const overlay = document.createElement('div');
     overlay.id = 'nd-gallery-overlay';
     // eslint-disable-next-line no-unsanitized/property -- Template-only UI markup.
-    overlay.innerHTML = `<button class="nd-gallery-close" id="nd-gallery-close">✕</button><div class="nd-gallery-main"><button class="nd-gallery-nav" id="nd-gallery-prev">‹</button><div class="nd-gallery-img-wrap"><img class="nd-gallery-img" id="nd-gallery-img" src="" alt=""><div class="nd-gallery-saved-badge" id="nd-gallery-saved-badge" style="display:none">Сохранено</div></div><button class="nd-gallery-nav" id="nd-gallery-next">›</button></div><div class="nd-gallery-thumbs" id="nd-gallery-thumbs"></div><div class="nd-gallery-actions" id="nd-gallery-actions"><button class="nd-gallery-btn primary" id="nd-gallery-use">Использовать эту картинку</button><button class="nd-gallery-btn" id="nd-gallery-save">${IMAGE_SAVE_LABEL_HTML}</button><button class="nd-gallery-btn danger" id="nd-gallery-delete">🗑️ 删除</button></div><div class="nd-gallery-info" id="nd-gallery-info"></div>`;
+    overlay.innerHTML = `<button class="nd-gallery-close" id="nd-gallery-close">✕</button><div class="nd-gallery-main"><button class="nd-gallery-nav" id="nd-gallery-prev">‹</button><div class="nd-gallery-img-wrap"><img class="nd-gallery-img" id="nd-gallery-img" src="" alt=""><div class="nd-gallery-saved-badge" id="nd-gallery-saved-badge" style="display:none">Сохранено</div></div><button class="nd-gallery-nav" id="nd-gallery-next">›</button></div><div class="nd-gallery-thumbs" id="nd-gallery-thumbs"></div><div class="nd-gallery-actions" id="nd-gallery-actions"><button class="nd-gallery-btn primary" id="nd-gallery-use">Использовать эту картинку</button><button class="nd-gallery-btn" id="nd-gallery-save">${IMAGE_SAVE_LABEL_HTML}</button><button class="nd-gallery-btn danger" id="nd-gallery-delete">🗑️ Удалить</button></div><div class="nd-gallery-info" id="nd-gallery-info"></div>`;
     document.body.appendChild(overlay);
 
     document.getElementById('nd-gallery-close').addEventListener('click', closeGallery);
@@ -1691,7 +1691,7 @@ export async function openGallery(slotId, messageId, callbacks = {}, initialImgI
     }
 
     if (!validPreviews.length) {
-        drawNotify.error('没有找到图片历史', undefined, { timeOut: 2500 });
+        drawNotify.error('История картинок не найдена', undefined, { timeOut: 2500 });
         return;
     }
 
@@ -1789,7 +1789,7 @@ function renderGallery() {
 
     const saveBtn = document.getElementById('nd-gallery-save');
     if (current.savedUrl) {
-        saveBtn.textContent = '✓ 已保存';
+        saveBtn.textContent = '✓ Сохранено';
         saveBtn.disabled = true;
     } else {
         // eslint-disable-next-line no-unsanitized/property -- Static draw-owned markup, without user input.
@@ -1799,7 +1799,7 @@ function renderGallery() {
 
     const displayVersion = previews.length - currentIndex;
     const date = new Date(current.timestamp).toLocaleString();
-    document.getElementById('nd-gallery-info').textContent = `版本 ${displayVersion} / ${previews.length} · ${date}${current.vibeNames ? ` · Vibe：${current.vibeNames}` : ''}`;
+    document.getElementById('nd-gallery-info').textContent = `Версия ${displayVersion} / ${previews.length} · ${date}${current.vibeNames ? ` · Vibe: ${current.vibeNames}` : ''}`;
 }
 
 function navigateGallery(delta) {
@@ -1822,7 +1822,7 @@ async function useCurrentGalleryImage() {
     await setSlotSelection(slotId, selected.imgId);
     if (callbacks.onUse) callbacks.onUse(slotId, messageId, selected, previews.length);
     if (currentGalleryData === view) closeGallery();
-    drawNotify.success('已切换显示图片', undefined, { timeOut: 2500 });
+    drawNotify.success('Картинка переключена', undefined, { timeOut: 2500 });
 }
 
 async function saveCurrentGalleryImage() {
@@ -1847,7 +1847,7 @@ async function saveCurrentGalleryImage() {
         if (callbacks.onSave) callbacks.onSave(current.imgId, url);
     } catch (e) {
         console.error('[GalleryCache] save failed:', e);
-        drawNotify.error(`保存失败: ${e.message}`, undefined, { timeOut: 2500 });
+        drawNotify.error(`Не удалось сохранить: ${e.message}`, undefined, { timeOut: 2500 });
     }
 }
 
@@ -1894,11 +1894,11 @@ async function deleteCurrentGalleryImage() {
             if (callbacks.onDelete) {
                 await callbacks.onDelete(slotId, current.imgId, remaining);
             }
-            drawNotify.success('图片已删除', undefined, { timeOut: 2500 });
+            drawNotify.success('Картинка удалена', undefined, { timeOut: 2500 });
         }
     } catch (e) {
         console.error('[GalleryCache] delete failed:', e);
-        drawNotify.error(`删除失败: ${e.message}`, undefined, { timeOut: 2500 });
+        drawNotify.error(`Не удалось удалить: ${e.message}`, undefined, { timeOut: 2500 });
     }
 }
 

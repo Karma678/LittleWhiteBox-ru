@@ -508,7 +508,7 @@ class StreamingGeneration {
             console.error('[StreamingGeneration] error.error =', err?.error);
             try { xbLog.error('streamingGeneration', `processGeneration error sid=${session.id}`, err); } catch (error) { console.warn({ source: import.meta.url, operation: 'processGeneration' }, error); }
 
-            let errorMessage = '生成失败';
+            let errorMessage = 'Ошибка генерации';
 
             if (err && typeof err === 'object' && err.error && typeof err.error === 'object') {
                 const detail = err.error;

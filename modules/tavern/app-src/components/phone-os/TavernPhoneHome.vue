@@ -34,7 +34,7 @@ function appBadge(app: TavernPhoneAppDefinition): number {
     </div>
     <div
       class="tavern-phone-app-grid"
-      aria-label="应用"
+      aria-label="Применить"
     >
       <button
         v-for="app in apps"

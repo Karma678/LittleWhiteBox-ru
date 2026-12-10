@@ -6,7 +6,7 @@ import { escapeHtml as defaultEscapeHtml } from './html-escape.js';
 import { applyFormModelsToCharacter, collectFormModels, readFormFields } from './character-edit-form.js';
 
 export const CHARACTER_EDITOR_COPY = Object.freeze({
-    nameRequired: '请输入角色名称',
+    nameRequired: 'Введите имя персонажа',
 });
 
 /**

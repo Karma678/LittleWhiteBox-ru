@@ -240,7 +240,7 @@ onMounted(() => {
             return;
         }
         if (payload.status === 'error') {
-            errorMessage.value = payload.message || '生成失败';
+            errorMessage.value = payload.message || 'Ошибка генерации';
             retryAvailable.value = !payload.manual && payload.kind !== 'save' && payload.kind !== 'input-save';
             recoverInput(payload.inputDraft);
             const hasUnsavedDraft = payload.kind === 'save'

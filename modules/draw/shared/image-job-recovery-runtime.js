@@ -200,7 +200,7 @@ function createDeliveryAdapter() {
         describeMissingJob,
         async deliver(record, item, payload, guard) {
             const decode = resultDecoders.get(record.provider);
-            if (!decode) throw new Error(`不支持接回图片 Provider: ${record.provider}`);
+            if (!decode) throw new Error(`Неподдерживаемый провайдер для возобновления задачи с картинками: ${record.provider}`);
             const base64 = await decode(payload);
             await guard();
             if (record.delivery?.mode === 'gallery') {
@@ -335,7 +335,7 @@ function createDeliveryAdapter() {
             // 非 adopting 的 Draw Run journal 按 normalize 契约必然已经打开 ACK gate；
             // 这里是删除前的最后一道不变量断言，不是正常等待分支。
             if (!current?.originRunAckReady) {
-                const error = new Error('Draw Run 图片尚未交接，暂缓 ACK');
+                const error = new Error('Картинки Draw Run ещё не переданы; подтверждение (ACK) отложено');
                 error.code = 'DRAW_RUN_HANDOFF_INCOMPLETE';
                 throw error;
             }

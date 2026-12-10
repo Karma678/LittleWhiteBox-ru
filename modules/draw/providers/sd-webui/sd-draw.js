@@ -418,7 +418,7 @@ function normalizePresets(rawPresets, rawSettings = {}) {
         ...createDefaultPreset(),
         ...preset,
         id: String(preset.id || `preset-${Date.now()}-${index}`),
-        name: String(preset.name || `预设 ${index + 1}`),
+        name: String(preset.name || `Пресет ${index + 1}`),
         model: String(preset.model ?? preset.selectedModel ?? ''),
         sampler_name: String(preset.sampler_name ?? preset.sampler ?? ''),
         width: normalizeNumber(preset.width, DEFAULT_SD_DRAW_SETTINGS.defaultParams.width, 64, 2048),
@@ -462,7 +462,7 @@ export async function loadSettings() {
         console.error('[SdDraw] 加载设置失败:', error);
         settingsCache = null;
         settingsLoaded = false;
-        drawNotify.error('无法读取 SD WebUI 配置，已禁止保存，请稍后重试', 'SD WebUI');
+        drawNotify.error('Не удалось прочитать настройки SD WebUI, сохранение заблокировано. Повторите попытку позже', 'SD WebUI');
         throw error;
     }
 }
@@ -667,7 +667,7 @@ export function createSdGenerationRecipe({
 function buildSdProxyBody(extra = {}, generationConfig = getSettings()) {
     const settings = generationConfig || getSettings();
     if (!settings.host) {
-        throw new Error('请先填写 SD WebUI 地址');
+        throw new Error('Сначала укажите адрес SD WebUI');
     }
     return {
         url: settings.host,
@@ -719,7 +719,7 @@ async function requestSdImage({ prompt, negativePrompt = '', params = {}, payloa
         if (allResults) return decodeImageList(data?.images);
         const firstImage = Array.isArray(data?.images) ? data.images[0] : null;
         if (!firstImage) {
-            throw new Error('SD WebUI 没有返回图片');
+            throw new Error('SD WebUI не вернул картинку');
         }
         return String(firstImage).replace(/^data:image\/\w+;base64,/, '');
     } catch (error) { throw attempt.failure(error); }
@@ -902,13 +902,13 @@ function classifySdError(message) {
     const text = String(message || '');
     const lower = text.toLowerCase();
     if (lower.includes('outofmemory') || lower.includes('cuda out of memory') || lower.includes('cuda') && lower.includes('memory')) {
-        return new Error('显存不足');
+        return new Error('Недостаточно видеопамяти');
     }
-    if (lower.includes('timeout') || lower.includes('abort')) return new Error('生成超时');
-    if (lower.includes('401') || lower.includes('auth') || lower.includes('unauthorized')) return new Error('SD WebUI 认证失败');
-    if (lower.includes('model') && (lower.includes('not loaded') || lower.includes('not found'))) return new Error('请先加载模型');
-    if (lower.includes('failed to fetch') || lower.includes('econnrefused') || lower.includes('connect')) return new Error('无法连接 SD WebUI');
-    return new Error(text || 'SD WebUI 请求失败');
+    if (lower.includes('timeout') || lower.includes('abort')) return new Error('Таймаут генерации');
+    if (lower.includes('401') || lower.includes('auth') || lower.includes('unauthorized')) return new Error('Ошибка авторизации SD WebUI');
+    if (lower.includes('model') && (lower.includes('not loaded') || lower.includes('not found'))) return new Error('Сначала загрузите модель');
+    if (lower.includes('failed to fetch') || lower.includes('econnrefused') || lower.includes('connect')) return new Error('Не удаётся подключиться к SD WebUI');
+    return new Error(text || 'Ошибка запроса к SD WebUI');
 }
 
 function ensureStyles() {
@@ -968,7 +968,7 @@ async function createOverlay() {
             resolve(overlayElement);
         }, { once: true });
         overlayFrame?.addEventListener('error', () => {
-            reject(new Error('SD 设置页加载失败'));
+            reject(new Error('Не удалось загрузить страницу настроек SD'));
         }, { once: true });
     });
 
@@ -1019,7 +1019,7 @@ function bindOverlayEvents() {
             const nextMode = button.dataset.sdMode === 'auto' ? 'auto' : 'manual';
             const ok = await withSaveTimeout(updateSettingsPersistent((settings) => {
                 settings.mode = nextMode;
-            }, '模式已保存', { silent: false }));
+            }, 'Режим сохранён', { silent: false }));
             if (!ok) return;
             fillForm(getSettings());
             try {
@@ -1032,7 +1032,7 @@ function bindOverlayEvents() {
         const checked = event.target.checked === true;
         const ok = await withSaveTimeout(updateSettingsPersistent((settings) => {
             settings.showFloorButton = checked;
-        }, '楼层按钮设置已保存', { silent: false }));
+        }, 'Настройки кнопки у сообщения сохранены', { silent: false }));
         if (!ok) return;
         const settings = getSettings();
         fillForm(settings);
@@ -1045,7 +1045,7 @@ function bindOverlayEvents() {
         const checked = event.target.checked === true;
         const ok = await withSaveTimeout(updateSettingsPersistent((settings) => {
             settings.showFloatingButton = checked;
-        }, '悬浮按钮设置已保存', { silent: false }));
+        }, 'Настройки плавающей кнопки сохранены', { silent: false }));
         if (!ok) return;
         const settings = getSettings();
         fillForm(settings);
@@ -1086,22 +1086,22 @@ function bindOverlayEvents() {
         const preset = {
             ...readPresetFromForm(),
             id: `preset-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            name: prompt('输入预设名称：', '新预设') || '新预设',
+            name: prompt('Введите название пресета:', 'Новый пресет') || 'Новый пресет',
         };
         const ok = await withSaveTimeout(updateSettingsPersistent((draft) => {
             draft.presets = [...draft.presets, preset];
             draft.selectedPresetId = preset.id;
-        }, '已创建预设', { silent: false }));
+        }, 'Пресет создан', { silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#sd-draw-preset-rename')?.addEventListener('click', async () => {
         const settings = getSettings();
         const preset = getActivePreset(settings);
-        const name = prompt('输入新名称：', preset.name || 'Пресет');
+        const name = prompt('Введите новое название:', preset.name || 'Пресет');
         if (!name) return;
         const ok = await withSaveTimeout(updateSettingsPersistent((draft) => {
             draft.presets = draft.presets.map((item) => item.id === preset.id ? { ...item, name } : item);
-        }, '预设已重命名', { silent: false }));
+        }, 'Пресет переименован', { silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#sd-draw-preset-delete')?.addEventListener('click', async () => {
@@ -1111,12 +1111,12 @@ function bindOverlayEvents() {
             return;
         }
         const preset = getActivePreset(settings);
-        if (!confirm(`删除预设「${preset.name}」？`)) return;
+        if (!confirm(`Удалить пресет «${preset.name}»?`)) return;
         const presets = settings.presets.filter(item => item.id !== preset.id);
         const ok = await withSaveTimeout(updateSettingsPersistent((draft) => {
             draft.presets = presets;
             draft.selectedPresetId = presets[0]?.id || 'default';
-        }, '预设已删除', { silent: false }));
+        }, 'Пресет удалён', { silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#sd-draw-preset-save')?.addEventListener('click', async (event) => {
@@ -1128,11 +1128,11 @@ function bindOverlayEvents() {
             Object.assign(draft, form);
             draft.presets = draft.presets.map((item) => item.id === preset.id ? nextPreset : item);
             draft.selectedPresetId = preset.id;
-        }, '预设已保存', { notify: false, silent: false }), {
+        }, 'Пресет сохранён', { notify: false, silent: false }), {
             statusElementId: 'sd-draw-params-status',
-            pendingText: '正在保存预设...',
-            successText: '预设已保存到小白X配置文件',
-            errorText: '预设保存失败，请重试',
+            pendingText: 'Сохранение пресета...',
+            successText: 'Пресет сохранён в файл конфигурации 小白X',
+            errorText: 'Не удалось сохранить пресет, повторите попытку',
         });
         if (ok) fillForm(getSettings());
     });
@@ -1162,7 +1162,7 @@ function bindOverlayEvents() {
         }, 'Число повторов сохранено', { notify: false, silent: false }));
         if (!ok) {
             setPlannerRetryInput(getSharedDrawSettings().plannerMaxRetries);
-            drawNotify.error('重试次数保存失败，请重试');
+            drawNotify.error('Не удалось сохранить число повторов, повторите попытку');
         }
     });
     querySettings('#sd-danbooru-local')?.addEventListener('change', async (event) => {
@@ -1183,7 +1183,7 @@ function bindOverlayEvents() {
                     sceneRules: active.sceneRules,
                 };
             }
-        }, '提示词预设已切换', { notify: false, silent: false }));
+        }, 'Пресет промптов переключён', { notify: false, silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#sd-prompt-preset-add')?.addEventListener('click', async () => {
@@ -1191,7 +1191,7 @@ function bindOverlayEvents() {
         const preset = {
             ...current,
             id: `prompt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            name: prompt('输入提示词预设名称：', `提示词-${(getSettings().promptPresets || []).length + 1}`) || `提示词-${(getSettings().promptPresets || []).length + 1}`,
+            name: prompt('Введите название пресета промптов:', `Промпты-${(getSettings().promptPresets || []).length + 1}`) || `Промпты-${(getSettings().promptPresets || []).length + 1}`,
         };
         const ok = await withSaveTimeout(updateSettingsPersistent((settings) => {
             settings.promptPresets = [...settings.promptPresets, preset];
@@ -1201,27 +1201,27 @@ function bindOverlayEvents() {
                 tagGuideContent: preset.tagGuideContent,
                 sceneRules: preset.sceneRules,
             };
-        }, '已创建提示词预设', { notify: false, silent: false }));
+        }, 'Пресет промптов создан', { notify: false, silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#sd-prompt-preset-rename')?.addEventListener('click', async () => {
         const settings = getSettings();
         const preset = getActivePromptPreset(settings);
-        const name = prompt('输入新名称：', preset.name || 'Пресет промптов');
+        const name = prompt('Введите новое название:', preset.name || 'Пресет промптов');
         if (!name) return;
         const ok = await withSaveTimeout(updateSettingsPersistent((draft) => {
             draft.promptPresets = draft.promptPresets.map((item) => item.id === preset.id ? { ...item, name } : item);
-        }, '提示词预设已重命名', { notify: false, silent: false }));
+        }, 'Пресет промптов переименован', { notify: false, silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#sd-prompt-preset-delete')?.addEventListener('click', async () => {
         const settings = getSettings();
         if ((settings.promptPresets || []).length <= 1) {
-            drawNotify.warning('至少保留一个提示词预设');
+            drawNotify.warning('Нужно оставить хотя бы один пресет промптов');
             return;
         }
         const preset = getActivePromptPreset(settings);
-        if (!confirm(`删除提示词预设「${preset.name}」？`)) return;
+        if (!confirm(`Удалить пресет промптов «${preset.name}»?`)) return;
         const nextPresets = settings.promptPresets.filter((item) => item.id !== preset.id);
         const ok = await withSaveTimeout(updateSettingsPersistent((draft) => {
             draft.promptPresets = nextPresets;
@@ -1234,7 +1234,7 @@ function bindOverlayEvents() {
                     sceneRules: active.sceneRules,
                 };
             }
-        }, '提示词预设已删除', { notify: false, silent: false }));
+        }, 'Пресет промптов удалён', { notify: false, silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#sd-prompt-preset-save')?.addEventListener('click', async (event) => {
@@ -1251,9 +1251,9 @@ function bindOverlayEvents() {
             };
         }, 'Пресет промптов сохранён', { notify: false, silent: false }), {
             statusElementId: 'sd-prompt-preset-status',
-            pendingText: '正在保存提示词预设...',
+            pendingText: 'Сохранение пресета промптов...',
             successText: 'Пресет промптов сохранён',
-            errorText: '提示词预设保存失败，请重试',
+            errorText: 'Не удалось сохранить пресет промптов, повторите попытку',
         });
         if (ok) fillForm(getSettings());
     });
@@ -1271,9 +1271,9 @@ function bindOverlayEvents() {
             };
         }, 'Пресет промптов сохранён', { notify: false, silent: false }), {
             statusElementId: 'sd-prompts-status',
-            pendingText: '正在保存提示词模板...',
-            successText: '提示词模板已保存到当前预设',
-            errorText: '提示词模板保存失败，请重试',
+            pendingText: 'Сохранение шаблонов промптов...',
+            successText: 'Шаблоны промптов сохранены в текущем пресете',
+            errorText: 'Не удалось сохранить шаблоны промптов, повторите попытку',
         });
         if (ok) fillForm(getSettings());
     });
@@ -1293,7 +1293,7 @@ function bindOverlayEvents() {
         renderPromptChainPreview();
     });
     querySettings('#sd-prompts-reset-all')?.addEventListener('click', () => {
-        if (!confirm('确认恢复当前提示词模板为默认值？')) return;
+        if (!confirm('Вернуть текущие шаблоны промптов к значениям по умолчанию?')) return;
         const defaults = getPromptPresetDefaults(getActivePromptPreset(getSettings()).name);
         setValue('sd-prompt-system', defaults.topSystem);
         setValue('sd-prompt-guide', defaults.tagGuideContent);
@@ -1325,14 +1325,14 @@ function bindOverlayEvents() {
             const text = await file.text();
             const payload = JSON.parse(text);
             if (payload?._type !== 'sd-draw-prompt-template' || payload?._version !== 1) {
-                throw new Error('不是有效的 SD WebUI 提示词预设文件');
+                throw new Error('Файл не является пресетом промптов SD WebUI');
             }
             if (typeof payload.topSystem !== 'string' || typeof payload.tagGuideContent !== 'string' || typeof payload.sceneRules !== 'string') {
                 throw new Error('不是有效的提示词模板文件');
             }
             const name = (typeof payload.name === 'string' && payload.name.trim())
                 ? payload.name.trim()
-                : (file.name.replace(/\.json$/i, '').trim() || `导入的预设-${(getSettings().promptPresets || []).length + 1}`);
+                : (file.name.replace(/\.json$/i, '').trim() || `Импортированный пресет-${(getSettings().promptPresets || []).length + 1}`);
             const preset = {
                 id: `prompt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
                 name,
@@ -1343,10 +1343,10 @@ function bindOverlayEvents() {
             const ok = await withSaveTimeout(updateSettingsPersistent((settings) => {
                 settings.promptPresets = [...settings.promptPresets, preset];
                 settings.selectedPromptPresetId = preset.id;
-            }, `已导入为新预设「${name}」`, { notify: true, silent: false }));
+            }, `Импортирован как новый пресет «${name}»`, { notify: true, silent: false }));
             if (ok) fillForm(getSettings());
         } catch (error) {
-            drawNotify.error(error?.message || '导入失败', 'SD WebUI');
+            drawNotify.error(error?.message || 'Не удалось импортировать', 'SD WebUI');
         } finally {
             event.target.value = '';
         }
@@ -1370,9 +1370,9 @@ function bindOverlayEvents() {
     querySettings('#sd-filter-save')?.addEventListener('click', async (event) => {
         await runSaveButtonTask(event.currentTarget, () => saveSharedDrawSettings({ notify: false }), {
             statusElementId: 'sd-filter-status',
-            pendingText: '正在保存过滤规则...',
+            pendingText: 'Сохранение правил фильтрации...',
             successText: 'Правила фильтрации сохранены',
-            errorText: '过滤规则保存失败，请重试',
+            errorText: 'Не удалось сохранить правила фильтрации, повторите попытку',
         });
     });
     bindWorldbookUploadEvents();
@@ -1686,7 +1686,7 @@ async function setSdDanbooruLocalEnabled(enabled) {
             await updateSharedDrawSettingsPersistent((settings) => {
                 settings.danbooruLocalDB = true;
             }, `Локальная база Danbooru загружена (${db.length} записей)`, { notify: false, silent: false });
-            if (status) status.textContent = `已加载 ${db.length} 条`;
+            if (status) status.textContent = `Загружено записей: ${db.length}`;
         } else {
             unloadLocalDanbooruDB();
             await updateSharedDrawSettingsPersistent((settings) => {
@@ -1705,7 +1705,7 @@ async function setSdDanbooruLocalEnabled(enabled) {
             settings.danbooruLocalDB = false;
         }, 'Не удалось загрузить локальную базу Danbooru', { notify: false, silent: false }).catch((caughtError) => { console.warn({ source: import.meta.url, operation: "setSdDanbooruLocalEnabled" }, caughtError); });
         if (checkbox) checkbox.checked = false;
-        if (status) status.textContent = '加载失败';
+        if (status) status.textContent = 'Ошибка загрузки';
         drawNotify.error('Не удалось загрузить локальную базу Danbooru');
         rerenderCharacterTagList();
         refreshSettingsSummary();
@@ -1731,11 +1731,11 @@ async function ensureSdDanbooruLoadedForForm(sharedDrawSettings = getSharedDrawS
     if (status) status.textContent = 'Загрузка...';
     try {
         const db = await loadLocalDanbooruDB(DANBOORU_DATA_PATH);
-        if (status) status.textContent = db ? `已加载 ${db.length} 条` : 'Не загружено';
+        if (status) status.textContent = db ? `Загружено записей: ${db.length}` : 'Не загружено';
         rerenderCharacterTagList();
     } catch (error) {
         console.warn('[SdDraw] 预加载 Danbooru 本地库失败:', error);
-        if (status) status.textContent = '加载失败';
+        if (status) status.textContent = 'Ошибка загрузки';
     }
 }
 
@@ -1791,7 +1791,7 @@ function showSdDanbooruPanel(characterId = '') {
         loading.className = 'danbooru-status';
         const spinner = doc.createElement('i');
         spinner.className = 'fa-solid fa-spinner fa-spin';
-        const loadingText = doc.createTextNode(' 本地搜索中...');
+        const loadingText = doc.createTextNode(' Локальный поиск...');
         loading.append(spinner, loadingText);
         results.replaceChildren(loading);
         renderSdDanbooruResults(searchLocalDanbooru(query, 10), characterId, results);
@@ -1817,7 +1817,7 @@ function renderSdDanbooruResults(results = [], characterId = '', container = nul
     if (!results.length) {
         const status = (target.ownerDocument || document).createElement('div');
         status.className = 'danbooru-status';
-        status.textContent = '本地库未找到匹配角色';
+        status.textContent = 'В локальной базе не найдено подходящих персонажей';
         target.replaceChildren(status);
         return;
     }
@@ -1869,7 +1869,7 @@ function renderSdDanbooruResults(results = [], characterId = '', container = nul
                 panel.replaceChildren();
             }
             refreshSettingsSummary();
-            drawNotify.success('已填入 Danbooru 标签，请保存角色');
+            drawNotify.success('Теги Danbooru подставлены, сохраните персонажа');
         });
         list.appendChild(item);
     });
@@ -1906,7 +1906,7 @@ async function saveSharedDrawSettings({ notify = false } = {}) {
             uploadedBooks: getSharedDrawSettings().worldbooks?.uploadedBooks || [],
             keywordFilterMode: getValue('sd-wb-filter-mode') || 'auto',
         };
-    }, '共享规划设置已保存', { notify, silent: false });
+    }, 'Общие настройки планирования сохранены', { notify, silent: false });
     if (ok) acknowledgeEdits();
     return ok;
 }
@@ -1919,7 +1919,7 @@ async function persistAllSettings({ notify = false, triggerButton = null, status
     const savedText = API_PRESET_COPY.saved;
     const saveTask = async () => {
         const [sdOk, sharedOk] = await Promise.all([
-            persistSettings(readForm(), 'SD WebUI 设置已保存', { notify: false, silent: false }),
+            persistSettings(readForm(), 'Настройки SD WebUI сохранены', { notify: false, silent: false }),
             saveSharedDrawSettings({ notify: false }),
         ]);
         return sdOk && sharedOk;
@@ -1967,9 +1967,9 @@ async function persistAllSettings({ notify = false, triggerButton = null, status
     }
 
     if (ok && notify) {
-        drawNotify.success('SD WebUI 与共享规划设置已保存');
+        drawNotify.success('Настройки SD WebUI и общие настройки планирования сохранены');
     } else if (!ok && notify) {
-        drawNotify.error('SD WebUI 或共享规划设置保存失败');
+        drawNotify.error('Не удалось сохранить настройки SD WebUI или общие настройки планирования');
     }
     refreshSettingsSummary();
     return ok;
@@ -2088,16 +2088,16 @@ async function refreshSdOptions({ notify = false } = {}) {
         const activePreset = getActivePreset(settings);
         populateSelect('sd-draw-model', normalizeSdModelOptions(models), {
             value: activePreset.model || settings.selectedModel || '',
-            emptyLabel: '不切换后端已加载模型',
+            emptyLabel: 'Не переключать модель, загруженную в бэкенде',
         });
         populateSelect('sd-draw-sampler', normalizeSdSamplerOptions(samplers), {
             value: activePreset.sampler_name || settings.defaultParams?.sampler_name || '',
-            emptyLabel: '不切换后端采样器',
+            emptyLabel: 'Не переключать сэмплер бэкенда',
         });
-        if (notify) drawNotify.success('SD 模型和采样器已刷新');
+        if (notify) drawNotify.success('Список моделей и сэмплеров SD обновлён');
         return true;
     } catch (error) {
-        if (notify) drawNotify.error(error?.message || '刷新失败', 'SD WebUI');
+        if (notify) drawNotify.error(error?.message || 'Не удалось обновить', 'SD WebUI');
         return false;
     }
 }
@@ -2154,7 +2154,7 @@ function abortPendingRequest() {
 async function testConnection() {
     const settings = getSettings();
     if (!settings.host) {
-        drawNotify.warning('请先填写 SD WebUI 地址');
+        drawNotify.warning('Сначала укажите адрес SD WebUI');
         return false;
     }
 
@@ -2175,13 +2175,13 @@ async function testConnection() {
             throw new Error(text || response.statusText || `HTTP ${response.status}`);
         }
 
-        drawNotify.success('SD WebUI 连接成功');
+        drawNotify.success('Соединение с SD WebUI установлено');
         return true;
     } catch (error) {
         const message = error?.name === 'AbortError'
-            ? '连接超时，请检查地址是否能被酒馆服务器访问'
-            : (error?.message || '无法连接 SD WebUI');
-        drawNotify.error(message, 'SD WebUI 连接失败');
+            ? 'Время соединения истекло. Проверьте, доступен ли этот адрес с сервера SillyTavern'
+            : (error?.message || 'Не удаётся подключиться к SD WebUI');
+        drawNotify.error(message, 'Не удалось соединиться с SD WebUI');
         return false;
     } finally {
         clearTimeout(timeoutId);
@@ -2899,9 +2899,9 @@ async function saveCurrentImage(container) {
     try {
         const previews = await getPreviewsBySlot(slotId);
         const preview = previews.find(item => item.imgId === imgId) || previews[0];
-        if (!preview?.base64 && !preview?.savedUrl) throw new Error('图片缓存不存在');
+        if (!preview?.base64 && !preview?.savedUrl) throw new Error('Кэш картинки не найден');
         if (preview.savedUrl) {
-            drawNotify.info('这张图已经保存到服务器');
+            drawNotify.info('Эта картинка уже сохранена на сервере');
             return;
         }
 
@@ -2916,7 +2916,7 @@ async function saveCurrentImage(container) {
         const img = container.querySelector('img');
         if (img) img.src = getPreviewDisplayUrl(preview);
         container.dataset.state = 'saved';
-        drawNotify.success('图片已保存到服务器');
+        drawNotify.success('Картинка сохранена на сервере');
     } catch (error) {
         drawNotify.error(error?.message || 'Не удалось сохранить');
     }
@@ -3140,7 +3140,7 @@ export async function generateAndInsertImages({
     automatic = false,
 } = {}) {
     let resolvedMessageId = Number.isFinite(Number(messageId)) ? Number(messageId) : findLastAIMessageId();
-    if (resolvedMessageId < 0) throw new Error('未找到可出图的 AI 消息');
+    if (resolvedMessageId < 0) throw new Error('Не найдено сообщения ИИ, для которого можно создать картинку');
 
     const job = createGenerationJob(resolvedMessageId);
     const signal = job.controller.signal;
@@ -3153,7 +3153,7 @@ export async function generateAndInsertImages({
         await loadSharedDrawSettings();
         const { ctx, message, messageId: liveId } = resolveFloorImageJobTarget(job, getContext());
         resolvedMessageId = liveId;
-        if (!message || message.is_user) throw new Error('消息不存在或不是 AI 消息');
+        if (!message || message.is_user) throw new Error('Сообщение не существует или не является сообщением ИИ');
 
         const sdSettings = cloneSettingsObject(getSettings());
         const sharedSettingsSnapshot = cloneSettingsObject(getSharedDrawSettings());
@@ -3222,12 +3222,12 @@ export async function generateAndInsertImages({
 async function testGenerateFromSettingsPanel() {
     const prompt = getValue('sd-draw-test-prompt').trim();
     if (!prompt) {
-        drawNotify.warning('请先填写测试生成 Prompt');
+        drawNotify.warning('Сначала заполните промпт для тестовой генерации');
         return false;
     }
 
     const resultEl = getSettingsElement('sd-draw-test-result');
-    if (resultEl) resultEl.textContent = '生成中...';
+    if (resultEl) resultEl.textContent = 'Генерация...';
 
     abortPendingRequest();
     pendingController = new AbortController();
@@ -3243,9 +3243,9 @@ async function testGenerateFromSettingsPanel() {
             onQueueStateChange: (state, data) => {
                 if (!resultEl) return;
                 if (state === 'queued') {
-                    resultEl.textContent = data?.ahead > 0 ? `排队中，前方 ${data.ahead} 个任务...` : '排队中...';
+                    resultEl.textContent = data?.ahead > 0 ? `В очереди, впереди задач: ${data.ahead}...` : 'В очереди...';
                 } else if (state === 'start') {
-                    resultEl.textContent = '生成中...';
+                    resultEl.textContent = 'Генерация...';
                 }
             },
         });
@@ -3255,11 +3255,11 @@ async function testGenerateFromSettingsPanel() {
             img.src = `data:image/png;base64,${base64}`;
             resultEl.appendChild(img);
         }
-        drawNotify.success('测试生成成功');
+        drawNotify.success('Тестовая генерация прошла успешно');
         return true;
     } catch (error) {
         if (resultEl) resultEl.textContent = '';
-        drawNotify.error(error?.message || '生成失败', 'SD WebUI');
+        drawNotify.error(error?.message || 'Ошибка генерации', 'SD WebUI');
         return false;
     } finally {
         pendingController = null;

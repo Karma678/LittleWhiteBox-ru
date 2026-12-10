@@ -1,6 +1,6 @@
 export const WORKSPACE_COPY = {
     panelModes: [
-        { key: 'workspace', label: '文件' },
+        { key: 'workspace', label: 'Файл' },
         { key: 'memory', label: '记忆' },
     ],
     viewChanges: '查看改动',
@@ -54,7 +54,7 @@ export const WORKSPACE_COPY = {
     imagePreviewFailed: '无法预览此图片。',
     imageRenameFormat: '重命名时不能更改图片格式。',
     restore: '撤销全部修改',
-    rename: '重命名',
+    rename: 'Переименовать',
     delete: 'Удалить',
     edit: path => `编辑 ${path}`,
     saveFailed: reason => `工作区保存失败，请勿关闭页面：${reason}`,

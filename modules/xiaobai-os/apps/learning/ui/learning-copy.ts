@@ -45,7 +45,7 @@ export const LEARNING_FLOW_COPY = {
     review: '开始复习', resumeReview: '继续复习',
     original: '原稿与批注', revision: '修改稿', resolved: '这处已改对',
     setupTitle: '这次想学到哪里', setupSteps: 3, setupContinue: '继续', setupFinish: '确认目标',
-    optionalSettings: '讲解语言与兴趣', saveSettings: '保存设置',
+    optionalSettings: '讲解语言与兴趣', saveSettings: 'Сохранить настройки',
 };
 
 const contextSwitchConfirmation = { title: '还有内容没提交', accept: '放弃并切换' };

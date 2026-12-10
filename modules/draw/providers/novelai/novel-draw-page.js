@@ -930,9 +930,9 @@ function renderGroupedCharacterSections(filteredChars, renderCard) {
         <section class="char-group${collapsed ? ' collapsed' : ''}${header.enabled ? '' : ' group-disabled'}" data-group-id="${gid}">
             <div class="char-group-header">
                 <button type="button" class="char-group-collapse" data-group-action="collapse" data-group-id="${gid}" title="${collapsed ? 'Развернуть' : 'Свернуть'}" aria-expanded="${!collapsed}" aria-label="${collapsed ? 'Развернуть' : 'Свернуть'} группу ${gname}"><i class="fa-solid ${collapsed ? 'fa-chevron-right' : 'fa-chevron-down'}"></i></button>
-                ${charSelectMode ? `<input type="checkbox" class="char-group-select" aria-label="选择分组 ${gname} 的全部角色">` : ''}
-                ${!group.virtual && !filtering ? `<span class="char-drag-handle" role="button" tabindex="0" data-drag-group="${gid}" title="拖动调整分组顺序，也可聚焦后按 ↑ / ↓" aria-label="拖动调整分组 ${gname} 的顺序">⋮⋮</span>` : ''}
-                ${group.virtual ? `<span class="char-group-name" title="${gname}">${gname}</span>` : `<input type="text" class="char-group-name inline-name" data-group-id="${gid}" value="${gname}" placeholder="分组名称" title="Нажмите, чтобы переименовать (Enter — подтвердить, Esc — вернуть)" aria-label="分组名称 ${gname}" autocomplete="off">`}
+                ${charSelectMode ? `<input type="checkbox" class="char-group-select" aria-label="Выбрать всех персонажей группы ${gname}">` : ''}
+                ${!group.virtual && !filtering ? `<span class="char-drag-handle" role="button" tabindex="0" data-drag-group="${gid}" title="Перетащите, чтобы изменить порядок групп, или выберите элемент и нажимайте ↑ / ↓" aria-label="Перетащите, чтобы изменить порядок группы ${gname}">⋮⋮</span>` : ''}
+                ${group.virtual ? `<span class="char-group-name" title="${gname}">${gname}</span>` : `<input type="text" class="char-group-name inline-name" data-group-id="${gid}" value="${gname}" placeholder="Название группы" title="Нажмите, чтобы переименовать (Enter — подтвердить, Esc — вернуть)" aria-label="Название группы ${gname}" autocomplete="off">`}
                 <span class="char-group-count" title="${header.countTitle}">${header.countText}</span>
                 <div class="char-group-actions">
 ${groupSwitch}
@@ -2027,8 +2027,8 @@ function renderCharList({ keepDraft = false } = {}) {
         const canDrag = !!CL && !charFiltersActive() && !isEditing;
         const summary = `
             <div class="char-card-summary">
-                ${canDrag ? `<span class="char-drag-handle" role="button" tabindex="0" data-drag-char="${charId}" title="拖动排序，也可聚焦后按 ↑ / ↓" aria-label="拖动排序 ${charName}">⋮⋮</span>` : ''}
-                ${charSelectMode && !draftCharacters.has(c.id) ? `<input type="checkbox" class="char-select" data-select-char="${charId}" aria-label="选择 ${charName}">` : ''}
+                ${canDrag ? `<span class="char-drag-handle" role="button" tabindex="0" data-drag-char="${charId}" title="Перетащите, чтобы изменить порядок, или выберите элемент и нажимайте ↑ / ↓" aria-label="Перетащите, чтобы изменить порядок: ${charName}">⋮⋮</span>` : ''}
+                ${charSelectMode && !draftCharacters.has(c.id) ? `<input type="checkbox" class="char-select" data-select-char="${charId}" aria-label="Выбрать ${charName}">` : ''}
                 <div class="char-identity" role="button" tabindex="0" aria-expanded="${isEditing}" aria-label="${isEditing ? 'Свернуть' : 'Развернуть'} редактирование ${charName}" data-char-toggle>
                     <span class="char-name">${charName}</span>
                     ${typeShort ? `<span class="char-type-badge">${escapeHtml(typeShort)}</span>` : ''}
@@ -2780,7 +2780,7 @@ function batchDownloadSelected() {
 }
 
 function slotBadgesHtml(info) {
-    return `${info.count > 1 ? `<span class="gallery-slot-badge count">${info.count} 版</span>` : ''}${info.hasSaved || info.images.some(img => img.savedUrl) ? '<span class="gallery-slot-badge saved" title="Сохранено на сервер" aria-label="Сохранено на сервер">✓</span>' : ''}`;
+    return `${info.count > 1 ? `<span class="gallery-slot-badge count">Версий: ${info.count}</span>` : ''}${info.hasSaved || info.images.some(img => img.savedUrl) ? '<span class="gallery-slot-badge saved" title="Сохранено на сервер" aria-label="Сохранено на сервер">✓</span>' : ''}`;
 }
 
 function slotCardHtml(charName, slotId, info) {
@@ -3561,7 +3561,7 @@ function renderWorldbookEntriesLocal(book) {
                 <div class="wb-lamp ${lampIcon[ls]}" title="${lampLabel[ls]}"></div>
                 <div class="wb-entry-info">
                     <div class="wb-entry-title">${escapeHtml(e.comment || '(без названия)')}</div>
-                    ${keys ? `<div class="wb-entry-keys">关键词: ${escapeHtml(keys)}</div>` : ''}
+                    ${keys ? `<div class="wb-entry-keys">Ключевые слова: ${escapeHtml(keys)}</div>` : ''}
                     <div class="wb-entry-preview">${escapeHtml((e.content || '').slice(0, 200))}</div>
                 </div>
             </div>`;

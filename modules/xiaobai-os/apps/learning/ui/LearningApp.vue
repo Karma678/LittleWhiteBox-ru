@@ -427,7 +427,7 @@ async function exportData() {
                                     <h2>学习数据</h2>
                                     <button type="button" :disabled="!canRequest('forget-conversation')" @click="askConfirm('forget-conversation', { target: 'companion' }, dialogueCopy.clearCompanionConfirm)">{{ dialogueCopy.clearCompanion }}</button>
                                     <button type="button" :disabled="!canRequest('forget-conversation')" @click="askConfirm('forget-conversation', { target: 'workbench' }, dialogueCopy.clearAssistantConfirm)">{{ dialogueCopy.clearAssistant }}</button>
-                                    <button type="button" :disabled="!canRequest('export')" @click="exportData">导出学习数据</button><button type="button" :disabled="!canRequest('read')" @click="request('read')">重新加载</button>
+                                    <button type="button" :disabled="!canRequest('export')" @click="exportData">导出学习数据</button><button type="button" :disabled="!canRequest('read')" @click="request('read')">Перезагрузить</button>
                                     <button v-if="state.unit || state.blockedUnit" type="button" :disabled="!canRequest('abandon')" @click="askConfirm('abandon', {}, LEARNING_DISCARD_COPY.lesson)">放下当前练习</button>
                                     <button type="button" class="learning-danger" :disabled="!canRequest('delete-language') || !state.profile" @click="askConfirm('delete-language', {}, '删除当前语言的全部学习数据？未领取奖励也将放弃，已到账流水保留。')">删除当前语言</button>
                                     <button type="button" class="learning-danger" :disabled="!canRequest('clear')" @click="askConfirm('clear', {}, '清空所有语言的目标、课程和记录？未领取奖励也将放弃。已到账流水不撤销。')">清空全部学习数据</button>

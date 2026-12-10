@@ -168,7 +168,7 @@ onBeforeUnmount(() => {
                 :disabled="refreshDisabled"
                 @click="client.refresh"
             >
-                重新加载
+                Перезагрузить
             </button>
         </aside>
         <div ref="scroll" class="game-scroll">

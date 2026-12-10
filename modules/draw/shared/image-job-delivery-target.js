@@ -7,7 +7,7 @@ export const ImageJobDeliveryTargetState = {
 };
 
 export class ImageJobDeliveryDeferredError extends Error {
-    constructor(message = '目标聊天当前不可用，等待用户返回后继续交付') {
+    constructor(message = 'Целевой чат сейчас недоступен; результаты будут доставлены, когда пользователь вернётся в него') {
         super(message);
         this.name = 'ImageJobDeliveryDeferredError';
         this.code = 'IMAGE_JOB_TARGET_UNAVAILABLE';
@@ -132,7 +132,7 @@ export async function commitImageJobDeliverySlotRemoval({
     const targets = ids.map(slotId => ({ slotId, target: resolveTarget?.(slotId) }))
         .filter(entry => entry.target);
     if (targets.some(({ target }) => isEditing(target.messageId)) || isAnyEditing()) {
-        throw new ImageJobDeliveryDeferredError('目标楼层正在编辑，等待编辑结束后继续结算');
+        throw new ImageJobDeliveryDeferredError('Целевое сообщение редактируется; завершение отложено до окончания редактирования');
     }
 
     const grouped = new Map();

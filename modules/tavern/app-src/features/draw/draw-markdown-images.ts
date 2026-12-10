@@ -94,7 +94,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
 
         const editLabel = document.createElement('span');
         editLabel.className = 'xb-tavern-image-edit-label';
-        editLabel.textContent = '编辑 TAG（场景描述）';
+        editLabel.textContent = 'Изменить теги (описание сцены)';
 
         const editScroll = document.createElement('span');
         editScroll.className = 'xb-tavern-image-edit-scroll';
@@ -102,7 +102,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
         const editActions = document.createElement('span');
         editActions.className = 'xb-tavern-image-edit-actions';
         [
-            { action: 'save-tags', label: panelOptions.saveLabel || '保存 TAG' },
+            { action: 'save-tags', label: panelOptions.saveLabel || 'Сохранить теги' },
             { action: 'cancel-edit', label: 'Отмена' },
         ].forEach((item) => {
             const button = document.createElement('button');
@@ -313,7 +313,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
             savedBadge.style.display = current.saved ? 'block' : 'none';
             prevButton.disabled = currentIndex >= previews.length - 1;
             nextButton.disabled = currentIndex <= 0;
-            saveButton.textContent = current.saved ? '✓ 已保存' : 'Сохранить на сервер';
+            saveButton.textContent = current.saved ? '✓ Сохранено' : 'Сохранить на сервер';
             saveButton.disabled = !!current.saved;
             info.textContent = `版本 ${previews.length - currentIndex} / ${previews.length}${current.timestamp ? ` · ${new Date(Number(current.timestamp)).toLocaleString()}` : ''}`;
             thumbs.querySelectorAll<HTMLImageElement>('.xb-tavern-image-gallery-thumb').forEach((thumb) => {
@@ -421,7 +421,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
 
         const title = document.createElement('span');
         title.className = 'xb-tavern-image-failed-title';
-        title.textContent = errorType || (isFailed ? '生成失败' : '配图未找到');
+        title.textContent = errorType || (isFailed ? 'Ошибка генерации' : '配图未找到');
         wrap.append(title);
 
         const desc = document.createElement('span');
@@ -449,7 +449,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
 
             const { editPanel, openEditor } = buildTavernImageEditPanel(figure, slotId, result, {
                 inline: true,
-                saveLabel: '保存并重试',
+                saveLabel: 'Сохранить и повторить',
                 retryAfterSave: true,
                 onToggle: (open) => {
                     actions.style.opacity = open ? '0.3' : '';

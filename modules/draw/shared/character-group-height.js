@@ -91,10 +91,10 @@ export function createGroupResizeHandle(document) {
     handle.className = HANDLE_CLASS;
     handle.setAttribute('role', 'separator');
     handle.setAttribute('aria-orientation', 'horizontal');
-    handle.setAttribute('aria-label', '调整分组高度');
+    handle.setAttribute('aria-label', 'Изменить высоту группы');
     handle.setAttribute('aria-valuemin', String(GROUP_HEIGHT_MIN));
     handle.setAttribute('aria-valuemax', String(GROUP_HEIGHT_MAX));
-    handle.setAttribute('title', '拖动调整分组高度，也可聚焦后按 ↑ / ↓（Shift 大步，Home 恢复）；双击恢复默认');
+    handle.setAttribute('title', 'Перетащите, чтобы изменить высоту группы, или выберите элемент и нажимайте ↑ / ↓ (Shift — крупный шаг, Home — сброс); двойной щелчок возвращает высоту по умолчанию');
     handle.setAttribute('tabindex', '0');
     return handle;
 }

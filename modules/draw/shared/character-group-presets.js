@@ -16,7 +16,7 @@ export const MAX_BINDING_AVATAR_LENGTH = 260;
 export const MAX_BINDING_NAME_LENGTH = 64;
 export const MAX_GROUP_KEY_LENGTH = 128;
 
-const COPY_SUFFIX = '副本';
+const COPY_SUFFIX = '(копия)';
 // 对象键白名单之外的危险键：即使 JSON.parse 产生了自有的 "__proto__" 属性也一律丢弃。
 // 另外，阶段 A 的旧预设曾用 '__ungrouped__' 表示未分组：现在未分组没有开关，该键一律丢弃（真实分组 id 取这个值也无法被预设引用）。
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype', '__ungrouped__']);
@@ -188,7 +188,7 @@ export function normalizeGroupPresetState({ presets, applied } = {}, { groupIds,
 
 // ───────────── 增删改 ─────────────
 
-const UNDO_CONFLICT = '分组预设已发生变化，无法撤销';
+const UNDO_CONFLICT = 'Пресеты групп изменились, отменить невозможно';
 
 // 仅在撤销窗口内保存被删除分组的引用，不保留整份预设快照。
 export function captureGroupPresetReferences(presets, groupId) {

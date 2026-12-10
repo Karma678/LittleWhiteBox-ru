@@ -9,17 +9,17 @@ export const GALLERY_EXPORT_IMAGE_BYTES = 64 * 1024 * 1024;
 const CHUNK_BYTES = 64 * 1024;
 
 export const GALLERY_BATCH_COPY = Object.freeze({
-    empty: '没有可导出的图片',
-    tooLarge: '单张图片超过 64 MB，请单独下载原图',
-    missing: '图片已不存在',
-    preparing: '正在准备 ZIP…',
-    deleteConfirm: count => `删除所选的 ${count} 张图片记录？此操作不可撤销，已保存到服务器的文件不会删除。`,
-    selected: count => count ? `已选 ${count} 张` : '勾选图片；点“查看”可选择历史版本',
-    deleted: (count, failed) => `已删除 ${count} 张${failed ? `，${failed} 张失败，仍保留勾选` : ''}`,
-    ready: (count, failed) => `ZIP 已准备好（${count} 张）${failed ? `；${failed} 张未能导出` : ''}`,
-    download: (part, count) => `下载第 ${part} 包（${count} 张）`,
-    next: count => `准备下一包（还剩 ${count} 张）`,
-    failed: error => `导出失败：${error}`,
+    empty: 'Нет картинок для экспорта',
+    tooLarge: 'Одна из картинок больше 64 MB; скачайте оригинал отдельно',
+    missing: 'Картинка больше не существует',
+    preparing: 'Подготовка ZIP…',
+    deleteConfirm: count => `Удалить записи выбранных картинок (${count} шт.)? Это действие нельзя отменить; файлы, сохранённые на сервере, останутся.`,
+    selected: count => count ? `Выбрано: ${count}` : 'Отметьте картинки; нажмите «Просмотр», чтобы выбрать более ранние версии',
+    deleted: (count, failed) => `Удалено: ${count}${failed ? `; не удалось удалить: ${failed}, они остаются отмеченными` : ''}`,
+    ready: (count, failed) => `ZIP готов (${count} шт.)${failed ? `; не удалось экспортировать: ${failed}` : ''}`,
+    download: (part, count) => `Скачать часть ${part} (${count} шт.)`,
+    next: count => `Подготовка следующей части (осталось: ${count})`,
+    failed: error => `Не удалось экспортировать: ${error}`,
 });
 
 export function uniqueGalleryIds(ids) {
@@ -62,7 +62,7 @@ async function imageBlob(preview, fetchImage, signal, maxBytes) {
             chunks.push(part.value);
         }
         const mime = response.headers.get('content-type')?.split(';')[0];
-        if (!mime?.startsWith('image/')) throw new Error('响应不是图片');
+        if (!mime?.startsWith('image/')) throw new Error('Ответ не является картинкой');
         return new Blob(chunks, { type: mime });
     } finally {
         if (!done) await reader.cancel();

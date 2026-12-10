@@ -67,7 +67,7 @@ function saveCapabilities(): void {
                     吐槽概率 {{ globalDraft.commentary.probability }}%
                     <input v-model.number="globalDraft.commentary.probability" type="range" min="1" max="99">
                 </label>
-                <button type="button" class="is-primary" :disabled="busy" @click="saveCapabilities">保存设置</button>
+                <button type="button" class="is-primary" :disabled="busy" @click="saveCapabilities">Сохранить настройки</button>
             </section>
             <section class="fourth-wall-settings-section is-actions">
                 <button type="button" @click="emit('openPrompts')">Шаблоны промптов</button>

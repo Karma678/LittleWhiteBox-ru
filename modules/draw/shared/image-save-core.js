@@ -9,19 +9,19 @@ const STATUS_FAILURE_TTL_MS = 10_000;
 const WARN_INTERVAL_MS = 30_000;
 
 export const IMAGE_SAVE_COPY = Object.freeze({
-    autoLabel: '自动保存新生成的图片',
-    autoHint: '新生成的图片自动保存到酒馆',
-    folderLabel: '图片按日期分文件夹保存',
-    folderHint: '保存目录改为“角色名/年_月_日”，须安装 littlewhitebox-server 插件',
+    autoLabel: 'Автоматически сохранять новые картинки',
+    autoHint: 'Новые картинки автоматически сохраняются в SillyTavern',
+    folderLabel: 'Сохранять картинки в папки по датам',
+    folderHint: 'Папка сохранения меняется на «имя персонажа/год_месяц_день»; требуется плагин littlewhitebox-server',
     openFolder: 'Открыть папку',
     saved: 'Сохранено',
     saveFailed: 'Не удалось сохранить, повторите попытку',
-    dateSaveInactive: '未检测到 littlewhitebox-server 插件，按日期分文件夹保存未生效',
-    autoSaveFailed: '自动保存图片失败，图片仍在图库里，可手动保存',
-    opened: '已打开图片目录',
-    openNeedsPlugin: '打开文件夹需要安装 littlewhitebox-server 插件',
-    openNotLocal: '酒馆不在本机，无法直接打开',
-    openFailed: '系统没能打开文件夹',
+    dateSaveInactive: 'Плагин littlewhitebox-server не найден; сохранение в папки по датам не действует',
+    autoSaveFailed: 'Не удалось автоматически сохранить картинку; она осталась в галерее, её можно сохранить вручную',
+    opened: 'Папка с картинками открыта',
+    openNeedsPlugin: 'Чтобы открыть папку, нужен плагин littlewhitebox-server',
+    openNotLocal: 'SillyTavern работает не на этом компьютере; открыть папку напрямую нельзя',
+    openFailed: 'Не удалось открыть папку',
 });
 
 export function formatFolderDate(date) {

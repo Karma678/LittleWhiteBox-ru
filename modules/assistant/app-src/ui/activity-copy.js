@@ -11,7 +11,7 @@ export const ACTIVITY_COPY = {
         succeeded: 'Успешно',
         failed: 'Сбой',
         partial: '部分完成',
-        skipped: '已跳过',
+        skipped: 'Пропущено',
         stopped: '已停止',
         'not-executed': '未执行',
         unconfirmed: '结果未确认',

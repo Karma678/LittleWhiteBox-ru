@@ -197,7 +197,7 @@ export function createGroupPresetRuntime(deps = {}) {
         const result = describe(finalPlan, { saved: true, manual: Boolean(presetId), forced: Boolean(force || presetId) });
         // 只有自动触发才弹提示；手动 force / 指定预设由调用方（面板）自己反馈，避免重复提示。
         if (result.changed && !result.forced) {
-            toast(`已应用分组预设“${result.presetName}”（${result.changedCount} 个分组开关变化）`);
+            toast(`Пресет групп «${result.presetName}» применён: переключателей групп изменено — ${result.changedCount}`);
         }
         emitApplied(result);
         return result;

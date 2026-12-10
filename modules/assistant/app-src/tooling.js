@@ -1072,7 +1072,7 @@ export function formatToolResultDisplay(message) {
             ? parsed.execution
             : {};
         const status = parsed.skipped === true
-            ? '已跳过'
+            ? 'Пропущено'
             : execution.isAborted === true
                 ? '已中止'
                 : parsed.ok === false
@@ -1110,7 +1110,7 @@ export function formatToolResultDisplay(message) {
             ? parsed.execution
             : {};
         const status = parsed.skipped === true
-            ? '已跳过'
+            ? 'Пропущено'
             : execution.isAborted === true
                 ? ACTIVITY_COPY.statuses.unconfirmed
                 : parsed.ok === false

@@ -114,7 +114,7 @@ function buildToolTraceEntry(toolCall = {}, args = {}, result = {}) {
 function buildDelegateTracePayload(args = {}) {
     return [
         ['任务', args.task],
-        ['背景', args.context],
+        ['Фон', args.context],
         ['交付', args.deliverable],
     ]
         .map(([label, value]) => ({

@@ -184,7 +184,7 @@ export async function runSummaryGeneration(mesId, config, callbacks = {}, runtim
             onStatus?.(SUMMARY_FEEDBACK_COPY.summaryStopped);
             return { success: false, cancelled: true };
         }
-        xbLog.error(MODULE_ID, '生成失败', err);
+        xbLog.error(MODULE_ID, 'Ошибка генерации', err);
         onError?.(summaryFailureReason(err));
         return { success: false, error: err };
     }

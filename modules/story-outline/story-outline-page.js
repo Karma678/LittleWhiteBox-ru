@@ -154,7 +154,7 @@ $("btn-refresh-strangers").onclick = () => {
   Req.set("extract", { btn: t }), post("EXTRACT_STRANGERS", { requestId: e, existingContacts: D.contacts.contacts, existingStrangers: D.contacts.strangers });
 }, $("world-gen-ok").onclick = () => {
   const t = $("world-gen-ok"), e = $("world-gen-status");
-  BtnState.load(t, "生成中"), e.style.display = "block", e.textContent = "正在生成世界数据，请稍候...", post("GENERATE_WORLD", { requestId: Req.create("wgen"), playerRequests: $("world-gen-req").value.trim() });
+  BtnState.load(t, "Генерация…"), e.style.display = "block", e.textContent = "正在生成世界数据，请稍候...", post("GENERATE_WORLD", { requestId: Req.create("wgen"), playerRequests: $("world-gen-req").value.trim() });
 }, $("world-sim-ok").onclick = () => {
   if (!D.meta && !D.timeline && !D.maps?.outdoor) return void alert("请先生成世界数据，再进行推演");
   const t = $("world-sim-ok"), e = $("world-sim-status");
@@ -182,10 +182,10 @@ $("goto-ok").onclick = () => {
   if (a?.description) return BtnState.reset(t, "确认前往"), closeM("m-goto"), finishTravel(o, s.name), void switchMapView("current");
   let n = "main" === curNode.type ? "main" : "home" === curNode.type ? "home" : "sub";
   const r = Req.create("scene");
-  Req.set("scene", { node: curNode, prev: s.name }), BtnState.load(t, "生成中"), post("SCENE_SWITCH", { requestId: r, prevLocationName: s.name, prevLocationInfo: s.info, targetLocationName: curNode.name, targetLocationType: n, targetLocationInfo: curNode.data?.info || "", playerAction: $("goto-task").value || "" });
+  Req.set("scene", { node: curNode, prev: s.name }), BtnState.load(t, "Генерация…"), post("SCENE_SWITCH", { requestId: r, prevLocationName: s.name, prevLocationInfo: s.info, targetLocationName: curNode.name, targetLocationType: n, targetLocationInfo: curNode.data?.info || "", playerAction: $("goto-task").value || "" });
 }, $("btn-gen-local-map").onclick = () => {
   const t = $("btn-gen-local-map");
-  BtnState.load(t, "生成中");
+  BtnState.load(t, "Генерация…");
   const e = Req.create("localmap");
   Req.set("localmap", { btn: t }), post("GENERATE_LOCAL_MAP", { requestId: e, outdoorDescription: D.maps?.outdoor?.description || "" });
 }, $("btn-refresh-local-map").onclick = () => {
@@ -198,7 +198,7 @@ $("goto-ok").onclick = () => {
 }, $("btn-gen-local-scene").onclick = () => {
   if (!playerLocation || "Неизвестно" === playerLocation) return void showResultModal("Примечание", "请先生成世界数据", true);
   const t = $("btn-gen-local-scene");
-  BtnState.load(t, "生成中");
+  BtnState.load(t, "Генерация…");
   const e = D.maps?.outdoor?.nodes?.find(((t2) => t2.name === playerLocation)), s = D.maps?.indoor?.[playerLocation], o = s?.description || e?.info || e?.data?.info || "", a = Req.create("localscene");
   Req.set("localscene", { btn: t, loc: playerLocation }), post("GENERATE_LOCAL_SCENE", { requestId: a, locationName: playerLocation, locationInfo: o });
 }, $("btn-refresh-world-news").onclick = () => {
@@ -487,7 +487,7 @@ window.addEventListener("message", ((t) => {
         D.contacts.contacts.push({ name: s3.name, avatar: s3.avatar || s3.name[0], color: s3.color || "#" + Math.floor(16777215 * Math.random()).toString(16).padStart(6, "0"), location: s3.location || "Неизвестно", info: s3.info || "", worldbookUid: e.worldbookUid, messages: [] }), saveCt(), render();
       }
     } else {
-      BtnState.load(a, "生成中");
+      BtnState.load(a, "Генерация…");
       const t3 = Req.create("npcgen");
       Req.set("npcgen", { name: s2, info: o, btn: a, npcType: nt }), post("GENERATE_NPC", { requestId: t3, strangerName: s2, strangerInfo: o, npcType: nt });
     }
@@ -524,7 +524,7 @@ window.addEventListener("message", ((t) => {
     Req.clear("wgen");
     const t2 = $("world-gen-ok"), s2 = $("world-gen-status");
     if (BtnState.reset(t2, '<i class="fa-solid fa-wand-magic-sparkles"></i> 开始生成'), e.error) {
-      if (s2.style.display = "none", showResultModal("生成失败", "世界生成失败", true, e.error), String(e.error || "").includes("Step 2")) {
+      if (s2.style.display = "none", showResultModal("Ошибка генерации", "世界生成失败", true, e.error), String(e.error || "").includes("Step 2")) {
         const e2 = $("res-action");
         e2.style.display = "inline-block", e2.textContent = "重试 Step2", e2.onclick = () => {
           closeM("m-result");
@@ -567,7 +567,7 @@ window.addEventListener("message", ((t) => {
     const t2 = Req.get("newsrf");
     if (!t2 || t2.id !== e.requestId) return;
     const { btn: s2 } = t2;
-    if (Req.clear("newsrf"), s2 && (s2.disabled = false, s2.innerHTML = DOMPurify.sanitize(s2._o ?? '<i class="fa-solid fa-rotate"></i>')), e.error) return void showResultModal("刷新失败", "世界新闻刷新失败", true, e.error);
+    if (Req.clear("newsrf"), s2 && (s2.disabled = false, s2.innerHTML = DOMPurify.sanitize(s2._o ?? '<i class="fa-solid fa-rotate"></i>')), e.error) return void showResultModal("Не удалось обновить", "世界新闻刷新失败", true, e.error);
     e.success && Array.isArray(e.news) && (D.world = D.world || {}, D.world.news = e.news, saveAll(), render(), showResultModal("刷新成功", `已更新世界新闻（${e.news.length} 条）`, false, e.news));
   } else if ("SCENE_SWITCH_RESULT" === s) {
     const t2 = Req.get("scene");
@@ -587,7 +587,7 @@ window.addEventListener("message", ((t) => {
     const t2 = Req.get("localmaprf");
     if (!t2 || t2.id !== e.requestId) return;
     const { btn: s2, loc: o } = t2;
-    if (Req.clear("localmaprf"), BtnState.reset(s2, '<i class="fa-solid fa-rotate-right"></i>刷新'), e.error) return void showResultModal("刷新失败", "刷新局部地图失败", true, e.error);
+    if (Req.clear("localmaprf"), BtnState.reset(s2, '<i class="fa-solid fa-rotate-right"></i>刷新'), e.error) return void showResultModal("Не удалось обновить", "刷新局部地图失败", true, e.error);
     if (e.success && e.localMapData) {
       const t3 = e.localMapData, s3 = t3.name || o || playerLocation || "当前位置";
       D.maps.indoor = D.maps.indoor || {}, D.maps.indoor[s3] = t3, playerLocation = s3, selectedMapValue = "current", saveAll(), render(), t3.description && ($("side-desc").innerHTML = DOMPurify.sanitize(`<div class="local-map-title">📍 ${h(s3)}</div>` + parseLinks(t3.description)), bindLinks($("side-desc"))), showResultModal("刷新成功", `局部地图已刷新！当前位置: ${s3}`, false, e.localMapData);
@@ -596,7 +596,7 @@ window.addEventListener("message", ((t) => {
     const t2 = Req.get("localscene");
     if (!t2 || t2.id !== e.requestId) return;
     const { btn: s2, loc: o } = t2;
-    if (Req.clear("localscene"), BtnState.reset(s2, '<i class="fa-solid fa-feather-pointed"></i>局部剧情'), e.error) return void showResultModal("生成失败", "局部剧情生成失败", true, e.error);
+    if (Req.clear("localscene"), BtnState.reset(s2, '<i class="fa-solid fa-feather-pointed"></i>局部剧情'), e.error) return void showResultModal("Ошибка генерации", "局部剧情生成失败", true, e.error);
     if (e.success && e.sceneSetup) {
       D.sceneSetup = { ...D.sceneSetup || {}, ...e.sceneSetup || {} }, saveAll(), render();
       const t3 = String(e.introduce || "").replace(/^\s*(?:\/?\s*(?:sendas|as)\s+name\s*=\s*(?:"[^"]*"|'[^']*'|\S+)\s+)/i, "").replace(/\s+/g, " ").trim();
@@ -621,7 +621,7 @@ window.addEventListener("message", ((t) => {
     const t2 = Req.get("localmap");
     if (!t2 || t2.id !== e.requestId) return;
     const { btn: s2 } = t2;
-    if (Req.clear("localmap"), BtnState.reset(s2, '<i class="fa-solid fa-plus"></i>局部地图'), e.error) return void showResultModal("生成失败", "局部地图生成失败", true, e.error);
+    if (Req.clear("localmap"), BtnState.reset(s2, '<i class="fa-solid fa-plus"></i>局部地图'), e.error) return void showResultModal("Ошибка генерации", "局部地图生成失败", true, e.error);
     if (e.success && e.localMapData) {
       const t3 = e.localMapData, s3 = t3.name || "当前位置";
       D.sceneSetup = null, D.maps.indoor = D.maps.indoor || {}, D.maps.indoor[s3] = t3, playerLocation = s3, selectedMapValue = "current", saveAll(), render(), t3.description && ($("side-desc").innerHTML = DOMPurify.sanitize(`<div class="local-map-title">📍 ${h(s3)}</div>` + parseLinks(t3.description)), bindLinks($("side-desc"))), showResultModal("生成成功", `局部地图生成完成！当前位置: ${s3}`, false, t3);

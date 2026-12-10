@@ -2,14 +2,14 @@ import { base64ToBlob } from './preview-image-url.js';
 
 export const GALLERY_JPEG_QUALITY = 0.8;
 export const GALLERY_JPEG_COPY = Object.freeze({
-    label: '压缩新生成的图库图片',
-    hint: '存入浏览器图库时转为 JPEG，节省空间；已有图片不变。',
-    warning: '有损压缩，透明背景变白。',
+    label: 'Сжимать новые картинки галереи',
+    hint: 'При сохранении в галерею браузера конвертировать в JPEG для экономии места; существующие картинки не изменятся.',
+    warning: 'Сжатие с потерями; прозрачный фон станет белым.',
     saved: 'Сохранено',
     saveFailed: 'Не удалось сохранить, повторите попытку',
-    conversionFailed: 'JPEG 转换失败，已保留原图',
-    originalSaveFailed: '原图保存失败，未替换图库缓存',
-    batchConfirm: '将先把 PNG 原图保存到酒馆图片文件夹，再压缩浏览器中的副本。保存失败的图片不会转换。继续？',
+    conversionFailed: 'Не удалось конвертировать в JPEG; сохранён оригинал',
+    originalSaveFailed: 'Не удалось сохранить оригинал; кэш галереи не заменён',
+    batchConfirm: 'Сначала оригиналы PNG будут сохранены в папку картинок SillyTavern, затем копии в браузере будут сжаты. Картинки, которые не удалось сохранить, не конвертируются. Продолжить?',
 });
 
 let conversionQueue = Promise.resolve();

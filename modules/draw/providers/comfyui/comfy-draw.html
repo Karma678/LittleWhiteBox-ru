@@ -241,7 +241,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
             <div tabindex="0" role="button" class="nav-item active" data-comfy-view="test"><i class="fa-solid fa-flask"></i>Быстрый тест</div>
             <div tabindex="0" role="button" class="nav-item" data-comfy-view="api"><i class="fa-solid fa-key"></i>Настройки API</div>
             <div class="nav-divider"></div>
-            <div tabindex="0" role="button" class="nav-item" data-comfy-view="workflow"><i class="fa-solid fa-microchip"></i>工作流配置</div>
+            <div tabindex="0" role="button" class="nav-item" data-comfy-view="workflow"><i class="fa-solid fa-microchip"></i>Настройка воркфлоу</div>
             <div tabindex="0" role="button" class="nav-item" data-comfy-view="params"><i class="fa-solid fa-sliders"></i>Параметры рисования</div>
             <div tabindex="0" role="button" class="nav-item" data-comfy-view="llm"><i class="fa-solid fa-robot"></i>Агент сцены</div>
             <div tabindex="0" role="button" class="nav-item comfy-advanced-only" data-comfy-view="prompts"><i class="fa-solid fa-file-code"></i>Шаблоны промптов</div>
@@ -267,8 +267,8 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">负向 TAG</label>
-                        <textarea id="comfy-draw-test-negative" class="input" rows="2" placeholder="可选，测试时会和当前预设的负向固定一起使用"></textarea>
+                        <label class="form-label">Негативные теги</label>
+                        <textarea id="comfy-draw-test-negative" class="input" rows="2" placeholder="Необязательно: при тесте используется вместе с фиксированным негативом текущего пресета"></textarea>
                     </div>
                     <div id="comfy-draw-test-result" class="preview-box"></div>
                 </div>
@@ -277,8 +277,8 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                     <i class="fa-solid fa-lightbulb"></i>
                     <div>
                         <div data-draw-usage=""></div>
-                        <div>小白X会先分析当前楼层，再把结果组装成 ComfyUI 出图参数。</div>
-                        <div>本页填写的参数和固定 TAG 会直接发给 ComfyUI API。</div>
+                        <div>小白X сначала анализирует текущее сообщение, а затем собирает из результата параметры генерации для ComfyUI.</div>
+                        <div>Параметры и фиксированные теги с этой страницы отправляются напрямую в API ComfyUI.</div>
                     </div>
                 </div>
             </section>
@@ -292,62 +292,62 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                 <fieldset id="comfy-api-form" class="card" style="min-width:0;margin:0;">
                     <div id="comfy-api-presets" class="api-preset-list"></div>
                     <div class="form-group">
-                        <label class="form-label">连接方式</label>
+                        <label class="form-label">Способ подключения</label>
                         <select id="comfy-connection-mode" class="input">
-                            <option value="proxy">酒馆后端代理</option>
-                            <option value="direct">浏览器直连</option>
+                            <option value="proxy">Прокси через сервер SillyTavern</option>
+                            <option value="direct">Напрямую из браузера</option>
                         </select>
-                        <p id="comfy-connection-hint" class="form-hint">酒馆代理会通过 SillyTavern 转发请求；这里不填写 ComfyUI 认证信息。</p>
-                        <p id="comfy-connection-mode-note" class="form-hint">如果代理偶发拿不到图，可以先检查 ComfyUI 输出目录，或换浏览器直连对照。</p>
+                        <p id="comfy-connection-hint" class="form-hint">Прокси через SillyTavern пересылает запросы через сервер; данные авторизации ComfyUI здесь не указываются.</p>
+                        <p id="comfy-connection-mode-note" class="form-hint">Если прокси иногда не возвращает картинки, проверьте папку вывода ComfyUI или для сравнения переключитесь на прямое подключение из браузера.</p>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">ComfyUI 地址</label>
+                        <label class="form-label">Адрес ComfyUI</label>
                         <div class="input-row">
                             <input id="comfy-draw-host" class="input" type="text" placeholder="http://127.0.0.1:8188">
                             <button id="comfy-draw-test" class="btn"><i class="fa-solid fa-plug"></i> Проверить соединение</button>
                         </div>
-                        <p id="comfy-host-hint" class="form-hint">填写酒馆服务器能访问到的 ComfyUI 地址。</p>
+                        <p id="comfy-host-hint" class="form-hint">Укажите адрес ComfyUI, доступный с сервера SillyTavern.</p>
                     </div>
                     <div class="form-row">
                         <div id="comfy-auth-row" class="form-group hidden">
-                            <label class="form-label">认证信息</label>
+                            <label class="form-label">Данные авторизации</label>
                             <input id="comfy-draw-auth" class="input" type="text" placeholder="Basic Auth: user:pass">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">超时时间 (毫秒)</label>
+                            <label class="form-label">Таймаут (мс)</label>
                             <input id="comfy-draw-timeout" class="input" type="number" min="10000" step="1000">
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="check-row"><input id="comfy-use-image-backend-jobs" type="checkbox"> 使用小白X后台任务（场景分析 + 批量出图）</label>
+                        <label class="check-row"><input id="comfy-use-image-backend-jobs" type="checkbox"> Использовать фоновые задачи 小白X (анализ сцены + пакетная генерация)</label>
                         <div id="comfy-backend-guide" class="hidden"></div>
                     </div>
                     <div class="btn-group" style="margin-top:16px;">
                         <button id="comfy-draw-save" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Сохранить</button>
                     </div>
-                    <div id="comfy-draw-api-status" class="status-text">当前由酒馆连接 ComfyUI。</div>
+                    <div id="comfy-draw-api-status" class="status-text">Сейчас подключение к ComfyUI идёт через сервер SillyTavern.</div>
                 </fieldset>
             </section>
 
             <section class="view" data-comfy-view-panel="workflow">
                 <div class="view-header">
-                    <h2 class="view-title">工作流配置</h2>
+                    <h2 class="view-title">Настройка воркфлоу</h2>
 
                 </div>
 
                 <!-- 模式选择：最顶部、最醒目 -->
                 <div class="card">
-                    <div class="card-title">出图模式</div>
+                    <div class="card-title">Режим генерации</div>
                     <div class="workflow-mode-btns" style="margin-bottom:12px;">
                         <button type="button" class="workflow-mode-btn active" id="comfy-workflow-mode-simple">
                             <i class="fa-solid fa-bolt"></i>
-                            简单模式
-                            <span style="font-size:11px;font-weight:400;color:var(--text-muted);display:block;margin-top:4px;">选个模型就能画</span>
+                            Простой режим
+                            <span style="font-size:11px;font-weight:400;color:var(--text-muted);display:block;margin-top:4px;">Выберите модель — и можно рисовать</span>
                         </button>
                         <button type="button" class="workflow-mode-btn" id="comfy-workflow-mode-custom">
                             <i class="fa-solid fa-file-code"></i>
-                            自定义工作流
-                            <span style="font-size:11px;font-weight:400;color:var(--text-muted);display:block;margin-top:4px;">导入你自己的工作流</span>
+                            Свой воркфлоу
+                            <span style="font-size:11px;font-weight:400;color:var(--text-muted);display:block;margin-top:4px;">Импортируйте собственный воркфлоу</span>
                         </button>
                     </div>
                 </div>
@@ -355,29 +355,29 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                 <!-- ========== 简单模式区块 ========== -->
                 <div id="comfy-simple-mode-section">
                     <div class="card">
-                        <div class="card-title">模型选择</div>
+                        <div class="card-title">Выбор модели</div>
                         <div class="form-group">
                             <label class="form-label">Модель</label>
                             <div class="input-row">
                                 <select id="comfy-draw-model" class="input">
-                                    <option value="">请先拉取模型列表</option>
+                                    <option value="">Сначала получите список моделей</option>
                                 </select>
-                                <button id="comfy-draw-refresh-models" class="btn" type="button"><i class="fa-solid fa-rotate"></i> 拉取模型</button>
+                                <button id="comfy-draw-refresh-models" class="btn" type="button"><i class="fa-solid fa-rotate"></i> Получить список моделей</button>
                                 <span id="comfy-draw-model-status" class="status-text inline-status" style="margin-top:0;white-space:nowrap;"></span>
                             </div>
-                            <p class="form-hint">从 ComfyUI 拉取可用的 checkpoint 模型。</p>
-                            <div id="comfy-draw-workflow-status" class="status-text">点击“拉取模型”后，会在这里显示结果。</div>
+                            <p class="form-hint">Получить от ComfyUI список доступных моделей (checkpoint).</p>
+                            <div id="comfy-draw-workflow-status" class="status-text">Результат появится здесь после нажатия «Получить модели».</div>
                         </div>
                     </div>
 
                     <div class="card">
                         <div class="card-title" style="display:flex;align-items:center;justify-content:space-between;">
-                            <span>高级参数</span>
+                            <span>Дополнительные параметры</span>
                             <button type="button" id="comfy-toggle-advanced-params" class="btn btn-sm" style="font-size:11px;">
                                 <i class="fa-solid fa-chevron-down"></i> Развернуть
                             </button>
                         </div>
-                        <p class="form-hint">通常使用默认值即可。如需调整采样器、步数等参数可展开。</p>
+                        <p class="form-hint">Обычно подходят значения по умолчанию. Разверните, чтобы настроить сэмплер, количество шагов и другие параметры.</p>
 
                         <div id="comfy-advanced-params-section" class="hidden" style="margin-top:16px;">
                             <div class="form-row">
@@ -421,15 +421,15 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                                     <input id="comfy-draw-cfg" class="input" type="number" min="1" max="30" step="0.5" value="7">
                                 </div>
                             </div>
-                            <p class="form-hint" style="margin-top:8px;">采样器和调度器会影响出图效果。常用组合：Euler a + Normal、DPM++ 2M + Karras。</p>
+                            <p class="form-hint" style="margin-top:8px;">Сэмплер и планировщик влияют на результат. Частые сочетания: Euler a + Normal, DPM++ 2M + Karras.</p>
 
                             <!-- 内置工作流预览（折叠内） -->
                             <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">
                                 <div class="form-group">
-                                    <label class="form-label">工作流方案</label>
+                                    <label class="form-label">Вариант воркфлоу</label>
                                     <div class="input-row">
                                         <select id="comfy-builtin-workflow" class="input"></select>
-                                        <button id="comfy-builtin-workflow-apply" class="btn" type="button"><i class="fa-solid fa-wand-magic-sparkles"></i> 应用推荐参数</button>
+                                        <button id="comfy-builtin-workflow-apply" class="btn" type="button"><i class="fa-solid fa-wand-magic-sparkles"></i> Применить рекомендуемые параметры</button>
                                     </div>
                                 </div>
                                 <div class="tip-box" style="margin-bottom:16px;">
@@ -441,9 +441,9 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label">工作流预览（只读）</label>
+                                    <label class="form-label">Предпросмотр воркфлоу (только чтение)</label>
                                     <textarea id="comfy-builtin-workflow-preview" class="input" rows="10" readonly style="font-family:monospace;font-size:11px;"></textarea>
-                                    <p class="form-hint">这是小白X 简单模式实际发送给 ComfyUI 的工作流结构，帮助理解 ComfyUI 的工作原理。</p>
+                                    <p class="form-hint">Это структура воркфлоу, которую простой режим 小白X фактически отправляет в ComfyUI; она помогает понять, как работает ComfyUI.</p>
                                 </div>
                             </div>
                         </div>
@@ -453,12 +453,12 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                 <!-- ========== 自定义工作流区块 ========== -->
                 <div id="comfy-custom-mode-section" class="hidden">
                     <div class="card">
-                        <div class="card-title">导入工作流</div>
+                        <div class="card-title">Импорт воркфлоу</div>
                         <div class="preset-bar" style="margin-bottom:16px;">
                             <select id="comfy-workflow-preset-select" class="input"></select>
                             <div class="btn-group">
                                 <button id="comfy-workflow-preset-add" class="btn btn-icon" type="button" title="Создать"><i class="fa-solid fa-plus"></i></button>
-                                <button id="comfy-workflow-preset-rename" class="btn btn-icon" type="button" title="重命名"><i class="fa-solid fa-pen"></i></button>
+                                <button id="comfy-workflow-preset-rename" class="btn btn-icon" type="button" title="Переименовать"><i class="fa-solid fa-pen"></i></button>
                                 <button id="comfy-workflow-preset-save" class="btn btn-primary" type="button" title="Сохранить"><i class="fa-solid fa-floppy-disk"></i></button>
                                 <button id="comfy-workflow-preset-delete" class="btn btn-danger btn-icon" type="button" title="Удалить"><i class="fa-solid fa-trash"></i></button>
                             </div>
@@ -467,62 +467,62 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                         <div class="tip-box" style="margin-bottom:16px;">
                             <i class="fa-solid fa-circle-info"></i>
                             <div>
-                                <div style="margin-bottom:6px;"><strong>如何导出工作流？</strong></div>
-                                <div>在 ComfyUI 界面，点击右上角菜单 → <strong>Save (API Format)</strong> 下载 JSON 文件。</div>
-                                <div style="margin-top:6px;">注意：必须是 API 格式，不是普通的 Save。</div>
-                                <div style="margin-top:6px;">自定义工作流请自己接好最终出图的 <strong>SaveImage</strong> 节点，并在下方填写对应节点 ID。</div>
+                                <div style="margin-bottom:6px;"><strong>Как экспортировать воркфлоу?</strong></div>
+                                <div>В интерфейсе ComfyUI откройте меню в правом верхнем углу → <strong>Save (API Format)</strong> Скачайте файл JSON.</div>
+                                <div style="margin-top:6px;">Внимание: нужен формат API (Save (API Format)), а не обычное сохранение.</div>
+                                <div style="margin-top:6px;">В своём воркфлоу самостоятельно подключите итоговый узел  <strong>SaveImage</strong> , а затем укажите ниже ID соответствующего узла.</div>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">工作流 JSON</label>
+                            <label class="form-label">JSON воркфлоу</label>
                             <div class="btn-group" style="margin-bottom:8px;">
                                 <label class="btn" style="cursor:pointer;">
-                                    <i class="fa-solid fa-file-import"></i> 导入 JSON 文件
+                                    <i class="fa-solid fa-file-import"></i> Импортировать файл JSON
                                     <input type="file" id="comfy-workflow-import" accept=".json" style="display:none;">
                                 </label>
-                                <button id="comfy-workflow-clear" class="btn btn-danger" type="button"><i class="fa-solid fa-trash"></i> 清空</button>
+                                <button id="comfy-workflow-clear" class="btn btn-danger" type="button"><i class="fa-solid fa-trash"></i> Очистить</button>
                             </div>
-                            <textarea id="comfy-workflow-json" class="input" rows="10" style="font-family:monospace;font-size:11px;" placeholder="点击上方按钮导入，或直接粘贴 workflow_api.json 内容"></textarea>
+                            <textarea id="comfy-workflow-json" class="input" rows="10" style="font-family:monospace;font-size:11px;" placeholder="Импортируйте файл кнопкой выше или вставьте содержимое workflow_api.json прямо сюда"></textarea>
                         </div>
                     </div>
 
                     <div class="card">
-                        <div class="card-title">节点映射</div>
-                        <p class="form-hint" style="margin-bottom:12px;">告诉小白X 正向、负向、宽高、Seed 和最终出图分别对应哪个节点。节点 ID 可在 ComfyUI 里右键节点后查看。</p>
+                        <div class="card-title">Соответствие узлов</div>
+                        <p class="form-hint" style="margin-bottom:12px;">Укажите 小白X, какие узлы отвечают за позитивный и негативный промпты, ширину и высоту, Seed и итоговую картинку. ID узла можно увидеть в ComfyUI, щёлкнув по узлу правой кнопкой мыши.</p>
                         <div class="form-row">
                             <div class="form-group">
-                                <label class="form-label">正向提示词节点 <span style="color:var(--danger);">*</span></label>
-                                <input id="comfy-node-positive" class="input" type="text" placeholder="如：6">
-                                <p class="form-hint">通常填 CLIP Text Encode (Positive)。</p>
+                                <label class="form-label">Узел позитивного промпта <span style="color:var(--danger);">*</span></label>
+                                <input id="comfy-node-positive" class="input" type="text" placeholder="Например: 6">
+                                <p class="form-hint">Обычно это CLIP Text Encode (Positive).</p>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">负向提示词节点</label>
-                                <input id="comfy-node-negative" class="input" type="text" placeholder="如：7">
-                                <p class="form-hint">通常填 CLIP Text Encode (Negative)。</p>
+                                <label class="form-label">Узел негативного промпта</label>
+                                <input id="comfy-node-negative" class="input" type="text" placeholder="Например: 7">
+                                <p class="form-hint">Обычно это CLIP Text Encode (Negative).</p>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">SaveImage 节点 ID <span style="color:var(--danger);">*</span></label>
-                                <input id="comfy-node-save-image" class="input" type="text" placeholder="如：90">
-                                <p class="form-hint">填最终出图的 SaveImage 节点。</p>
+                                <label class="form-label">ID узла SaveImage <span style="color:var(--danger);">*</span></label>
+                                <input id="comfy-node-save-image" class="input" type="text" placeholder="Например: 90">
+                                <p class="form-hint">Укажите узел SaveImage, который сохраняет итоговую картинку.</p>
                             </div>
                         </div>
 
                         <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label class="form-label">宽度节点 ID</label>
-                                    <input id="comfy-node-width" class="input" type="text" placeholder="如：5">
-                                    <p class="form-hint">通常填带宽度输入的尺寸节点。</p>
+                                    <label class="form-label">ID узла ширины</label>
+                                    <input id="comfy-node-width" class="input" type="text" placeholder="Например: 5">
+                                    <p class="form-hint">Обычно это узел размера с входом ширины.</p>
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label">高度节点 ID</label>
-                                    <input id="comfy-node-height" class="input" type="text" placeholder="如：5">
-                                    <p class="form-hint">通常和宽度是同一个节点。</p>
+                                    <label class="form-label">ID узла высоты</label>
+                                    <input id="comfy-node-height" class="input" type="text" placeholder="Например: 5">
+                                    <p class="form-hint">Обычно это тот же узел, что и для ширины.</p>
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label">Seed 节点 ID</label>
-                                    <input id="comfy-node-seed" class="input" type="text" placeholder="如：3">
-                                    <p class="form-hint">通常填带 seed 或 noise_seed 的采样节点。</p>
+                                    <label class="form-label">ID узла Seed</label>
+                                    <input id="comfy-node-seed" class="input" type="text" placeholder="Например: 3">
+                                    <p class="form-hint">Обычно это узел сэмплинга с входом seed или noise_seed.</p>
                                 </div>
                             </div>
                         </div>
@@ -531,8 +531,8 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                     <div class="tip-box">
                         <i class="fa-solid fa-lightbulb"></i>
                         <div>
-                            <div style="font-weight:600;margin-bottom:4px;">自定义工作流模式说明</div>
-                            <div>采样器、Steps、CFG、随机种子等参数已经在你的工作流 JSON 里配置好了，小白X 只负责注入提示词和可选尺寸。</div>
+                            <div style="font-weight:600;margin-bottom:4px;">Описание режима своего воркфлоу</div>
+                            <div>Сэмплер, шаги, CFG, случайный Seed и другие параметры уже настроены в вашем JSON воркфлоу; 小白X только подставляет промпты и, если нужно, размер.</div>
                         </div>
                     </div>
                 </div>
@@ -548,7 +548,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                     <select id="comfy-draw-preset-select" class="input"></select>
                     <div class="btn-group">
                         <button id="comfy-draw-preset-add" class="btn btn-icon" type="button" title="Создать"><i class="fa-solid fa-plus"></i></button>
-                        <button id="comfy-draw-preset-rename" class="btn btn-icon" type="button" title="重命名"><i class="fa-solid fa-pen"></i></button>
+                        <button id="comfy-draw-preset-rename" class="btn btn-icon" type="button" title="Переименовать"><i class="fa-solid fa-pen"></i></button>
                         <button id="comfy-draw-preset-save" class="btn btn-primary" type="button" title="Сохранить"><i class="fa-solid fa-floppy-disk"></i></button>
                         <button id="comfy-draw-preset-delete" class="btn btn-danger btn-icon" type="button" title="Удалить"><i class="fa-solid fa-trash"></i></button>
                     </div>
@@ -558,45 +558,45 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                 <div class="card">
                     <div class="card-title">Общие теги</div>
                     <div class="form-group">
-                        <label class="form-label">正向固定</label>
+                        <label class="form-label">Фиксированный позитив</label>
                         <textarea id="comfy-draw-positive-prefix" class="input" rows="3" placeholder="masterpiece, best quality..."></textarea>
-                        <p class="form-hint">API 出图不会读取 ComfyUI 网页上的 tag，请把正向固定 tag 填在这里。</p>
+                        <p class="form-hint">Генерация через API не читает теги с веб-страницы ComfyUI, поэтому укажите фиксированные позитивные теги здесь.</p>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Фиксированный негатив</label>
                         <textarea id="comfy-draw-negative-prefix" class="input" rows="3" placeholder="lowres, bad anatomy..."></textarea>
-                        <p class="form-hint">API 出图不会读取 ComfyUI 网页上的 tag，请把负向固定 tag 填在这里。</p>
+                        <p class="form-hint">Генерация через API не читает теги с веб-страницы ComfyUI, поэтому укажите фиксированные негативные теги здесь.</p>
                     </div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">场景规划</div>
+                    <div class="card-title">Планирование сцены</div>
                     <div class="form-row">
                         <div class="form-group">
                             <label class="form-label">Количество картинок</label>
                             <input id="comfy-draw-max-images" class="input" type="number" min="0" step="1" placeholder="2">
-                            <p class="form-hint">0 表示不指定；大于 0 时要求 LLM 规划这个数量的图片。</p>
+                            <p class="form-hint">0 — не задано; значение больше 0 указывает LLM, сколько картинок нужно запланировать.</p>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">单图最大角色数</label>
+                            <label class="form-label">Максимум персонажей на картинку</label>
                             <input id="comfy-draw-max-chars" class="input" type="number" min="0" step="1" placeholder="0">
-                            <p class="form-hint">0 表示不指定；大于 0 时每张图最多保留这么多角色。</p>
+                            <p class="form-hint">0 — не задано; при значении больше 0 на каждой картинке будет не более стольких персонажей.</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">尺寸覆盖</div>
-                    <p class="form-hint" style="margin-bottom:12px;">设置生成图片的尺寸。</p>
+                    <div class="card-title">Переопределение размера</div>
+                    <p class="form-hint" style="margin-bottom:12px;">Задайте размер генерируемых картинок.</p>
                     <div class="form-row">
                         <div class="form-group">
                             <label class="form-label">Пресет размера</label>
                             <select id="comfy-draw-size-preset" class="input">
-                                <option value="832x1216">832 × 1216 竖图</option>
-                                <option value="1216x832">1216 × 832 横图</option>
-                                <option value="1024x1024">1024 × 1024 方图</option>
-                                <option value="768x1280">768 × 1280 竖图</option>
-                                <option value="1280x768">1280 × 768 横图</option>
+                                <option value="832x1216">832 × 1216 вертикальная</option>
+                                <option value="1216x832">1216 × 832 горизонтальная</option>
+                                <option value="1024x1024">1024 × 1024 квадратная</option>
+                                <option value="768x1280">768 × 1280 вертикальная</option>
+                                <option value="1280x768">1280 × 768 горизонтальная</option>
                                 <option value="custom">Свой...</option>
                             </select>
                             <div id="comfy-draw-custom-size" class="input-row hidden" style="margin-top:6px;">
@@ -639,10 +639,10 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                     <select id="comfy-prompt-preset-select" class="input"></select>
                     <div class="btn-group">
                         <button id="comfy-prompt-preset-add" class="btn btn-icon" type="button" title="Создать"><i class="fa-solid fa-plus"></i></button>
-                        <button id="comfy-prompt-preset-rename" class="btn btn-icon" type="button" title="重命名"><i class="fa-solid fa-pen"></i></button>
+                        <button id="comfy-prompt-preset-rename" class="btn btn-icon" type="button" title="Переименовать"><i class="fa-solid fa-pen"></i></button>
                         <button id="comfy-prompt-preset-save" class="btn btn-primary" type="button" title="Сохранить"><i class="fa-solid fa-floppy-disk"></i></button>
                         <label class="btn btn-icon" title="Импортировать как новый пресет" style="cursor:pointer;"><i class="fa-solid fa-download"></i><input type="file" id="comfy-prompt-preset-import" accept=".json" style="display:none;"></label>
-                        <button id="comfy-prompt-preset-export" class="btn btn-icon" type="button" title="导出当前预设"><i class="fa-solid fa-upload"></i></button>
+                        <button id="comfy-prompt-preset-export" class="btn btn-icon" type="button" title="Экспортировать текущий пресет"><i class="fa-solid fa-upload"></i></button>
                         <button id="comfy-prompt-preset-delete" class="btn btn-danger btn-icon" type="button" title="Удалить"><i class="fa-solid fa-trash"></i></button>
                     </div>
                     <div id="comfy-prompt-preset-status" class="status-text inline-status"></div>
@@ -662,7 +662,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
                         <button class="btn btn-sm" id="comfy-prompt-reset-guide" type="button"><i class="fa-solid fa-rotate-left"></i> Вернуть по умолчанию</button>
                     </div>
-                    <p class="form-hint">ComfyUI 认哪些 tag、权重和语法怎么写。</p>
+                    <p class="form-hint">Какие теги понимает ComfyUI и как записывать веса и синтаксис.</p>
                     <textarea aria-label="Руководство по тегам модели" id="comfy-prompt-guide" class="prompt-textarea" rows="8"></textarea>
                 </details>
 
@@ -677,7 +677,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
                 <div class="action-status-row">
                     <div class="btn-group">
-                        <button id="comfy-prompts-save" class="btn btn-primary" type="button"><i class="fa-solid fa-floppy-disk"></i> 保存到当前预设</button>
+                        <button id="comfy-prompts-save" class="btn btn-primary" type="button"><i class="fa-solid fa-floppy-disk"></i> Сохранить в текущий пресет</button>
                         <button id="comfy-prompts-reset-all" class="btn btn-danger" type="button"><i class="fa-solid fa-rotate-left"></i> Вернуть всё по умолчанию</button>
                     </div>
                     <div id="comfy-prompts-status" class="status-text"></div>
@@ -708,7 +708,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                         <div class="card-title"><i class="fa-solid fa-link"></i> Структура запроса</div>
                         <span class="chain-toggle-icon" aria-hidden="true"></span>
                     </summary>
-                    <p class="form-hint">实际请求由 1 条 system、1 条 user 和 1 个工具组成；点击各段查看内容，工具一节列出模型读到的字段说明。</p>
+                    <p class="form-hint">Реальный запрос состоит из 1 сообщения system, 1 сообщения user и 1 инструмента; нажмите на раздел, чтобы увидеть его содержимое. В разделе инструмента перечислены описания полей, которые получает модель.</p>
                     <div id="comfy-prompt-chain" class="prompt-chain-container"></div>
                 </details>
 
@@ -814,13 +814,13 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                             <div id="comfy-group-preset-root"></div>
                         </div>
                         <div class="card">
-                            <div class="card-title">Danbooru 资源库</div>
+                            <div class="card-title">База Danbooru</div>
                             <label class="check-row">
                                 <input type="checkbox" id="comfy-danbooru-local">
-                                <span>启用本地角色库</span>
+                                <span>Включить локальную базу персонажей</span>
                             </label>
                             <div id="comfy-danbooru-local-status" class="status-text">Не загружено</div>
-                            <p class="form-hint">启用后可离线搜索角色官方 tag，并自动填入固定外貌。</p>
+                            <p class="form-hint">После включения персонажей и их официальные теги можно искать офлайн, а фиксированная внешность заполняется автоматически.</p>
                         </div>
                     </aside></details>
 
@@ -916,7 +916,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
         <div class="mobile-nav-inner">
             <div tabindex="0" role="button" class="mobile-nav-item active" data-comfy-view="test"><i class="fa-solid fa-flask"></i><span>Тест</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item" data-comfy-view="api"><i class="fa-solid fa-key"></i><span>API</span></div>
-            <div tabindex="0" role="button" class="mobile-nav-item" data-comfy-view="workflow"><i class="fa-solid fa-microchip"></i><span>工作流</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item" data-comfy-view="workflow"><i class="fa-solid fa-microchip"></i><span>Воркфлоу</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item" data-comfy-view="params"><i class="fa-solid fa-sliders"></i><span>Параметры</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item" data-comfy-view="llm"><i class="fa-solid fa-robot"></i><span>Agent</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item comfy-advanced-only" data-comfy-view="prompts"><i class="fa-solid fa-file-code"></i><span>Промпт</span></div>

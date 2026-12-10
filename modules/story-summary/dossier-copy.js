@@ -7,7 +7,7 @@ export const DOSSIER_COPY = Object.freeze({
     from: '对方', subject: '对象', predicate: '项目', value: 'Содержимое', trend: '关系走向',
     trajectory: '当前阶段', progress: '变化进度（%）', momentInput: '关键时刻（每行一条）',
     save: 'Сохранить', saving: 'Сохранение…', cancel: 'Отмена', remove: 'Удалить',
-    removeConfirm: '删除这条记录？', confirmRemove: '确认删除',
+    removeConfirm: '删除这条记录？', confirmRemove: 'Удалить',
     required: '请填写完整后保存。', duplicate: '这个项目已有记录，请编辑已有条目。',
     changedChat: '聊天已切换，请在当前聊天重新打开编辑。',
     factTitle: '编辑状态', newFactTitle: '新增状态', relationTitle: '编辑关系',

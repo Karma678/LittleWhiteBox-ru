@@ -25,8 +25,8 @@ import {
 import { observeBackgroundTask } from '../../../shared/common/async-errors.js';
 
 
-export const BADGE_MATCHED = '当前命中';
-export const BADGE_APPLIED = '最近应用';
+export const BADGE_MATCHED = 'Совпадает';
+export const BADGE_APPLIED = 'Применён';
 
 let instanceCounter = 0;
 
@@ -283,9 +283,9 @@ export function createGroupPresetPanel(options = {}) {
     function defaultPresetName(presets) {
         const used = new Set(presets.map(preset => lowerKey(preset.name)));
         for (let n = presets.length + 1; n < presets.length + 200; n += 1) {
-            if (!used.has(lowerKey(`预设 ${n}`))) return `预设 ${n}`;
+            if (!used.has(lowerKey(`Пресет ${n}`))) return `Пресет ${n}`;
         }
-        return `预设 ${presets.length + 1}`;
+        return `Пресет ${presets.length + 1}`;
     }
 
     function openSaveForm() {
@@ -352,16 +352,16 @@ export function createGroupPresetPanel(options = {}) {
         try {
             result = await onApply(presetId);
         } catch (error) {
-            notify(`应用失败：${errorMessage(error)}`, 'error');
+            notify(`Не удалось применить: ${errorMessage(error)}`, 'error');
             return;
         }
         const status = result?.status;
         if (status === 'applied') {
             notify(result.changed
-                ? `已应用“${preset.name}”（${result.changedCount} 个分组开关变化）`
-                : `“${preset.name}”的分组开关已是目标状态`, 'success');
+                ? `Пресет «${preset.name}» применён: переключателей групп изменено — ${result.changedCount}`
+                : `Переключатели групп уже соответствуют пресету «${preset.name}»`, 'success');
         } else if (status === 'save-failed' || status === 'error') {
-            notify(`应用“${preset.name}”失败${result.message ? `：${result.message}` : ''}`, 'error');
+            notify(`Не удалось применить пресет «${preset.name}»${result.message ? `: ${result.message}` : ''}`, 'error');
         }
     }
 
@@ -600,7 +600,7 @@ export function createGroupPresetPanel(options = {}) {
         }
         if (!count) {
             const empty = create(document, 'option', {
-                text: hostList.length && !needle ? '角色卡都已绑定' : (needle ? '没有匹配的角色卡' : '没有可添加的角色卡'),
+                text: hostList.length && !needle ? 'Все карточки персонажей уже привязаны' : (needle ? 'Нет подходящих карточек персонажей' : 'Нет карточек персонажей, которые можно добавить'),
                 attrs: { value: '' },
             });
             select.appendChild(empty);
@@ -615,20 +615,20 @@ export function createGroupPresetPanel(options = {}) {
     function buildGroupSection(preset, library, presetIndex) {
         const rows = getPresetGroupRows(library, preset);
         const section = create(document, 'div', { className: 'lwb-gp-section' }, [
-            create(document, 'div', { className: 'lwb-gp-section-title', text: '分组开关' }),
-            create(document, 'div', { className: 'form-hint lwb-gp-hint', text: '应用时把分组的开关切到所选状态；选“不管”的分组保持现状。预设不会改动任何角色卡。' }),
+            create(document, 'div', { className: 'lwb-gp-section-title', text: 'Переключатели групп' }),
+            create(document, 'div', { className: 'form-hint lwb-gp-hint', text: 'При применении переключатели групп приводятся в выбранное состояние; группы с вариантом «Не менять» остаются как есть. Пресет не изменяет ни одну карточку персонажа.' }),
         ]);
         if (!rows.length) {
-            section.appendChild(create(document, 'div', { className: 'lwb-gp-empty', text: '角色库里还没有分组。先在角色库里新建分组，再回来设置开关。' }));
+            section.appendChild(create(document, 'div', { className: 'lwb-gp-empty', text: 'В библиотеке персонажей пока нет групп. Сначала создайте группу в библиотеке персонажей, а затем вернитесь, чтобы настроить переключатели.' }));
             return section;
         }
         const list = create(document, 'div', { className: 'lwb-gp-grows' });
         rows.forEach((row, rowIndex) => {
             const group = create(document, 'div', {
                 className: 'lwb-gp-seg-group',
-                attrs: { role: 'radiogroup', 'aria-label': `${row.name} 的目标开关` },
+                attrs: { role: 'radiogroup', 'aria-label': `Целевое состояние переключателя: ${row.name}` },
             });
-            const options = [['true', '开', 'lwb-gp-seg-on', true], ['false', '关', 'lwb-gp-seg-off', false], ['null', '不管', 'lwb-gp-seg-skip', null]];
+            const options = [['true', 'Вкл.', 'lwb-gp-seg-on', true], ['false', 'Выкл.', 'lwb-gp-seg-off', false], ['null', 'Не менять', 'lwb-gp-seg-skip', null]];
             for (const [stateText, text, cls, value] of options) {
                 const input = create(document, 'input', {
                     attrs: {
@@ -647,15 +647,15 @@ export function createGroupPresetPanel(options = {}) {
                 }
                 group.appendChild(create(document, 'label', {
                     className: 'lwb-gp-seg',
-                    attrs: { title: value === null ? '应用时保持这个分组现状' : undefined },
+                    attrs: { title: value === null ? 'При применении эта группа остаётся как есть' : undefined },
                 }, [input, create(document, 'span', { className: `lwb-gp-seg-text ${cls}`, text })]));
             }
             list.appendChild(create(document, 'div', { className: 'lwb-gp-grow' }, [
                 create(document, 'span', { className: 'lwb-gp-gname', text: row.name, attrs: { title: row.name } }),
                 create(document, 'span', {
                     className: 'lwb-gp-gcount',
-                    text: `角色 ${row.enabledCount}/${row.total} 开`,
-                    attrs: { title: '这个分组里目前自己开着的角色数 / 总数（仅供参考）' },
+                    text: `Включено персонажей: ${row.enabledCount}/${row.total}`,
+                    attrs: { title: 'Сколько персонажей в этой группе сейчас включено по отдельности / всего (только для справки)' },
                 }),
                 group,
             ]));
@@ -667,14 +667,14 @@ export function createGroupPresetPanel(options = {}) {
     function buildBindingSection(preset, presets, hostList) {
         const hostByAvatar = new Map((hostList || []).map(item => [item.avatar, item]));
         const section = create(document, 'div', { className: 'lwb-gp-section' }, [
-            create(document, 'div', { className: 'lwb-gp-section-title', text: '绑定角色卡' }),
+            create(document, 'div', { className: 'lwb-gp-section-title', text: 'Привязка карточек персонажей' }),
             create(document, 'div', {
                 className: 'form-hint lwb-gp-hint',
-                text: '聊天里出现任一绑定的角色卡（群聊看全体成员）就套用这个预设。',
+                text: 'Пресет применяется, если в чате есть любая из привязанных карточек персонажей (в групповом чате — любой из участников).',
             }),
         ]);
         if (!preset.bindings.length) {
-            section.appendChild(create(document, 'div', { className: 'lwb-gp-empty', text: '还没有绑定角色卡：不会自动套用，只能手动点“应用”。' }));
+            section.appendChild(create(document, 'div', { className: 'lwb-gp-empty', text: 'Карточки персонажей ещё не привязаны: пресет не будет применяться автоматически, только вручную кнопкой «Применить».' }));
         } else {
             const list = create(document, 'ul', { className: 'lwb-gp-bindings' });
             for (const binding of preset.bindings) {
@@ -686,19 +686,19 @@ export function createGroupPresetPanel(options = {}) {
                     create(document, 'span', { className: 'lwb-gp-bname', text: label, attrs: { title: binding.avatar } }),
                 ]);
                 if (missing) {
-                    item.appendChild(create(document, 'span', { className: 'lwb-gp-missing', text: '（角色卡不存在）' }));
+                    item.appendChild(create(document, 'span', { className: 'lwb-gp-missing', text: '(карточка персонажа не найдена)' }));
                     item.appendChild(create(document, 'span', { className: 'lwb-gp-bavatar', text: binding.avatar, attrs: { title: binding.avatar } }));
                 }
                 if (others.length) {
                     item.appendChild(create(document, 'span', {
                         className: 'lwb-gp-warn',
-                        text: '另一个预设也绑定了它，靠前的优先',
-                        attrs: { title: `也绑定了它的预设：${others.map(other => other.name).join('、')}` },
+                        text: 'Эта карточка привязана и к другому пресету; приоритет у того, что стоит раньше',
+                        attrs: { title: `Другие пресеты с этой привязкой: ${others.map(other => other.name).join(', ')}` },
                     }));
                 }
                 item.appendChild(button('Убрать', 'binding-remove', {
                     className: 'lwb-gp-remove',
-                    label: `移除绑定 ${label}`,
+                    label: `Убрать привязку: ${label}`,
                     focus: `rm:${preset.id}:${binding.avatar}`,
                     attrs: { 'data-avatar': binding.avatar },
                 }));
@@ -714,35 +714,35 @@ export function createGroupPresetPanel(options = {}) {
                 'data-draft-key': `select:${preset.id}`,
                 'data-focus-key': `select:${preset.id}`,
                 'data-baseline': '',
-                'aria-label': '选择要绑定的角色卡',
+                'aria-label': 'Выберите карточку персонажа для привязки',
             },
         });
-        const filter = textInput('filter', `filter:${preset.id}`, '', { placeholder: '筛选角色卡', label: '按名称或文件名筛选角色卡', type: 'search' });
+        const filter = textInput('filter', `filter:${preset.id}`, '', { placeholder: 'Фильтр карточек персонажей', label: 'Фильтровать карточки персонажей по имени или имени файла', type: 'search' });
         const optionCount = fillAddOptions(select, preset, filter.value, hostList || []);
         const addRow = create(document, 'div', { className: 'lwb-gp-add' }, [
             filter,
             select,
-            button('添加', 'binding-add', { focus: `add:${preset.id}`, className: 'btn-primary', disabled: !optionCount }),
+            button('Добавить', 'binding-add', { focus: `add:${preset.id}`, className: 'btn-primary', disabled: !optionCount }),
         ]);
         section.appendChild(addRow);
         const active = readActiveAvatars();
         const bound = new Set(preset.bindings.map(binding => binding.avatar));
         const unbound = active.filter(avatar => !bound.has(avatar));
         section.appendChild(create(document, 'div', { className: 'lwb-gp-add-active' }, [
-            button('绑定当前角色卡', 'bind-active', {
+            button('Привязать карточки персонажей текущего чата', 'bind-active', {
                 focus: `bindactive:${preset.id}`,
                 disabled: !unbound.length,
-                title: unbound.length ? '把当前聊天里还没绑定的角色卡加进来' : (active.length ? '当前聊天的角色卡都已绑定' : '当前没有打开角色聊天'),
+                title: unbound.length ? 'Привязать карточки персонажей текущего чата, которые ещё не привязаны' : (active.length ? 'Карточки персонажей текущего чата уже привязаны' : 'Сейчас не открыт чат с персонажем'),
             }),
         ]));
         if (pending?.kind === 'bind-active' && pending.presetId === preset.id) {
             const names = pending.avatars.map(avatar => hostByAvatar.get(avatar)?.name || avatar);
-            section.appendChild(confirmBar(`当前聊天有 ${names.length} 张未绑定的角色卡：${names.join('、')}。全部绑定到此预设？`, 'bind-active-confirm', '全部绑定', {}));
+            section.appendChild(confirmBar(`В текущем чате есть непривязанные карточки персонажей (${names.length} шт.): ${names.join(', ')}. Привязать их все к этому пресету?`, 'bind-active-confirm', 'Привязать все', {}));
         }
         const bindingError = errorNode(`b:${preset.id}`);
         if (bindingError) section.appendChild(bindingError);
         if (preset.bindings.length >= MAX_PRESET_BINDINGS) {
-            section.appendChild(create(document, 'div', { className: 'form-hint lwb-gp-hint', text: `单个预设最多绑定 ${MAX_PRESET_BINDINGS} 张角色卡。` }));
+            section.appendChild(create(document, 'div', { className: 'form-hint lwb-gp-hint', text: `К одному пресету можно привязать не более ${MAX_PRESET_BINDINGS} карточек персонажей.` }));
         }
         return section;
     }
@@ -753,7 +753,7 @@ export function createGroupPresetPanel(options = {}) {
             attrs: { id: `lwb-gp-${uid}-detail-${index}` },
         });
         const rename = textInput('rename', `rename:${preset.id}`, preset.name, {
-            label: '预设名称',
+            label: 'Название пресета',
             maxLength: MAX_PRESET_NAME_LENGTH * 2,
         });
         detail.appendChild(create(document, 'div', { className: 'lwb-gp-section' }, [
@@ -765,17 +765,17 @@ export function createGroupPresetPanel(options = {}) {
         detail.appendChild(buildBindingSection(preset, presets, hostList));
 
         const footer = create(document, 'div', { className: 'lwb-gp-footer' }, [
-            button('提高优先级', 'move-up', { focus: `move-up:${preset.id}`, disabled: index === 0, title: index === 0 ? '已经是最靠前的预设' : '往前移一位' }),
-            button('降低优先级', 'move-down', { focus: `move-down:${preset.id}`, disabled: index === presets.length - 1, title: index === presets.length - 1 ? '已经是最靠后的预设' : '往后移一位' }),
+            button('Повысить приоритет', 'move-up', { focus: `move-up:${preset.id}`, disabled: index === 0, title: index === 0 ? 'Этот пресет уже первый в списке' : 'Переместить на одну позицию выше' }),
+            button('Понизить приоритет', 'move-down', { focus: `move-down:${preset.id}`, disabled: index === presets.length - 1, title: index === presets.length - 1 ? 'Этот пресет уже последний в списке' : 'Переместить на одну позицию ниже' }),
             button('Создать копию', 'duplicate', { focus: `dup:${preset.id}` }),
-            button('用当前分组开关覆盖此预设', 'overwrite', { focus: `overwrite:${preset.id}` }),
+            button('Перезаписать пресет текущими переключателями групп', 'overwrite', { focus: `overwrite:${preset.id}` }),
         ]);
         detail.appendChild(footer);
         if (pending?.kind === 'overwrite' && pending.presetId === preset.id) {
             detail.appendChild(confirmBar(
-                `把此预设的分组开关全部改成角色库里当前的状态（共 ${library.groups.length} 个分组）？`,
+                `Заменить все переключатели групп этого пресета текущим состоянием библиотеки персонажей (всего групп: ${library.groups.length})?`,
                 'overwrite-confirm',
-                '确认覆盖',
+                'Перезаписать',
             ));
         }
         return detail;
@@ -790,36 +790,36 @@ export function createGroupPresetPanel(options = {}) {
         });
         const meta = create(document, 'span', { className: 'lwb-gp-meta' });
         if (badges.matched) {
-            meta.appendChild(create(document, 'span', { className: 'lwb-gp-badge lwb-gp-badge-matched', text: BADGE_MATCHED, attrs: { title: '当前聊天的角色卡命中了这个预设' } }));
+            meta.appendChild(create(document, 'span', { className: 'lwb-gp-badge lwb-gp-badge-matched', text: BADGE_MATCHED, attrs: { title: 'Карточки персонажей текущего чата соответствуют этому пресету' } }));
         }
         if (badges.applied) {
             meta.appendChild(create(document, 'span', {
                 className: 'lwb-gp-badge lwb-gp-badge-applied',
                 text: BADGE_APPLIED,
-                attrs: { title: badges.appliedStale ? '应用之后这个预设又被编辑过，需要重新应用才会生效' : '最近一次应用的是这个预设' },
+                attrs: { title: badges.appliedStale ? 'После применения пресет был изменён; чтобы изменения вступили в силу, примените его снова' : 'Последним был применён этот пресет' },
             }));
         }
-        meta.appendChild(create(document, 'span', { className: 'lwb-gp-bound', text: `绑定 ${preset.bindings.length} 张角色卡` }));
+        meta.appendChild(create(document, 'span', { className: 'lwb-gp-bound', text: `Привязано карточек персонажей: ${preset.bindings.length}` }));
 
         const row = create(document, 'div', { className: 'lwb-gp-row' }, [
-            create(document, 'span', { className: 'lwb-gp-prio', text: String(index + 1), attrs: { title: `优先级第 ${index + 1}（靠前优先）` } }),
+            create(document, 'span', { className: 'lwb-gp-prio', text: String(index + 1), attrs: { title: `Приоритет ${index + 1} (чем выше в списке, тем приоритетнее)` } }),
             create(document, 'span', { className: 'lwb-gp-name', text: preset.name, attrs: { title: preset.name } }),
             meta,
             create(document, 'span', { className: 'lwb-gp-actions' }, [
-                button('应用', 'apply', { focus: `apply:${preset.id}`, title: '立即把这个预设的分组开关应用到角色库', label: `应用预设 ${preset.name}` }),
+                button('Применить', 'apply', { focus: `apply:${preset.id}`, title: 'Сразу применить переключатели групп этого пресета к библиотеке персонажей', label: `Применить пресет ${preset.name}` }),
                 button(isOpen ? 'Свернуть' : 'Изменить', 'toggle', {
                     focus: `toggle:${preset.id}`,
                     expandedState: isOpen,
-                    label: `${isOpen ? '收起' : '编辑'}预设 ${preset.name}`,
+                    label: `${isOpen ? 'Свернуть' : 'Изменить'} пресет ${preset.name}`,
                 }),
-                button('Удалить', 'delete', { focus: `delete:${preset.id}`, className: 'btn-danger', label: `删除预设 ${preset.name}` }),
+                button('Удалить', 'delete', { focus: `delete:${preset.id}`, className: 'btn-danger', label: `Удалить пресет ${preset.name}` }),
             ]),
         ]);
         const toggle = row.querySelector('[data-action="toggle"]');
         if (toggle && isOpen) toggle.setAttribute('aria-controls', `lwb-gp-${uid}-detail-${index}`);
         item.appendChild(row);
         if (pending?.kind === 'delete' && pending.presetId === preset.id) {
-            item.appendChild(confirmBar(`确定删除预设“${preset.name}”？`, 'delete-confirm', '确认删除', { danger: true }));
+            item.appendChild(confirmBar(`Удалить пресет «${preset.name}»?`, 'delete-confirm', 'Удалить', { danger: true }));
         }
         const rowError = errorNode(`p:${preset.id}`);
         if (rowError) item.appendChild(rowError);
@@ -850,19 +850,19 @@ export function createGroupPresetPanel(options = {}) {
         root.appendChild(create(document, 'div', { className: 'lwb-gp-head' }, [
             create(document, 'div', { className: 'lwb-gp-headline' }, [
                 create(document, 'div', { className: 'lwb-gp-title', text: 'Пресеты групп' }),
-                button('存为预设', 'save-open', { focus: 'save-open', className: 'btn-primary', title: '把角色库里各分组当前的开关存成一个新预设' }),
+                button('Сохранить как пресет', 'save-open', { focus: 'save-open', className: 'btn-primary', title: 'Сохранить текущие переключатели всех групп библиотеки персонажей как новый пресет' }),
             ]),
-            create(document, 'div', { className: 'form-hint lwb-gp-hint', text: '按角色卡自动切换分组开关；没命中任何预设时保持现状。' }),
+            create(document, 'div', { className: 'form-hint lwb-gp-hint', text: 'Переключатели групп меняются автоматически по карточкам персонажей; если ни один пресет не подошёл, всё остаётся как есть.' }),
             create(document, 'div', {
                 className: `lwb-gp-status${matched ? ' matched' : ''}`,
-                text: !presets.length ? '还没有预设' : (matched ? `当前聊天命中预设：“${matched.name}”` : '当前聊天未命中任何预设'),
+                text: !presets.length ? 'Пресетов пока нет' : (matched ? `Для текущего чата подходит пресет «${matched.name}»` : 'Для текущего чата не подходит ни один пресет'),
                 attrs: { role: 'status', 'aria-live': 'polite' },
             }),
         ]));
 
         if (saveFormOpen) {
             const form = create(document, 'div', { className: 'lwb-gp-saveform' }, [
-                textInput('save-name', 'save-name', '', { label: '新预设名称', placeholder: '预设名称', maxLength: MAX_PRESET_NAME_LENGTH * 2 }),
+                textInput('save-name', 'save-name', '', { label: 'Название нового пресета', placeholder: 'Название пресета', maxLength: MAX_PRESET_NAME_LENGTH * 2 }),
                 create(document, 'span', { className: 'lwb-gp-saveform-actions' }, [
                     button('Сохранить', 'save-confirm', { focus: 'save-confirm', className: 'btn-primary' }),
                     button('Отмена', 'save-cancel', { focus: 'save-cancel' }),
@@ -871,18 +871,18 @@ export function createGroupPresetPanel(options = {}) {
             root.appendChild(form);
             const saveError = errorNode('save');
             if (saveError) root.appendChild(saveError);
-            root.appendChild(create(document, 'div', { className: 'form-hint lwb-gp-hint', text: '会记录角色库里每个分组此刻的开/关状态。' }));
+            root.appendChild(create(document, 'div', { className: 'form-hint lwb-gp-hint', text: 'Будут записаны текущие состояния (вкл./выкл.) каждой группы библиотеки персонажей.' }));
         }
 
         if (!presets.length) {
             root.appendChild(create(document, 'div', {
                 className: 'lwb-gp-empty lwb-gp-empty-block',
-                text: '还没有分组预设。先把各分组的开关调到想要的状态，点“存为预设”，再给它绑定角色卡，之后进入这些角色卡的聊天时就会自动套用。',
+                text: 'Пресетов групп пока нет. Настройте переключатели групп нужным образом и нажмите «Сохранить как пресет», затем привяжите к нему карточки персонажей — после этого при открытии чата с этими персонажами пресет будет применяться автоматически.',
             }));
         } else {
             root.appendChild(create(document, 'div', { className: 'lwb-gp-list-head' }, [
-                create(document, 'span', { className: 'lwb-gp-list-title', text: `预设（${presets.length}）` }),
-                create(document, 'span', { className: 'form-hint lwb-gp-hint', text: '顺序即优先级，靠前优先：多个预设同时命中时，用排在最前面的。' }),
+                create(document, 'span', { className: 'lwb-gp-list-title', text: `Пресеты (${presets.length})` }),
+                create(document, 'span', { className: 'form-hint lwb-gp-hint', text: 'Порядок в списке — это приоритет: чем выше, тем важнее. Если подходят несколько пресетов, применяется самый первый.' }),
             ]));
             const list = create(document, 'div', { className: 'lwb-gp-list', attrs: { role: 'list' } });
             presets.forEach((preset, index) => list.appendChild(buildItem(preset, index, presets, library, hostList, context)));

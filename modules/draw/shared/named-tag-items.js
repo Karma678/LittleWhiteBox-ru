@@ -9,7 +9,7 @@ export const NAMED_TAG_FOLD_MIN_ITEMS = 2;
 export const NAMED_TAG_PREVIEW_LIMIT = 36;
 
 /** 复制条目 / 形态时在名称后加的后缀（与复制角色一致）。 */
-export const COPY_NAME_SUFFIX = '副本';
+export const COPY_NAME_SUFFIX = '(копия)';
 
 /** 副本的名称：原名称 + “ 副本”；原名称为空时就是“副本”。 */
 export function makeCopyLabel(name) {
@@ -80,7 +80,7 @@ export function isNamedTagItemExpanded(item, total) {
 /** 折叠头里的 TAG 预览：压缩空白，超长截断加省略号；没填写时给占位文案。 */
 export function previewNamedTags(tags, limit = NAMED_TAG_PREVIEW_LIMIT) {
     const text = String(tags || '').replace(/\s+/g, ' ').trim();
-    if (!text) return '（未填写 TAG）';
+    if (!text) return '(теги не заполнены)';
     const chars = Array.from(text);
     return chars.length > limit ? `${chars.slice(0, limit).join('')}…` : text;
 }

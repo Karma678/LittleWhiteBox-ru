@@ -20,7 +20,7 @@ watch(() => state.value.chatIdentity, () => { settingsOpen.value = false; });
             <aside v-if="notice" class="map-notice" :class="{ 'is-error': isError }" role="status">
                 <p>{{ notice }}</p>
                 <template v-if="state.status === 'conflict'"><small>恢复会放弃尚未保存的更改，并使用当前聊天已保存的 OS 数据（不只是地图）。</small><button type="button" :disabled="busy" @click="adopt">放弃未保存更改并恢复</button></template>
-                <button v-else-if="state.status === 'error' || state.status === 'blocked'" type="button" :disabled="busy" @click="refresh">重新加载</button>
+                <button v-else-if="state.status === 'error' || state.status === 'blocked'" type="button" :disabled="busy" @click="refresh">Перезагрузить</button>
                 <button v-else type="button" class="map-notice-close" aria-label="关闭地图提示" @click="dismissNotice"><MapIcon name="close" /></button>
             </aside>
         </template>

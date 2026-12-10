@@ -120,10 +120,10 @@ function expandOne(character, includeDisabled) {
     const used = new Set();
     // 名称按全部形态算（停用某个形态不会改变其余形态的名称），再只留启用的。
     const named = forms.map((form, index) => {
-        let formName = form.name || `形态${index + 1}`;
+        let formName = form.name || `Форма ${index + 1}`;
         let name = index === 0 && !form.name ? base : `${base}（${formName}）`;
         if (used.has(lowerKey(name))) {
-            formName = `${form.name || '形态'}${index + 1}`;
+            formName = `${form.name || 'Форма'} ${index + 1}`;
             name = `${base}（${formName}）`;
         }
         used.add(lowerKey(name));

@@ -152,7 +152,7 @@ function submit(): void {
         />
       </label>
       <label>
-        <span>标签</span>
+        <span>Теги</span>
         <input
           v-model="draft.tags"
           type="text"

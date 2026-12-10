@@ -830,7 +830,7 @@ export function useTavernMarkdownTools(options: TavernMarkdownToolsOptions) {
             const wrap = document.createElement('span');
             wrap.className = 'xb-tavern-inline-image-error';
             const label = document.createElement('span');
-            label.textContent = error instanceof Error ? error.message : String(error || '生成失败');
+            label.textContent = error instanceof Error ? error.message : String(error || 'Ошибка генерации');
             const retry = document.createElement('button');
             retry.type = 'button';
             retry.textContent = 'Повторить';

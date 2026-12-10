@@ -28,7 +28,7 @@ export const MEMORY_COPY = Object.freeze({
     repairHint: '检查并补齐当前聊天所有缺失的检索数据；已成功的部分保留，不会重新运行 AI 维护。可能调用 Embedding API 并产生费用；结果未确认的请求，重试可能再次计费。',
     empty: '还没有维护记录', emptyEnabled: '下一次总结后，维护成果会出现在这里。',
     emptyDisabled: '自动维护未开启。', loading: '正在读取…',
-    settingsSave: '保存设置', settingsClose: 'Закрыть',
+    settingsSave: 'Сохранить настройки', settingsClose: 'Закрыть',
     settingsSaved: '设置已保存', settingsFailed: '设置未能保存',
     before: '修改前', after: '修改后', evidence: '查看原文', absent: '已移除', notSet: '未记录',
     retired: { source_changed: '原文后来有过修改，这条锚点的维护结果已不再使用。',

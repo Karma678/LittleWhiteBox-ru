@@ -265,10 +265,10 @@ const COMFY_SIZE_PRESETS = [
 const BUILTIN_WORKFLOWS = [
     {
         id: 'official-core-checkpoint',
-        name: '基础出图',
+        name: 'Базовая генерация',
         family: 'simple',
-        summary: '最稳的入门方案：选一个模型文件，直接文生图。',
-        description: '适合第一次跑通 ComfyUI。小白X 会把提示词、尺寸、采样参数填进内置工作流，并只返回预览图。',
+        summary: 'Самый надёжный вариант для начала: выберите файл модели и генерируйте картинку из текста.',
+        description: 'Подходит для первого запуска ComfyUI. 小白X подставит промпты, размер и параметры сэмплинга во встроенный воркфлоу и вернёт только картинку для предпросмотра.',
         recommended: {
             width: 512,
             height: 512,
@@ -277,14 +277,14 @@ const BUILTIN_WORKFLOWS = [
             sampler: 'euler',
             scheduler: 'normal',
         },
-        notes: '如果你不确定选什么，就先用这个。',
+        notes: 'Если не знаете, что выбрать, начните с этого варианта.',
     },
     {
         id: 'checkpoint-sdxl',
-        name: '高清出图',
+        name: 'Генерация в высоком разрешении',
         family: 'simple',
-        summary: '同一套稳定流程，但默认使用 1024 尺寸。',
-        description: '适合已经确认模型能正常出图后再使用。画面更大，也更吃显存。',
+        summary: 'Тот же надёжный процесс, но по умолчанию размер 1024.',
+        description: 'Используйте, когда убедились, что модель нормально генерирует. Картинка больше, и видеопамяти требуется больше.',
         recommended: {
             width: 1024,
             height: 1024,
@@ -293,7 +293,7 @@ const BUILTIN_WORKFLOWS = [
             sampler: 'euler',
             scheduler: 'normal',
         },
-        notes: '如果报显存不足，切回基础出图或降低尺寸。',
+        notes: 'Если не хватает видеопамяти, вернитесь к базовой генерации или уменьшите размер.',
     },
 ];
 const saveBtnStates = new WeakMap();
@@ -320,7 +320,7 @@ function createDefaultPreset() {
 function createDefaultWorkflowPreset() {
     return {
         id: 'workflow-default',
-        name: '默认工作流',
+        name: 'Воркфлоу по умолчанию',
         json: '',
         nodePositive: '',
         nodeNegative: '',
@@ -347,7 +347,7 @@ function normalizeWorkflowPresets(rawPresets, rawCustomWorkflow = {}) {
         ...createDefaultWorkflowPreset(),
         ...preset,
         id: String(preset?.id || `workflow-${Date.now()}-${index}`),
-        name: String(preset?.name || `工作流 ${index + 1}`),
+        name: String(preset?.name || `Воркфлоу ${index + 1}`),
         json: String(preset?.json || ''),
         nodePositive: String(preset?.nodePositive || ''),
         nodeNegative: String(preset?.nodeNegative || ''),
@@ -406,7 +406,7 @@ function normalizePresets(rawPresets, rawSettings = {}) {
         ...createDefaultPreset(),
         ...preset,
         id: String(preset.id || `preset-${Date.now()}-${index}`),
-        name: String(preset.name || `预设 ${index + 1}`),
+        name: String(preset.name || `Пресет ${index + 1}`),
         width: normalizeNumber(preset.width, 1024, 64, 2048),
         height: normalizeNumber(preset.height, 1024, 64, 2048),
         positivePrefix: String(preset.positivePrefix ?? ''),
@@ -561,7 +561,7 @@ export async function loadSettings() {
         console.error('[ComfyDraw] 加载设置失败:', error);
         settingsCache = null;
         settingsLoaded = false;
-        drawNotify.error('无法读取 ComfyUI 配置，已禁止保存，请稍后重试', 'ComfyUI');
+        drawNotify.error('Не удалось прочитать настройки ComfyUI, сохранение заблокировано. Повторите попытку позже', 'ComfyUI');
         throw error;
     }
 }
@@ -742,7 +742,7 @@ function buildWorkflowNodeMapFromForm() {
 
 function validateWorkflowPresetDraftOrThrow({ json, nodeMap }) {
     if (!nodeMap.positive || !nodeMap.saveImage) {
-        throw new Error('请至少填写正向提示词节点和 SaveImage 节点。');
+        throw new Error('Укажите хотя бы узел позитивного промпта и узел SaveImage.');
     }
     const workflow = parseComfyApiWorkflowJson(json);
     validateComfyWorkflowNodeMap(workflow, nodeMap);
@@ -904,7 +904,7 @@ function isDirectConnection(settings = getSettings()) {
 
 function createComfyUrl(path, query = {}, settings = getSettings()) {
     const base = String(settings.host || '').trim();
-    if (!base) throw new Error('请先填写 ComfyUI 地址');
+    if (!base) throw new Error('Сначала укажите адрес ComfyUI');
     // 直接用 new URL(path, base) 会在 base 同时带路径和 query 时把补的 '/' 拼进 query，
     // 导致反代基础路径丢失；改为显式拼 pathname，同时保留 base 上的 query 参数。
     const url = new URL(base);
@@ -918,7 +918,7 @@ function createComfyUrl(path, query = {}, settings = getSettings()) {
 
 async function requestComfyTransport(path, body = {}, { signal, timeoutMs, generationConfig, attempt } = {}) {
     const settings = generationConfig || getSettings();
-    if (!settings.host) throw new Error('请先填写 ComfyUI 地址');
+    if (!settings.host) throw new Error('Сначала укажите адрес ComfyUI');
     if (isDirectConnection(settings) && path === 'ping') {
         await testComfyDirectConnection({ signal, timeoutMs, generationConfig: settings });
         return { ok: true, json: async () => ({}) };
@@ -955,7 +955,7 @@ async function requestComfyTransport(path, body = {}, { signal, timeoutMs, gener
         return response;
     } catch (error) {
         if (path === 'generate' && isComfyProxyGenerateFailure(error)) {
-            throw withImageRequestOutcome(new Error(buildComfyProxyGenerateError(error?.message || 'ComfyUI 生成失败', error?.status)),
+            throw withImageRequestOutcome(new Error(buildComfyProxyGenerateError(error?.message || 'ComfyUI не смогла сгенерировать картинку', error?.status)),
                 error.imageRequestOutcome ?? ImageRequestOutcome.UNKNOWN);
         }
         if (error?.name === 'AbortError') error.uncertain = true;
@@ -1040,18 +1040,18 @@ async function testComfyDirectConnection({ signal, timeoutMs, generationConfig }
 function isComfyProxyGenerateFailure(error) {
     const msg = String(error?.message || error || '').toLowerCase();
     return msg.includes('did not return any recognizable outputs')
-        || msg.includes('未返回图片数据')
+        || msg.includes('не вернула данные картинки')
         || msg.includes('execution_cached')
         || msg.includes('cached-empty');
 }
 
 function buildComfyProxyGenerateError(message, status = null) {
     const raw = String(message || '').trim();
-    const prefix = status ? `ComfyUI 取图失败（HTTP ${status}）` : 'ComfyUI 取图失败';
+    const prefix = status ? `Не удалось получить картинку от ComfyUI (HTTP ${status})` : 'Не удалось получить картинку от ComfyUI';
     if (/did not return any recognizable outputs|未返回图片数据|execution_cached|cached-empty/i.test(raw)) {
-        return `${prefix}：ComfyUI 可能已经出图，但这次没有把图片返回到酒馆。请先检查 ComfyUI 输出目录；如果反复出现，可以换另一种连接方式对照。`;
+        return `${prefix}: возможно, ComfyUI уже сгенерировала картинку, но на этот раз не вернула её в SillyTavern. Сначала проверьте папку вывода ComfyUI; если проблема повторяется, для сравнения переключитесь на другой способ подключения.`;
     }
-    return `${prefix}：${raw || '后端返回失败'}`;
+    return `${prefix}: ${raw || 'сервер вернул ошибку'}`;
 }
 
 async function fetchComfyDirectImageFromWorkflow(workflow, {
@@ -1073,7 +1073,7 @@ async function fetchComfyDirectImageFromWorkflow(workflow, {
             generationConfig,
         });
         const promptId = data?.prompt_id;
-        if (!promptId) throw new Error('ComfyUI 未返回任务 ID');
+        if (!promptId) throw new Error('ComfyUI не вернула ID задачи');
 
         let item = null;
         let cachedEmptySince = 0;
@@ -1097,7 +1097,7 @@ async function fetchComfyDirectImageFromWorkflow(workflow, {
             if (item.status?.status_str === 'success') {
                 cachedEmptySince ||= Date.now();
                 if (Date.now() - cachedEmptySince > 15000) {
-                    throw new Error('ComfyUI 可能已经出图，但这次没有把图片返回到酒馆。请先检查 ComfyUI 输出目录；如果反复出现，可以换另一种连接方式对照。');
+                    throw new Error('ComfyUI, возможно, уже сгенерировала картинку, но на этот раз не вернула её в SillyTavern. Сначала проверьте папку вывода ComfyUI; если проблема повторяется, для сравнения переключитесь на другой способ подключения.');
                 }
             }
 
@@ -1107,7 +1107,7 @@ async function fetchComfyDirectImageFromWorkflow(workflow, {
             const errorType = signal?.aborted ? ErrorType.ABORTED : ErrorType.TIMEOUT;
             throw Object.assign(new Error(errorType.desc), { errorType });
         }
-        if (!item) throw new Error('ComfyUI 未返回生成结果');
+        if (!item) throw new Error('ComfyUI не вернула результат генерации');
 
         if (item.status?.status_str === 'error') {
             throw withImageRequestOutcome(executionError.comfyExecutionError(item.status), ImageRequestOutcome.REJECTED);
@@ -1116,9 +1116,9 @@ async function fetchComfyDirectImageFromWorkflow(workflow, {
         const imgInfo = resolveComfyDirectOutputImage(item, workflow, preferredSaveImageNodeId);
         if (!imgInfo) {
             const suffix = item?.status?.status_str === 'success'
-                ? '请先检查 ComfyUI 输出目录；如果反复出现，可以换另一种连接方式对照。'
-                : '请稍后重试，或检查 ComfyUI 是否正常出图。';
-            throw new Error(`ComfyUI 未返回图片数据。${suffix}`);
+                ? 'Сначала проверьте папку вывода ComfyUI; если проблема повторяется, для сравнения переключитесь на другой способ подключения.'
+                : 'Повторите попытку позже или проверьте, нормально ли ComfyUI генерирует картинки.';
+            throw new Error(`ComfyUI не вернула данные картинки. ${suffix}`);
         }
 
         if (allResults) {
@@ -1207,7 +1207,7 @@ async function requestComfyImage({ prompt, negativePrompt = '', params = {}, pre
             generationConfig: settings,
         });
         const data = await response.json();
-        if (!data?.data) throw new Error('ComfyUI 未返回图片数据');
+        if (!data?.data) throw new Error('ComfyUI не вернула данные картинки');
         if (settings.publicCollection) return data.data;
         return String(data.data || '');
     } catch (error) { throw attempt.failure(error); }
@@ -1484,7 +1484,7 @@ async function createOverlay() {
             resolve(overlayElement);
         }, { once: true });
         overlayFrame?.addEventListener('error', () => {
-            reject(new Error('ComfyUI 设置页加载失败'));
+            reject(new Error('Не удалось загрузить страницу настроек ComfyUI'));
         }, { once: true });
     });
 
@@ -1592,7 +1592,7 @@ function bindOverlayEvents() {
             const nextMode = button.dataset.comfyMode === 'auto' ? 'auto' : 'manual';
             const ok = await withSaveTimeout(updateSettingsPersistent((settings) => {
                 settings.mode = nextMode;
-            }, '模式已保存', { silent: false }));
+            }, 'Режим сохранён', { silent: false }));
             if (!ok) return;
             fillForm(getSettings());
             try {
@@ -1605,7 +1605,7 @@ function bindOverlayEvents() {
         const checked = event.target.checked === true;
         const ok = await withSaveTimeout(updateSettingsPersistent((settings) => {
             settings.showFloorButton = checked;
-        }, '楼层按钮设置已保存', { silent: false }));
+        }, 'Настройки кнопки у сообщения сохранены', { silent: false }));
         if (!ok) return;
         const settings = getSettings();
         fillForm(settings);
@@ -1618,7 +1618,7 @@ function bindOverlayEvents() {
         const checked = event.target.checked === true;
         const ok = await withSaveTimeout(updateSettingsPersistent((settings) => {
             settings.showFloatingButton = checked;
-        }, '悬浮按钮设置已保存', { silent: false }));
+        }, 'Настройки плавающей кнопки сохранены', { silent: false }));
         if (!ok) return;
         const settings = getSettings();
         fillForm(settings);
@@ -1674,22 +1674,22 @@ function bindOverlayEvents() {
         const preset = {
             ...readPresetFromForm(),
             id: `preset-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            name: prompt('输入预设名称：', '新预设') || '新预设',
+            name: prompt('Введите название пресета:', 'Новый пресет') || 'Новый пресет',
         };
         const ok = await withSaveTimeout(updateSettingsPersistent((draft) => {
             draft.presets = [...draft.presets, preset];
             draft.selectedPresetId = preset.id;
-        }, '已创建预设', { silent: false }));
+        }, 'Пресет создан', { silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#comfy-draw-preset-rename')?.addEventListener('click', async () => {
         const settings = getSettings();
         const preset = getActivePreset(settings);
-        const name = prompt('输入新名称：', preset.name || 'Пресет');
+        const name = prompt('Введите новое название:', preset.name || 'Пресет');
         if (!name) return;
         const ok = await withSaveTimeout(updateSettingsPersistent((draft) => {
             draft.presets = draft.presets.map((item) => item.id === preset.id ? { ...item, name } : item);
-        }, '预设已重命名', { silent: false }));
+        }, 'Пресет переименован', { silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#comfy-draw-preset-delete')?.addEventListener('click', async () => {
@@ -1699,12 +1699,12 @@ function bindOverlayEvents() {
             return;
         }
         const preset = getActivePreset(settings);
-        if (!confirm(`删除预设「${preset.name}」？`)) return;
+        if (!confirm(`Удалить пресет «${preset.name}»?`)) return;
         const presets = settings.presets.filter(item => item.id !== preset.id);
         const ok = await withSaveTimeout(updateSettingsPersistent((draft) => {
             draft.presets = presets;
             draft.selectedPresetId = presets[0]?.id || 'default';
-        }, '预设已删除', { silent: false }));
+        }, 'Пресет удалён', { silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#comfy-draw-preset-save')?.addEventListener('click', async (event) => {
@@ -1716,11 +1716,11 @@ function bindOverlayEvents() {
             Object.assign(draft, form);
             draft.presets = draft.presets.map((item) => item.id === preset.id ? nextPreset : item);
             draft.selectedPresetId = preset.id;
-        }, '预设已保存', { notify: false, silent: false }), {
+        }, 'Пресет сохранён', { notify: false, silent: false }), {
             statusElementId: 'comfy-draw-params-status',
-            pendingText: '正在保存预设...',
-            successText: '预设已保存到小白X配置文件',
-            errorText: '预设保存失败，请重试',
+            pendingText: 'Сохранение пресета...',
+            successText: 'Пресет сохранён в файл конфигурации 小白X',
+            errorText: 'Не удалось сохранить пресет, повторите попытку',
         });
         if (ok) fillForm(getSettings());
     });
@@ -1738,14 +1738,14 @@ function bindOverlayEvents() {
                 nodeSeed: preset.nodeSeed,
                 nodeSaveImage: preset.nodeSaveImage,
             };
-        }, '工作流预设已切换', { notify: false, silent: false }));
+        }, 'Пресет воркфлоу переключён', { notify: false, silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#comfy-workflow-preset-add')?.addEventListener('click', async () => {
         const preset = {
             ...createDefaultWorkflowPreset(),
             id: `workflow-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            name: prompt('输入工作流预设名称：', '新工作流') || '新工作流',
+            name: prompt('Введите название пресета воркфлоу:', 'Новый воркфлоу') || 'Новый воркфлоу',
         };
         const ok = await withSaveTimeout(updateSettingsPersistent((draft) => {
             draft.workflowPresets = [...(draft.workflowPresets || []), preset];
@@ -1759,27 +1759,27 @@ function bindOverlayEvents() {
                 nodeSeed: preset.nodeSeed,
                 nodeSaveImage: preset.nodeSaveImage,
             };
-        }, '已创建工作流预设', { silent: false }));
+        }, 'Пресет воркфлоу создан', { silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#comfy-workflow-preset-rename')?.addEventListener('click', async () => {
         const settings = getSettings();
         const preset = getActiveWorkflowPreset(settings);
-        const name = prompt('输入新名称：', preset.name || '工作流');
+        const name = prompt('Введите новое название:', preset.name || 'Воркфлоу');
         if (!name) return;
         const ok = await withSaveTimeout(updateSettingsPersistent((draft) => {
             draft.workflowPresets = draft.workflowPresets.map((item) => item.id === preset.id ? { ...item, name } : item);
-        }, '工作流预设已重命名', { silent: false }));
+        }, 'Пресет воркфлоу переименован', { silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#comfy-workflow-preset-delete')?.addEventListener('click', async () => {
         const settings = getSettings();
         if ((settings.workflowPresets || []).length <= 1) {
-            drawNotify.warning('至少保留一个工作流预设');
+            drawNotify.warning('Нужно оставить хотя бы один пресет воркфлоу');
             return;
         }
         const preset = getActiveWorkflowPreset(settings);
-        if (!confirm(`删除工作流预设「${preset.name}」？`)) return;
+        if (!confirm(`Удалить пресет воркфлоу «${preset.name}»?`)) return;
         const workflowPresets = settings.workflowPresets.filter((item) => item.id !== preset.id);
         const nextPreset = workflowPresets[0] || createDefaultWorkflowPreset();
         const ok = await withSaveTimeout(updateSettingsPersistent((draft) => {
@@ -1794,7 +1794,7 @@ function bindOverlayEvents() {
                 nodeSeed: nextPreset.nodeSeed,
                 nodeSaveImage: nextPreset.nodeSaveImage,
             };
-        }, '工作流预设已删除', { silent: false }));
+        }, 'Пресет воркфлоу удалён', { silent: false }));
         if (ok) fillForm(getSettings());
     });
     // 拉取模型按钮
@@ -1805,12 +1805,12 @@ function bindOverlayEvents() {
             const doc = getSettingsDocument() || document;
             const icon = doc.createElement('i');
             if (icon) icon.className = 'fa-solid fa-spinner fa-spin';
-            button.replaceChildren(icon, doc.createTextNode(' 拉取中...'));
+            button.replaceChildren(icon, doc.createTextNode(' Получение...'));
         }
         try {
             const saved = await saveAllSettings({ notify: false });
             if (!saved) {
-                updateStatusText('comfy-draw-workflow-status', 'error', '保存当前连接配置失败，请重试');
+                updateStatusText('comfy-draw-workflow-status', 'error', 'Не удалось сохранить текущие настройки подключения, повторите попытку');
                 return;
             }
             await refreshComfyOptions({ notify: true });
@@ -1820,7 +1820,7 @@ function bindOverlayEvents() {
                 const doc = getSettingsDocument() || document;
                 const icon = doc.createElement('i');
                 if (icon) icon.className = 'fa-solid fa-rotate';
-                button.replaceChildren(icon, doc.createTextNode(' 拉取模型'));
+                button.replaceChildren(icon, doc.createTextNode(' Получить модели'));
             }
         }
     });
@@ -1828,7 +1828,7 @@ function bindOverlayEvents() {
         const builtinWorkflowId = getValue('comfy-builtin-workflow') || DEFAULT_COMFY_DRAW_SETTINGS.builtinWorkflowId;
         const ok = await withSaveTimeout(updateSettingsPersistent((draft) => {
             draft.builtinWorkflowId = builtinWorkflowId;
-        }, '内置工作流已保存', { notify: false, silent: false }));
+        }, 'Встроенный воркфлоу сохранён', { notify: false, silent: false }));
         if (ok) refreshBuiltinWorkflowPanel(getSettings());
     });
     querySettings('#comfy-builtin-workflow-apply')?.addEventListener('click', async (event) => {
@@ -1851,9 +1851,9 @@ function bindOverlayEvents() {
                 preset.steps = normalizeNumber(recommended.steps, preset.steps, 1, 150);
                 preset.cfg = normalizeNumber(recommended.cfg, preset.cfg, 1, 30);
             }
-        }, '已应用内置工作流推荐参数', { notify: false, silent: false }));
+        }, 'Применены рекомендуемые параметры встроенного воркфлоу', { notify: false, silent: false }));
         handleSaveResult(ok, button, 'fa-solid fa-wand-magic-sparkles');
-        if (!ok) drawNotify.error('应用失败，请重试', 'ComfyUI');
+        if (!ok) drawNotify.error('Не удалось применить, повторите попытку', 'ComfyUI');
         if (ok) fillForm(getSettings());
     });
     // 高级参数面板展开/折叠（简单模式内）
@@ -1865,19 +1865,19 @@ function bindOverlayEvents() {
         section.classList.toggle('hidden', !isHidden);
         const icon = document.createElement('i');
         icon.className = isHidden ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down';
-        btn.replaceChildren(icon, document.createTextNode(isHidden ? ' 收起' : ' 展开'));
+        btn.replaceChildren(icon, document.createTextNode(isHidden ? ' Свернуть' : ' Развернуть'));
     });
     // 工作流模式切换（顶部二选一）
     querySettings('#comfy-workflow-mode-simple')?.addEventListener('click', async () => {
         const ok = await withSaveTimeout(updateSettingsPersistent((draft) => {
             draft.workflowMode = 'simple';
-        }, '已切换到简单模式', { silent: false }));
+        }, 'Переключено в простой режим', { silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#comfy-workflow-mode-custom')?.addEventListener('click', async () => {
         const ok = await withSaveTimeout(updateSettingsPersistent((draft) => {
             draft.workflowMode = 'custom';
-        }, '已切换到自定义模式', { silent: false }));
+        }, 'Переключено в режим своего воркфлоу', { silent: false }));
         if (ok) fillForm(getSettings());
     });
     // 自定义工作流：JSON 文件导入
@@ -1888,25 +1888,25 @@ function bindOverlayEvents() {
             const text = await file.text();
             parseComfyApiWorkflowJson(text);
             setValue('comfy-workflow-json', text);
-            drawNotify.success('工作流已导入，请配置节点映射后保存', 'ComfyUI');
+            drawNotify.success('Воркфлоу импортирован. Настройте соответствие узлов и сохраните', 'ComfyUI');
         } catch (e) {
-            drawNotify.error(e.message || '工作流格式错误：需要 API Format workflow JSON', 'ComfyUI');
+            drawNotify.error(e.message || 'Неверный формат воркфлоу: нужен JSON воркфлоу в формате API (API Format)', 'ComfyUI');
         }
         event.target.value = ''; // 重置以允许重复导入同一文件
     });
     // 自定义工作流：清空
     querySettings('#comfy-workflow-clear')?.addEventListener('click', () => {
         setValue('comfy-workflow-json', '');
-        drawNotify.info('已清空工作流内容', 'ComfyUI');
+        drawNotify.info('Содержимое воркфлоу очищено', 'ComfyUI');
     });
     const saveComfyWorkflowField = async (label, mutator, statusElementId = 'comfy-draw-workflow-status') => {
-        updateStatusText(statusElementId, '', `${label}保存中...`);
-        const ok = await withSaveTimeout(updateSettingsPersistent(mutator, `${label}已保存`, { notify: false, silent: false }));
-        const successText = `${label}已保存`;
+        updateStatusText(statusElementId, '', `${label}: сохранение...`);
+        const ok = await withSaveTimeout(updateSettingsPersistent(mutator, `${label}: сохранено`, { notify: false, silent: false }));
+        const successText = `${label}: сохранено`;
         updateStatusText(
             statusElementId,
             ok ? 'success' : 'error',
-            ok ? successText : `${label}保存失败，请重试`,
+            ok ? successText : `${label}: не удалось сохранить, повторите попытку`,
         );
         if (ok) {
             setTimeout(() => {
@@ -1988,10 +1988,10 @@ function bindOverlayEvents() {
                 nodeSeed: nextPreset.nodeSeed,
                 nodeSaveImage: nextPreset.nodeSaveImage,
             };
-        }, '工作流预设已保存', { notify: false, silent: false }), {
+        }, 'Пресет воркфлоу сохранён', { notify: false, silent: false }), {
             statusElementId: 'comfy-workflow-preset-status',
-            pendingText: '正在保存工作流预设...',
-            successText: '工作流预设已保存',
+            pendingText: 'Сохранение пресета воркфлоу...',
+            successText: 'Пресет воркфлоу сохранён',
             errorText: 'Не удалось сохранить, повторите попытку',
         });
         if (ok) fillForm(getSettings());
@@ -2022,7 +2022,7 @@ function bindOverlayEvents() {
         }, 'Число повторов сохранено', { notify: false, silent: false }));
         if (!ok) {
             setPlannerRetryInput(getSharedDrawSettings().plannerMaxRetries);
-            drawNotify.error('重试次数保存失败，请重试');
+            drawNotify.error('Не удалось сохранить число повторов, повторите попытку');
         }
     });
     querySettings('#comfy-danbooru-local')?.addEventListener('change', async (event) => {
@@ -2044,7 +2044,7 @@ function bindOverlayEvents() {
                     fieldDescriptions: active.fieldDescriptions,
                 };
             }
-        }, '提示词预设已切换', { notify: false, silent: false }));
+        }, 'Пресет промптов переключён', { notify: false, silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#comfy-prompt-preset-add')?.addEventListener('click', async () => {
@@ -2052,7 +2052,7 @@ function bindOverlayEvents() {
         const preset = {
             ...current,
             id: `prompt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            name: prompt('输入提示词预设名称：', `提示词-${(getSettings().promptPresets || []).length + 1}`) || `提示词-${(getSettings().promptPresets || []).length + 1}`,
+            name: prompt('Введите название пресета промптов:', `Промпты-${(getSettings().promptPresets || []).length + 1}`) || `Промпты-${(getSettings().promptPresets || []).length + 1}`,
         };
         const ok = await withSaveTimeout(updateSettingsPersistent((settings) => {
             settings.promptPresets = [...settings.promptPresets, preset];
@@ -2063,27 +2063,27 @@ function bindOverlayEvents() {
                 sceneRules: preset.sceneRules,
                 fieldDescriptions: preset.fieldDescriptions,
             };
-        }, '已创建提示词预设', { notify: false, silent: false }));
+        }, 'Пресет промптов создан', { notify: false, silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#comfy-prompt-preset-rename')?.addEventListener('click', async () => {
         const settings = getSettings();
         const preset = getActivePromptPreset(settings);
-        const name = prompt('输入新名称：', preset.name || 'Пресет промптов');
+        const name = prompt('Введите новое название:', preset.name || 'Пресет промптов');
         if (!name) return;
         const ok = await withSaveTimeout(updateSettingsPersistent((draft) => {
             draft.promptPresets = draft.promptPresets.map((item) => item.id === preset.id ? { ...item, name } : item);
-        }, '提示词预设已重命名', { notify: false, silent: false }));
+        }, 'Пресет промптов переименован', { notify: false, silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#comfy-prompt-preset-delete')?.addEventListener('click', async () => {
         const settings = getSettings();
         if ((settings.promptPresets || []).length <= 1) {
-            drawNotify.warning('至少保留一个提示词预设');
+            drawNotify.warning('Нужно оставить хотя бы один пресет промптов');
             return;
         }
         const preset = getActivePromptPreset(settings);
-        if (!confirm(`删除提示词预设「${preset.name}」？`)) return;
+        if (!confirm(`Удалить пресет промптов «${preset.name}»?`)) return;
         const nextPresets = settings.promptPresets.filter((item) => item.id !== preset.id);
         const ok = await withSaveTimeout(updateSettingsPersistent((draft) => {
             draft.promptPresets = nextPresets;
@@ -2097,7 +2097,7 @@ function bindOverlayEvents() {
                     fieldDescriptions: active.fieldDescriptions,
                 };
             }
-        }, '提示词预设已删除', { notify: false, silent: false }));
+        }, 'Пресет промптов удалён', { notify: false, silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#comfy-prompt-preset-save')?.addEventListener('click', async (event) => {
@@ -2115,9 +2115,9 @@ function bindOverlayEvents() {
             };
         }, 'Пресет промптов сохранён', { notify: false, silent: false }), {
             statusElementId: 'comfy-prompt-preset-status',
-            pendingText: '正在保存提示词预设...',
+            pendingText: 'Сохранение пресета промптов...',
             successText: 'Пресет промптов сохранён',
-            errorText: '提示词预设保存失败，请重试',
+            errorText: 'Не удалось сохранить пресет промптов, повторите попытку',
         });
         if (ok) fillForm(getSettings());
     });
@@ -2136,9 +2136,9 @@ function bindOverlayEvents() {
             };
         }, 'Пресет промптов сохранён', { notify: false, silent: false }), {
             statusElementId: 'comfy-prompts-status',
-            pendingText: '正在保存提示词模板...',
-            successText: '提示词模板已保存到当前预设',
-            errorText: '提示词模板保存失败，请重试',
+            pendingText: 'Сохранение шаблонов промптов...',
+            successText: 'Шаблоны промптов сохранены в текущем пресете',
+            errorText: 'Не удалось сохранить шаблоны промптов, повторите попытку',
         });
         if (ok) fillForm(getSettings());
     });
@@ -2158,7 +2158,7 @@ function bindOverlayEvents() {
         renderPromptChainPreview();
     });
     querySettings('#comfy-prompts-reset-all')?.addEventListener('click', () => {
-        if (!confirm('确认恢复当前提示词模板为默认值？')) return;
+        if (!confirm('Вернуть текущие шаблоны промптов к значениям по умолчанию?')) return;
         const defaults = getPromptPresetDefaults(getActivePromptPreset(getSettings()).name);
         setValue('comfy-prompt-system', defaults.topSystem);
         setValue('comfy-prompt-guide', defaults.tagGuideContent);
@@ -2194,7 +2194,7 @@ function bindOverlayEvents() {
             const text = await file.text();
             const payload = JSON.parse(text);
             if (payload?._type !== 'comfy-draw-prompt-template' || payload?._version !== 1) {
-                throw new Error('不是有效的 ComfyUI 提示词预设文件');
+                throw new Error('Файл не является допустимым пресетом промптов ComfyUI');
             }
             if (typeof payload.topSystem !== 'string' || typeof payload.tagGuideContent !== 'string' || typeof payload.sceneRules !== 'string') {
                 throw new Error('不是有效的提示词模板文件');
@@ -2202,7 +2202,7 @@ function bindOverlayEvents() {
             parseFieldDescriptions(payload.fieldDescriptions);
             const name = (typeof payload.name === 'string' && payload.name.trim())
                 ? payload.name.trim()
-                : (file.name.replace(/\.json$/i, '').trim() || `导入的预设-${(getSettings().promptPresets || []).length + 1}`);
+                : (file.name.replace(/\.json$/i, '').trim() || `Импортированный пресет-${(getSettings().promptPresets || []).length + 1}`);
             const preset = {
                 id: `prompt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
                 name,
@@ -2215,10 +2215,10 @@ function bindOverlayEvents() {
             const ok = await withSaveTimeout(updateSettingsPersistent((settings) => {
                 settings.promptPresets = [...settings.promptPresets, preset];
                 settings.selectedPromptPresetId = preset.id;
-            }, `已导入为新预设「${name}」`, { notify: true, silent: false }));
+            }, `Импортирован как новый пресет «${name}»`, { notify: true, silent: false }));
             if (ok) fillForm(getSettings());
         } catch (error) {
-            drawNotify.error(error?.message || '导入失败', 'ComfyUI');
+            drawNotify.error(error?.message || 'Не удалось импортировать', 'ComfyUI');
         } finally {
             event.target.value = '';
         }
@@ -2242,9 +2242,9 @@ function bindOverlayEvents() {
     querySettings('#comfy-filter-save')?.addEventListener('click', async (event) => {
         await runSaveButtonTask(event.currentTarget, () => saveSharedDrawSettings({ notify: false }), {
             statusElementId: 'comfy-filter-status',
-            pendingText: '正在保存过滤规则...',
+            pendingText: 'Сохранение правил фильтрации...',
             successText: 'Правила фильтрации сохранены',
-            errorText: '过滤规则保存失败，请重试',
+            errorText: 'Не удалось сохранить правила фильтрации, повторите попытку',
         });
     });
     bindWorldbookUploadEvents();
@@ -2539,29 +2539,29 @@ function updateConnectionModeUI(
     const status = getSettingsElement('comfy-draw-api-status');
     const workflowStatus = getSettingsElement('comfy-draw-workflow-status');
     const statusText = usesServerJobs
-        ? '批量出图将由小白X后台任务连接 ComfyUI。'
+        ? 'Пакетная генерация будет подключаться к ComfyUI через фоновые задачи 小白X.'
         : isDirect
-            ? '当前使用浏览器直连 ComfyUI。'
-            : '当前使用酒馆后端代理连接 ComfyUI。';
+            ? 'Сейчас ComfyUI подключается напрямую из браузера.'
+            : 'Сейчас ComfyUI подключается через прокси сервера SillyTavern.';
     authRow?.classList.toggle('hidden', !isDirect && !usesServerJobs);
     if (connectionHint) {
         connectionHint.textContent = usesServerJobs
-            ? '后台批量任务会从酒馆服务器访问 ComfyUI；需要登录时可在这里填写认证信息。'
+            ? 'Фоновые пакетные задачи обращаются к ComfyUI с сервера SillyTavern; если требуется вход, укажите данные авторизации здесь.'
             : isDirect
-                ? '浏览器直连会从当前浏览器访问 ComfyUI；需要登录时可在这里填写认证信息。'
-                : '酒馆代理会通过 SillyTavern 转发请求；这里不填写 ComfyUI 认证信息。';
+                ? 'При прямом подключении запросы к ComfyUI идут из текущего браузера; если требуется вход, укажите данные авторизации здесь.'
+                : 'Прокси через SillyTavern пересылает запросы через сервер; данные авторизации ComfyUI здесь не указываются.';
     }
     if (connectionModeNote) {
         connectionModeNote.textContent = usesServerJobs
-            ? '后台任务由酒馆服务器直接访问上方地址，地址里的反代基础路径和 query 都会保留，与连接模式无关。'
+            ? 'Фоновые задачи обращаются к указанному выше адресу прямо с сервера SillyTavern; базовый путь обратного прокси и параметры запроса в адресе сохраняются независимо от режима подключения.'
             : isDirect
-                ? '如果直连偶发连接失败，可以先换酒馆代理对照。'
-                : '如果代理偶发拿不到图，可以先检查 ComfyUI 输出目录，或换浏览器直连对照。';
+                ? 'Если прямое подключение иногда не удаётся, для сравнения переключитесь на прокси через SillyTavern.'
+                : 'Если прокси иногда не возвращает картинки, проверьте папку вывода ComfyUI или для сравнения переключитесь на прямое подключение из браузера.';
     }
     if (hostHint) {
         hostHint.textContent = usesServerJobs || !isDirect
-            ? '填写酒馆服务器能访问到的 ComfyUI 地址。'
-            : '填写当前浏览器能访问到的 ComfyUI 地址。';
+            ? 'Укажите адрес ComfyUI, доступный с сервера SillyTavern.'
+            : 'Укажите адрес ComfyUI, доступный из текущего браузера.';
     }
     if (status) {
         status.textContent = statusText;
@@ -2583,7 +2583,7 @@ function populateModelSelect(models = []) {
     if (!modelList.length) {
         const opt = document.createElement('option');
         opt.value = '';
-        opt.textContent = '未找到可直接出图的模型';
+        opt.textContent = 'Не найдено моделей, с которыми можно генерировать, выбрав только файл модели';
         select.appendChild(opt);
     } else {
         modelList.forEach(model => {
@@ -2627,13 +2627,13 @@ function refreshBuiltinWorkflowPanel(settings = getSettings()) {
 
 // 刷新 ComfyUI 模型和采样器列表
 async function refreshComfyOptions({ notify = true, timeoutMs = getSettings().timeout || 120000 } = {}) {
-    if (notify) updateStatusText('comfy-draw-workflow-status', '', '正在获取模型列表...');
+    if (notify) updateStatusText('comfy-draw-workflow-status', '', 'Получение списка моделей...');
     try {
         const models = await fetchComfyModels({ timeoutMs });
 
         await updateSettingsPersistent((draft) => {
             draft.modelCache = models || [];
-        }, '模型列表已更新', { notify, silent: !notify });
+        }, 'Список моделей обновлён', { notify, silent: !notify });
 
         populateModelSelect(models || []);
 
@@ -2642,15 +2642,15 @@ async function refreshComfyOptions({ notify = true, timeoutMs = getSettings().ti
             updateComfyOptionStatus(
                 count ? 'success' : 'error',
                 count
-                    ? `已获取 ${count} 个可直接出图的模型；采样器/调度器后台刷新中`
-                    : '没有找到“只选一个模型文件就能画”的模型；如果你的模型需要多个文件，请导入自定义工作流',
+                    ? `Получено моделей, готовых к генерации: ${count}; сэмплер и планировщик обновляются в фоне`
+                    : 'Не найдено моделей, с которыми можно рисовать, выбрав только один файл модели; если вашей модели нужно несколько файлов, импортируйте свой воркфлоу',
             );
         }
         observeBackgroundTask(refreshComfySamplerOptions({ notify: false, timeoutMs: Math.max(timeoutMs, 30000) }), { source: import.meta.url, operation: "refreshComfyOptions" });
         return true;
     } catch (error) {
         console.error('[ComfyDraw] refreshComfyOptions failed:', error);
-        if (notify) updateComfyOptionStatus('error', error?.message || '获取失败');
+        if (notify) updateComfyOptionStatus('error', error?.message || 'Не удалось получить');
         return false;
     }
 }
@@ -2661,7 +2661,7 @@ async function refreshComfySamplerOptions({ notify = true, timeoutMs = Math.max(
         await updateSettingsPersistent((draft) => {
             draft.samplerCache = samplerInfo?.samplers || [];
             draft.schedulerCache = samplerInfo?.schedulers || [];
-        }, '采样器列表已更新', { notify: false, silent: true });
+        }, 'Список сэмплеров обновлён', { notify: false, silent: true });
 
         populateSelect(
             'comfy-draw-sampler',
@@ -2673,10 +2673,10 @@ async function refreshComfySamplerOptions({ notify = true, timeoutMs = Math.max(
             (samplerInfo?.schedulers || []).map((item) => ({ value: item, label: item })),
             { value: getValue('comfy-draw-scheduler') || getActivePreset(getSettings()).scheduler || getSettings().scheduler || 'normal' },
         );
-        if (notify) updateComfyOptionStatus('success', '采样器/调度器已刷新');
+        if (notify) updateComfyOptionStatus('success', 'Сэмплер и планировщик обновлены');
     } catch (error) {
         console.warn('[ComfyDraw] refreshComfySamplerOptions failed:', error);
-        if (notify) updateComfyOptionStatus('error', `模型已更新，采样器/调度器刷新失败：${error?.message || '请检查配置'}`);
+        if (notify) updateComfyOptionStatus('error', `Модель обновлена, но не удалось обновить сэмплер и планировщик: ${error?.message || 'проверьте настройки'}`);
     }
 }
 
@@ -3322,7 +3322,7 @@ async function setComfyDanbooruLocalEnabled(enabled) {
             await updateSharedDrawSettingsPersistent((settings) => {
                 settings.danbooruLocalDB = true;
             }, `Локальная база Danbooru загружена (${db.length} записей)`, { notify: false, silent: false });
-            if (status) status.textContent = `已加载 ${db.length} 条`;
+            if (status) status.textContent = `Загружено записей: ${db.length}`;
         } else {
             unloadLocalDanbooruDB();
             await updateSharedDrawSettingsPersistent((settings) => {
@@ -3341,7 +3341,7 @@ async function setComfyDanbooruLocalEnabled(enabled) {
             settings.danbooruLocalDB = false;
         }, 'Не удалось загрузить локальную базу Danbooru', { notify: false, silent: false }).catch((caughtError) => { console.warn({ source: import.meta.url, operation: "setComfyDanbooruLocalEnabled" }, caughtError); });
         if (checkbox) checkbox.checked = false;
-        if (status) status.textContent = '加载失败';
+        if (status) status.textContent = 'Ошибка загрузки';
         drawNotify.error('Не удалось загрузить локальную базу Danbooru');
         rerenderCharacterTagList();
         refreshSettingsSummary();
@@ -3367,11 +3367,11 @@ async function ensureComfyDanbooruLoadedForForm(sharedDrawSettings = getSharedDr
     if (status) status.textContent = 'Загрузка...';
     try {
         const db = await loadLocalDanbooruDB(DANBOORU_DATA_PATH);
-        if (status) status.textContent = db ? `已加载 ${db.length} 条` : 'Не загружено';
+        if (status) status.textContent = db ? `Загружено записей: ${db.length}` : 'Не загружено';
         rerenderCharacterTagList();
     } catch (error) {
         console.warn('[ComfyDraw] 预加载 Danbooru 本地库失败:', error);
-        if (status) status.textContent = '加载失败';
+        if (status) status.textContent = 'Ошибка загрузки';
     }
 }
 
@@ -3423,7 +3423,7 @@ function showComfyDanbooruPanel(characterId = '') {
         loading.className = 'danbooru-status';
         const spinner = doc.createElement('i');
         spinner.className = 'fa-solid fa-spinner fa-spin';
-        const loadingText = doc.createTextNode(' 本地搜索中...');
+        const loadingText = doc.createTextNode(' Локальный поиск...');
         loading.append(spinner, loadingText);
         results.replaceChildren(loading);
         renderComfyDanbooruResults(searchLocalDanbooru(query, 10), characterId, results);
@@ -3448,7 +3448,7 @@ function renderComfyDanbooruResults(results = [], characterId = '', container = 
     if (!results.length) {
         const status = (target.ownerDocument || document).createElement('div');
         status.className = 'danbooru-status';
-        status.textContent = '本地库未找到匹配角色';
+        status.textContent = 'В локальной базе не найдено подходящих персонажей';
         target.replaceChildren(status);
         return;
     }
@@ -3497,7 +3497,7 @@ function renderComfyDanbooruResults(results = [], characterId = '', container = 
             const p = querySettings(`.danbooru-panel[data-char-id="${CSS.escape(characterId)}"]`);
             if (p) { p.classList.add('hidden'); p.replaceChildren(); }
             refreshSettingsSummary();
-            drawNotify.success('已填入 Danbooru 标签，请保存角色');
+            drawNotify.success('Теги Danbooru подставлены, сохраните персонажа');
         });
         list.appendChild(item);
     });
@@ -3534,7 +3534,7 @@ async function saveSharedDrawSettings({ notify = false } = {}) {
             uploadedBooks: getSharedDrawSettings().worldbooks?.uploadedBooks || [],
             keywordFilterMode: getValue('comfy-wb-filter-mode') || 'auto',
         };
-    }, '共享规划设置已保存', { notify, silent: false });
+    }, 'Общие настройки планирования сохранены', { notify, silent: false });
     if (ok) acknowledgeEdits();
     return ok;
 }
@@ -3547,7 +3547,7 @@ async function persistAllSettings({ notify = false, triggerButton = null, status
     const savedText = API_PRESET_COPY.saved;
     const saveTask = async () => {
         const [comfyOk, sharedOk] = await Promise.all([
-            persistSettings(readForm(), 'ComfyUI 设置已保存', { notify: false, silent: false }),
+            persistSettings(readForm(), 'Настройки ComfyUI сохранены', { notify: false, silent: false }),
             saveSharedDrawSettings({ notify: false }),
         ]);
         return comfyOk && sharedOk;
@@ -3593,9 +3593,9 @@ async function persistAllSettings({ notify = false, triggerButton = null, status
     }
 
     if (ok && notify) {
-        drawNotify.success('ComfyUI 与共享规划设置已保存');
+        drawNotify.success('Настройки ComfyUI и общие настройки планирования сохранены');
     } else if (!ok && notify) {
-        drawNotify.error('ComfyUI 或共享规划设置保存失败');
+        drawNotify.error('Не удалось сохранить настройки ComfyUI или общие настройки планирования');
     }
     refreshSettingsSummary();
     return ok;
@@ -3754,7 +3754,7 @@ function abortPendingRequest() {
 async function testConnection() {
     const settings = getSettings();
     if (!settings.host) {
-        drawNotify.warning('请先填写 ComfyUI 地址');
+        drawNotify.warning('Сначала укажите адрес ComfyUI');
         return false;
     }
 
@@ -3766,14 +3766,14 @@ async function testConnection() {
             signal: pendingController.signal,
             timeoutMs: settings.timeout || 120000,
         });
-        drawNotify.success('ComfyUI 连接成功');
+        drawNotify.success('Подключение к ComfyUI установлено');
         updateStatusText('comfy-draw-api-status', 'success', 'Соединение установлено');
         return true;
     } catch (error) {
-        const message = error?.name === 'AbortError' || error?.message === '生成超时'
-            ? '连接超时，请检查地址是否可访问'
-            : (error?.message || '无法连接 ComfyUI');
-        drawNotify.error(message, 'ComfyUI 连接失败');
+        const message = error?.name === 'AbortError' || error?.message === 'Таймаут генерации'
+            ? 'Время подключения истекло. Проверьте, доступен ли указанный адрес'
+            : (error?.message || 'Не удаётся подключиться к ComfyUI');
+        drawNotify.error(message, 'Не удалось подключиться к ComfyUI');
         return false;
     } finally {
         pendingController = null;
@@ -4563,7 +4563,7 @@ async function toggleEditPanel(container, show) {
 
         // 追加位：与角色框一致，记录里实际存了 post_prompt 才渲染；为空的图不出框
         if (preview?.postPrompt) {
-            appendTagEditGroup(scrollWrap, { label: '追加 (post_prompt)', value: preview.postPrompt, type: 'post_prompt' });
+            appendTagEditGroup(scrollWrap, { label: 'Дополнительно (post_prompt)', value: preview.postPrompt, type: 'post_prompt' });
         }
 
         if (btnsPanel) {
@@ -4636,8 +4636,8 @@ async function saveCurrentImage(container) {
     try {
         const previews = await getPreviewsBySlot(slotId);
         const preview = previews.find(item => item.imgId === imgId) || previews[0];
-        if (!preview?.base64 && !preview?.savedUrl) throw new Error('图片缓存不存在');
-        if (preview.savedUrl) { drawNotify.info('这张图已经保存到服务器'); return; }
+        if (!preview?.base64 && !preview?.savedUrl) throw new Error('Кэш картинки не найден');
+        if (preview.savedUrl) { drawNotify.info('Эта картинка уже сохранена на сервере'); return; }
         const ctx = getContext();
         const charName = ctx.groupId
             ? String(ctx.groups?.[ctx.groupId]?.id ?? 'group')
@@ -4649,7 +4649,7 @@ async function saveCurrentImage(container) {
         const img = container.querySelector('img');
         if (img) img.src = getPreviewDisplayUrl(preview);
         container.dataset.state = 'saved';
-        drawNotify.success('图片已保存到服务器');
+        drawNotify.success('Картинка сохранена на сервере');
     } catch (error) {
         drawNotify.error(error?.message || 'Не удалось сохранить');
     }
@@ -4709,7 +4709,7 @@ export async function generateAndInsertImages({
     automatic = false,
 } = {}) {
     let resolvedMessageId = Number.isFinite(Number(messageId)) ? Number(messageId) : findLastAIMessageId();
-    if (resolvedMessageId < 0) throw new Error('未找到可出图的 AI 消息');
+    if (resolvedMessageId < 0) throw new Error('Не найдено сообщения ИИ, для которого можно создать картинку');
 
     const job = createGenerationJob(resolvedMessageId);
     const signal = job.controller.signal;
@@ -4722,7 +4722,7 @@ export async function generateAndInsertImages({
         await loadSharedDrawSettings();
         const { ctx, message, messageId: liveId } = resolveFloorImageJobTarget(job, getContext());
         resolvedMessageId = liveId;
-        if (!message || message.is_user) throw new Error('消息不存在或不是 AI 消息');
+        if (!message || message.is_user) throw new Error('Сообщение не существует или не является сообщением ИИ');
 
         const comfySettings = cloneSettingsObject(getSettings());
         const sharedSettingsSnapshot = cloneSettingsObject(getSharedDrawSettings());
@@ -4787,12 +4787,12 @@ export async function generateAndInsertImages({
 async function testGenerateFromSettingsPanel() {
     const prompt = getValue('comfy-draw-test-prompt').trim();
     if (!prompt) {
-        drawNotify.warning('请先填写测试生成 Prompt');
+        drawNotify.warning('Сначала заполните промпт для тестовой генерации');
         return false;
     }
 
     const resultEl = getSettingsElement('comfy-draw-test-result');
-    if (resultEl) resultEl.textContent = '生成中...';
+    if (resultEl) resultEl.textContent = 'Генерация...';
 
     abortPendingRequest();
     pendingController = new AbortController();
@@ -4810,9 +4810,9 @@ async function testGenerateFromSettingsPanel() {
             onQueueStateChange: (state, data) => {
                 if (!resultEl) return;
                 if (state === 'queued') {
-                    resultEl.textContent = data?.ahead > 0 ? `排队中，前方 ${data.ahead} 个任务...` : '排队中...';
+                    resultEl.textContent = data?.ahead > 0 ? `В очереди, впереди задач: ${data.ahead}...` : 'В очереди...';
                 } else if (state === 'start') {
-                    resultEl.textContent = '生成中...';
+                    resultEl.textContent = 'Генерация...';
                 }
             },
         });
@@ -4822,11 +4822,11 @@ async function testGenerateFromSettingsPanel() {
             img.src = `data:image/png;base64,${base64}`;
             resultEl.appendChild(img);
         }
-        drawNotify.success('测试生成成功');
+        drawNotify.success('Тестовая генерация прошла успешно');
         return true;
     } catch (error) {
         if (resultEl) resultEl.textContent = '';
-        drawNotify.error(error?.message || '生成失败', 'ComfyUI');
+        drawNotify.error(error?.message || 'Ошибка генерации', 'ComfyUI');
         return false;
     } finally {
         pendingController = null;

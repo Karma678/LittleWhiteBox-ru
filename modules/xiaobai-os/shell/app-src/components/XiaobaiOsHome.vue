@@ -155,7 +155,7 @@ watch(() => props.apps.map(app => app.id).sort().join(','), () => {
         <div v-if="error" class="xiaobai-os-order-error" role="alert">
             <span>{{ error }}</span><button type="button" :disabled="saving" @click="save(failedOrder)">Повторить</button>
         </div>
-        <TransitionGroup tag="section" name="xiaobai-os-sort" class="xiaobai-os-app-grid" aria-label="应用">
+        <TransitionGroup tag="section" name="xiaobai-os-sort" class="xiaobai-os-app-grid" aria-label="Применить">
             <button
                 v-for="app in visibleApps"
                 :key="app.id"

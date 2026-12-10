@@ -105,8 +105,8 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">负向 TAG</label>
-                        <textarea id="sd-draw-test-negative" class="input" rows="2" placeholder="可选，测试时会和当前预设的负向固定一起使用"></textarea>
+                        <label class="form-label">Негативные теги</label>
+                        <textarea id="sd-draw-test-negative" class="input" rows="2" placeholder="Необязательно: при тесте используется вместе с фиксированным негативом текущего пресета"></textarea>
                     </div>
                     <div id="sd-draw-test-result" class="preview-box"></div>
                 </div>
@@ -115,8 +115,8 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                     <i class="fa-solid fa-lightbulb"></i>
                     <div>
                         <div data-draw-usage=""></div>
-                        <div>小白X会先分析当前楼层，再把结果组装成 SD 出图参数。</div>
-                        <div>本页填写的参数和固定 TAG 会直接发给 SD API；WebUI 网页输入框不会参与这次出图。</div>
+                        <div>小白X сначала анализирует текущее сообщение, а затем собирает результат в параметры генерации SD.</div>
+                        <div>Параметры и фиксированные теги, указанные на этой странице, отправляются напрямую в API SD; поля ввода на странице WebUI в этой генерации не участвуют.</div>
                     </div>
                 </div>
             </section>
@@ -130,32 +130,32 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                 <fieldset id="sd-api-form" class="card" style="min-width:0;margin:0;">
                     <div id="sd-api-presets" class="api-preset-list"></div>
                     <div class="form-group">
-                        <label class="form-label">SD WebUI 地址</label>
+                        <label class="form-label">Адрес SD WebUI</label>
                         <div class="input-row">
                             <input id="sd-draw-host" class="input" type="text" placeholder="http://127.0.0.1:7860">
                             <button id="sd-draw-test" class="btn"><i class="fa-solid fa-plug"></i> Проверить соединение</button>
                         </div>
-                        <p class="form-hint">填写酒馆服务器能访问到的地址。酒馆在 VPS、SD 在本机时，需要内网穿透、组网或公网地址。</p>
+                        <p class="form-hint">Укажите адрес, доступный с сервера SillyTavern. Если SillyTavern работает на VPS, а SD — на вашем компьютере, понадобится туннель, общая сеть или публичный адрес.</p>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">认证信息</label>
-                            <input id="sd-draw-auth" class="input" type="text" placeholder="可选，Basic Auth: user:pass">
+                            <label class="form-label">Данные авторизации</label>
+                            <input id="sd-draw-auth" class="input" type="text" placeholder="Необязательно, Basic Auth: user:pass">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">超时时间 (毫秒)</label>
+                            <label class="form-label">Таймаут (мс)</label>
                             <input id="sd-draw-timeout" class="input" type="number" min="10000" step="1000">
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="check-row"><input id="sd-use-image-backend-jobs" type="checkbox"> 使用小白X后台任务（场景分析 + 批量出图）</label>
+                        <label class="check-row"><input id="sd-use-image-backend-jobs" type="checkbox"> Использовать фоновые задачи 小白X (анализ сцены + пакетная генерация)</label>
                         <div id="sd-backend-guide" class="hidden"></div>
                     </div>
                     <div class="btn-group" style="margin-top:16px;">
                         <button id="sd-draw-save" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Сохранить</button>
-                        <button id="sd-draw-refresh-options" class="btn"><i class="fa-solid fa-rotate"></i> 拉取模型 / 采样器</button>
+                        <button id="sd-draw-refresh-options" class="btn"><i class="fa-solid fa-rotate"></i> Получить список моделей / сэмплеров</button>
                     </div>
-                    <div id="sd-draw-api-status" class="status-text">当前由酒馆连接 SD WebUI。</div>
+                    <div id="sd-draw-api-status" class="status-text">Сейчас подключение к SD WebUI выполняется через SillyTavern.</div>
                 </fieldset>
             </section>
 
@@ -169,7 +169,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                     <select id="sd-draw-preset-select" class="input"></select>
                     <div class="btn-group">
                         <button id="sd-draw-preset-add" class="btn btn-icon" type="button" title="Создать"><i class="fa-solid fa-plus"></i></button>
-                        <button id="sd-draw-preset-rename" class="btn btn-icon" type="button" title="重命名"><i class="fa-solid fa-pen"></i></button>
+                        <button id="sd-draw-preset-rename" class="btn btn-icon" type="button" title="Переименовать"><i class="fa-solid fa-pen"></i></button>
                         <button id="sd-draw-preset-save" class="btn btn-primary" type="button" title="Сохранить"><i class="fa-solid fa-floppy-disk"></i></button>
                         <button id="sd-draw-preset-delete" class="btn btn-danger btn-icon" type="button" title="Удалить"><i class="fa-solid fa-trash"></i></button>
                     </div>
@@ -179,29 +179,29 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                 <div class="card">
                     <div class="card-title">Общие теги</div>
                     <div class="form-group">
-                        <label class="form-label">正向固定</label>
+                        <label class="form-label">Фиксированный позитив</label>
                         <textarea id="sd-draw-positive-prefix" class="input" rows="3" placeholder="masterpiece, best quality..."></textarea>
-                        <p class="form-hint">API 出图不会读取 WebUI 网页上的 tag，请把正向固定 tag 填在这里。</p>
+                        <p class="form-hint">При генерации через API теги со страницы WebUI не используются, поэтому укажите фиксированный позитив здесь.</p>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Фиксированный негатив</label>
                         <textarea id="sd-draw-negative-prefix" class="input" rows="3" placeholder="lowres, bad anatomy..."></textarea>
-                        <p class="form-hint">API 出图不会读取 WebUI 网页上的 tag，请把负向固定 tag 填在这里。</p>
+                        <p class="form-hint">При генерации через API теги со страницы WebUI не используются, поэтому укажите фиксированный негатив здесь.</p>
                     </div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">场景规划</div>
+                    <div class="card-title">Планирование сцены</div>
                     <div class="form-row">
                         <div class="form-group">
                             <label class="form-label">Количество картинок</label>
                             <input id="sd-draw-max-images" class="input" type="number" min="0" step="1" placeholder="2">
-                            <p class="form-hint">0 表示不指定；大于 0 时要求 LLM 规划这个数量的图片。</p>
+                            <p class="form-hint">0 — не задано; значение больше 0 указывает LLM, сколько картинок нужно запланировать.</p>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">单图最大角色数</label>
+                            <label class="form-label">Максимум персонажей на картинку</label>
                             <input id="sd-draw-max-chars" class="input" type="number" min="0" step="1" placeholder="0">
-                            <p class="form-hint">0 表示不指定；大于 0 时每张图最多保留这么多角色。</p>
+                            <p class="form-hint">0 — не задано; при значении больше 0 на каждой картинке будет не более стольких персонажей.</p>
                         </div>
                     </div>
                 </div>
@@ -212,16 +212,16 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                         <div class="form-group">
                             <label class="form-label">Модель</label>
                             <select id="sd-draw-model" class="input">
-                                <option value="">不切换后端已加载模型</option>
+                                <option value="">Не переключать модель, загруженную в бэкенде</option>
                             </select>
-                            <p class="form-hint">不选择模型时只是不发送切换模型指令；不是读取 WebUI 网页选择。</p>
+                            <p class="form-hint">Если модель не выбрана, команда переключения модели просто не отправляется; выбор на странице WebUI при этом не используется.</p>
                         </div>
                         <div class="form-group">
                             <label class="form-label">Сэмплер</label>
                             <select id="sd-draw-sampler" class="input">
-                                <option value="">不切换后端采样器</option>
+                                <option value="">Не переключать сэмплер бэкенда</option>
                             </select>
-                            <p class="form-hint">建议选择一个采样器；未拉取前默认 Euler a。</p>
+                            <p class="form-hint">Рекомендуется выбрать сэмплер; пока список не получен, используется Euler a.</p>
                         </div>
                     </div>
                 </div>
@@ -232,11 +232,11 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                         <div class="form-group">
                             <label class="form-label">Пресет размера</label>
                             <select id="sd-draw-size-preset" class="input">
-                                <option value="832x1216">832 × 1216 竖图</option>
-                                <option value="1216x832">1216 × 832 横图</option>
-                                <option value="1024x1024">1024 × 1024 方图</option>
-                                <option value="768x1280">768 × 1280 竖图</option>
-                                <option value="1280x768">1280 × 768 横图</option>
+                                <option value="832x1216">832 × 1216 вертикальная</option>
+                                <option value="1216x832">1216 × 832 горизонтальная</option>
+                                <option value="1024x1024">1024 × 1024 квадратная</option>
+                                <option value="768x1280">768 × 1280 вертикальная</option>
+                                <option value="1280x768">1280 × 768 горизонтальная</option>
                                 <option value="custom">Свой...</option>
                             </select>
                             <div id="sd-draw-custom-size" class="input-row hidden" style="margin-top:6px;">
@@ -257,12 +257,12 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                     </div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">批量数量 / 批次数</label>
+                            <label class="form-label">Размер пакета / число пакетов</label>
                             <div class="input-row">
                                 <input id="sd-draw-batch-size" class="input" type="number" min="1" max="16" step="1" placeholder="1">
                                 <input id="sd-draw-batch-count" class="input" type="number" min="1" max="16" step="1" placeholder="1">
                             </div>
-                            <p class="form-hint">分别对应 SD API 的 batch_size 和 n_iter；显存不够时请保持 1 / 1。</p>
+                            <p class="form-hint">Соответствуют batch_size и n_iter в API SD; если видеопамяти не хватает, оставьте 1 / 1.</p>
                         </div>
                     </div>
                     <div class="form-row">
@@ -271,34 +271,34 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                             <input id="sd-draw-clip-skip" class="input" type="number" min="1" max="12" step="1" placeholder="1">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">常用开关</label>
+                            <label class="form-label">Часто используемые опции</label>
                             <div class="input-row">
-                                <label class="check-row"><input id="sd-draw-restore-faces" type="checkbox"> 修复面部</label>
-                                <label class="check-row"><input id="sd-draw-tiling" type="checkbox"> 平铺</label>
+                                <label class="check-row"><input id="sd-draw-restore-faces" type="checkbox"> Восстановление лиц</label>
+                                <label class="check-row"><input id="sd-draw-tiling" type="checkbox"> Тайлинг</label>
                             </div>
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="check-row"><input id="sd-draw-hires-enabled" type="checkbox"> 启用 Hires.fix</label>
-                            <p class="form-hint">需要 SD WebUI 后端支持；默认关闭，避免显存压力。</p>
+                            <label class="check-row"><input id="sd-draw-hires-enabled" type="checkbox"> Включить Hires.fix</label>
+                            <p class="form-hint">Требуется поддержка в бэкенде SD WebUI; по умолчанию отключено, чтобы не перегружать видеопамять.</p>
                         </div>
                     </div>
                     <div id="sd-draw-hires-options" class="form-row hidden">
                         <div class="form-group">
-                            <label class="form-label">放大倍数</label>
+                            <label class="form-label">Коэффициент увеличения</label>
                             <input id="sd-draw-hr-scale" class="input" type="number" min="1" max="4" step="0.1" placeholder="1.5">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">放大算法</label>
+                            <label class="form-label">Алгоритм увеличения</label>
                             <input id="sd-draw-hr-upscaler" class="input" type="text" placeholder="Latent">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">重绘幅度</label>
+                            <label class="form-label">Сила перерисовки</label>
                             <input id="sd-draw-denoising" class="input" type="number" min="0" max="1" step="0.01" placeholder="0.45">
                         </div>
                     </div>
-                    <p class="form-hint">小白X会把本预设参数发送给 SD API；请在这里配置基础参数，WebUI 网页输入框不会参与。</p>
+                    <p class="form-hint">小白X отправляет параметры этого пресета в API SD; настраивайте базовые параметры здесь, поля ввода на странице WebUI не участвуют.</p>
                 </div>
             </section>
 
@@ -333,10 +333,10 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                     <select id="sd-prompt-preset-select" class="input"></select>
                     <div class="btn-group">
                         <button id="sd-prompt-preset-add" class="btn btn-icon" type="button" title="Создать"><i class="fa-solid fa-plus"></i></button>
-                        <button id="sd-prompt-preset-rename" class="btn btn-icon" type="button" title="重命名"><i class="fa-solid fa-pen"></i></button>
+                        <button id="sd-prompt-preset-rename" class="btn btn-icon" type="button" title="Переименовать"><i class="fa-solid fa-pen"></i></button>
                         <button id="sd-prompt-preset-save" class="btn btn-primary" type="button" title="Сохранить"><i class="fa-solid fa-floppy-disk"></i></button>
                         <label class="btn btn-icon" title="Импортировать как новый пресет" style="cursor:pointer;"><i class="fa-solid fa-download"></i><input type="file" id="sd-prompt-preset-import" accept=".json" style="display:none;"></label>
-                        <button id="sd-prompt-preset-export" class="btn btn-icon" type="button" title="导出当前预设"><i class="fa-solid fa-upload"></i></button>
+                        <button id="sd-prompt-preset-export" class="btn btn-icon" type="button" title="Экспортировать текущий пресет"><i class="fa-solid fa-upload"></i></button>
                         <button id="sd-prompt-preset-delete" class="btn btn-danger btn-icon" type="button" title="Удалить"><i class="fa-solid fa-trash"></i></button>
                     </div>
                     <div id="sd-prompt-preset-status" class="status-text inline-status"></div>
@@ -356,7 +356,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
                         <button class="btn btn-sm" id="sd-prompt-reset-guide" type="button"><i class="fa-solid fa-rotate-left"></i> Вернуть по умолчанию</button>
                     </div>
-                    <p class="form-hint">Stable Diffusion WebUI 认哪些 tag、权重和语法怎么写。</p>
+                    <p class="form-hint">Какие теги понимает Stable Diffusion WebUI и как записывать веса и синтаксис.</p>
                     <textarea aria-label="Руководство по тегам модели" id="sd-prompt-guide" class="prompt-textarea" rows="8"></textarea>
                 </details>
 
@@ -371,7 +371,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
                 <div class="action-status-row">
                     <div class="btn-group">
-                        <button id="sd-prompts-save" class="btn btn-primary" type="button"><i class="fa-solid fa-floppy-disk"></i> 保存到当前预设</button>
+                        <button id="sd-prompts-save" class="btn btn-primary" type="button"><i class="fa-solid fa-floppy-disk"></i> Сохранить в текущий пресет</button>
                         <button id="sd-prompts-reset-all" class="btn btn-danger" type="button"><i class="fa-solid fa-rotate-left"></i> Вернуть всё по умолчанию</button>
                     </div>
                     <div id="sd-prompts-status" class="status-text"></div>
@@ -384,7 +384,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                         <div class="card-title"><i class="fa-solid fa-link"></i> Структура запроса</div>
                         <span class="chain-toggle-icon" aria-hidden="true"></span>
                     </summary>
-                    <p class="form-hint">实际请求由 1 条 system、1 条 user 和 1 个工具组成；点击各段查看内容，工具一节列出模型读到的字段说明。</p>
+                    <p class="form-hint">Реальный запрос состоит из 1 сообщения system, 1 сообщения user и 1 инструмента; нажмите на раздел, чтобы увидеть его содержимое. В разделе инструмента перечислены описания полей, которые получает модель.</p>
                     <div id="sd-prompt-chain" class="prompt-chain-container"></div>
                 </details>
 

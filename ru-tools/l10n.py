@@ -33,6 +33,7 @@ MANUAL_SKIP_FILE = os.path.join(HERE, 'skip-manual.json')
 EXCLUDE_DIRS = {'.git', 'dist', 'libs', 'node_modules', 'output', 'ru-tools'}
 SOURCE_EXT = {'.js', '.mjs', '.cjs', '.ts', '.mts', '.cts', '.html', '.vue'}
 CJK = re.compile(r'[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]')
+CYRILLIC = re.compile(r'[\u0400-\u04ff]')
 WS = re.compile(r'\s+')
 PAD = re.compile(r'\s*')
 EXPRESSION = re.compile(r'\$\{[^{}]*\}')
@@ -41,7 +42,7 @@ STRUCTURED_LENGTH = 160
 # verify() counts every unit, translated or not; the other commands only look at Chinese text.
 EMIT_ALL = False
 # Developer-only text: console output and internal type-validation errors.
-AUTO_SKIP = re.compile(r'(console\.\w+\(|logger\.\w+(?:\.\w+)*\(|throw new TypeError\()\s*[\'"`]?$')
+AUTO_SKIP = re.compile(r'((?:console|logger|xbLog|log)\.\w+(?:\.\w+)*\(|throw new TypeError\()\s*[\'"`]?$')
 
 # Chinese text that is data or model-facing prompt text rather than interface.
 SKIP_FILES = {
@@ -52,6 +53,20 @@ SKIP_FILES = {
     # Parts of a regular expression that recognises generic character names.
     'modules/draw/shared/generic-char-name.js',
 }
+# Folders and files whose Chinese text is sent to the text model or is example data.
+SKIP_PREFIXES = (
+    'modules/card-workspace/skill/frontend/examples/',
+    'modules/variables/state3/skill/references/examples/',
+    'modules/assistant/app-src/prompts/',
+    'modules/story-summary/vector/llm/',
+    'modules/story-summary/data/character-aliases.js',
+    'modules/story-summary/data/generation-rules.js',
+    'modules/story-summary/generate/prompt.js',
+    'modules/story-outline/story-outline-prompt.js',
+    'modules/ebook/app-src/prompts.js',
+    'modules/agent-core/adapters/text-tool-protocol.js',
+    'modules/variables/state3/definition/example.ts',
+)
 KEYWORDS = {'return', 'case', 'typeof', 'instanceof', 'in', 'of', 'new', 'delete', 'void', 'do', 'else', 'yield', 'await', 'throw'}
 TAG_RE = re.compile(r'<(/?)([A-Za-z][\w:.-]*)')
 ATTR_NAME_RE = re.compile(r'([\w@:.\[\]-]+)\s*=?\s*$')
@@ -69,7 +84,7 @@ def source_files():
                 continue
             path = os.path.join(dirpath, name)
             rel = os.path.relpath(path, ROOT).replace('\\', '/')
-            if is_test(rel) or rel in SKIP_FILES:
+            if is_test(rel) or rel in SKIP_FILES or rel.startswith(SKIP_PREFIXES):
                 continue
             yield rel, path
 
@@ -451,6 +466,8 @@ def report(filters, everything):
             if not everything and kind == 'js' and AUTO_SKIP.search(ctx):
                 auto_skip.add(unit['id'])
                 continue
+            if CYRILLIC.search(key):
+                continue
             printed.add(unit['id'])
             pending.append((unit['id'], kind, key, ctx))
         if not pending:
@@ -656,6 +673,9 @@ def merge():
             if value and uid not in existing and uid not in skip:
                 keep[uid] = value
                 existing[uid] = value
+        if not keep:
+            print(f'{name}: nothing new yet, skeleton kept')
+            continue
         save_json(os.path.join(CATALOG_DIR, name), keep)
         os.remove(os.path.join(inbox, name))
         print(f'{name}: {len(keep)} new translations')

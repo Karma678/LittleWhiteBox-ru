@@ -36,8 +36,8 @@ export const NAMED_TAG_EDITOR_KINDS = Object.freeze({
     outfit: {
         classPrefix: 'char-outfit',
         title: 'Одежда',
-        nameLabel: '服装名称',
-        nameHint: '点击修改名称，如：常服、礼服、战斗服',
+        nameLabel: 'Название одежды',
+        nameHint: 'Нажмите, чтобы изменить название, например: повседневная, вечерняя, боевая',
         tagsLabel: NAMED_TAG_TAGS_LABEL,
         tagsPlaceholder: 'white shirt, black skirt, ribbon...',
         removeAction: 'remove-outfit',
@@ -54,7 +54,7 @@ export const NAMED_TAG_EDITOR_KINDS = Object.freeze({
 });
 
 let nextItemUid = 0; // 条目行的界面内唯一标识：拖拽排序按它认行（下标会随排序变化）
-const ENABLED_HINT = '停用后不会发给 AI';
+const ENABLED_HINT = 'После отключения не отправляется ИИ';
 
 /** 重排 / 增删后刷新头部三个按钮的无障碍名称里的序号（subject 如“服装 2”）。 */
 function relabelEditorActions(row, subject, enabled) {
@@ -205,8 +205,8 @@ export function renderNamedTagEditorItem(item = {}, index = 0, kind = 'outfit', 
     return `
     <div class="${p}-editor-item named-tag-item${enabled ? '' : ' is-disabled'}${expanded ? '' : ' is-folded'}" data-index="${index}" data-uid="nt-${nextItemUid}" data-enabled="${enabled}" data-expanded="${expanded}">
         <div class="${p}-editor-header named-tag-header" data-action="toggle-named-item">
-            <span class="char-drag-handle named-tag-drag" role="button" tabindex="0" data-named-drag title="Перетащите, чтобы изменить порядок, или выберите элемент и нажимайте ↑ / ↓" aria-label="拖动调整${meta.title} ${index + 1} 的顺序">⋮⋮</span>
-            <button type="button" class="named-tag-toggle" aria-expanded="${expanded}" title="Развернуть / свернуть" aria-label="展开 / 折叠${meta.title} ${index + 1}">
+            <span class="char-drag-handle named-tag-drag" role="button" tabindex="0" data-named-drag title="Перетащите, чтобы изменить порядок, или выберите элемент и нажимайте ↑ / ↓" aria-label="Перетащите, чтобы изменить порядок: ${meta.title} ${index + 1}">⋮⋮</span>
+            <button type="button" class="named-tag-toggle" aria-expanded="${expanded}" title="Развернуть / свернуть" aria-label="Развернуть / свернуть: ${meta.title} ${index + 1}">
                 <i class="fa-solid fa-chevron-down named-tag-chevron" aria-hidden="true"></i>
             </button>
             <input type="text" class="${p}-name named-tag-name inline-name" value="${escapeHtml(item.name || '')}" placeholder="${meta.nameLabel}" title="${meta.nameHint}" aria-label="${meta.nameLabel}">
@@ -304,7 +304,7 @@ export function syncNamedTagEditorList(list, kind = 'outfit') {
         const removeBtn = row.querySelector(`[data-action="${meta.removeAction}"]`);
         if (removeBtn) removeBtn.dataset.index = String(index);
         relabelEditorActions(row, `${meta.title} ${index + 1}`, readRowEnabled(row));
-        row.querySelector('[data-named-drag]')?.setAttribute('aria-label', `拖动调整${meta.title} ${index + 1} 的顺序`);
+        row.querySelector('[data-named-drag]')?.setAttribute('aria-label', `Перетащите, чтобы изменить порядок: ${meta.title} ${index + 1}`);
         if (rows.length < 2 && row.dataset.expanded !== 'true') setNamedTagItemExpanded(row, true, kind);
         refreshNamedTagItemHeader(row, kind);
     });
@@ -416,12 +416,12 @@ const FIRST_FORM_KEY = 'main';
 let nextFormUid = 0;
 
 export const FORM_COPY = Object.freeze({
-    addAction: '添加形态',
-    sectionTitle: '形态',
+    addAction: 'Добавить форму',
+    sectionTitle: 'Форма',
     nameLabel: 'Название формы',
-    nameHint: '点击修改名称，如：人形、兽形',
-    hint: '同一角色的不同样子，独立的类型、外貌、服装与动态标签；未提及默认第一个形态',
-    limit: `一个角色最多 ${MAX_CHARACTER_FORMS} 个形态`,
+    nameHint: 'Нажмите, чтобы изменить название, например: человеческая, звериная',
+    hint: 'Разные облики одного персонажа со своими типом, внешностью, одеждой и динамическими тегами; если форма не указана, используется первая',
+    limit: `У одного персонажа может быть не более ${MAX_CHARACTER_FORMS} форм`,
 });
 
 export function formRef(charId, formKey = '') {
@@ -564,14 +564,14 @@ export function renderCharacterFormSections(model, {
                             </div>
                             <div class="form-group">
                                 <label class="form-label">${FIXED_APPEARANCE_COPY.negativeLabel}</label>
-                                <textarea class="input char-edit-neg" rows="1" data-autofit placeholder="避免的特征...">${escapeHtml(model.negativeTags || '')}</textarea>
+                                <textarea class="input char-edit-neg" rows="1" data-autofit placeholder="Нежелательные черты...">${escapeHtml(model.negativeTags || '')}</textarea>
                             </div>`,
     });
     const outfitSection = renderEditorSection({
         key: 'outfits',
         title: 'Одежда',
         collapsed: isSectionCollapsed('outfits'),
-        actionsHtml: `<button class="btn btn-sm" type="button" data-action="add-outfit" data-id="${escapeHtml(charId)}"><i class="fa-solid fa-plus"></i> 添加服装</button>`,
+        actionsHtml: `<button class="btn btn-sm" type="button" data-action="add-outfit" data-id="${escapeHtml(charId)}"><i class="fa-solid fa-plus"></i> Добавить одежду</button>`,
         bodyHtml: `
                             <div class="char-outfit-editor-list">
                                 <div class="char-outfit-editor-empty"${outfits.length ? ' style="display:none;"' : ''}>${NAMED_TAG_EMPTY_TEXT}</div>
@@ -603,8 +603,8 @@ export function renderFormCard(model, index, { total = 2, charId, escapeHtml = d
     return `
     <div class="char-form${expanded ? '' : ' is-folded'}${enabled ? '' : ' is-disabled'}" data-form-key="${key}" data-form-id="${escapeHtml(model.id || '')}" data-expanded="${expanded}" data-enabled="${enabled}">
         <div class="char-form-header" data-action="toggle-form">
-            <span class="char-drag-handle named-tag-drag" role="button" tabindex="0" data-form-drag title="Перетащите, чтобы изменить порядок, или выберите элемент и нажимайте ↑ / ↓" aria-label="拖动调整形态 ${index + 1} 的顺序">⋮⋮</span>
-            <button type="button" class="char-form-toggle" aria-expanded="${expanded}" title="Развернуть / свернуть" aria-label="展开 / 折叠形态 ${index + 1}">
+            <span class="char-drag-handle named-tag-drag" role="button" tabindex="0" data-form-drag title="Перетащите, чтобы изменить порядок, или выберите элемент и нажимайте ↑ / ↓" aria-label="Перетащите, чтобы изменить порядок: форма ${index + 1}">⋮⋮</span>
+            <button type="button" class="char-form-toggle" aria-expanded="${expanded}" title="Развернуть / свернуть" aria-label="Развернуть / свернуть форму ${index + 1}">
                 <i class="fa-solid fa-chevron-down named-tag-chevron" aria-hidden="true"></i>
             </button>
             <input type="text" class="char-form-name inline-name" value="${escapeHtml(model.name || '')}" placeholder="${FORM_COPY.nameLabel}" title="${FORM_COPY.nameHint}" aria-label="${FORM_COPY.nameLabel}">
@@ -716,8 +716,8 @@ export function syncFormList(list) {
     if (!list) return;
     const rows = formRowsOf(list);
     rows.forEach((row, index) => {
-        row.querySelector('[data-form-drag]')?.setAttribute('aria-label', `拖动调整形态 ${index + 1} 的顺序`);
-        row.querySelector('.char-form-toggle')?.setAttribute('aria-label', `展开 / 折叠形态 ${index + 1}`);
+        row.querySelector('[data-form-drag]')?.setAttribute('aria-label', `Перетащите, чтобы изменить порядок: форма ${index + 1}`);
+        row.querySelector('.char-form-toggle')?.setAttribute('aria-label', `Развернуть / свернуть форму ${index + 1}`);
         relabelEditorActions(row, `${FORM_COPY.sectionTitle} ${index + 1}`, row.dataset.enabled !== 'false');
         refreshFormHeader(row);
     });

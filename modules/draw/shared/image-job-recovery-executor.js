@@ -108,7 +108,7 @@ export async function executeImageJobReattachEntry({
     if (!entry?.record || !entry.action) return false;
     if (entry.action === ReattachAction.WAIT) return false;
     if (!client) throw new Error('Отсутствует клиент фоновой генерации');
-    if (!delivery) throw new Error('缺少后台生图交付适配器');
+    if (!delivery) throw new Error('Отсутствует адаптер доставки результатов фоновой генерации');
 
     let record = await claimEntry(entry, journal);
     if (!record) return false;

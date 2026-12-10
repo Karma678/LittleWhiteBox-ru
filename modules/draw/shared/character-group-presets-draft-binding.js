@@ -54,7 +54,7 @@ export function bindGroupPresetPanel(options = {}) {
         try { draftIds = groupIdsOf(getLibrary?.()?.groups); } catch (caughtError) { console.warn({ source: import.meta.url, operation: "warnUnsavedGroups" }, caughtError); }
         const saved = new Set(groupIdsOf(settings.get()?.characterGroups));
         if (draftIds.some(id => !saved.has(id))) {
-            notify('有尚未保存的新分组：它的开关不会进入预设，请先点“保存角色”，再回来覆盖或编辑预设', 'warning');
+            notify('Есть несохранённая новая группа: её переключатель не попадёт в пресет. Сначала нажмите «Сохранить персонажей», затем вернитесь, чтобы перезаписать или изменить пресет', 'warning');
         }
     }
 
@@ -71,7 +71,7 @@ export function bindGroupPresetPanel(options = {}) {
                 message = error?.message || String(error);
             }
             pendingSaves -= 1;
-            if (!ok) notify(`分组预设保存失败${message ? `：${message}` : ''}`, 'error');
+            if (!ok) notify(`Не удалось сохранить пресеты групп${message ? `: ${message}` : ''}`, 'error');
             // 所有保存都结束后改回读取已持久化的版本（失败时即回滚显示）。
             if (pendingSaves === 0) optimistic = null;
             refresh();

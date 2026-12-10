@@ -42,7 +42,7 @@ async function renameCurrentPreset() {
     const currentName = String(assistantPreset.value.name || '').trim() || '助手预设';
     const nextName = await shell.promptTavernDialog({
         title: '重命名助手预设',
-        message: '输入预设名称：',
+        message: 'Введите название пресета:',
         defaultValue: currentName,
         confirmText: 'Сохранить',
     });
@@ -72,10 +72,10 @@ async function handleImportPreset(event: Event) {
         const text = await file.text();
         await importAssistantPreset(JSON.parse(text));
     } catch (error) {
-        const message = error instanceof Error ? error.message : String(error || '导入失败');
+        const message = error instanceof Error ? error.message : String(error || 'Не удалось импортировать');
         await shell.alertTavernDialog({
-            title: '导入失败',
-            message: message || '导入失败',
+            title: 'Не удалось импортировать',
+            message: message || 'Не удалось импортировать',
         });
     } finally {
         if (input) {

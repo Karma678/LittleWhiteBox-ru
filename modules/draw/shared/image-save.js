@@ -34,6 +34,6 @@ export async function openImageFolder() {
         return await saver.openFolder();
     } catch (error) {
         console.warn('[ImageSave] 打开文件夹失败:', error);
-        return { state: 'error', text: `打开文件夹失败：${error?.message || error}` };
+        return { state: 'error', text: `Не удалось открыть папку: ${error?.message || error}` };
     }
 }

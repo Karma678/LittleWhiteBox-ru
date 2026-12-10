@@ -2,7 +2,7 @@ function syncCharacterEnabledControl(card, input, status) {
     const enabled = input.checked === true;
     card.dataset.characterEnabled = String(enabled);
     card.classList.toggle('character-disabled', !enabled);
-    status.textContent = enabled ? 'Включено' : '已停用';
+    status.textContent = enabled ? 'Включено' : 'Отключено';
 }
 
 export function createCharacterEnabledControl(document, card, { enabled = true, label = 'Персонаж' } = {}) {
@@ -13,7 +13,7 @@ export function createCharacterEnabledControl(document, card, { enabled = true, 
     input.type = 'checkbox';
     input.checked = enabled !== false;
     input.dataset.characterEnabledControl = '';
-    input.setAttribute('aria-label', `${label}启用状态`);
+    input.setAttribute('aria-label', `Состояние включения: ${label}`);
 
     const status = document.createElement('span');
     status.className = 'character-enabled-status';

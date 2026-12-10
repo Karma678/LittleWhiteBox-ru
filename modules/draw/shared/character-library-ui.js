@@ -52,7 +52,7 @@ const GROUP_SWITCH_TITLE_OFF = 'Отключена. Нажмите, чтобы �
 const GROUP_SWITCH_TEXT_ON = 'Включено';
 const GROUP_SWITCH_TEXT_OFF = 'Выключено';
 const GROUP_OFF_NOTE = 'Группа отключена';
-const GROUP_OFF_NOTE_TITLE = '本分组已关闭，组内角色当前不参与出图；角色自己的开关保持不变';
+const GROUP_OFF_NOTE_TITLE = 'Эта группа отключена: персонажи в ней сейчас не участвуют в генерации; их собственные переключатели не изменятся';
 // 上锁只保护导入替换；角色锁与分组锁独立，显示文案与 NovelAI 共用。
 const {
     characterLockedTitle: CARD_LOCK_TITLE_ON,
@@ -371,7 +371,7 @@ export function createCharacterLibraryUi(options = {}) {
                 type: 'button',
                 'data-lwb-group-action': 'collapse',
                 'aria-expanded': String(!collapsed),
-                'aria-label': `${collapsed ? '展开' : '折叠'}分组 ${group.name}`,
+                'aria-label': `${collapsed ? 'Развернуть' : 'Свернуть'} группу ${group.name}`,
                 title: collapsed ? 'Развернуть' : 'Свернуть',
             },
         }, [iconNode(document, `fa-solid ${collapsed ? 'fa-chevron-right' : 'fa-chevron-down'}`)]);
@@ -379,7 +379,7 @@ export function createCharacterLibraryUi(options = {}) {
         if (state.selectMode) {
             header.appendChild(create(document, 'input', {
                 className: 'lwb-cl-group-select',
-                attrs: { type: 'checkbox', 'aria-label': `选择分组 ${group.name} 的全部角色` },
+                attrs: { type: 'checkbox', 'aria-label': `Выбрать всех персонажей группы ${group.name}` },
             }));
         }
         if (!group.virtual) {
@@ -390,15 +390,15 @@ export function createCharacterLibraryUi(options = {}) {
                     role: 'button',
                     tabindex: '0',
                     'data-drag-group': group.id,
-                    title: '拖动调整分组顺序，也可聚焦后按 ↑ / ↓',
-                    'aria-label': `拖动调整分组 ${group.name} 的顺序`,
+                    title: 'Перетащите, чтобы изменить порядок групп, или выберите элемент и нажимайте ↑ / ↓',
+                    'aria-label': `Перетащите, чтобы изменить порядок: группа ${group.name}`,
                 },
             }));
         }
         // 分组名：真实分组是就地改名输入框（未分组只是文字）。
         header.appendChild(group.virtual
             ? create(document, 'span', { className: 'lwb-cl-group-name', text: group.name, attrs: { title: group.name } })
-            : create(document, 'input', { className: 'lwb-cl-group-name inline-name', attrs: { type: 'text', value: group.name, placeholder: '分组名称', title: 'Нажмите, чтобы переименовать (Enter — подтвердить, Esc — вернуть)', 'aria-label': `分组名称 ${group.name}`, autocomplete: 'off' } }));
+            : create(document, 'input', { className: 'lwb-cl-group-name inline-name', attrs: { type: 'text', value: group.name, placeholder: 'Название группы', title: 'Нажмите, чтобы переименовать (Enter — подтвердить, Esc — вернуть)', 'aria-label': `Название группы ${group.name}`, autocomplete: 'off' } }));
         // 窄栏里分组名优先：计数只写“自己开着数/总数”，完整含义放在 title 里（updateGroupHeader 会按卡片当前状态刷新）。
         header.appendChild(create(document, 'span', {
             className: 'lwb-cl-group-count',
@@ -435,14 +435,14 @@ export function createCharacterLibraryUi(options = {}) {
                     type: 'button',
                     'data-lwb-group-action': 'menu',
                     title: 'Другие действия',
-                    'aria-label': `更多操作 ${group.name}`,
+                    'aria-label': `Другие действия: группа ${group.name}`,
                     'aria-haspopup': 'menu',
                     'aria-expanded': 'false',
                 },
             }, [iconNode(document, 'fa-solid fa-ellipsis')]);
             const menu = create(document, 'div', {
                 className: 'lwb-cl-menu',
-                attrs: { role: 'menu', 'aria-label': `更多操作 ${group.name}`, hidden: '' },
+                attrs: { role: 'menu', 'aria-label': `Другие действия: группа ${group.name}`, hidden: '' },
             }, [
                 menuItem(' lwb-cl-group-lock', 'toggle-lock', '', 'fa-solid fa-lock-open', CARD_LOCK_ACTION_OFF),
                 menuItem(' lwb-cl-menu-danger', 'delete', 'Удалить группу', 'fa-solid fa-trash', 'Удалить группу'),
@@ -457,7 +457,7 @@ export function createCharacterLibraryUi(options = {}) {
         if (group.characters.length) {
             group.characters.forEach(character => body.appendChild(buildCard(character)));
         } else {
-            body.appendChild(create(document, 'div', { className: 'lwb-cl-group-empty', text: '本组暂无角色' }));
+            body.appendChild(create(document, 'div', { className: 'lwb-cl-group-empty', text: 'В этой группе пока нет персонажей' }));
         }
         section.appendChild(body);
         updateGroupHeader(section);
@@ -478,7 +478,7 @@ export function createCharacterLibraryUi(options = {}) {
         const count = section.querySelector('[data-role="group-count"]');
         if (count) {
             count.textContent = `${own}/${cards.length}`;
-            count.setAttribute('title', `组内自己开着的角色 ${own} 个，共 ${cards.length} 个${enabled ? '' : '；分组已关闭，组内角色当前都不参与出图'}`);
+            count.setAttribute('title', `Включённых персонажей в группе: ${own}, всего: ${cards.length}${enabled ? '' : '; группа отключена, персонажи в ней сейчас не участвуют в генерации'}`);
         }
         const toggle = section.querySelector('.lwb-cl-group-switch');
         if (toggle) {
@@ -497,7 +497,7 @@ export function createCharacterLibraryUi(options = {}) {
             const title = locked ? GROUP_LOCK_TITLE_ON : GROUP_LOCK_TITLE_OFF;
             const actionLabel = locked ? CARD_LOCK_ACTION_ON : CARD_LOCK_ACTION_OFF;
             lockButton.setAttribute('title', title);
-            lockButton.setAttribute('aria-label', `${actionLabel}分组 ${name}`);
+            lockButton.setAttribute('aria-label', `${actionLabel} группу ${name}`);
             lockButton.setAttribute('aria-pressed', String(locked));
             lockButton.classList.toggle('active', locked);
             lockButton.querySelector('i')?.setAttribute('class', `fa-solid ${locked ? 'fa-lock' : 'fa-lock-open'}`);
@@ -561,8 +561,8 @@ export function createCharacterLibraryUi(options = {}) {
                     role: 'button',
                     tabindex: '0',
                     'data-drag-char': id,
-                    title: '拖动排序，也可聚焦后按 ↑ / ↓',
-                    'aria-label': `拖动排序 ${label}`,
+                    title: 'Перетащите, чтобы изменить порядок, или выберите элемент и нажимайте ↑ / ↓',
+                    'aria-label': `Перетащите, чтобы изменить порядок: ${label}`,
                 },
             }));
             if (state.selectMode) {
@@ -582,14 +582,14 @@ export function createCharacterLibraryUi(options = {}) {
                 attrs: { type: 'button', role: 'menuitem', 'data-id': id, ...attrs },
             }, [iconNode(document, iconClass), create(document, 'span', { className: 'lwb-cl-menu-label', text })]);
             const lock = menuItem(' lwb-cl-card-lock', { 'data-lwb-card-action': 'toggle-lock' }, 'fa-solid fa-lock-open', CARD_LOCK_ACTION_OFF);
-            const duplicate = menuItem('', { 'data-lwb-card-action': 'duplicate', title: 'Дублировать описание', 'aria-label': `复制人设 ${label}` }, 'fa-solid fa-clone', 'Дублировать описание');
+            const duplicate = menuItem('', { 'data-lwb-card-action': 'duplicate', title: 'Дублировать описание', 'aria-label': `Дублировать описание: ${label}` }, 'fa-solid fa-clone', 'Дублировать описание');
             const items = [lock, duplicate];
             const remove = actions.querySelector('[data-sd-char-delete]');
             if (remove) {
                 remove.className = 'lwb-cl-menu-item lwb-cl-menu-danger';
                 remove.setAttribute('role', 'menuitem');
                 remove.setAttribute('title', 'Удалить');
-                remove.setAttribute('aria-label', `删除 ${label}`);
+                remove.setAttribute('aria-label', `Удалить ${label}`);
                 items.push(remove);
             }
             const moreButton = create(document, 'button', {
@@ -599,14 +599,14 @@ export function createCharacterLibraryUi(options = {}) {
                     'data-lwb-card-action': 'menu',
                     'data-id': id,
                     title: 'Другие действия',
-                    'aria-label': `更多操作 ${label}`,
+                    'aria-label': `Другие действия: ${label}`,
                     'aria-haspopup': 'menu',
                     'aria-expanded': 'false',
                 },
             }, [iconNode(document, 'fa-solid fa-ellipsis')]);
             const menu = create(document, 'div', {
                 className: 'lwb-cl-menu',
-                attrs: { role: 'menu', 'aria-label': `更多操作 ${label}`, hidden: '' },
+                attrs: { role: 'menu', 'aria-label': `Другие действия: ${label}`, hidden: '' },
             }, items);
             actions.appendChild(create(document, 'span', { className: 'lwb-cl-menu-wrap', attrs: { 'data-card-menu': '' } }, [moreButton, menu]));
         }
@@ -632,14 +632,14 @@ export function createCharacterLibraryUi(options = {}) {
         const addGroup = create(document, 'button', {
             className: 'btn btn-sm',
             attrs: { type: 'button', 'data-role': 'group-add' },
-        }, [iconNode(document, 'fa-solid fa-folder-plus'), create(document, 'span', { text: ' 新建分组' })]);
+        }, [iconNode(document, 'fa-solid fa-folder-plus'), create(document, 'span', { text: ' Новая группа' })]);
         const selectToggle = create(document, 'button', {
             className: 'btn btn-sm',
             attrs: { type: 'button', 'data-role': 'select-toggle', 'aria-pressed': 'false' },
-        }, [iconNode(document, 'fa-regular fa-square-check'), create(document, 'span', { text: ' 多选' })]);
+        }, [iconNode(document, 'fa-regular fa-square-check'), create(document, 'span', { text: ' Множественный выбор' })]);
         const hint = create(document, 'span', {
             className: 'form-hint lwb-cl-toolbar-hint',
-            text: '拖动手柄调整顺序；修改后保存角色。',
+            text: 'Перетаскивайте маркеры, чтобы изменить порядок; после изменений сохраните персонажей.',
         });
         bar.append(addGroup, selectToggle, hint);
 
@@ -660,7 +660,7 @@ export function createCharacterLibraryUi(options = {}) {
             attrs: { 'aria-label': 'Целевая группа', 'data-role': 'batch-target' },
         });
         batch.append(
-            batchButton('select-all', '全选', { needsSelection: false }),
+            batchButton('select-all', 'Выбрать все', { needsSelection: false }),
             batchButton('enable', 'Включить'),
             batchButton('disable', 'Отключён'),
             target,
@@ -682,7 +682,7 @@ export function createCharacterLibraryUi(options = {}) {
         selectToggle.setAttribute('aria-pressed', String(state.selectMode));
         if (state.selectMode) batch.removeAttribute('hidden');
         else batch.setAttribute('hidden', '');
-        count.textContent = `已选 ${state.selected.size} 个`;
+        count.textContent = `Выбрано: ${state.selected.size}`;
         const previous = readSelectValue(target);
         clearNode(target);
         for (const group of [{ id: UNGROUPED_ID, name: UNGROUPED_NAME }, ...state.groups]) {
@@ -720,7 +720,7 @@ export function createCharacterLibraryUi(options = {}) {
             box.disabled = ids.length === 0;
         });
         if (toolbarNodes) {
-            toolbarNodes.count.textContent = `已选 ${state.selected.size} 个`;
+            toolbarNodes.count.textContent = `Выбрано: ${state.selected.size}`;
             toolbarNodes.batch.querySelectorAll('[data-needs-selection]').forEach((button) => {
                 if (state.selected.size === 0) button.setAttribute('disabled', '');
                 else button.removeAttribute('disabled');
@@ -762,7 +762,7 @@ export function createCharacterLibraryUi(options = {}) {
             const name = section.querySelector('.lwb-cl-group-name')?.textContent || '';
             button.setAttribute('aria-expanded', String(!collapsed));
             button.setAttribute('title', collapsed ? 'Развернуть' : 'Свернуть');
-            button.setAttribute('aria-label', `${collapsed ? '展开' : '折叠'}分组 ${name}`);
+            button.setAttribute('aria-label', `${collapsed ? 'Развернуть' : 'Свернуть'} группу ${name}`);
             button.querySelector('i')?.setAttribute('class', `fa-solid ${collapsed ? 'fa-chevron-right' : 'fa-chevron-down'}`);
         }
     }
@@ -835,7 +835,7 @@ export function createCharacterLibraryUi(options = {}) {
                 if (!askConfirm(`Удалить группу «${group?.name || ''}»?`)) return;
                 let removeMembers = false;
                 if (members.length) {
-                    removeMembers = askConfirm(`该分组有 ${members.length} 个角色。\n\n确定：连同角色一起删除\n取消：保留角色，移到“未分组”`);
+                    removeMembers = askConfirm(`В этой группе персонажей: ${members.length}.\n\nОК — удалить вместе с персонажами\nОтмена — оставить персонажей и перенести их в «Без группы»`);
                 }
                 if (removeMembers) members.forEach(character => state.selected.delete(character.id));
                 apply(deleteGroup(library, groupId, { deleteCharacters: removeMembers }));
@@ -923,7 +923,7 @@ export function createCharacterLibraryUi(options = {}) {
             return data;
         } catch (error) {
             if (error instanceof TypeError) notify.warning(error.message);
-            else notify.error(`导出失败：${error?.message || '未知错误'}`);
+            else notify.error(`Не удалось экспортировать: ${error?.message || 'Неизвестная ошибка'}`);
             return null;
         }
     }
@@ -985,7 +985,7 @@ export function createCharacterLibraryUi(options = {}) {
                 const parts = [`Добавлено: ${added}`, `Заменено: ${replaced}`];
                 if (keptBoth) parts.push(`Оставлены оба: ${keptBoth}`);
                 if (groupsCreated) parts.push(`Создано групп: ${groupsCreated}`);
-                notify.success(`已导入：${parts.join('、')}。尚未保存，请点击“保存角色”`);
+                notify.success(`Импортировано: ${parts.join(', ')}. Изменения не сохранены — нажмите «Сохранить персонажей»`);
             },
             onClose: () => { importDialog = null; },
         });

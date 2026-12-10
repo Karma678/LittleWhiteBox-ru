@@ -16,7 +16,7 @@ export const SUMMARY_TRANSFER_COPY = Object.freeze({
     cancelled: '导入已取消',
     unknownError: 'Неизвестная ошибка',
     exported: filename => `已导出：${filename}`,
-    exportFailed: error => `导出失败：${error}`,
+    exportFailed: error => `Не удалось экспортировать: ${error}`,
     imported: counts => `导入成功：${counts.events || 0} 条事件，${counts.facts || 0} 条世界状态。锚点与向量已清空，可在记忆检索中重新生成。`,
     importFailed: error => `导入失败：${error}`,
 });

@@ -1392,12 +1392,12 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
         resetSettingsSaveUi();
         if (btn) {
             btn.disabled = true;
-            btn.textContent = '保存中...';
+            btn.textContent = 'Сохранение...';
         }
-        if (statusEl) setStatusText(statusEl, '保存中...', 'loading');
+        if (statusEl) setStatusText(statusEl, 'Сохранение...', 'loading');
         const savePromise = saveConfig({
             statusId: 'api-connect-status',
-            loadingMessage: '保存中...',
+            loadingMessage: 'Сохранение...',
             successMessage: 'Настройки сохранены',
             timeoutMs: 5000,
         });

@@ -200,7 +200,7 @@ onBeforeUnmount(() => {
 
                 <section v-else-if="clientState.status === 'error'" class="agent-api-state is-error" role="alert">
                     <div><strong>设置暂时无法加载</strong><span>{{ clientState.message }}</span></div>
-                    <button type="button" @click="reloadConfig()">重新加载</button>
+                    <button type="button" @click="reloadConfig()">Перезагрузить</button>
                 </section>
 
                 <section v-show="configReady" class="agent-api-panel xb-agent-settings-surface" aria-label="API 设置">

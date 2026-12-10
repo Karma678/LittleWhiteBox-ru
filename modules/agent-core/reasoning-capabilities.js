@@ -7,9 +7,9 @@ export { resolveModelFamily } from '../../shared/host-llm/model-family.js';
 
 const EFFORT_LABELS = Object.freeze({
     minimal: '最小',
-    low: '低',
-    medium: '中',
-    high: '高',
+    low: 'Низкое',
+    medium: 'Среднее',
+    high: 'Высокое',
     xhigh: '超高',
     max: '最大',
     min: '最小',

@@ -8,7 +8,7 @@ export const COPY = {
     title: '变量 3.0', author: '制作规则', play: '当前聊天', close: 'Закрыть',
     noRules: '还没有变量规则', fields: '记录什么', actions: '可以做什么', editSource: '编辑规则源码', sharing: '规则包分享',
     packageHelp: '规则包包含这张卡的变量规则、工具和脚本。导出的是已存入角色卡的版本。',
-    file: '文件',
+    file: 'Файл',
     draft: '规则草稿', saveDraft: '保存草稿', savedDraft: '草稿已保存', check: '检查规则',
     checkTitle: '检查规则', checkPassed: '规则检查通过。以下是主开场的开局变量：', checkFailed: '规则还不能使用：',
     saveCard: '存入角色卡', savedCard: '规则已保存到角色卡',

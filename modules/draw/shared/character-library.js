@@ -39,7 +39,7 @@ export const MAX_IMPORT_CHARACTERS = 5000;
 // 后台出图任务只携带已启用角色，且服务端限制不超过此数量（server-plugin/.../draw-runs/envelope.js）。
 export const BACKEND_ENABLED_CHARACTER_LIMIT = 500;
 
-const COPY_SUFFIX = '副本';
+const COPY_SUFFIX = '(копия)';
 // 文件字段名 → 角色字段名；兼容旧版字段。
 const IMPORT_FIELD_MAP = Object.freeze({
     name: 'name',
@@ -660,7 +660,7 @@ export function parseCharacterImport(payload, { makeId } = {}) {
     const warnings = [];
     const version = Number.isFinite(Number(payload.version)) ? Number(payload.version) : 1;
     if (version > CHARACTER_EXPORT_VERSION_WITH_FORMS) {
-        warnings.push({ code: 'newer-version', message: '文件来自更新的版本，无法识别的字段会被忽略' });
+        warnings.push({ code: 'newer-version', message: 'Файл создан более новой версией; нераспознанные поля будут проигнорированы' });
     }
     let invalidGroups = 0;
     const fileGroups = (Array.isArray(payload.groups) ? payload.groups : []).filter((item) => {
@@ -708,20 +708,20 @@ export function parseCharacterImport(payload, { makeId } = {}) {
         });
     }
     if (duplicates) {
-        warnings.push({ code: 'duplicate-id', count: duplicates, message: `文件内有 ${duplicates} 个重复 id，将作为新角色导入` });
+        warnings.push({ code: 'duplicate-id', count: duplicates, message: `Повторяющихся id в файле: ${duplicates}; такие персонажи будут импортированы как новые` });
     }
     if (invalidTypes) {
         warnings.push({
             code: 'invalid-field-type',
             count: invalidTypes,
-            message: `${invalidTypes} 个角色的字段类型不合规（应为文本、数字或数组），已跳过`,
+            message: `Персонажей с полями недопустимого типа (нужен текст, число или массив): ${invalidTypes} — они пропущены`,
         });
     }
     if (invalidGroups) {
         warnings.push({
             code: 'invalid-group-field-type',
             count: invalidGroups,
-            message: `${invalidGroups} 个分组的名称或 id 类型不合规，已忽略`,
+            message: `Групп с недопустимым типом названия или id: ${invalidGroups} — они проигнорированы`,
         });
     }
     return { version, groups, entries, skipped, warnings };
@@ -813,7 +813,7 @@ export function planCharacterImport(library, parsed, options = {}, { makeId } = 
         if (groups.length >= MAX_GROUPS) {
             if (!groupLimitWarned) {
                 groupLimitWarned = true;
-                warnings.push({ code: 'group-limit', message: `分组已达 ${MAX_GROUPS} 个上限，部分角色放入未分组` });
+                warnings.push({ code: 'group-limit', message: `Достигнут предел числа групп (${MAX_GROUPS}); часть персонажей помещена в группу «Без группы»` });
             }
             return UNGROUPED_ID;
         }
@@ -960,7 +960,7 @@ export function planCharacterImport(library, parsed, options = {}, { makeId } = 
             code: 'name-conflict',
             count: conflicts.length,
             names: conflicts.slice(0, 5),
-            message: `${conflicts.length} 个新增角色与现有启用角色同名或别名重复，可能造成重名`,
+            message: `Новых персонажей с именем или псевдонимом, совпадающим с существующими включёнными персонажами: ${conflicts.length}; возможны совпадения имён`,
         });
     }
 

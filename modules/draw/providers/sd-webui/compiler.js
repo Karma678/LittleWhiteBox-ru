@@ -56,7 +56,7 @@ export function buildSdImageRequest({ prompt, negativePrompt = '', params = {} }
         overrideSettings.CLIP_stop_at_last_layers = clampNumber(effective.clip_skip, 1, 1, 12);
     }
     if (Object.keys(overrideSettings).length) body.override_settings = overrideSettings;
-    if (!body.prompt) throw new Error('Prompt 不能为空');
+    if (!body.prompt) throw new Error('Промпт не может быть пустым');
     return body;
 }
 

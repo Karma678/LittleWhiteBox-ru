@@ -784,7 +784,7 @@ export function createAssistantRuntime(deps) {
 
             if (!retry.attempts) rounds += 1;
             state.currentRound = rounds;
-            state.progressLabel = '生成中';
+            state.progressLabel = 'Генерация…';
             render();
 
             let streamingAssistantMessage = null;

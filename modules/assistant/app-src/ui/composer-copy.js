@@ -8,7 +8,7 @@ export const COMPOSER_COPY = Object.freeze({
     modelPicker: `切换模型或${CONNECTION_METHOD_LABEL}`,
     model: 'Модель',
     provider: CONNECTION_METHOD_LABEL,
-    chooseModel: '选择模型',
+    chooseModel: 'Выберите модель',
     noModels: '请先在 API 设置中拉取模型并保存预设。',
     loadCard: '载入当前角色卡',
     compact: '压缩聊天记录',

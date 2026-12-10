@@ -20,7 +20,7 @@ export function getCharacterTagEditGroups(characterPrompts = []) {
         const name = character.name || `Персонаж ${index + 1}`;
         return [
             { label: name, value: character.prompt || '', type: 'char', index },
-            { label: `${name} 负向`, value: character.uc || '', type: 'uc', index },
+            { label: `${name} — негатив`, value: character.uc || '', type: 'uc', index },
         ];
     });
 }

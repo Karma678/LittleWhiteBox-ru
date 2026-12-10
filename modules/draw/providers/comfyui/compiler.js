@@ -101,10 +101,10 @@ export function parseComfyApiWorkflowJson(text) {
     try {
         workflow = JSON.parse(String(text || '').replace(/^\uFEFF/, ''));
     } catch (error) {
-        throw new Error(`JSON 格式错误：${error.message}`);
+        throw new Error(`Неверный формат JSON: ${error.message}`);
     }
     if (!workflow || Array.isArray(workflow) || typeof workflow !== 'object') {
-        throw new Error('工作流格式错误：请导入 API Format workflow JSON。');
+        throw new Error('Неверный формат воркфлоу: импортируйте JSON воркфлоу в формате API (API Format).');
     }
     const hasApiNode = Object.values(workflow).some(node => (
         node && typeof node === 'object' && !Array.isArray(node)
@@ -112,7 +112,7 @@ export function parseComfyApiWorkflowJson(text) {
         && node.inputs && typeof node.inputs === 'object' && !Array.isArray(node.inputs)
     ));
     if (!hasApiNode) {
-        throw new Error('工作流格式错误：需要 API Format workflow JSON，请在 ComfyUI 使用 Save (API Format) 导出。');
+        throw new Error('Неверный формат воркфлоу: нужен JSON воркфлоу в формате API (API Format). Экспортируйте его в ComfyUI командой Save (API Format).');
     }
     return workflow;
 }
@@ -122,7 +122,7 @@ function requireComfyNode(workflow, nodeId, label) {
     if (!id) return null;
     const node = workflow?.[id];
     if (!node || typeof node !== 'object' || !node.inputs || typeof node.inputs !== 'object') {
-        throw new Error(`${label}不存在：${id}`);
+        throw new Error(`${label} не найден: ${id}`);
     }
     return node;
 }
@@ -134,35 +134,35 @@ function getComfyTextFieldCandidates(role) {
 function validateComfyTextNode(workflow, nodeId, label, { required = false, role = 'positive' } = {}) {
     const id = String(nodeId || '').trim();
     if (!id) {
-        if (required) throw new Error(`请填写${label}`);
+        if (required) throw new Error(`Укажите: ${label}`);
         return;
     }
     const node = requireComfyNode(workflow, id, label);
     const fields = getComfyTextFieldCandidates(role);
     if (!fields.some(key => key in node.inputs)) {
-        throw new Error(`${label}需要填带 ${fields.join('/')} 输入的节点：${id}`);
+        throw new Error(`${label}: нужен узел с входом ${fields.join('/')} — ${id}`);
     }
 }
 
 function validateComfyInputNode(workflow, nodeId, label, inputName, { required = false } = {}) {
     const id = String(nodeId || '').trim();
     if (!id) {
-        if (required) throw new Error(`请填写${label}`);
+        if (required) throw new Error(`Укажите: ${label}`);
         return;
     }
     const node = requireComfyNode(workflow, id, label);
-    if (!(inputName in node.inputs)) throw new Error(`${label}节点没有 ${inputName} 输入：${id}`);
+    if (!(inputName in node.inputs)) throw new Error(`${label}: у узла нет входа ${inputName} — ${id}`);
 }
 
 function validateComfySeedNode(workflow, nodeId, { required = false } = {}) {
     const id = String(nodeId || '').trim();
     if (!id) {
-        if (required) throw new Error('请填写Seed 节点');
+        if (required) throw new Error('Укажите узел Seed');
         return;
     }
-    const node = requireComfyNode(workflow, id, 'Seed 节点');
+    const node = requireComfyNode(workflow, id, 'Узел Seed');
     if (!('seed' in node.inputs) && !('noise_seed' in node.inputs)) {
-        throw new Error(`Seed 节点需要带 seed 或 noise_seed 输入：${id}`);
+        throw new Error(`Узел Seed должен иметь вход seed или noise_seed: ${id}`);
     }
 }
 
@@ -173,20 +173,20 @@ function normalizeComfyClassType(value) {
 function validateComfySaveImageNode(workflow, nodeId, { required = false } = {}) {
     const id = String(nodeId || '').trim();
     if (!id) {
-        if (required) throw new Error('请填写SaveImage 节点');
+        if (required) throw new Error('Укажите узел SaveImage');
         return;
     }
-    const node = requireComfyNode(workflow, id, 'SaveImage 节点');
+    const node = requireComfyNode(workflow, id, 'Узел SaveImage');
     if (normalizeComfyClassType(node.class_type) !== 'saveimage') {
-        throw new Error(`SaveImage 节点 ID 需要指向 SaveImage 节点：${id}`);
+        throw new Error(`ID узла SaveImage должен указывать на узел SaveImage: ${id}`);
     }
 }
 
 export function validateComfyWorkflowNodeMap(workflow, nodeMap) {
-    validateComfyTextNode(workflow, nodeMap.positive, '正向提示词节点', { required: true, role: 'positive' });
-    validateComfyTextNode(workflow, nodeMap.negative, '负向提示词节点', { role: 'negative' });
-    validateComfyInputNode(workflow, nodeMap.width, '宽度节点', 'width');
-    validateComfyInputNode(workflow, nodeMap.height, '高度节点', 'height');
+    validateComfyTextNode(workflow, nodeMap.positive, 'Узел позитивного промпта', { required: true, role: 'positive' });
+    validateComfyTextNode(workflow, nodeMap.negative, 'Узел негативного промпта', { role: 'negative' });
+    validateComfyInputNode(workflow, nodeMap.width, 'Узел ширины', 'width');
+    validateComfyInputNode(workflow, nodeMap.height, 'Узел высоты', 'height');
     validateComfySeedNode(workflow, nodeMap.seed);
     validateComfySaveImageNode(workflow, nodeMap.saveImage, { required: true });
 }
@@ -310,7 +310,7 @@ export function buildComfyImageRequest({ prompt, negativePrompt = '', params = {
     const normalizedSeed = normalizeSeed(seed);
     const positive = String(prompt || '').trim();
     const negative = String(negativePrompt || '').trim();
-    if (!positive) throw new Error('Prompt 不能为空');
+    if (!positive) throw new Error('Промпт не может быть пустым');
     const width = clampNumber(effective.width, 1024, 64, 2048, strict);
     const height = clampNumber(effective.height, 1024, 64, 2048, strict);
 
@@ -332,7 +332,7 @@ export function buildComfyImageRequest({ prompt, negativePrompt = '', params = {
     }
 
     const model = String(effective.model || '').trim();
-    if (!model) throw new Error('请先在「模型配置」中选择模型');
+    if (!model) throw new Error('Сначала выберите модель в разделе «Выбор модели»');
     return {
         workflow: buildSimpleWorkflow({
             model,

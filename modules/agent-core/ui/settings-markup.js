@@ -94,7 +94,7 @@ export function buildAgentConnectionMarkup(scope, directLabel, isBusy = false) {
                 <option value="">${MANUAL_MODEL_LABEL}</option>
             </select>
         </label>
-        <button id="${prefix}-pull-models" type="button" class="secondary" ${isBusy ? 'disabled' : ''}>拉取模型</button>
+        <button id="${prefix}-pull-models" type="button" class="secondary" ${isBusy ? 'disabled' : ''}>Получить список моделей</button>
     </div>
     <div class="xb-assistant-inline-status" id="${prefix}-model-pull-status" aria-live="polite" hidden></div>
     ${scope === 'main' ? `<details class="xb-assistant-model-list-editor">

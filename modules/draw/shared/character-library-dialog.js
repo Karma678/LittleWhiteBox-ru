@@ -13,12 +13,12 @@ import {
 import { CHARACTER_LOCK_COPY as LOCK_COPY } from './character-lock-copy.js';
 
 const SAME_ID_POLICIES = Object.freeze([
-    { value: 'replace', label: '用最新文件替换（并移入目标分组）', hint: '文件里的内容覆盖本地同 id 角色，并移入目标分组。' },
-    { value: 'keep-both', label: '保留两者', hint: '导入的角色使用新 id 并加“副本”后缀，本地角色不变。' },
-    { value: 'skip', label: '跳过', hint: '不导入这些角色，本地保持不变。' },
+    { value: 'replace', label: 'Заменить содержимым файла (и переместить в целевую группу)', hint: 'Данные из файла перезаписывают локальных персонажей с тем же id и перемещают их в целевую группу.' },
+    { value: 'keep-both', label: 'Оставить обоих', hint: 'Импортированные персонажи получат новый id и суффикс «(копия)»; локальные персонажи не изменятся.' },
+    { value: 'skip', label: 'Пропустить', hint: 'Эти персонажи не импортируются; локальные данные не изменятся.' },
 ]);
-const AUTO_POLICY_HINT = '替换，保留本地的启用状态（角色、服装 / 动态标签条目、分组开关）、分组和位置。';
-const FILE_NAME_FALLBACK = '导入的角色';
+const AUTO_POLICY_HINT = 'Замена с сохранением локального состояния включения (персонажи, элементы одежды / динамических тегов, переключатели групп), групп и порядка.';
+const FILE_NAME_FALLBACK = 'Импортированные персонажи';
 const EXPORT_NAME_MAX_CHARS = 64;
 
 let dialogSeq = 0;
@@ -72,7 +72,7 @@ function describeWarning(warning) {
     const base = String(warning?.message ?? '');
     const names = Array.isArray(warning?.names) ? warning.names.filter(Boolean) : [];
     if (!names.length) return base;
-    const more = warning.count > names.length ? ' 等' : '';
+    const more = warning.count > names.length ? ' и др.' : '';
     return `${base}（${names.join('、')}${more}）`;
 }
 
@@ -117,7 +117,7 @@ export function openCharacterImportDialog({ document, library, parsed, fileName 
         attrs: { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleId, 'data-role': 'dialog' },
     });
     overlay.appendChild(panel);
-    panel.appendChild(create(document, 'h3', { className: 'lwb-cid-title', text: '导入角色标签', attrs: { id: titleId } }));
+    panel.appendChild(create(document, 'h3', { className: 'lwb-cid-title', text: 'Импорт в библиотеку персонажей', attrs: { id: titleId } }));
     const body = create(document, 'div', { className: 'lwb-cid-body' });
     panel.appendChild(body);
 
@@ -129,16 +129,16 @@ export function openCharacterImportDialog({ document, library, parsed, fileName 
         item.appendChild(create(document, 'dd', { className: 'lwb-cid-meta-value', text: value, attrs: { 'data-meta': key } }));
         meta.appendChild(item);
     };
-    addMeta('file', '文件', fileName || '（未命名）', true);
-    addMeta('version', '版本', `v${parsed.version}`);
-    addMeta('characters', '角色数', parsed.entries.length);
+    addMeta('file', 'Файл', fileName || '(без названия)', true);
+    addMeta('version', 'Версия', `v${parsed.version}`);
+    addMeta('characters', 'Персонажей', parsed.entries.length);
     addMeta('groups', 'Групп', (parsed.groups || []).length);
-    addMeta('skipped', '已跳过', parsed.skipped || 0);
+    addMeta('skipped', 'Пропущено', parsed.skipped || 0);
     body.appendChild(meta);
 
     // 目标位置
     const modeSection = create(document, 'fieldset', { className: 'lwb-cid-section', attrs: { 'data-role': 'mode-section' } });
-    modeSection.appendChild(create(document, 'legend', { className: 'lwb-cid-section-title', text: '目标位置' }));
+    modeSection.appendChild(create(document, 'legend', { className: 'lwb-cid-section-title', text: 'Куда импортировать' }));
     const radioName = `lwb-cid-mode-${seq}`;
     const modeRows = {};
     const radios = {};
@@ -157,9 +157,9 @@ export function openCharacterImportDialog({ document, library, parsed, fileName 
         return row;
     };
 
-    makeRadioRow('auto', '自动：按 id 替换已有角色', '文件里的新角色按文件中的分组名归位（同名并入，没有则新建）。');
+    makeRadioRow('auto', 'Автоматически: заменять существующих персонажей по id', 'Новые персонажи из файла раскладываются по названиям групп из файла (одноимённые объединяются, отсутствующие создаются).');
 
-    const existingRow = makeRadioRow('existing-group', '导入到已有分组');
+    const existingRow = makeRadioRow('existing-group', 'Импортировать в существующую группу');
     const groupSelect = create(document, 'select', {
         className: 'lwb-cid-input',
         attrs: { 'aria-label': 'Целевая группа', 'data-role': 'group-select' },
@@ -170,12 +170,12 @@ export function openCharacterImportDialog({ document, library, parsed, fileName 
     existingRow.appendChild(groupSelect);
     const existingHint = create(document, 'p', {
         className: 'lwb-cid-hint',
-        text: '当前没有任何分组，请先新建分组或选择其他方式。',
+        text: 'Сейчас нет ни одной группы. Сначала создайте группу или выберите другой способ.',
         attrs: { 'data-role': 'existing-empty-hint' },
     });
     existingRow.appendChild(existingHint);
 
-    const newRow = makeRadioRow('new-group', '导入到新分组');
+    const newRow = makeRadioRow('new-group', 'Импортировать в новую группу');
     const nameInput = create(document, 'input', {
         className: 'lwb-cid-input',
         attrs: { type: 'text', 'aria-label': 'Название новой группы', 'data-role': 'new-group-name', placeholder: 'Название новой группы', autocomplete: 'off' },
@@ -188,7 +188,7 @@ export function openCharacterImportDialog({ document, library, parsed, fileName 
     // 相同 id 处理
     const policyField = create(document, 'div', { className: 'lwb-cid-field' });
     const policyId = `lwb-cid-policy-${seq}`;
-    policyField.appendChild(create(document, 'label', { className: 'lwb-cid-label', text: '遇到相同 id', attrs: { for: policyId } }));
+    policyField.appendChild(create(document, 'label', { className: 'lwb-cid-label', text: 'При совпадении id', attrs: { for: policyId } }));
     const policySelect = create(document, 'select', { className: 'lwb-cid-input', attrs: { id: policyId, 'data-role': 'policy-select' } });
     for (const policy of SAME_ID_POLICIES) {
         policySelect.appendChild(create(document, 'option', { text: policy.label, attrs: { value: policy.value } }));
@@ -203,9 +203,9 @@ export function openCharacterImportDialog({ document, library, parsed, fileName 
     const disabledBox = create(document, 'input', { attrs: { type: 'checkbox', 'data-role': 'import-disabled' } });
     disabledField.appendChild(create(document, 'label', { className: 'lwb-cid-choice' }, [
         disabledBox,
-        create(document, 'span', { text: '新增的角色导入为停用' }),
+        create(document, 'span', { text: 'Импортировать новых персонажей отключёнными' }),
     ]));
-    disabledField.appendChild(create(document, 'p', { className: 'lwb-cid-hint', text: '已有角色的替换不受影响。' }));
+    disabledField.appendChild(create(document, 'p', { className: 'lwb-cid-hint', text: 'Замена существующих персонажей не затрагивается.' }));
     body.appendChild(disabledField);
 
     // 同名覆盖与锁保护是独立选项；同名覆盖不能隐式解除锁保护。
@@ -214,9 +214,9 @@ export function openCharacterImportDialog({ document, library, parsed, fileName 
     overwriteSameNameBox.checked = state.overwriteSameName;
     overwriteSameNameField.appendChild(create(document, 'label', { className: 'lwb-cid-choice' }, [
         overwriteSameNameBox,
-        create(document, 'span', { text: '同名角色直接覆盖' }),
+        create(document, 'span', { text: 'Перезаписывать персонажей с одинаковыми именами' }),
     ]));
-    overwriteSameNameField.appendChild(create(document, 'p', { className: 'lwb-cid-hint', text: '遇到同名角色时直接覆盖（保留本地 ID），不追加为重复角色。' }));
+    overwriteSameNameField.appendChild(create(document, 'p', { className: 'lwb-cid-hint', text: 'Если у импортируемого персонажа такое же имя, он перезаписывается (локальный ID сохраняется), а не добавляется как дубликат.' }));
     body.appendChild(overwriteSameNameField);
 
     const lockedField = create(document, 'div', { className: 'lwb-cid-field' });
@@ -242,7 +242,7 @@ export function openCharacterImportDialog({ document, library, parsed, fileName 
 
     // 按钮
     const footer = create(document, 'div', { className: 'lwb-cid-footer' });
-    footer.appendChild(create(document, 'p', { className: 'lwb-cid-tip', text: '建议先导出全部再导入。', attrs: { 'data-role': 'tip' } }));
+    footer.appendChild(create(document, 'p', { className: 'lwb-cid-tip', text: 'Перед импортом рекомендуется экспортировать всю библиотеку.', attrs: { 'data-role': 'tip' } }));
     const cancelBtn = create(document, 'button', { className: 'lwb-cid-btn', text: 'Отмена', attrs: { type: 'button', 'data-role': 'cancel' } });
     const confirmBtn = create(document, 'button', { className: 'lwb-cid-btn lwb-cid-btn-primary', text: 'Импортировать', attrs: { type: 'button', 'data-role': 'confirm' } });
     footer.appendChild(cancelBtn);
@@ -265,7 +265,7 @@ export function openCharacterImportDialog({ document, library, parsed, fileName 
         try {
             return { plan: planCharacterImport(getLibrary(), parsed, options, { makeId }), options, error: '' };
         } catch (error) {
-            return { plan: null, options, error: String(error?.message || '无法计算导入结果') };
+            return { plan: null, options, error: String(error?.message || 'Не удалось рассчитать результат импорта') };
         }
     };
 
@@ -316,19 +316,19 @@ export function openCharacterImportDialog({ document, library, parsed, fileName 
         setShown(errorBox, false);
         errorBox.textContent = '';
         const addChip = (key, text) => chips.appendChild(create(document, 'span', { className: 'lwb-cid-chip', text, attrs: { 'data-summary': key } }));
-        addChip('added', `新增 ${summary.added}`);
-        addChip('replaced', `替换 ${summary.replaced}`);
-        addChip('skipped', `跳过 ${summary.skipped}`);
+        addChip('added', `Добавлено: ${summary.added}`);
+        addChip('replaced', `Заменено: ${summary.replaced}`);
+        addChip('skipped', `Пропущено: ${summary.skipped}`);
         if (summary.lockedSkipped) addChip('lockedSkipped', LOCK_COPY.lockedSkippedSummary(summary.lockedSkipped));
-        if (summary.keptBoth) addChip('keptBoth', `保留两者 ${summary.keptBoth}`);
-        if (summary.groupsCreated) addChip('groupsCreated', `新建分组 ${summary.groupsCreated}`);
+        if (summary.keptBoth) addChip('keptBoth', `Оставлены оба: ${summary.keptBoth}`);
+        if (summary.groupsCreated) addChip('groupsCreated', `Создано групп: ${summary.groupsCreated}`);
         setShown(chips, true);
-        total.textContent = `导入后共 ${summary.totalAfter} 个角色，已启用 ${summary.enabledAfter} 个`;
+        total.textContent = `После импорта персонажей всего: ${summary.totalAfter}, включено: ${summary.enabledAfter}`;
         setShown(total, true);
 
         const overLimit = summary.enabledAfter > BACKEND_ENABLED_CHARACTER_LIMIT;
         limitAlert.textContent = overLimit
-            ? `导入后已启用角色 ${summary.enabledAfter} 个，超过 ${BACKEND_ENABLED_CHARACTER_LIMIT}：使用后台出图时请求会被拒绝。可勾选“导入为停用”`
+            ? `После импорта включённых персонажей будет ${summary.enabledAfter} — это больше лимита ${BACKEND_ENABLED_CHARACTER_LIMIT}: при использовании фоновой генерации запросы будут отклоняться. Отметьте «Импортировать новых персонажей отключёнными»`
             : '';
         setShown(limitAlert, overLimit);
 
@@ -345,7 +345,7 @@ export function openCharacterImportDialog({ document, library, parsed, fileName 
         if (changes === 0) {
             errorBox.textContent = summary.lockedSkipped
                 ? LOCK_COPY.nothingImportableLocked
-                : '没有可导入的角色（全部被跳过或文件为空）';
+                : 'Нет персонажей для импорта (все пропущены или файл пуст)';
             setShown(errorBox, true);
         }
         confirmBtn.disabled = changes === 0;
@@ -433,7 +433,7 @@ export function openCharacterImportDialog({ document, library, parsed, fileName 
         try {
             onConfirm?.({ plan: state.plan, options: buildOptions() });
         } catch (error) {
-            errorBox.textContent = String(error?.message || '导入失败');
+            errorBox.textContent = String(error?.message || 'Не удалось импортировать');
             setShown(errorBox, true);
             return;
         }
@@ -517,12 +517,12 @@ export function openCharacterExportDialog({ document, library, selectedIds, onCo
         attrs: { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleId, 'data-role': 'dialog' },
     });
     overlay.appendChild(panel);
-    panel.appendChild(create(document, 'h3', { className: 'lwb-cid-title', text: '导出角色标签', attrs: { id: titleId } }));
+    panel.appendChild(create(document, 'h3', { className: 'lwb-cid-title', text: 'Экспорт из библиотеки персонажей', attrs: { id: titleId } }));
     const body = create(document, 'div', { className: 'lwb-cid-body' });
     panel.appendChild(body);
 
     const section = create(document, 'fieldset', { className: 'lwb-cid-section', attrs: { 'data-role': 'scope-section' } });
-    section.appendChild(create(document, 'legend', { className: 'lwb-cid-section-title', text: '导出范围' }));
+    section.appendChild(create(document, 'legend', { className: 'lwb-cid-section-title', text: 'Что экспортировать' }));
     const radioName = `lwb-cid-scope-${seq}`;
     const radios = {};
     const rows = {};
@@ -542,16 +542,16 @@ export function openCharacterExportDialog({ document, library, selectedIds, onCo
         return row;
     };
 
-    makeRow('all', `全部（${info.total} 个角色）`, '当前没有可导出的角色。');
+    makeRow('all', `Все персонажи (${info.total})`, 'Сейчас нет персонажей для экспорта.');
 
-    const groupRow = makeRow('group', '某个分组', '当前没有包含角色的分组。');
+    const groupRow = makeRow('group', 'Одна группа', 'Сейчас нет групп с персонажами.');
     const groupSelect = create(document, 'select', {
         className: 'lwb-cid-input',
-        attrs: { 'aria-label': '导出的分组', 'data-role': 'group-select' },
+        attrs: { 'aria-label': 'Экспортируемая группа', 'data-role': 'group-select' },
     });
     for (const group of info.groups) {
         const option = create(document, 'option', {
-            text: group.count > 0 ? `${group.name}（${group.count} 个）` : `${group.name}（0 个，无可导出）`,
+            text: group.count > 0 ? `${group.name} (${group.count} шт.)` : `${group.name} (0 шт., нечего экспортировать)`,
             attrs: { value: group.id },
         });
         if (group.count === 0) option.setAttribute('disabled', '');
@@ -559,14 +559,14 @@ export function openCharacterExportDialog({ document, library, selectedIds, onCo
     }
     groupRow.insertBefore(groupSelect, rows.group.hintNode);
 
-    makeRow('selection', `当前已选（${info.selected.length} 个）`, '没有多选的角色：先进入“多选”并勾选角色。');
+    makeRow('selection', `Текущее выделение (${info.selected.length})`, 'Нет персонажей в выделении: сначала включите «Множественный выбор» и отметьте персонажей.');
     body.appendChild(section);
 
     const errorBox = create(document, 'p', { className: 'lwb-cid-alert', attrs: { role: 'alert', 'data-role': 'error', hidden: '' } });
     body.appendChild(errorBox);
 
     const footer = create(document, 'div', { className: 'lwb-cid-footer' });
-    footer.appendChild(create(document, 'p', { className: 'lwb-cid-tip', text: '分组导出只包含该分组的角色。', attrs: { 'data-role': 'tip' } }));
+    footer.appendChild(create(document, 'p', { className: 'lwb-cid-tip', text: 'При экспорте группы в файл попадут только её персонажи.', attrs: { 'data-role': 'tip' } }));
     const cancelBtn = create(document, 'button', { className: 'lwb-cid-btn', text: 'Отмена', attrs: { type: 'button', 'data-role': 'cancel' } });
     const confirmBtn = create(document, 'button', { className: 'lwb-cid-btn lwb-cid-btn-primary', text: 'Экспортировать', attrs: { type: 'button', 'data-role': 'confirm' } });
     footer.appendChild(cancelBtn);
@@ -665,7 +665,7 @@ export function openCharacterExportDialog({ document, library, selectedIds, onCo
         try {
             onConfirm?.(buildChoice());
         } catch (error) {
-            errorBox.textContent = String(error?.message || '导出失败');
+            errorBox.textContent = String(error?.message || 'Не удалось экспортировать');
             setShown(errorBox, true);
             return;
         }

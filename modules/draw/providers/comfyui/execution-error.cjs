@@ -1,7 +1,7 @@
 'use strict';
 
 const COMFY_EXECUTION_FAILED = 'comfy_execution_failed';
-const COMFY_EXECUTION_FAILURE_COPY = 'ComfyUI 节点执行失败。请在 ComfyUI 查看工作流错误。';
+const COMFY_EXECUTION_FAILURE_COPY = 'Не удалось выполнить узел ComfyUI. Посмотрите ошибку воркфлоу в ComfyUI.';
 
 function comfyExecutionError(status) {
     const failure = Array.isArray(status?.messages) && status.messages.find(event => Array.isArray(event) && event[0] === 'execution_error');

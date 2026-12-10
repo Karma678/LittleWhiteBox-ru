@@ -52,7 +52,7 @@ function handleLoadBatchInput(value: string) {
 
 const chatFontSizeLabels: Record<TavernChatFontSize, string> = {
     small: '小',
-    medium: '中',
+    medium: 'Среднее',
     large: '大',
 };
 

@@ -823,7 +823,7 @@ function buildRefreshFailedDrawPlaceholder(
         : failedInfo;
     const errorMessage = error instanceof Error && error.message
         ? error.message
-        : String((error as string | undefined) || '生成失败');
+        : String((error as string | undefined) || 'Ошибка генерации');
     return {
         slotId,
         messageId: getDrawPreviewStorageMessageId(source, slotId),
@@ -836,7 +836,7 @@ function buildRefreshFailedDrawPlaceholder(
         chapterTitle: String(source.chapterTitle || ''),
         tags: String(source.tags || ''),
         positive: String(source.positive || source.tags || ''),
-        errorType: '生成失败',
+        errorType: 'Ошибка генерации',
         errorMessage,
         characterPrompts: cloneFramePayload(getDrawPreviewCharacterPrompts(source)),
         negativePrompt: String(source.negativePrompt || ''),

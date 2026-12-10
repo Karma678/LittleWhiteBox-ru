@@ -1337,7 +1337,7 @@ async function executeAssistantRun(run) {
     state.activeRun = run;
     state.isBusy = true;
     state.currentRound = 0;
-    state.progressLabel = '生成中';
+    state.progressLabel = 'Генерация…';
     resumeChatFollowing();
     resetMessageWindow(state);
     render();

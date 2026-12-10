@@ -133,9 +133,9 @@ export async function retryFloorFailedImageCards(provider, container, sequential
     try {
         const result = await withDrawActionFeedback(container, () => redrawFloorFailedImageCards(provider, container, sequential));
         if (joining || !result) return;
-        if (result.submitted === 0) drawNotify.info('本楼层没有可重新生成的失败图片');
+        if (result.submitted === 0) drawNotify.info('В этом сообщении нет неудачных картинок, которые можно сгенерировать заново');
         else if (result.skipped > 0) {
-            drawNotify.info(`已重新生成 ${result.submitted} 张，另有 ${result.skipped} 张正在处理中已跳过`);
+            drawNotify.info(`Отправлено на повторную генерацию: ${result.submitted}; пропущено ещё ${result.skipped} — они ещё обрабатываются`);
         }
     } catch (error) {
         if (joining) return;

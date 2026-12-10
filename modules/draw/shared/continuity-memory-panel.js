@@ -92,37 +92,37 @@ export function createContinuityMemoryPanel({
     toggle.setAttribute('title', 'Развернуть / свернуть');
     const chevron = create(document, 'i', 'fa-solid fa-chevron-down char-section-chevron');
     chevron.setAttribute('aria-hidden', 'true');
-    const title = create(document, 'span', 'char-section-title', '服装记忆（当前聊天）');
+    const title = create(document, 'span', 'char-section-title', 'Память одежды (текущий чат)');
     const count = create(document, 'span', 'char-section-count');
     toggle.append(chevron, title, count);
     const actions = create(document, 'span', 'char-section-actions');
     const refreshButton = create(document, 'button', 'btn btn-sm', 'Обновить');
     refreshButton.type = 'button';
-    const resetButton = create(document, 'button', 'btn btn-sm', '恢复按图记忆');
+    const resetButton = create(document, 'button', 'btn btn-sm', 'Вернуть память по картинкам');
     resetButton.type = 'button';
-    resetButton.setAttribute('title', '清掉所有手动修改，记忆回到由已画的图推出来的样子');
-    const latestButton = create(document, 'button', 'btn btn-sm', '按最新排序');
+    resetButton.setAttribute('title', 'Удалить все ручные изменения и вернуть память к состоянию, восстановленному по уже нарисованным картинкам');
+    const latestButton = create(document, 'button', 'btn btn-sm', 'По последним сообщениям');
     latestButton.type = 'button';
-    latestButton.setAttribute('title', '清掉你拖出来的顺序，回到“越接近最新楼层越靠上”');
+    latestButton.setAttribute('title', 'Сбрасывает заданный перетаскиванием порядок: чем позже сообщение, тем выше запись');
     actions.append(refreshButton, resetButton, latestButton);
     head.append(toggle, actions);
 
     const body = create(document, 'div', 'char-section-body');
     body.hidden = true;
-    const hint = create(document, 'p', 'form-hint', '各角色最近楼层的服装记忆。\n修改相当于在最新楼层之后多一张假图占位，无任何消耗：之后新画的图会覆盖它；重画已有图的楼层不会用到。');
+    const hint = create(document, 'p', 'form-hint', 'Память одежды каждого персонажа по последним сообщениям.\nИзменение работает как фиктивная картинка-заполнитель после самого последнего сообщения и ничего не стоит: новые сгенерированные картинки перезапишут его, а при перерисовке уже нарисованных сообщений оно не используется.');
     hint.style.whiteSpace = 'pre-line';
     const limitRow = create(document, 'div', 'cm-limit');
-    const limitBefore = create(document, 'span', '', '显示前');
-    const limitInput = numericInput(document, '服装记忆最多显示几个角色，留空或 0 为全部');
-    limitInput.setAttribute('title', '留空或 0 = 全部显示');
+    const limitBefore = create(document, 'span', '', 'Показать первые');
+    const limitInput = numericInput(document, 'Сколько персонажей показывать в памяти одежды; пусто или 0 — все');
+    limitInput.setAttribute('title', 'Пусто или 0 — показывать всех');
     const limitAfter = create(document, 'span', 'cm-limit-total');
     limitRow.append(limitBefore, limitInput, limitAfter);
     const more = create(document, 'div', 'form-hint cm-more');
     more.hidden = true;
     const scanRow = create(document, 'div', 'cm-limit cm-scan-limits');
-    const floorsInput = numericInput(document, '服装记忆往回读最近多少层');
-    const entriesInput = numericInput(document, '服装记忆最多记多少个角色');
-    scanRow.append(create(document, 'span', '', '往回读最近'), floorsInput, create(document, 'span', '', '层，最多记'), entriesInput, create(document, 'span', '', '个角色'));
+    const floorsInput = numericInput(document, 'Сколько последних сообщений просматривать для памяти одежды');
+    const entriesInput = numericInput(document, 'Сколько персонажей запоминать в памяти одежды');
+    scanRow.append(create(document, 'span', '', 'Просмотреть последние'), floorsInput, create(document, 'span', '', 'сообщений и запомнить не более'), entriesInput, create(document, 'span', '', 'персонажей'));
     const scanInfo = create(document, 'div', 'form-hint cm-scan');
     scanInfo.hidden = true;
     const empty = create(document, 'div', 'form-hint cm-empty');
@@ -166,23 +166,23 @@ export function createContinuityMemoryPanel({
         rowToggle.type = 'button';
         rowToggle.setAttribute('aria-expanded', 'false');
         rowToggle.setAttribute('title', 'Развернуть / свернуть');
-        rowToggle.setAttribute('aria-label', `展开 / 折叠 ${name} 的记忆`);
+        rowToggle.setAttribute('aria-label', `Развернуть / свернуть память: ${name}`);
         const rowChevron = create(document, 'i', 'fa-solid fa-chevron-down named-tag-chevron');
         rowChevron.setAttribute('aria-hidden', 'true');
         rowToggle.appendChild(rowChevron);
         const label = create(document, 'span', 'cm-name', name);
         const floor = create(document, 'span', 'cm-floor');
         const preview = create(document, 'span', 'named-tag-preview');
-        const edited = create(document, 'span', 'cm-edited', '已修改');
-        const remove = create(document, 'button', 'btn btn-sm cm-remove', '清除');
+        const edited = create(document, 'span', 'cm-edited', 'Изменено');
+        const remove = create(document, 'button', 'btn btn-sm cm-remove', 'Очистить');
         remove.type = 'button';
-        remove.setAttribute('aria-label', `清除 ${name} 的记忆`);
+        remove.setAttribute('aria-label', `Очистить память: ${name}`);
         const handle = create(document, 'span', 'char-drag-handle named-tag-drag', '⋮⋮');
         handle.setAttribute('role', 'button');
         handle.setAttribute('tabindex', '0');
         handle.setAttribute('data-cm-drag', '');
         handle.setAttribute('title', 'Перетащите, чтобы изменить порядок, или выберите элемент и нажимайте ↑ / ↓');
-        handle.setAttribute('aria-label', `拖动调整 ${name} 的顺序`);
+        handle.setAttribute('aria-label', `Перетащите, чтобы изменить порядок: ${name}`);
         header.append(handle, rowToggle, label, floor, preview, edited, remove);
         const rowBody = create(document, 'div', 'named-tag-body cm-body');
         rowBody.hidden = true;
@@ -194,19 +194,19 @@ export function createContinuityMemoryPanel({
     function buildBody(node) {
         if (node.form) return;
         const formGroup = create(document, 'div', 'form-group');
-        const formLabel = create(document, 'label', 'form-label', '形态');
+        const formLabel = create(document, 'label', 'form-label', 'Форма');
         node.form = create(document, 'input', 'input cm-form');
         node.form.type = 'text';
-        node.form.placeholder = '多形态角色填形态名，其余留空';
-        node.form.setAttribute('aria-label', `${node.entry.name} 的形态`);
+        node.form.placeholder = 'Для персонажа с несколькими формами укажите название формы, иначе оставьте пустым';
+        node.form.setAttribute('aria-label', `Форма персонажа ${node.entry.name}`);
         formGroup.append(formLabel, node.form);
         const costumeGroup = create(document, 'div', 'form-group');
-        const costumeLabel = create(document, 'label', 'form-label', 'costume（留空＝没穿）');
+        const costumeLabel = create(document, 'label', 'form-label', 'costume (пусто = без одежды)');
         node.costume = create(document, 'textarea', 'input cm-costume');
         node.costume.rows = 1;
         node.costume.setAttribute('data-autofit', '');
-        node.costume.placeholder = '衣着及穿戴状态、身体部件、非人特征、配饰（留空＝没穿）';
-        node.costume.setAttribute('aria-label', `${node.entry.name} 的衣着`);
+        node.costume.placeholder = 'Одежда и её состояние, части тела, нечеловеческие черты, аксессуары (пусто = без одежды)';
+        node.costume.setAttribute('aria-label', `Одежда персонажа ${node.entry.name}`);
         costumeGroup.append(costumeLabel, node.costume);
         node.rowBody.append(formGroup, costumeGroup);
         fillInputs(node);
@@ -230,7 +230,7 @@ export function createContinuityMemoryPanel({
         node.entry = { name: entry.name, appear: entry.appear || '', form: entry.form || '', costume: entry.costume || '' };
         node.preview.textContent = previewOf(entry);
         // 值来自哪一层的图；手动修改过的行不属于任何一层，只显示“已修改”。
-        node.floor.textContent = Number.isInteger(entry.floor) ? `（第 ${entry.floor} 层）` : '';
+        node.floor.textContent = Number.isInteger(entry.floor) ? `(сообщение ${entry.floor})` : '';
         node.edited.hidden = !entry.edited;
         node.row.classList.toggle('is-edited', Boolean(entry.edited));
         fillInputs(node);
@@ -240,18 +240,18 @@ export function createContinuityMemoryPanel({
         lastView = view;
         const entries = Array.isArray(view.entries) ? view.entries : [];
         const { shown, hiddenCount } = limitEntries(sortEntriesByOrder(entries, order), limit);
-        count.textContent = !view.hasChat ? '' : (hiddenCount ? `（显示 ${shown.length}/${entries.length}）` : `（${entries.length}）`);
-        limitAfter.textContent = `个，共 ${entries.length} 个`;
+        count.textContent = !view.hasChat ? '' : (hiddenCount ? `(показано ${shown.length}/${entries.length})` : `（${entries.length}）`);
+        limitAfter.textContent = `из ${entries.length}`;
         more.hidden = !hiddenCount;
         const scan = view.scan;
         scanInfo.hidden = !scan;
         scanInfo.textContent = scan
-            ? `读取了最近 ${scan.floors} 层里的 ${scan.slots} 个图位，用时 ${scan.ms} 毫秒${scan.truncated ? `；更早的楼层没有读（上限 ${scan.maxFloors} 层）` : ''}`
+            ? `Просмотрено последних сообщений: ${scan.floors}, найдено слотов: ${scan.slots}, время: ${scan.ms} мс${scan.truncated ? `; более ранние сообщения не просматривались (предел ${scan.maxFloors} сообщений)` : ''}`
             : '';
-        more.textContent = hiddenCount ? `还有 ${hiddenCount} 个没显示（把上面“显示前”后面的数字调大，或留空显示全部）` : '';
+        more.textContent = hiddenCount ? `Скрыто ещё ${hiddenCount} (увеличьте число после «Показать первые» выше или оставьте поле пустым, чтобы показать всех)` : '';
         empty.textContent = !view.hasChat
-            ? '当前没有打开聊天。'
-            : (entries.length ? '' : '这个聊天还没有记下任何角色的衣着；画过图以后会出现在这里。');
+            ? 'Сейчас чат не открыт.'
+            : (entries.length ? '' : 'В этом чате пока не запомнена одежда ни одного персонажа; записи появятся здесь после генерации картинок.');
         empty.hidden = !empty.textContent;
         resetButton.disabled = !view.hasChat;
         const seen = new Set();
@@ -289,7 +289,7 @@ export function createContinuityMemoryPanel({
     });
     refreshButton.addEventListener('click', () => requestMemory());
     resetButton.addEventListener('click', () => {
-        if (confirm('清掉所有手动修改，记忆回到由已画的图推出来的样子？')) editMemory({ op: 'reset' });
+        if (confirm('Удалить все ручные изменения и вернуть память к состоянию, восстановленному по уже нарисованным картинкам?')) editMemory({ op: 'reset' });
     });
     const onScanChange = (input, key) => () => {
         const parsed = parseScanLimit(input.value);

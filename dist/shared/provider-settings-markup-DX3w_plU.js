@@ -106,13 +106,13 @@ import{n as R,t as te}from"./async-errors-C4kfchr9.js";import{a as q}from"./pane
                             <div id="sd-group-preset-root"></div>
                         </div>
 ${h?`                        <div class="card">
-                            <div class="card-title">Danbooru 资源库</div>
+                            <div class="card-title">База Danbooru</div>
                             <label class="check-row">
                                 <input type="checkbox" id="sd-danbooru-local">
-                                <span>启用本地角色库</span>
+                                <span>Включить локальную базу персонажей</span>
                             </label>
                             <div id="sd-danbooru-local-status" class="status-text">Не загружено</div>
-                            <p class="form-hint">启用后可离线搜索角色官方 tag，并自动填入固定外貌。</p>
+                            <p class="form-hint">После включения персонажей и их официальные теги можно искать офлайн, а фиксированная внешность заполняется автоматически.</p>
                         </div>
 `:""}
                     </aside></details>

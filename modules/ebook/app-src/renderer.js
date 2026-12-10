@@ -1072,7 +1072,7 @@ function getFileGroup(path = '') {
         key: 'other',
         title: '其他',
         description: '当前书里的其他文件',
-        badge: '文件',
+        badge: 'Файл',
         empty: '没有其他文件。',
         matches: () => false,
     };

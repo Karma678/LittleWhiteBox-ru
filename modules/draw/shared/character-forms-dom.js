@@ -16,10 +16,10 @@ const FORM_FIELD_ATTR = 'data-sd-form-field';
 
 const FIELD_SPECS = Object.freeze([
     { field: 'name', label: 'Название формы', placeholder: 'Название формы' },
-    { field: 'type', label: 'Тип', placeholder: '例如 girl / boy / no humans' },
+    { field: 'type', label: 'Тип', placeholder: 'Например: girl / boy / no humans' },
     { field: 'appearance', group: 'fixedAppearance' }, // 与 negativeTags 一起放进“固定外貌”分组（createFixedAppearanceGroup）
     { field: 'negativeTags', group: 'fixedAppearance' },
-    { field: 'danbooruTag', label: 'Danbooru Tag', placeholder: '可选' },
+    { field: 'danbooruTag', label: 'Danbooru Tag', placeholder: 'Необязательно' },
     { field: 'outfits', label: 'Референсы одежды (по одному на строку; # в начале строки отключает)', placeholder: 'школьная форма = white shirt, pleated skirt', multiline: true },
     { field: 'dynamicStates', label: `${EXTRA_TAGS_COPY.title} (по одному на строку; # в начале строки отключает)`, placeholder: 'румянец = blush, looking away', multiline: true },
 ]);
@@ -36,8 +36,8 @@ export function createFixedAppearanceGroup({ document, createField, values = {},
     );
     const options = { multiline: true, ...(dataKey ? { dataKey } : {}) };
     group.append(
-        createField(FIXED_APPEARANCE_COPY.positiveLabel, 'appearance', values.appearance || '', '会拼进角色外观提示词', options),
-        createField(FIXED_APPEARANCE_COPY.negativeLabel, 'negativeTags', values.negativeTags || '', '避免的特征 / negative 标签', options),
+        createField(FIXED_APPEARANCE_COPY.positiveLabel, 'appearance', values.appearance || '', 'Вставляется в промпт внешности персонажа', options),
+        createField(FIXED_APPEARANCE_COPY.negativeLabel, 'negativeTags', values.negativeTags || '', 'Нежелательные черты / негативные теги', options),
     );
     return group;
 }
@@ -71,7 +71,7 @@ function setBlockEnabled(block, enabled) {
     state?.toggleAttribute('hidden', enabled);
     const toggle = block.querySelector('[data-sd-form-toggle]');
     if (!toggle) return;
-    const label = `${enabled ? ITEM_MENU_COPY.disable : ITEM_MENU_COPY.enable}形态`;
+    const label = `${enabled ? ITEM_MENU_COPY.disable : ITEM_MENU_COPY.enable} форму`;
     toggle.title = label;
     toggle.setAttribute('aria-label', label);
     toggle.setAttribute('aria-pressed', String(enabled));
@@ -89,7 +89,7 @@ function enabledToggleButton(document) {
 }
 
 function formTitleText(name, index) {
-    return String(name || '').trim() || `形态 ${index + 1}`;
+    return String(name || '').trim() || `Форма ${index + 1}`;
 }
 
 function formValueOf(form, field) {
@@ -113,10 +113,10 @@ export function createFormBlock({ document, form = {}, index = 0, createField, o
     const tools = el(document, 'span', 'sd-char-form-tools');
     tools.append(
         enabledToggleButton(document),
-        iconButton(document, 'btn btn-sm', 'fa-clone', `${ITEM_MENU_COPY.duplicate}形态`, 'data-sd-form-copy'),
-        iconButton(document, 'btn btn-sm', 'fa-arrow-up', '上移形态', 'data-sd-form-up'),
-        iconButton(document, 'btn btn-sm', 'fa-arrow-down', '下移形态', 'data-sd-form-down'),
-        iconButton(document, 'btn btn-danger btn-sm', 'fa-trash', '删除形态', 'data-sd-form-delete'),
+        iconButton(document, 'btn btn-sm', 'fa-clone', `${ITEM_MENU_COPY.duplicate} формы`, 'data-sd-form-copy'),
+        iconButton(document, 'btn btn-sm', 'fa-arrow-up', 'Переместить форму вверх', 'data-sd-form-up'),
+        iconButton(document, 'btn btn-sm', 'fa-arrow-down', 'Переместить форму вниз', 'data-sd-form-down'),
+        iconButton(document, 'btn btn-danger btn-sm', 'fa-trash', 'Удалить форму', 'data-sd-form-delete'),
     );
     summary.append(title, state, tools);
 
@@ -160,25 +160,25 @@ function renumber(list) {
 export function createFormsEditor({ document, forms = [], createField }) {
     const root = el(document, 'div', 'sd-char-forms');
     const head = el(document, 'div', 'sd-char-forms-head');
-    head.append(el(document, 'span', 'form-label', '额外形态（可选）'));
+    head.append(el(document, 'span', 'form-label', 'Дополнительные формы (необязательно)'));
     const addButton = el(document, 'button', 'btn btn-sm');
     addButton.type = 'button';
     addButton.setAttribute('data-sd-form-add', '');
     const addIcon = el(document, 'i', 'fa-solid fa-plus');
     addIcon.setAttribute('aria-hidden', 'true');
-    addButton.append(addIcon, el(document, 'span', '', '添加形态'));
+    addButton.append(addIcon, el(document, 'span', '', 'Добавить форму'));
     head.append(addButton);
 
     const list = el(document, 'div', 'sd-char-form-list');
     forms.forEach((form, i) => list.append(createFormBlock({ document, form, index: i + 1, createField })));
     const hint = el(document, 'p', 'form-hint',
-        '同一角色的不同样子，独立的类型、外貌、服装与动态标签；未提及默认第一个形态');
+        'Разные облики одного персонажа со своими типом, внешностью, одеждой и динамическими тегами; если форма не указана, используется первая');
     root.append(head, list, hint);
 
     const syncAddButton = () => {
         const full = list.children.length + 1 >= MAX_CHARACTER_FORMS;
         addButton.disabled = full;
-        addButton.title = full ? `一个角色最多 ${MAX_CHARACTER_FORMS} 个形态` : '';
+        addButton.title = full ? `У одного персонажа может быть не более ${MAX_CHARACTER_FORMS} форм` : '';
     };
     syncAddButton();
 

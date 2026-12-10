@@ -1,6 +1,6 @@
 import { createPreviewUrlScope } from './preview-image-url.js';
 
-export const GALLERY_IMAGE_COPY = Object.freeze({ failed: '图片加载失败，点击重试' });
+export const GALLERY_IMAGE_COPY = Object.freeze({ failed: 'Не удалось загрузить картинку; нажмите, чтобы повторить' });
 
 function decodeWhileVisible(element, signal) {
     return new Promise((resolve, reject) => {

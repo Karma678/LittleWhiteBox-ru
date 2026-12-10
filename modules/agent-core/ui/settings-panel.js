@@ -681,7 +681,7 @@ export function createAgentSettingsPanel(deps = {}) {
     }
 
     // nextName 来自列表里的名称输入框；下拉框布局（没有列表）仍用 prompt 询问。被拒绝时返回 false（输入框据此还原）。
-    function renamePreset(root, name, nextName = promptForPresetName('输入预设名称：', name)) {
+    function renamePreset(root, name, nextName = promptForPresetName('Введите название пресета:', name)) {
         if (guardPresetBusy()) return false;
         if (!nextName) {
             showToast?.('Название пресета не может быть пустым');

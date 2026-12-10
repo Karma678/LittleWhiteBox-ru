@@ -2967,7 +2967,10 @@ async function buildTextSourceTasks(options) {
 }
 
 function detectNovelPresentCharacters(text, settings) {
-    return detectPresentCharacters(text, characterLibraryFromSettings(settings), { includeLibraryIdentity: true });
+    const present = detectPresentCharacters(text, characterLibraryFromSettings(settings), { includeLibraryIdentity: true });
+    // LWB-DEBUG: временная диагностика (удалить после разбора).
+    console.log('[LWB-DEBUG] present', present.map(character => ({ name: character.name, id: character.libraryCharacterId })), '| text:', String(text || '').slice(0, 160));
+    return present;
 }
 
 async function generateImagesFromText(options = {}) {

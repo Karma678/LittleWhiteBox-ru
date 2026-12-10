@@ -229,7 +229,7 @@ const saveBtnStates = new WeakMap();
 function createDefaultPreset() {
     return {
         id: 'default',
-        name: '默认',
+        name: 'По умолчанию',
         model: '',
         sampler_name: 'Euler a',
         width: 832,
@@ -361,7 +361,7 @@ function normalizeSettings(raw = {}) {
         const defaults = getPromptPresetDefaults(preset.name);
         return {
             id: String(preset.id || `prompt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`),
-            name: String(preset.name || '提示词预设'),
+            name: String(preset.name || 'Пресет промптов'),
             topSystem: typeof preset.topSystem === 'string' ? preset.topSystem : defaults.topSystem,
             tagGuideContent: typeof preset.tagGuideContent === 'string'
                 ? preset.tagGuideContent
@@ -498,10 +498,10 @@ export function getGenerationSnapshot() {
 
 let settingsUpdateQueue = Promise.resolve();
 
-async function persistSettingsNow(nextSettings, okText = '已保存', { notify = true, silent = false } = {}) {
+async function persistSettingsNow(nextSettings, okText = 'Сохранено', { notify = true, silent = false } = {}) {
     if (!settingsLoaded) {
         console.error('[SdDraw] 设置尚未成功加载，拒绝保存');
-        if (notify) drawNotify.error('配置尚未成功加载，已禁止保存', 'SD WebUI');
+        if (notify) drawNotify.error('Настройки ещё не загрузились, сохранение заблокировано', 'SD WebUI');
         return false;
     }
     const next = normalizeSettings(nextSettings);
@@ -515,12 +515,12 @@ async function persistSettingsNow(nextSettings, okText = '已保存', { notify =
             return true;
         }
         if (notify) {
-            drawNotify.error('保存失败', 'SD WebUI');
+            drawNotify.error('Не удалось сохранить', 'SD WebUI');
         }
         return false;
     } catch (error) {
         if (notify) {
-            drawNotify.error(error?.message || '保存失败', 'SD WebUI');
+            drawNotify.error(error?.message || 'Не удалось сохранить', 'SD WebUI');
         }
         return false;
     }
@@ -532,11 +532,11 @@ function enqueueSettingsUpdate(update) {
     return result;
 }
 
-function persistSettings(nextSettings, okText = '已保存', options = {}) {
+function persistSettings(nextSettings, okText = 'Сохранено', options = {}) {
     return enqueueSettingsUpdate(() => persistSettingsNow(nextSettings, okText, options));
 }
 
-export function updateSettingsPersistent(mutator, okText = '已保存', options = {}) {
+export function updateSettingsPersistent(mutator, okText = 'Сохранено', options = {}) {
     return enqueueSettingsUpdate(async () => {
         const draft = cloneSettingsObject(getSettings());
         if (typeof mutator === 'function') await mutator(draft);
@@ -550,7 +550,7 @@ function getActivePreset(settings = getSettings()) {
 
 function getQuickSizeOptions() {
     return [
-        { value: 'default', label: '跟随预设' },
+        { value: 'default', label: 'Как в пресете' },
         ...SD_SIZE_PRESETS.map((item) => ({
             value: item.value,
             label: item.value.replace('x', ' x '),
@@ -562,7 +562,7 @@ export function getQuickSettings() {
     const settings = getSettings();
     const presets = (settings.presets || []).map((preset) => ({
         value: String(preset.id || ''),
-        label: String(preset.name || '未命名'),
+        label: String(preset.name || 'Без названия'),
     })).filter((preset) => preset.value);
     return {
         provider: 'sd-webui',
@@ -587,7 +587,7 @@ export async function updateQuickSettings(patch = {}) {
         if (Object.prototype.hasOwnProperty.call(patch, 'auto')) {
             settings.mode = patch.auto === true ? 'auto' : 'manual';
         }
-    }, '快捷设置已保存', { notify: false, silent: false });
+    }, 'Быстрые настройки сохранены', { notify: false, silent: false });
     if (!ok) {
         throw new Error('quick_settings_save_failed');
     }
@@ -759,7 +759,7 @@ async function runSdImageBatch({
             status = await fetchImageBackendJobsStatus({ getHeaders: getRequestHeaders, signal });
         } catch (error) {
             detachScope.dispose();
-            if (signal?.aborted) throw new Error('已取消');
+            if (signal?.aborted) throw new Error('Отменено');
             throw error;
         }
         if (!hasImageBackendJobsCapability(status)) {
@@ -809,7 +809,7 @@ async function runSdImageBatch({
             return { mode: 'backend-job', ...result };
         } catch (error) {
             if (error?.detached === true || error?.code === 'PENDING_JOB_LEASE_LOST') throw error;
-            if (signal?.aborted) throw new Error('已取消');
+            if (signal?.aborted) throw new Error('Отменено');
             throw error;
         } finally {
             detachScope.dispose();
@@ -1079,7 +1079,7 @@ function bindOverlayEvents() {
     querySettings('#sd-draw-preset-select')?.addEventListener('change', async () => {
         const ok = await withSaveTimeout(updateSettingsPersistent((settings) => {
             settings.selectedPresetId = getValue('sd-draw-preset-select');
-        }, '预设已切换', { notify: false, silent: false }));
+        }, 'Пресет переключён', { notify: false, silent: false }));
         if (ok) fillForm(getSettings());
     });
     querySettings('#sd-draw-preset-add')?.addEventListener('click', async () => {
@@ -1097,7 +1097,7 @@ function bindOverlayEvents() {
     querySettings('#sd-draw-preset-rename')?.addEventListener('click', async () => {
         const settings = getSettings();
         const preset = getActivePreset(settings);
-        const name = prompt('输入新名称：', preset.name || '预设');
+        const name = prompt('输入新名称：', preset.name || 'Пресет');
         if (!name) return;
         const ok = await withSaveTimeout(updateSettingsPersistent((draft) => {
             draft.presets = draft.presets.map((item) => item.id === preset.id ? { ...item, name } : item);
@@ -1107,7 +1107,7 @@ function bindOverlayEvents() {
     querySettings('#sd-draw-preset-delete')?.addEventListener('click', async () => {
         const settings = getSettings();
         if (settings.presets.length <= 1) {
-            drawNotify.warning('至少保留一个预设');
+            drawNotify.warning('Нужно оставить хотя бы один пресет');
             return;
         }
         const preset = getActivePreset(settings);
@@ -1159,7 +1159,7 @@ function bindOverlayEvents() {
         if (value === previous) return;
         const ok = await withSaveTimeout(updateSharedDrawSettingsPersistent((settings) => {
             settings.plannerMaxRetries = value;
-        }, '重试次数已保存', { notify: false, silent: false }));
+        }, 'Число повторов сохранено', { notify: false, silent: false }));
         if (!ok) {
             setPlannerRetryInput(getSharedDrawSettings().plannerMaxRetries);
             drawNotify.error('重试次数保存失败，请重试');
@@ -1207,7 +1207,7 @@ function bindOverlayEvents() {
     querySettings('#sd-prompt-preset-rename')?.addEventListener('click', async () => {
         const settings = getSettings();
         const preset = getActivePromptPreset(settings);
-        const name = prompt('输入新名称：', preset.name || '提示词预设');
+        const name = prompt('输入新名称：', preset.name || 'Пресет промптов');
         if (!name) return;
         const ok = await withSaveTimeout(updateSettingsPersistent((draft) => {
             draft.promptPresets = draft.promptPresets.map((item) => item.id === preset.id ? { ...item, name } : item);
@@ -1249,10 +1249,10 @@ function bindOverlayEvents() {
                 tagGuideContent: nextPreset.tagGuideContent,
                 sceneRules: nextPreset.sceneRules,
             };
-        }, '提示词预设已保存', { notify: false, silent: false }), {
+        }, 'Пресет промптов сохранён', { notify: false, silent: false }), {
             statusElementId: 'sd-prompt-preset-status',
             pendingText: '正在保存提示词预设...',
-            successText: '提示词预设已保存',
+            successText: 'Пресет промптов сохранён',
             errorText: '提示词预设保存失败，请重试',
         });
         if (ok) fillForm(getSettings());
@@ -1269,7 +1269,7 @@ function bindOverlayEvents() {
                 tagGuideContent: nextPreset.tagGuideContent,
                 sceneRules: nextPreset.sceneRules,
             };
-        }, '提示词预设已保存', { notify: false, silent: false }), {
+        }, 'Пресет промптов сохранён', { notify: false, silent: false }), {
             statusElementId: 'sd-prompts-status',
             pendingText: '正在保存提示词模板...',
             successText: '提示词模板已保存到当前预设',
@@ -1314,7 +1314,7 @@ function bindOverlayEvents() {
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = `${preset.name || '提示词预设'}.json`;
+        link.download = `${preset.name || 'Пресет промптов'}.json`;
         link.click();
         URL.revokeObjectURL(url);
     });
@@ -1371,7 +1371,7 @@ function bindOverlayEvents() {
         await runSaveButtonTask(event.currentTarget, () => saveSharedDrawSettings({ notify: false }), {
             statusElementId: 'sd-filter-status',
             pendingText: '正在保存过滤规则...',
-            successText: '过滤规则已保存',
+            successText: 'Правила фильтрации сохранены',
             errorText: '过滤规则保存失败，请重试',
         });
     });
@@ -1676,7 +1676,7 @@ function parseDanbooruCharName(tagName) {
 async function setSdDanbooruLocalEnabled(enabled) {
     const checkbox = getSettingsElement('sd-danbooru-local');
     const status = getSettingsElement('sd-danbooru-local-status');
-    if (status) status.textContent = enabled ? '加载中...' : '未加载';
+    if (status) status.textContent = enabled ? 'Загрузка...' : 'Не загружено';
     if (checkbox) checkbox.disabled = true;
 
     try {
@@ -1685,14 +1685,14 @@ async function setSdDanbooruLocalEnabled(enabled) {
             if (!db) return false;
             await updateSharedDrawSettingsPersistent((settings) => {
                 settings.danbooruLocalDB = true;
-            }, `Danbooru 本地库已加载 (${db.length} 条)`, { notify: false, silent: false });
+            }, `Локальная база Danbooru загружена (${db.length} записей)`, { notify: false, silent: false });
             if (status) status.textContent = `已加载 ${db.length} 条`;
         } else {
             unloadLocalDanbooruDB();
             await updateSharedDrawSettingsPersistent((settings) => {
                 settings.danbooruLocalDB = false;
-            }, 'Danbooru 本地库已关闭', { notify: false, silent: false });
-            if (status) status.textContent = '未加载';
+            }, 'Локальная база Danbooru выключена', { notify: false, silent: false });
+            if (status) status.textContent = 'Не загружено';
         }
         if (checkbox) checkbox.checked = enabled;
         rerenderCharacterTagList();
@@ -1703,10 +1703,10 @@ async function setSdDanbooruLocalEnabled(enabled) {
         unloadLocalDanbooruDB();
         await updateSharedDrawSettingsPersistent((settings) => {
             settings.danbooruLocalDB = false;
-        }, 'Danbooru 本地库加载失败', { notify: false, silent: false }).catch((caughtError) => { console.warn({ source: import.meta.url, operation: "setSdDanbooruLocalEnabled" }, caughtError); });
+        }, 'Не удалось загрузить локальную базу Danbooru', { notify: false, silent: false }).catch((caughtError) => { console.warn({ source: import.meta.url, operation: "setSdDanbooruLocalEnabled" }, caughtError); });
         if (checkbox) checkbox.checked = false;
         if (status) status.textContent = '加载失败';
-        drawNotify.error('Danbooru 本地库加载失败');
+        drawNotify.error('Не удалось загрузить локальную базу Danbooru');
         rerenderCharacterTagList();
         refreshSettingsSummary();
         return false;
@@ -1721,17 +1721,17 @@ async function ensureSdDanbooruLoadedForForm(sharedDrawSettings = getSharedDrawS
     const enabled = sharedDrawSettings.danbooruLocalDB === true;
     if (checkbox) checkbox.checked = enabled;
     if (!enabled) {
-        if (status) status.textContent = '未加载';
+        if (status) status.textContent = 'Не загружено';
         return;
     }
     if (isDanbooruDBLoaded()) {
-        if (status) status.textContent = '已加载';
+        if (status) status.textContent = 'Загружено';
         return;
     }
-    if (status) status.textContent = '加载中...';
+    if (status) status.textContent = 'Загрузка...';
     try {
         const db = await loadLocalDanbooruDB(DANBOORU_DATA_PATH);
-        if (status) status.textContent = db ? `已加载 ${db.length} 条` : '未加载';
+        if (status) status.textContent = db ? `已加载 ${db.length} 条` : 'Не загружено';
         rerenderCharacterTagList();
     } catch (error) {
         console.warn('[SdDraw] 预加载 Danbooru 本地库失败:', error);
@@ -1741,7 +1741,7 @@ async function ensureSdDanbooruLoadedForForm(sharedDrawSettings = getSharedDrawS
 
 function showSdDanbooruPanel(characterId = '') {
     if (!isDanbooruDBLoaded()) {
-        drawNotify.warning('请先启用 Danbooru 本地资源库');
+        drawNotify.warning('Сначала включите локальную базу Danbooru');
         return;
     }
     const panel = querySettings(`.danbooru-panel[data-char-id="${CSS.escape(characterId)}"]`);
@@ -1761,7 +1761,7 @@ function showSdDanbooruPanel(characterId = '') {
     input.type = 'text';
     input.className = 'input danbooru-query';
     input.value = defaultQuery;
-    input.placeholder = '角色名搜索（本地库）';
+    input.placeholder = 'Поиск по имени персонажа (локальная база)';
 
     const searchButton = doc.createElement('button');
     searchButton.className = 'btn btn-primary danbooru-search-btn';
@@ -1769,7 +1769,7 @@ function showSdDanbooruPanel(characterId = '') {
     const searchIcon = doc.createElement('i');
     searchIcon.className = 'fa-solid fa-magnifying-glass';
     const searchText = doc.createElement('span');
-    searchText.textContent = '本地搜索';
+    searchText.textContent = 'Локальный поиск';
     searchButton.append(searchIcon, searchText);
 
     const closeButton = doc.createElement('button');
@@ -1938,9 +1938,9 @@ async function persistAllSettings({ notify = false, triggerButton = null, status
     if (triggerButton) {
         const ok = await runSaveButtonTask(triggerButton, saveTask, {
             statusElementId,
-            pendingText: '正在保存...',
+            pendingText: 'Сохранение...',
             successText: savedText,
-            errorText: '保存失败，请重试',
+            errorText: 'Не удалось сохранить, повторите попытку',
             notify,
         });
         if (ok) await runPostSaveHooks();
@@ -1962,7 +1962,7 @@ async function persistAllSettings({ notify = false, triggerButton = null, status
         updateStatusText(
             statusElementId,
             ok ? 'success' : 'error',
-            ok ? savedText : '保存失败，请重试',
+            ok ? savedText : 'Не удалось сохранить, повторите попытку',
         );
     }
 
@@ -1991,7 +1991,7 @@ function refreshSettingsSummary() {
     const presetEl = querySettings('#sd-draw-summary-preset');
     const charSideEl = querySettings('#sd-draw-summary-characters-side');
     const charResultEl = querySettings('#sd-draw-character-result-count');
-    if (presetEl) presetEl.textContent = activePreset?.name || '默认';
+    if (presetEl) presetEl.textContent = activePreset?.name || 'По умолчанию';
     if (charSideEl) charSideEl.textContent = String(characterCount);
     if (charResultEl) charResultEl.textContent = `${characterLibraryUi?.getVisibleCardCount() ?? characterCount} / ${characterCount}`;
 }
@@ -2265,9 +2265,9 @@ async function withSaveTimeout(promise) {
 
 async function runSaveButtonTask(button, task, {
     statusElementId = '',
-    pendingText = '正在保存...',
-    successText = '已保存',
-    errorText = '保存失败，请重试',
+    pendingText = 'Сохранение...',
+    successText = 'Сохранено',
+    errorText = 'Не удалось сохранить, повторите попытку',
     notify = false,
 } = {}) {
     if (statusElementId) updateStatusText(statusElementId, '', pendingText);
@@ -2459,7 +2459,7 @@ async function buildSdScenePlannerOptions({
         ? sharedDrawSettings.messageFilterRules
         : DEFAULT_MESSAGE_FILTER_RULES;
     const sceneSource = createSceneSource(sourceText, { filterRules });
-    if (!sceneSource.content) throw new Error('消息内容为空（可能被过滤规则清空）');
+    if (!sceneSource.content) throw new Error('Сообщение пусто (возможно, его убрали правила фильтрации)');
 
     const presentCharacters = detectPresentCharacters(sceneSource.content, characterLibraryFromSettings(sharedDrawSettings));
     let worldbookEntries = null;
@@ -2547,7 +2547,7 @@ function setImageState(container, state) {
     container.querySelector('.xb-nd-indicator')?.remove();
     // eslint-disable-next-line no-unsanitized/method -- Static draw-owned markup, without user input.
     if (state === ImageState.SAVING) container.insertAdjacentHTML('afterbegin', IMAGE_SAVING_INDICATOR_HTML);
-    else if (state === ImageState.REFRESHING) container.insertAdjacentHTML('afterbegin', '<div class="xb-nd-indicator"><i class="fa-solid fa-rotate" aria-hidden="true"></i> 生成中...</div>');
+    else if (state === ImageState.REFRESHING) container.insertAdjacentHTML('afterbegin', '<div class="xb-nd-indicator"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Генерация...</div>');
 }
 
 function updateNavControls(container, currentIndex, total) {
@@ -2562,7 +2562,7 @@ function updateNavControls(container, currentIndex, total) {
         if (prevBtn) prevBtn.disabled = currentIndex >= total - 1;
         if (nextBtn) {
             nextBtn.disabled = false;
-            nextBtn.title = currentIndex === 0 ? '重新生成' : '下一版本';
+            nextBtn.title = currentIndex === 0 ? 'Сгенерировать заново' : 'Следующая версия';
         }
     }
     const wrap = container.querySelector('.xb-nd-img-wrap');
@@ -2823,7 +2823,7 @@ async function toggleEditPanel(container, show) {
         }
 
         scrollWrap.replaceChildren();
-        appendTagEditGroup(scrollWrap, { label: '场景', value: currentTags, type: 'scene' });
+        appendTagEditGroup(scrollWrap, { label: 'Сцена', value: currentTags, type: 'scene' });
 
         for (const group of getCharacterTagEditGroups(preview?.characterPrompts)) {
             appendTagEditGroup(scrollWrap, group);
@@ -2918,7 +2918,7 @@ async function saveCurrentImage(container) {
         container.dataset.state = 'saved';
         drawNotify.success('图片已保存到服务器');
     } catch (error) {
-        drawNotify.error(error?.message || '保存失败');
+        drawNotify.error(error?.message || 'Не удалось сохранить');
     }
 }
 
@@ -2936,9 +2936,9 @@ function buildTextSourceGalleryMeta(options = {}) {
     const source = String(options.source || '').trim();
     if (source === 'ebook') {
         const bookId = String(options.bookId || '').trim();
-        const bookTitle = String(options.bookTitle || options.title || '未命名书稿').trim() || '未命名书稿';
+        const bookTitle = String(options.bookTitle || options.title || 'Рукопись без названия').trim() || 'Рукопись без названия';
         const chapterPath = String(options.chapterPath || '').trim();
-        const chapterTitle = String(options.chapterTitle || options.title || chapterPath || '章节').trim() || '章节';
+        const chapterTitle = String(options.chapterTitle || options.title || chapterPath || 'Глава').trim() || 'Глава';
         return {
             source,
             bookId,
@@ -2946,7 +2946,7 @@ function buildTextSourceGalleryMeta(options = {}) {
             chapterPath,
             chapterTitle,
             chatId: bookId ? `ebook:${bookId}` : 'ebook',
-            characterName: `电纸书 / ${bookTitle}`,
+            characterName: `Электронная книга / ${bookTitle}`,
             messageId: `ebook:${bookId || 'unknown'}:${chapterPath || chapterTitle}`,
         };
     }
@@ -2959,7 +2959,7 @@ function buildTextSourceGalleryMeta(options = {}) {
         return {
             source,
             chatId: sessionId || 'tavern',
-            characterName: String(options.characterName || '小白酒馆').trim() || '小白酒馆',
+            characterName: String(options.characterName || 'Таверна 小白X').trim() || 'Таверна 小白X',
             messageId: sessionId
                 ? `tavern:${sessionId}:${messageOrder ?? role}`
                 : `tavern:${messageOrder ?? role}`,
@@ -2971,13 +2971,13 @@ function buildTextSourceGalleryMeta(options = {}) {
 export async function generateImagesFromText(options = {}) {
     const monitorGeneration = backendJobMonitors.captureGeneration();
     const text = String(options.text || '');
-    if (!text.trim()) throw new Error('正文内容为空，无法配图');
+    if (!text.trim()) throw new Error('Текст пуст, иллюстрацию создать нельзя');
     const signal = options.signal || new AbortController().signal;
     const galleryMeta = buildTextSourceGalleryMeta(options);
     const messageId = String(options.messageId || galleryMeta.messageId || `text:${Date.now()}`);
     const message = {
         mes: text,
-        name: String(options.title || options.chapterTitle || '章节'),
+        name: String(options.title || options.chapterTitle || 'Глава'),
         is_user: false,
     };
 
@@ -2994,7 +2994,7 @@ export async function generateImagesFromText(options = {}) {
         stripImageMarkers: false,
         onStateChange: options.onStateChange,
     });
-    if (signal.aborted) throw new Error('已取消');
+    if (signal.aborted) throw new Error('Отменено');
 
     const sdSettings = getSettings();
     const sharedDrawSettings = getSharedDrawSettings();
@@ -3205,7 +3205,7 @@ export async function generateAndInsertImages({
                 negativePromptOverride,
                 onStateChange,
             });
-            if (signal.aborted) throw new Error('已取消');
+            if (signal.aborted) throw new Error('Отменено');
             return { ...built, tasks: bindScenePlanSource(built.tasks, built.sceneSource, normalizeMessageSceneSourceText(message.mes)) };
         }, { maxRetries: sharedSettingsSnapshot.plannerMaxRetries, signal, onStateChange });
         return await runPreparedSdSlots({ ctx, message, messageId: resolvedMessageId,

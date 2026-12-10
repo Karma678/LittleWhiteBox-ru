@@ -175,7 +175,7 @@ export async function loadSharedDrawSettings() {
         console.error('[DrawSettings] 加载共享画图设置失败:', error);
         settingsCache = null;
         settingsLoaded = false;
-        drawNotify.error('无法读取共享画图配置，已禁止保存，请稍后重试');
+        drawNotify.error('Не удалось прочитать общие настройки рисования, сохранение заблокировано. Повторите попытку позже');
         throw error;
     }
 
@@ -231,17 +231,17 @@ async function startNovelReferenceCleanup() {
             if (response.status === 404) return new Set();
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const saved = (await response.json())?.[SERVER_FILE_KEY];
-            if (!saved || !Array.isArray(saved.characterTags)) throw new Error('无法确认角色图库绑定');
+            if (!saved || !Array.isArray(saved.characterTags)) throw new Error('Не удалось подтвердить привязку к галерее персонажа');
             return new Set(saved.characterTags.map(character => character.novelReferenceFile));
         },
     });
 }
 
-export async function updateSharedDrawSettingsPersistent(mutator, okText = '已保存', options = {}) {
+export async function updateSharedDrawSettingsPersistent(mutator, okText = 'Сохранено', options = {}) {
     const { notify = false, silent = true, editNovelReference = false } = options;
     if (!settingsLoaded || !settingsCache) {
         console.error('[DrawSettings] 配置尚未成功加载，拒绝保存');
-        drawNotify.error('共享画图配置尚未成功加载，已禁止保存');
+        drawNotify.error('Общие настройки рисования ещё не загрузились, сохранение заблокировано');
         return false;
     }
     let releaseReferences;
@@ -281,11 +281,11 @@ export async function updateSharedDrawSettingsPersistent(mutator, okText = '已�
             if (notify) drawNotify.success(okText);
             return true;
         }
-        if (notify) drawNotify.error('保存失败');
+        if (notify) drawNotify.error('Не удалось сохранить');
         return false;
     } catch (error) {
         console.error('[DrawSettings] 保存共享画图设置失败:', error);
-        if (notify) drawNotify.error(`保存失败：${error?.message || '网络异常'}`);
+        if (notify) drawNotify.error(`Не удалось сохранить: ${error?.message || 'сетевая ошибка'}`);
         return false;
     } finally {
         releaseReferences?.();

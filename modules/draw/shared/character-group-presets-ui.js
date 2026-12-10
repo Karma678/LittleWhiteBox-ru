@@ -66,7 +66,7 @@ function lowerKey(value) {
 }
 
 function errorMessage(error) {
-    return error instanceof Error && error.message ? error.message : String(error || '操作失败');
+    return error instanceof Error && error.message ? error.message : String(error || 'Действие не выполнено');
 }
 
 export function createGroupPresetPanel(options = {}) {
@@ -86,7 +86,7 @@ export function createGroupPresetPanel(options = {}) {
     if (!document || !container) throw new TypeError('createGroupPresetPanel 需要 document 和 container');
 
     const uid = ++instanceCounter;
-    const root = create(document, 'div', { className: 'lwb-gp', attrs: { role: 'region', 'aria-label': '分组预设' } });
+    const root = create(document, 'div', { className: 'lwb-gp', attrs: { role: 'region', 'aria-label': 'Пресеты групп' } });
     clearNode(container);
     container.appendChild(root);
 
@@ -238,7 +238,7 @@ export function createGroupPresetPanel(options = {}) {
     }
 
     function confirmBar(text, confirmAction, confirmLabel, { danger = false } = {}) {
-        const cancel = button('取消', 'pending-cancel', { focus: 'pending-cancel' });
+        const cancel = button('Отмена', 'pending-cancel', { focus: 'pending-cancel' });
         return create(document, 'div', { className: 'lwb-gp-confirm', attrs: { role: 'alert' } }, [
             create(document, 'span', { className: 'lwb-gp-confirm-text', text }),
             create(document, 'span', { className: 'lwb-gp-confirm-actions' }, [
@@ -696,7 +696,7 @@ export function createGroupPresetPanel(options = {}) {
                         attrs: { title: `也绑定了它的预设：${others.map(other => other.name).join('、')}` },
                     }));
                 }
-                item.appendChild(button('移除', 'binding-remove', {
+                item.appendChild(button('Убрать', 'binding-remove', {
                     className: 'lwb-gp-remove',
                     label: `移除绑定 ${label}`,
                     focus: `rm:${preset.id}:${binding.avatar}`,
@@ -757,7 +757,7 @@ export function createGroupPresetPanel(options = {}) {
             maxLength: MAX_PRESET_NAME_LENGTH * 2,
         });
         detail.appendChild(create(document, 'div', { className: 'lwb-gp-section' }, [
-            create(document, 'div', { className: 'lwb-gp-section-title', text: '名称' }),
+            create(document, 'div', { className: 'lwb-gp-section-title', text: 'Название' }),
             rename,
             errorNode(`r:${preset.id}`),
         ]));
@@ -767,7 +767,7 @@ export function createGroupPresetPanel(options = {}) {
         const footer = create(document, 'div', { className: 'lwb-gp-footer' }, [
             button('提高优先级', 'move-up', { focus: `move-up:${preset.id}`, disabled: index === 0, title: index === 0 ? '已经是最靠前的预设' : '往前移一位' }),
             button('降低优先级', 'move-down', { focus: `move-down:${preset.id}`, disabled: index === presets.length - 1, title: index === presets.length - 1 ? '已经是最靠后的预设' : '往后移一位' }),
-            button('复制', 'duplicate', { focus: `dup:${preset.id}` }),
+            button('Создать копию', 'duplicate', { focus: `dup:${preset.id}` }),
             button('用当前分组开关覆盖此预设', 'overwrite', { focus: `overwrite:${preset.id}` }),
         ]);
         detail.appendChild(footer);
@@ -807,12 +807,12 @@ export function createGroupPresetPanel(options = {}) {
             meta,
             create(document, 'span', { className: 'lwb-gp-actions' }, [
                 button('应用', 'apply', { focus: `apply:${preset.id}`, title: '立即把这个预设的分组开关应用到角色库', label: `应用预设 ${preset.name}` }),
-                button(isOpen ? '收起' : '编辑', 'toggle', {
+                button(isOpen ? 'Свернуть' : 'Изменить', 'toggle', {
                     focus: `toggle:${preset.id}`,
                     expandedState: isOpen,
                     label: `${isOpen ? '收起' : '编辑'}预设 ${preset.name}`,
                 }),
-                button('删除', 'delete', { focus: `delete:${preset.id}`, className: 'btn-danger', label: `删除预设 ${preset.name}` }),
+                button('Удалить', 'delete', { focus: `delete:${preset.id}`, className: 'btn-danger', label: `删除预设 ${preset.name}` }),
             ]),
         ]);
         const toggle = row.querySelector('[data-action="toggle"]');
@@ -849,7 +849,7 @@ export function createGroupPresetPanel(options = {}) {
 
         root.appendChild(create(document, 'div', { className: 'lwb-gp-head' }, [
             create(document, 'div', { className: 'lwb-gp-headline' }, [
-                create(document, 'div', { className: 'lwb-gp-title', text: '分组预设' }),
+                create(document, 'div', { className: 'lwb-gp-title', text: 'Пресеты групп' }),
                 button('存为预设', 'save-open', { focus: 'save-open', className: 'btn-primary', title: '把角色库里各分组当前的开关存成一个新预设' }),
             ]),
             create(document, 'div', { className: 'form-hint lwb-gp-hint', text: '按角色卡自动切换分组开关；没命中任何预设时保持现状。' }),
@@ -864,8 +864,8 @@ export function createGroupPresetPanel(options = {}) {
             const form = create(document, 'div', { className: 'lwb-gp-saveform' }, [
                 textInput('save-name', 'save-name', '', { label: '新预设名称', placeholder: '预设名称', maxLength: MAX_PRESET_NAME_LENGTH * 2 }),
                 create(document, 'span', { className: 'lwb-gp-saveform-actions' }, [
-                    button('保存', 'save-confirm', { focus: 'save-confirm', className: 'btn-primary' }),
-                    button('取消', 'save-cancel', { focus: 'save-cancel' }),
+                    button('Сохранить', 'save-confirm', { focus: 'save-confirm', className: 'btn-primary' }),
+                    button('Отмена', 'save-cancel', { focus: 'save-cancel' }),
                 ]),
             ]);
             root.appendChild(form);

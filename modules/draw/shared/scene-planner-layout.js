@@ -17,27 +17,27 @@ function freezeBlock(block) {
 
 // 数组顺序 = 默认顺序，也是"补回缺失内置块"时的规范顺序。
 export const BUILTIN_BLOCKS = Object.freeze([
-    freezeBlock({ id: 'opening', label: '开场与视角', role: 'system' }),
-    freezeBlock({ id: 'frame', label: '材料说明与输出去向', role: 'system' }),
-    freezeBlock({ id: 'tools', label: '可用工具', role: 'system' }),
-    freezeBlock({ id: 'worldInfo', label: '世界书', role: 'tool' }),
-    freezeBlock({ id: 'content', label: '角色与正文', role: 'tool', required: true }),
-    freezeBlock({ id: 'guide', label: 'TAG指南', role: 'tool' }),
-    freezeBlock({ id: 'rules', label: '场景规则', role: 'tool' }),
-    freezeBlock({ id: 'limits', label: '数量约束', role: 'tool', required: true }),
+    freezeBlock({ id: 'opening', label: 'Вступление и точка зрения', role: 'system' }),
+    freezeBlock({ id: 'frame', label: 'Описание материалов и куда отправляется результат', role: 'system' }),
+    freezeBlock({ id: 'tools', label: 'Доступные инструменты', role: 'system' }),
+    freezeBlock({ id: 'worldInfo', label: 'Лорбук', role: 'tool' }),
+    freezeBlock({ id: 'content', label: 'Персонажи и текст', role: 'tool', required: true }),
+    freezeBlock({ id: 'guide', label: 'Руководство по тегам', role: 'tool' }),
+    freezeBlock({ id: 'rules', label: 'Правила сцены', role: 'tool' }),
+    freezeBlock({ id: 'limits', label: 'Ограничения количества', role: 'tool', required: true }),
 ]);
 
 export const SCENE_PLANNER_STAGES = Object.freeze([
-    Object.freeze({ id: 'setup', label: '角色与工具', blockIds: Object.freeze(['opening', 'frame', 'tools']) }),
-    Object.freeze({ id: 'materials', label: '知识材料', blockIds: Object.freeze(['worldInfo', 'content']) }),
-    Object.freeze({ id: 'guide', label: '绘图规范', blockIds: Object.freeze(['guide', 'rules', 'limits']) }),
+    Object.freeze({ id: 'setup', label: 'Персонажи и инструменты', blockIds: Object.freeze(['opening', 'frame', 'tools']) }),
+    Object.freeze({ id: 'materials', label: 'Материалы', blockIds: Object.freeze(['worldInfo', 'content']) }),
+    Object.freeze({ id: 'guide', label: 'Правила рисования', blockIds: Object.freeze(['guide', 'rules', 'limits']) }),
 ]);
 export const BUILTIN_BLOCK_IDS = Object.freeze(SCENE_PLANNER_STAGES.flatMap(stage => stage.blockIds));
-export const PROMPT_ROLE_LABELS = Object.freeze({ system: '系统设定', user: '用户消息', assistant: '模型消息', tool: '工具返回', tools: '工具定义' });
-export const TOOL_DEFINITIONS_LABEL = '工具定义与字段说明';
+export const PROMPT_ROLE_LABELS = Object.freeze({ system: 'Системные установки', user: 'Сообщение пользователя', assistant: 'Сообщение модели', tool: 'Результат инструмента', tools: 'Определения инструментов' });
+export const TOOL_DEFINITIONS_LABEL = 'Определения инструментов и описания полей';
 export const PREBUILT_MESSAGE_LABELS = Object.freeze({
-    call: '预构建调用', result: '预构建返回',
-    resultHint: '预先构建的工具返回', approval: '预先构建的提交确认',
+    call: 'Заранее созданный вызов', result: 'Заранее созданный результат',
+    resultHint: 'Заранее созданный результат инструмента', approval: 'Заранее созданное подтверждение отправки',
 });
 const STAGE_BY_BLOCK = new Map(SCENE_PLANNER_STAGES.flatMap((stage, index) => stage.blockIds.map(id => [id, index])));
 
@@ -85,7 +85,7 @@ export const CUSTOM_BLOCK_ROLES = Object.freeze(['system', 'user', 'assistant'])
 export const MAX_TOOLS = 8;
 export const MAX_TOOL_CODE_CHARS = 20000;
 
-const CUSTOM_LABEL_FALLBACK = '自定义消息';
+const CUSTOM_LABEL_FALLBACK = 'Пользовательское сообщение';
 const CUSTOM_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
 const CUSTOM_ID_PREFIX = 'msg-';
 const CUSTOM_ID_DIGITS = 6;
@@ -150,7 +150,7 @@ function toolOf(code) {
 /** 草稿保留原文；长度限制只在保存、导入及执行边界拒绝，不截断代码。 */
 export function getToolCodeLengthError(code) {
     return typeof code === 'string' && code.length > MAX_TOOL_CODE_CHARS
-        ? `工具代码共 ${code.length} 字符，超过 ${MAX_TOOL_CODE_CHARS} 字符上限。请缩短后再保存或运行；原文未截断。`
+        ? `Код инструмента содержит ${code.length} символов — больше лимита ${MAX_TOOL_CODE_CHARS}. Сократите его перед сохранением или запуском; исходный текст не обрезан.`
         : '';
 }
 
@@ -198,23 +198,23 @@ function normalizeCore(raw, { trimName = true } = {}) {
     let rawBlocks = [];
 
     if (Array.isArray(raw)) {
-        notes.push('根节点是数组，已按块列表处理');
+        notes.push('Корневой узел является массивом; он обработан как список блоков');
         rawBlocks = raw;
     } else if (typeof raw === 'object') {
         if (raw.version !== undefined) {
             if (typeof raw.version === 'number' && raw.version > SCENE_PLANNER_LAYOUT_VERSION) {
-                notes.push(`布局版本 ${raw.version} 高于当前支持的 ${SCENE_PLANNER_LAYOUT_VERSION}，已尽力按已知字段读取`);
+                notes.push(`Версия структуры ${raw.version} выше поддерживаемой ${SCENE_PLANNER_LAYOUT_VERSION}; данные прочитаны по известным полям насколько возможно`);
             } else if (raw.version !== 1 && raw.version !== SCENE_PLANNER_LAYOUT_VERSION) {
-                notes.push('布局版本无效，已按当前版本处理');
+                notes.push('Версия структуры недопустима; данные обработаны как текущая версия');
             }
         }
         if (Array.isArray(raw.blocks)) {
             rawBlocks = raw.blocks;
         } else if (raw.blocks !== undefined) {
-            notes.push('blocks 不是数组，已忽略');
+            notes.push('blocks не является массивом и был проигнорирован');
         }
     } else {
-        notes.push('布局格式无效，已恢复默认布局');
+        notes.push('Недопустимый формат структуры; восстановлена структура по умолчанию');
         return { layout: createDefaultLayout(), repaired: true, notes };
     }
 
@@ -293,15 +293,15 @@ function normalizeCore(raw, { trimName = true } = {}) {
         blocks.push(custom);
     }
 
-    if (droppedEntries > 0) notes.push(`丢弃了 ${droppedEntries} 个无效的块条目`);
-    if (droppedTools > 0) notes.push(`附带工具最多 ${MAX_TOOLS} 个，多出的 ${droppedTools} 个已去掉（消息保留）`);
-    if (duplicateBuiltins > 0) notes.push(`丢弃了 ${duplicateBuiltins} 个重复的内置块`);
-    if (regeneratedIds > 0) notes.push(`为 ${regeneratedIds} 个自定义块重新生成了 id（缺失、非法或重复）`);
-    if (invalidRoles > 0) notes.push(`${invalidRoles} 个自定义块的角色无效，已设为 user 并停用`);
-    if (coercedFields > 0) notes.push(`${coercedFields} 处自定义块字段类型不符，已转换`);
+    if (droppedEntries > 0) notes.push(`Отброшено недопустимых записей блоков: ${droppedEntries}`);
+    if (droppedTools > 0) notes.push(`Можно прикрепить не более ${MAX_TOOLS} инструментов; лишние (${droppedTools}) удалены (сообщения сохранены)`);
+    if (duplicateBuiltins > 0) notes.push(`Отброшено повторяющихся встроенных блоков: ${duplicateBuiltins}`);
+    if (regeneratedIds > 0) notes.push(`Для ${regeneratedIds} пользовательских блоков заново созданы id (отсутствовали, были недопустимы или повторялись)`);
+    if (invalidRoles > 0) notes.push(`У ${invalidRoles} пользовательских блоков недопустимая роль; им назначена роль user, и они отключены`);
+    if (coercedFields > 0) notes.push(`В ${coercedFields} полях пользовательских блоков тип не соответствовал; значения преобразованы`);
 
     const restored = BUILTIN_BLOCK_IDS.filter(id => !seenBuiltin.has(id)).map(id => BUILTIN_BY_ID.get(id).label);
-    if (restored.length > 0) notes.push(`补回了缺失的内置块：${restored.join('、')}`);
+    if (restored.length > 0) notes.push(`Восстановлены отсутствующие встроенные блоки: ${restored.join(', ')}`);
 
     return {
         layout: { version: SCENE_PLANNER_LAYOUT_VERSION, blocks: fixStageOrder(blocks) },
@@ -315,7 +315,7 @@ export function normalizeLayout(raw) {
         return normalizeCore(raw);
     } catch {
         // 带 getter/Proxy 的恶意或损坏输入：宁可回默认，也不能让设置界面或请求组装崩掉。
-        return { layout: createDefaultLayout(), repaired: true, notes: ['布局读取失败，已恢复默认布局'] };
+        return { layout: createDefaultLayout(), repaired: true, notes: ['Не удалось прочитать структуру; восстановлена структура по умолчанию'] };
     }
 }
 

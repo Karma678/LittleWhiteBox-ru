@@ -36,7 +36,7 @@ export function logDrawRunPlannerDiagnostics(run, logger = console) {
     for (const attempt of run.progress.attempts || []) {
         const signature = `attempt:${attempt.attempt}`;
         if (!seen.has(signature) && logScenePlannerDiagnostic(
-            attempt.errorCode ? '请求失败' : '请求完成', { ...context, ...attempt }, logger,
+            attempt.errorCode ? 'Запрос не удался' : 'Запрос завершён', { ...context, ...attempt }, logger,
         )) seen.add(signature);
     }
     let logged = 0;

@@ -8,7 +8,7 @@ export function isDrawingRuntimeHostCompatible(status) {
 
 export function drawingRuntimeHeaders() {
     const match = new URL(import.meta.url).pathname.match(/\/scripts\/extensions\/third-party\/([^/]+)\//);
-    if (!match) throw new Error('无法确定小白盒安装目录');
+    if (!match) throw new Error('Не удалось определить папку установки 小白X');
     return { 'X-LWB-Extension': decodeURIComponent(match[1]), 'X-LWB-Runtime': DRAWING_RUNTIME_ID };
 }
 
@@ -26,7 +26,7 @@ export async function prepareDrawingRuntime({ getHeaders, signal, fetchImpl = gl
         });
         const body = await response.json();
         if (!response.ok || body?.ok !== true || body.abi !== DRAWING_RUNTIME_ABI || body.runtimeId !== DRAWING_RUNTIME_ID) {
-            throw Object.assign(new Error('绘图组件未能加载，请等待扩展更新完成后刷新重试。'), { code: body?.code || 'runtime_unavailable' });
+            throw Object.assign(new Error('Компонент рисования не загрузился. Дождитесь окончания обновления расширения, обновите страницу и повторите попытку.'), { code: body?.code || 'runtime_unavailable' });
         }
         return routing;
     } finally {

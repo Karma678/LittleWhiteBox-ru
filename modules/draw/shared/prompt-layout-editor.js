@@ -56,12 +56,12 @@ import { SCENE_PLANNER_ACTION, buildScenePlannerExchange, createScenePlannerHand
 export { createDefaultLayout, isDefaultLayout, layoutFingerprint, layoutForStorage, normalizeLayout };
 
 const PREVIEW_LENGTH = 40;
-const EMPTY_TITLE = '（空消息）';
+const EMPTY_TITLE = ' (пустое сообщение)';
 const ROW_SELECTOR = '.lwb-ple-row';
 const HANDLE_SELECTOR = '[data-ple-drag]';
-const ROLE_BADGE = Object.freeze({ system: '系统', user: '用户', assistant: '模型', tool: '工具回执', tools: '工具说明' });
-const ROLE_HINT = Object.freeze({ tool: '对工具调用的简短回执', tools: '通过工具说明提供给模型，不是工具调用的回执' });
-const REQUIREMENTS_LABEL = '工作要求';
+const ROLE_BADGE = Object.freeze({ system: 'Система', user: 'Пользователь', assistant: 'Модель', tool: 'Результат инструмента', tools: 'Описание инструментов' });
+const ROLE_HINT = Object.freeze({ tool: 'Короткий результат вызова инструмента', tools: 'Предоставляется модели в описаниях инструментов, а не является результатом вызова инструмента' });
+const REQUIREMENTS_LABEL = 'Требования к работе';
 const [, , requirementsTool, approvalTool] = createScenePlannerHandoffTools().map(tool => tool.function);
 // 点这些控件时即使按着 Ctrl / Shift 也不当作“选择行”。
 const MODIFIER_IGNORE_SELECTOR = 'textarea, select, input[type="text"], [data-ple-field="toggle"], [data-ple-field="tool-toggle"], [data-ple-field="select"], [data-ple-field="edit"], [data-ple-field="delete"]';
@@ -182,34 +182,34 @@ export function createPromptLayoutEditor({
     const root = create(document, 'div', { className: 'lwb-ple', attrs: { 'data-ple': '' } });
     const collapseButton = create(document, 'button', {
         className: 'preset-list-toggle lwb-ple-collapse',
-        attrs: { type: 'button', 'data-ple-collapse': '', title: '折叠 / 展开' },
+        attrs: { type: 'button', 'data-ple-collapse': '', title: 'Свернуть / развернуть' },
     }, [create(document, 'i', { className: 'fa-solid fa-chevron-down', attrs: { 'aria-hidden': 'true' } })]);
     const collapsedCount = create(document, 'span', { className: 'lwb-ple-collapsed-count', attrs: { hidden: true, 'data-ple-collapsed-count': '' } });
     const titleIcon = create(document, 'i', { className: 'fa-solid fa-link lwb-ple-title-icon', attrs: { 'aria-hidden': 'true' } });
-    const titleNode = create(document, 'span', { className: 'lwb-ple-title', text: '请求结构' });
-    const dirtyBadge = create(document, 'span', { className: 'lwb-ple-dirty', text: '未保存', attrs: { hidden: true, 'data-ple-dirty': '' } });
-    const addButton = create(document, 'button', { className: 'lwb-ple-btn lwb-ple-btn-primary', text: '添加消息', attrs: { type: 'button', 'data-ple-add': '', title: '在当前展开的消息下方添加一条自定义消息（没有展开项时，加在最近选中的消息下方，再没有就加在末尾）' } });
-    const addToolButton = create(document, 'button', { className: 'lwb-ple-btn lwb-ple-btn-primary', text: '添加自定义工具', attrs: { type: 'button', 'data-ple-add-tool': '' } });
-    const selectModeButton = create(document, 'button', { className: 'lwb-ple-btn', text: '多选', attrs: { type: 'button', 'data-ple-select-mode': '', 'aria-pressed': 'false', title: '显示选择框；也可以按住 Ctrl / Shift 点击消息行选择（Shift 选范围）' } });
-    const resetButton = create(document, 'button', { className: 'lwb-ple-btn', text: '恢复默认结构', attrs: { type: 'button', 'data-ple-reset': '', title: '恢复内置块的默认顺序并移除自定义消息（只改草稿，保存后才生效）' } });
+    const titleNode = create(document, 'span', { className: 'lwb-ple-title', text: 'Структура запроса' });
+    const dirtyBadge = create(document, 'span', { className: 'lwb-ple-dirty', text: 'Не сохранено', attrs: { hidden: true, 'data-ple-dirty': '' } });
+    const addButton = create(document, 'button', { className: 'lwb-ple-btn lwb-ple-btn-primary', text: 'Добавить сообщение', attrs: { type: 'button', 'data-ple-add': '', title: 'Добавить пользовательское сообщение под текущим раскрытым сообщением (если раскрытых нет — под последним выбранным, а если и его нет — в конец)' } });
+    const addToolButton = create(document, 'button', { className: 'lwb-ple-btn lwb-ple-btn-primary', text: 'Добавить пользовательский инструмент', attrs: { type: 'button', 'data-ple-add-tool': '' } });
+    const selectModeButton = create(document, 'button', { className: 'lwb-ple-btn', text: 'Множественный выбор', attrs: { type: 'button', 'data-ple-select-mode': '', 'aria-pressed': 'false', title: 'Показать флажки выбора; также можно выбирать сообщения, щёлкая по ним с Ctrl / Shift (Shift выбирает диапазон)' } });
+    const resetButton = create(document, 'button', { className: 'lwb-ple-btn', text: 'Вернуть структуру по умолчанию', attrs: { type: 'button', 'data-ple-reset': '', title: 'Вернуть встроенные блоки в порядок по умолчанию и удалить пользовательские сообщения (меняется только черновик, действует после сохранения)' } });
     const hint = create(document, 'p', {
         className: 'lwb-ple-hint',
-        text: '主流程固定，自定义消息可放在最前、各环节之间或最后，也可以拖动调整。',
+        text: 'Основной порядок фиксирован; пользовательские сообщения можно ставить в начало, между этапами или в конец, а также перетаскивать.',
     });
     const notice = create(document, 'p', { className: 'lwb-ple-notice', attrs: { hidden: true, role: 'alert', 'data-ple-notice': '' } });
     const selectionCount = create(document, 'span', { className: 'lwb-ple-selection-count', attrs: { 'data-ple-selection-count': '' } });
-    const copyButton = create(document, 'button', { className: 'lwb-ple-btn lwb-ple-btn-small', text: '复制', attrs: { type: 'button', 'data-ple-bulk': 'copy', title: '复制选中的自定义消息，副本放在原消息下方（内置块不能复制）' } });
-    const bulkDeleteButton = create(document, 'button', { className: 'lwb-ple-btn lwb-ple-btn-small lwb-ple-btn-danger', text: '删除', attrs: { type: 'button', 'data-ple-bulk': 'delete', title: '删除选中的自定义消息（内置块不能删除）' } });
-    const bulkEnableButton = create(document, 'button', { className: 'lwb-ple-btn lwb-ple-btn-small', text: '停用', attrs: { type: 'button', 'data-ple-bulk': 'enable' } });
-    const clearSelectionButton = create(document, 'button', { className: 'lwb-ple-btn lwb-ple-btn-small', text: '取消选择', attrs: { type: 'button', 'data-ple-bulk': 'clear' } });
+    const copyButton = create(document, 'button', { className: 'lwb-ple-btn lwb-ple-btn-small', text: 'Создать копию', attrs: { type: 'button', 'data-ple-bulk': 'copy', title: 'Дублировать выбранные пользовательские сообщения; копии размещаются под оригиналами (встроенные блоки копировать нельзя)' } });
+    const bulkDeleteButton = create(document, 'button', { className: 'lwb-ple-btn lwb-ple-btn-small lwb-ple-btn-danger', text: 'Удалить', attrs: { type: 'button', 'data-ple-bulk': 'delete', title: 'Удалить выбранные пользовательские сообщения (встроенные блоки удалять нельзя)' } });
+    const bulkEnableButton = create(document, 'button', { className: 'lwb-ple-btn lwb-ple-btn-small', text: 'Отключён', attrs: { type: 'button', 'data-ple-bulk': 'enable' } });
+    const clearSelectionButton = create(document, 'button', { className: 'lwb-ple-btn lwb-ple-btn-small', text: 'Снять выбор', attrs: { type: 'button', 'data-ple-bulk': 'clear' } });
     const selectionNote = create(document, 'span', { className: 'lwb-ple-selection-note', attrs: { 'data-ple-selection-note': '' } });
     const selectionBar = create(document, 'div', { className: 'lwb-ple-selection-bar', attrs: { hidden: true, 'data-ple-selection-bar': '' } }, [
         selectionCount, copyButton, bulkDeleteButton, bulkEnableButton, clearSelectionButton, selectionNote,
     ]);
-    const list = create(document, 'div', { className: 'lwb-ple-list', attrs: { role: 'list', 'aria-label': '请求结构' } });
+    const list = create(document, 'div', { className: 'lwb-ple-list', attrs: { role: 'list', 'aria-label': 'Структура запроса' } });
     const undoText = create(document, 'span', { className: 'lwb-ple-undo-text', attrs: { 'data-ple-undo-text': '' } });
-    const undoButton = create(document, 'button', { className: 'lwb-ple-btn lwb-ple-btn-small', text: '撤销', attrs: { type: 'button', 'data-ple-undo': '' } });
-    const undoClose = create(document, 'button', { className: 'lwb-ple-btn lwb-ple-btn-small', text: '×', attrs: { type: 'button', 'data-ple-undo-close': '', 'aria-label': '关闭撤销提示' } });
+    const undoButton = create(document, 'button', { className: 'lwb-ple-btn lwb-ple-btn-small', text: 'Отменить', attrs: { type: 'button', 'data-ple-undo': '' } });
+    const undoClose = create(document, 'button', { className: 'lwb-ple-btn lwb-ple-btn-small', text: '×', attrs: { type: 'button', 'data-ple-undo-close': '', 'aria-label': 'Закрыть подсказку об отмене' } });
     const undoBar = create(document, 'div', { className: 'lwb-ple-undo-bar', attrs: { hidden: true, role: 'status', 'data-ple-undo-bar': '' } }, [undoText, undoButton, undoClose]);
     const status = create(document, 'div', { className: 'lwb-ple-status', attrs: { role: 'status', 'aria-live': 'polite', 'data-ple-status': '' } });
     root.appendChild(create(document, 'div', { className: 'lwb-ple-head' }, [
@@ -252,11 +252,11 @@ export function createPromptLayoutEditor({
         // 预览复用可编辑消息的文本框外观（自动换行、等宽字体、可滚动、可选中复制），只是设为只读。
         const body = create(document, 'textarea', {
             className: 'lwb-ple-textarea lwb-ple-preview', text: open ? getText() : '',
-            attrs: { readonly: true, rows: '3', spellcheck: 'false', 'aria-label': `${label} 的内容（只读）`, 'data-ple-preview-body': '', ...(open ? {} : { hidden: '' }) },
+            attrs: { readonly: true, rows: '3', spellcheck: 'false', 'aria-label': `Содержимое: ${label} (только чтение)`, 'data-ple-preview-body': '', ...(open ? {} : { hidden: '' }) },
         });
         const button = create(document, 'button', {
-            className: 'lwb-ple-btn lwb-ple-btn-small', text: open ? '收起' : '预览',
-            attrs: { type: 'button', 'data-ple-preview': id, 'aria-expanded': String(open), 'aria-label': `预览：${label}` },
+            className: 'lwb-ple-btn lwb-ple-btn-small', text: open ? 'Свернуть' : 'Просмотр',
+            attrs: { type: 'button', 'data-ple-preview': id, 'aria-expanded': String(open), 'aria-label': `Просмотр: ${label}` },
         });
         return { button, body };
     }
@@ -276,7 +276,7 @@ export function createPromptLayoutEditor({
         if (open) { previewOpen.add(id); body.textContent = previewSources.get(id)?.() ?? ''; } else previewOpen.delete(id);
         setHidden(body, !open);
         if (open) fitPreview(body);
-        button.textContent = open ? '收起' : '预览';
+        button.textContent = open ? 'Свернуть' : 'Просмотр';
         button.setAttribute('aria-expanded', String(open));
     }
 
@@ -296,7 +296,7 @@ export function createPromptLayoutEditor({
     // 固定消息成组：左边是行，右边写组名；自定义消息不进组、没有左侧竖线。
     // 组可以整体拖动（组名即把手，只支持鼠标 / 触摸拖动，不可聚焦、没有键盘移动）；相邻两组的组名与竖线交替换色。
     function buildGroup(label, rows, attrs, index) {
-        const name = create(document, 'span', { className: 'lwb-ple-group-label', attrs: { 'data-ple-drag': attrs['data-ple-sort-id'], title: '拖动整组调整位置' } }, [
+        const name = create(document, 'span', { className: 'lwb-ple-group-label', attrs: { 'data-ple-drag': attrs['data-ple-sort-id'], title: 'Перетащите группу целиком, чтобы переместить её' } }, [
             create(document, 'span', { className: 'lwb-ple-group-grip', text: '⋮⋮', attrs: { 'aria-hidden': 'true' } }),
             create(document, 'span', { text: label }),
         ]);
@@ -350,19 +350,19 @@ export function createPromptLayoutEditor({
 
     // 折叠行上的小徽标：🛠 + 从代码读到的工具名（只是文本匹配）。
     function toolTagText(block) {
-        return `🛠 ${extractToolName(block.tool.code) || '工具'}`;
+        return `🛠 ${extractToolName(block.tool.code) || 'Инструмент'}`;
     }
 
     function countText(block) {
-        return hasTool(block) ? `${block.content.length} 字 · ${block.tool.code.length} 字代码` : `${block.content.length} 字`;
+        return hasTool(block) ? `Символов: ${block.content.length} · код: ${block.tool.code.length} символов` : `Символов: ${block.content.length}`;
     }
 
     // “读到的工具名”提示：只是文本匹配，不代表代码能跑通。
     function toolNameText(block) {
         const found = extractToolName(block.tool.code);
         return found
-            ? `从代码读到的工具名：${found}（试运行或实际规划时才会真正校验）`
-            : '没有从代码里读到 name，请检查 return 的对象里是否写了 name: "…"';
+            ? `Имя инструмента из кода: ${found} (настоящая проверка выполняется при пробном запуске или при планировании)`
+            : 'В коде не найдено name. Проверьте, что в возвращаемом объекте указано name: "…"';
     }
 
     function buildHandle(block, label) {
@@ -374,15 +374,15 @@ export function createPromptLayoutEditor({
                 tabindex: '0',
                 'data-ple-drag': block.id,
                 'data-ple-field': 'handle',
-                title: '拖动调整顺序，也可聚焦后按 ↑ / ↓',
-                'aria-label': `拖动调整 ${label} 的顺序`,
+                title: 'Перетащите, чтобы изменить порядок, или выберите элемент и нажимайте ↑ / ↓',
+                'aria-label': `Перетащите, чтобы изменить порядок: ${label}`,
             },
         });
     }
 
     function buildSelectBox(block, label) {
         const box = create(document, 'input', {
-            attrs: { type: 'checkbox', 'data-ple-field': 'select', 'aria-label': `选择 ${label}`, title: '选中（Shift 点击选范围）' },
+            attrs: { type: 'checkbox', 'data-ple-field': 'select', 'aria-label': `Выбрать ${label}`, title: 'Выбрано (Shift + щелчок выбирает диапазон)' },
         });
         return create(document, 'label', { className: 'lwb-ple-select-box' }, [box]);
     }
@@ -414,8 +414,8 @@ export function createPromptLayoutEditor({
         }
         let actionButton = null;
         if (info.action) {
-            const verb = editor ? (open ? '收起' : '编辑') : info.action === 'view' ? '查看' : '设置';
-            if (verb === '编辑') {
+            const verb = editor ? (open ? 'Свернуть' : 'Изменить') : info.action === 'view' ? 'Просмотр' : 'Настроить';
+            if (verb === 'Изменить') {
                 // 可编辑的行用角色卡同款的笔形图标按钮（样式沿用 .char-action-button）；查看 / 设置 / 收起仍是文字按钮。
                 actionButton = create(document, 'button', {
                     className: 'char-action-button lwb-ple-icon-btn',
@@ -446,13 +446,13 @@ export function createPromptLayoutEditor({
         }
         const nameInput = create(document, 'input', {
             className: 'lwb-ple-input',
-            attrs: { type: 'text', 'data-ple-field': 'name', placeholder: '名称（可选，仅用于区分，会作为消息的 name 发送）', autocomplete: 'off' },
+            attrs: { type: 'text', 'data-ple-field': 'name', placeholder: 'Название (необязательно; только для различения, отправляется как name сообщения)', autocomplete: 'off' },
         });
         nameInput.value = block.name || '';
         const tool = hasTool(block);
         const textarea = create(document, 'textarea', {
             className: 'lwb-ple-textarea',
-            attrs: { rows: '6', 'data-ple-field': 'content', placeholder: tool ? '消息内容（随请求发给模型；可以在这里告诉它怎么用下面的工具）' : '消息内容' },
+            attrs: { rows: '6', 'data-ple-field': 'content', placeholder: tool ? 'Содержимое сообщения (отправляется модели вместе с запросом; здесь можно объяснить, как использовать инструмент ниже)' : 'Содержимое сообщения' },
         });
         textarea.value = block.content || '';
         const toolToggle = create(document, 'input', { attrs: { type: 'checkbox', 'data-ple-field': 'tool-toggle' } });
@@ -460,14 +460,14 @@ export function createPromptLayoutEditor({
         if (tool) toolToggle.setAttribute('checked', '');
         const children = [
             create(document, 'div', { className: 'lwb-ple-fields' }, [
-                create(document, 'label', { className: 'lwb-ple-field' }, [create(document, 'span', { text: '角色' }), roleSelect]),
-                create(document, 'label', { className: 'lwb-ple-field lwb-ple-field-grow' }, [create(document, 'span', { text: '名称' }), nameInput]),
+                create(document, 'label', { className: 'lwb-ple-field' }, [create(document, 'span', { text: 'Персонаж' }), roleSelect]),
+                create(document, 'label', { className: 'lwb-ple-field lwb-ple-field-grow' }, [create(document, 'span', { text: 'Название' }), nameInput]),
             ]),
-            create(document, 'label', { className: 'lwb-ple-field' }, [create(document, 'span', { text: '内容' }), textarea]),
+            create(document, 'label', { className: 'lwb-ple-field' }, [create(document, 'span', { text: 'Содержимое' }), textarea]),
             create(document, 'label', {
                 className: 'lwb-ple-tool-toggle',
-                attrs: { title: `给这条消息附带一个工具：写一段 JS 定义它，模型规划时可以调用（最多 ${MAX_TOOLS} 个）。消息启用，工具才会注册；代码在隔离沙盒里运行` },
-            }, [toolToggle, create(document, 'span', { text: '附带工具' })]),
+                attrs: { title: `Прикрепить к сообщению инструмент: опишите его на JS, и модель сможет вызывать его при планировании (не более ${MAX_TOOLS}). Инструмент регистрируется, только если сообщение включено; код выполняется в изолированной песочнице` },
+            }, [toolToggle, create(document, 'span', { text: 'Прикреплённый инструмент' })]),
         ];
         if (tool) {
             const codeError = getToolCodeLengthError(block.tool.code);
@@ -479,20 +479,20 @@ export function createPromptLayoutEditor({
             const errorNode = create(document, 'p', { className: 'lwb-ple-tool-result', text: codeError, attrs: { 'data-ple-code-error': '', 'data-ok': 'false', role: 'alert' } });
             setHidden(errorNode, !codeError);
             children.push(
-                create(document, 'label', { className: 'lwb-ple-field' }, [create(document, 'span', { text: '工具代码' }), code]),
+                create(document, 'label', { className: 'lwb-ple-field' }, [create(document, 'span', { text: 'Код инструмента' }), code]),
                 errorNode,
                 create(document, 'p', { className: 'lwb-ple-tool-name', text: toolNameText(block), attrs: { 'data-ple-tool-name': '' } }),
-                create(document, 'p', { className: 'lwb-ple-tool-warning', text: '代码在隔离沙盒里运行，读不到酒馆页面和存储，但仍可联网。只启用你信任的代码；导入带工具代码的模板时会先问你是否启用。' }),
+                create(document, 'p', { className: 'lwb-ple-tool-warning', text: 'Код выполняется в изолированной песочнице: у него нет доступа к странице и хранилищу SillyTavern, но он может выходить в сеть. Включайте только тот код, которому доверяете; при импорте шаблона с кодом инструментов сначала спрашивается, включать ли его.' }),
             );
             if (onTestTool) {
                 children.push(create(document, 'div', { className: 'lwb-ple-body-actions' }, [
-                    create(document, 'button', { className: 'lwb-ple-btn', text: '试运行（读取工具定义）', attrs: { type: 'button', 'data-ple-field': 'test' } }),
+                    create(document, 'button', { className: 'lwb-ple-btn', text: 'Пробный запуск (чтение определения инструмента)', attrs: { type: 'button', 'data-ple-field': 'test' } }),
                     create(document, 'span', { className: 'lwb-ple-tool-result', attrs: { 'data-ple-tool-result': '', role: 'status' } }),
                 ]));
             }
         }
         children.push(create(document, 'div', { className: 'lwb-ple-body-actions' }, [
-            create(document, 'button', { className: 'lwb-ple-btn lwb-ple-btn-danger', text: '删除此消息', attrs: { type: 'button', 'data-ple-field': 'delete' } }),
+            create(document, 'button', { className: 'lwb-ple-btn lwb-ple-btn-danger', text: 'Удалить это сообщение', attrs: { type: 'button', 'data-ple-field': 'delete' } }),
         ]));
         return create(document, 'div', { className: 'lwb-ple-body' }, children);
     }
@@ -505,13 +505,13 @@ export function createPromptLayoutEditor({
             attrs: { role: 'listitem', 'data-block-id': block.id, 'data-builtin': 'false', 'data-ple-sort-id': block.id },
         });
         const toggle = create(document, 'input', {
-            attrs: { type: 'checkbox', 'data-ple-field': 'toggle', 'aria-label': `启用 ${title}`, title: '关闭后这条消息（和它附带的工具）不会发送，但内容保留' },
+            attrs: { type: 'checkbox', 'data-ple-field': 'toggle', 'aria-label': `Включить: ${title}`, title: 'Когда выключено, это сообщение (и прикреплённый к нему инструмент) не отправляется, но содержимое сохраняется' },
         });
         toggle.checked = block.enabled;
         if (block.enabled) toggle.setAttribute('checked', '');
         const main = create(document, 'button', {
             className: 'lwb-ple-main',
-            attrs: { type: 'button', 'data-ple-field': 'main', 'aria-expanded': open ? 'true' : 'false', title: open ? '收起' : '展开编辑' },
+            attrs: { type: 'button', 'data-ple-field': 'main', 'aria-expanded': open ? 'true' : 'false', title: open ? 'Свернуть' : 'Открыть редактирование' },
         }, [
             create(document, 'span', { className: `lwb-ple-label${String(block.name || '').trim() ? '' : ' muted'}`, text: title, attrs: { 'data-ple-title': '' } }),
             create(document, 'span', { className: 'lwb-ple-count', text: countText(block), attrs: { 'data-ple-count': '' } }),
@@ -521,7 +521,7 @@ export function createPromptLayoutEditor({
             buildHandle(block, title),
             buildSelectBox(block, title),
             roleBadge(block.role),
-            ...(hasTool(block) ? [create(document, 'span', { className: 'lwb-ple-tool-tag', text: toolTagText(block), attrs: { title: '这条消息附带了一个工具：带一段在沙盒里运行的代码', 'data-ple-tool-tag': '' } })] : []),
+            ...(hasTool(block) ? [create(document, 'span', { className: 'lwb-ple-tool-tag', text: toolTagText(block), attrs: { title: 'К этому сообщению прикреплён инструмент: код, который выполняется в песочнице', 'data-ple-tool-tag': '' } })] : []),
             create(document, 'label', { className: 'lwb-ple-toggle' }, [toggle]),
             main,
         ]));
@@ -558,9 +558,9 @@ export function createPromptLayoutEditor({
             badge.textContent = ROLE_BADGE[block.role];
         }
         row.classList.toggle('off', !block.enabled);
-        row.querySelector('[data-ple-field="toggle"]')?.setAttribute('aria-label', `启用 ${title}`);
-        row.querySelector('[data-ple-drag]')?.setAttribute('aria-label', `拖动调整 ${title} 的顺序`);
-        row.querySelector('[data-ple-field="select"]')?.setAttribute('aria-label', `选择 ${title}`);
+        row.querySelector('[data-ple-field="toggle"]')?.setAttribute('aria-label', `Включить: ${title}`);
+        row.querySelector('[data-ple-drag]')?.setAttribute('aria-label', `Перетащите, чтобы изменить порядок: ${title}`);
+        row.querySelector('[data-ple-field="select"]')?.setAttribute('aria-label', `Выбрать ${title}`);
     }
 
     // ── 焦点保持 ──
@@ -605,19 +605,19 @@ export function createPromptLayoutEditor({
             for (const block of stages[0].leadingBlocks) list.appendChild(buildCustomRow(block));
             for (const [index, stage] of stages.entries()) {
                 const rows = [];
-                if (stage.id === 'materials') rows.push(buildFixedRow({ id: 'fixed-action', role: 'user', label: '执行步骤', text: SCENE_PLANNER_ACTION }));
+                if (stage.id === 'materials') rows.push(buildFixedRow({ id: 'fixed-action', role: 'user', label: 'Шаги выполнения', text: SCENE_PLANNER_ACTION }));
                 const exchange = stage.id !== 'setup';
                 if (exchange) rows.push(...buildExchangeRows(stage.id, stage.label));
                 rows.push(...stage.blockIds.map(id => buildBuiltinRow({ id }, exchange ? 'tools' : undefined)));
                 list.appendChild(buildGroup(stage.label, rows, { 'data-ple-sort-id': stage.blockIds.at(-1), 'data-ple-stage': stage.id }, index));
                 for (const block of stage.customBlocks) list.appendChild(buildCustomRow(block));
             }
-            list.appendChild(buildGroup('提交确认', [
+            list.appendChild(buildGroup('Подтверждение отправки', [
                 ...buildExchangeRows('requirements', REQUIREMENTS_LABEL),
                 buildFixedRow({ id: 'fixed-requirements-description', role: 'tools', label: REQUIREMENTS_LABEL,
                     text: requirementsTool.parameters.properties.requirements.description, summary: requirementsTool.description }),
-                ...buildExchangeRows('approval', '申请提交', '确认提交'),
-                buildFixedRow({ id: 'fixed-approval-description', role: 'tools', label: '审批工具说明', text: approvalTool.description }),
+                ...buildExchangeRows('approval', 'Запрос на отправку', 'Подтверждённая отправка'),
+                buildFixedRow({ id: 'fixed-approval-description', role: 'tools', label: 'Описание инструмента подтверждения', text: approvalTool.description }),
             ], { 'data-ple-sort-id': APPROVAL_MARKER_ID, 'data-ple-stage': 'approval' }, stages.length));
             for (const block of stages.at(-1).trailingBlocks) list.appendChild(buildCustomRow(block));
         }
@@ -666,8 +666,8 @@ export function createPromptLayoutEditor({
         root.classList.toggle('collapsed', collapsed);
         collapseButton.classList.toggle('collapsed', collapsed);
         collapseButton.setAttribute('aria-expanded', String(!collapsed));
-        collapseButton.setAttribute('aria-label', `${collapsed ? '展开' : '折叠'}请求结构`);
-        collapsedCount.textContent = `共 ${blocksOf(layout).length} 条`;
+        collapseButton.setAttribute('aria-label', `${collapsed ? 'Развернуть' : 'Свернуть'} структуру запроса`);
+        collapsedCount.textContent = `Всего: ${blocksOf(layout).length}`;
         setHidden(collapsedCount, !collapsed);
     }
 
@@ -677,7 +677,7 @@ export function createPromptLayoutEditor({
         collapsed = next;
         writeCollapsed(document, collapseId, collapsed);
         syncCollapse();
-        say(collapsed ? '已折叠请求结构' : '已展开请求结构');
+        say(collapsed ? 'Структура запроса свёрнута' : 'Структура запроса развёрнута');
     }
 
     /** 内置块的摘要随文本框内容变化：原地改字，不重建。 */
@@ -807,11 +807,11 @@ export function createPromptLayoutEditor({
         const blocks = blocksOf(readLayout());
         const customSelected = blocks.filter(block => selected.has(block.id) && !describeBlock(block).builtin);
         setHidden(selectionBar, selected.size === 0);
-        selectionCount.textContent = `已选 ${selected.size} 项`;
+        selectionCount.textContent = `Выбрано: ${selected.size}`;
         const noCustom = customSelected.length === 0;
         const anyEnabled = customSelected.some(block => block.enabled);
-        bulkEnableButton.textContent = anyEnabled || noCustom ? '停用' : '启用';
-        bulkEnableButton.title = anyEnabled ? '停用选中的自定义消息（内容保留，但不发送）' : '启用选中的自定义消息';
+        bulkEnableButton.textContent = anyEnabled || noCustom ? 'Отключён' : 'Включить';
+        bulkEnableButton.title = anyEnabled ? 'Отключить выбранные пользовательские сообщения (содержимое сохраняется, но не отправляется)' : 'Включить выбранные пользовательские сообщения';
         for (const button of [copyButton, bulkDeleteButton, bulkEnableButton]) {
             if (noCustom) button.setAttribute('disabled', ''); else button.removeAttribute('disabled');
         }
@@ -831,7 +831,7 @@ export function createPromptLayoutEditor({
         if (selected.size > 0) selectMode = true;
         selectionNote.textContent = '';
         refreshSelectionUi();
-        say(selected.size ? `已选 ${selected.size} 项` : '已取消选择');
+        say(selected.size ? `Выбрано: ${selected.size}` : 'Выбор снят');
     }
 
     function selectOne(id, on = null) {
@@ -865,11 +865,11 @@ export function createPromptLayoutEditor({
         setCollapsed(false); // 折叠时看不到选择框：先展开
         if (selectMode) {
             clearSelection();
-            say('已退出多选');
+            say('Режим множественного выбора выключен');
         } else {
             selectMode = true;
             refreshSelectionUi();
-            say('已进入多选：点选择框，或按住 Shift 点击选范围');
+            say('Включён режим множественного выбора: щёлкайте флажки или щёлкайте с Shift для выбора диапазона');
         }
     }
 
@@ -895,7 +895,7 @@ export function createPromptLayoutEditor({
         }
         const previous = undoState.layout;
         commit(previous);
-        say('已撤销，布局恢复到操作之前');
+        say('Отменено; структура возвращена к состоянию до действия');
     }
 
     // ── 添加 / 恢复 / 删除 / 排序 ──
@@ -923,15 +923,15 @@ export function createPromptLayoutEditor({
         const row = Array.from(list.querySelectorAll(ROW_SELECTOR)).find(item => item.getAttribute('data-block-id') === block.id);
         row?.scrollIntoView?.({ block: 'nearest' });
         const total = list.querySelectorAll(ROW_SELECTOR).length;
-        say(withTool ? '已添加自定义工具，编辑代码后保存'
+        say(withTool ? 'Пользовательский инструмент добавлен; измените код и сохраните'
             : anchorBlock
-            ? `已在“${labelOf(anchorBlock)}”下方添加一条自定义消息，共 ${total} 项`
-            : `已在末尾添加一条自定义消息，共 ${total} 项`);
+            ? `Пользовательское сообщение добавлено под «${labelOf(anchorBlock)}»; всего элементов: ${total}`
+            : `Пользовательское сообщение добавлено в конец; всего элементов: ${total}`);
     }
 
     function canAttachTool(blocks) {
         if (blocks.filter(hasTool).length < MAX_TOOLS) return true;
-        say(`附带工具最多 ${MAX_TOOLS} 个，请先取消别的消息上的工具`);
+        say(`Можно прикрепить не более ${MAX_TOOLS} инструментов; сначала снимите инструмент с другого сообщения`);
         return false;
     }
 
@@ -952,21 +952,21 @@ export function createPromptLayoutEditor({
         pendingFocus = { id, field: 'tool-toggle' };
         commit(updateBlock(layout, id, { tool: checked ? { code } : null }));
         say(checked
-            ? `已给“${labelOf(block)}”附带工具，看看代码再保存`
-            : `已取消“${labelOf(block)}”的附带工具（代码暂存在本页面，再勾上可恢复）`);
+            ? `К «${labelOf(block)}» прикреплён инструмент; проверьте код перед сохранением`
+            : `Инструмент откреплён от «${labelOf(block)}» (код временно хранится на этой странице и восстановится, если отметить снова)`);
     }
 
     async function handleTestTool(id, row) {
         const block = blocksOf(readLayout()).find(item => item.id === id);
         const output = row?.querySelector?.('[data-ple-tool-result]');
         if (!block || !onTestTool || !output) return;
-        output.textContent = '读取中…';
+        output.textContent = 'Чтение…';
         try {
             const outcome = await onTestTool(block);
-            output.textContent = String(outcome?.message || (outcome?.ok ? '可用' : '不可用'));
+            output.textContent = String(outcome?.message || (outcome?.ok ? 'Доступен' : 'Недоступен'));
             output.setAttribute('data-ok', outcome?.ok ? 'true' : 'false');
         } catch (error) {
-            output.textContent = String(error?.message || '试运行失败');
+            output.textContent = String(error?.message || 'Пробный запуск не удался');
             output.setAttribute('data-ok', 'false');
         }
     }
@@ -976,12 +976,12 @@ export function createPromptLayoutEditor({
         const layout = readLayout();
         const customCount = blocksOf(layout).filter(block => !describeBlock(block).builtin).length;
         if (customCount > 0 && confirm
-            && !confirm(`恢复默认结构会移除全部 ${customCount} 条自定义消息，并把内置块恢复到默认顺序。\n只改当前草稿，点击保存后才会生效。确定吗？`)) return;
+            && !confirm(`Возврат структуры по умолчанию удалит все пользовательские сообщения (${customCount}) и вернёт встроенные блоки в порядок по умолчанию.\nМеняется только текущий черновик; изменения вступят в силу после сохранения. Продолжить?`)) return;
         expanded.clear();
         clearSelection({ leaveMode: true });
         commit(createDefaultLayout());
         addButton.focus?.();
-        say(customCount > 0 ? `已恢复默认结构，移除了 ${customCount} 条自定义消息` : '已恢复默认结构');
+        say(customCount > 0 ? `Структура возвращена по умолчанию; удалено пользовательских сообщений: ${customCount}` : 'Структура возвращена по умолчанию');
     }
 
     function handleDelete(id) {
@@ -991,7 +991,7 @@ export function createPromptLayoutEditor({
         const block = blocks[index];
         if (!block || describeBlock(block).builtin) return;
         if (String(block.content || '').trim() && confirm
-            && !confirm(`确定删除“${customTitle(block)}”吗？其中的内容会一并丢失。`)) return;
+            && !confirm(`Удалить «${customTitle(block)}»? Его содержимое будет потеряно.`)) return;
         const name = customTitle(block);
         expanded.delete(id);
         selected.delete(id);
@@ -1001,8 +1001,8 @@ export function createPromptLayoutEditor({
         pendingFocus = neighbor ? { id: neighbor.id, field: 'handle' } : null;
         commit(removeBlock(layout, id));
         if (!neighbor) addButton.focus?.();
-        showUndo(`已删除“${name}”`, layout);
-        say(`已删除“${name}”`);
+        showUndo(`«${name}» удалено`, layout);
+        say(`«${name}» удалено`);
     }
 
     function handleBulkCopy() {
@@ -1010,7 +1010,7 @@ export function createPromptLayoutEditor({
         const layout = readLayout();
         const { layout: next, copies, skipped } = duplicateBlocks(layout, ids, random);
         if (!copies.length) {
-            selectionNote.textContent = '选中的都是内置块，内置块不能复制';
+            selectionNote.textContent = 'Выбраны только встроенные блоки; их копировать нельзя';
             say(selectionNote.textContent);
             return;
         }
@@ -1019,18 +1019,18 @@ export function createPromptLayoutEditor({
         lastSelectedId = copies.at(-1).id;
         anchorId = lastSelectedId;
         commit(next);
-        const skippedText = (skipped.length ? `；跳过 ${skipped.length} 个内置块（内置块不能复制）` : '')
-            + (copies.some(copy => copy.droppedTool) ? '；副本不带附带工具（同名工具会冲突），需要的话在副本上重新勾选' : '');
-        selectionNote.textContent = skipped.length ? `跳过 ${skipped.length} 个内置块` : '';
-        showUndo(`已复制 ${copies.length} 条消息${skippedText}`, layout);
-        say(`已复制 ${copies.length} 条消息，副本放在原消息下方并已选中${skippedText}`);
+        const skippedText = (skipped.length ? `; пропущено встроенных блоков: ${skipped.length} (их копировать нельзя)` : '')
+            + (copies.some(copy => copy.droppedTool) ? '; копии без прикреплённых инструментов (инструменты с одинаковыми именами конфликтуют) — при необходимости отметьте их на копиях заново' : '');
+        selectionNote.textContent = skipped.length ? `Пропущено встроенных блоков: ${skipped.length}` : '';
+        showUndo(`Скопировано сообщений: ${copies.length}${skippedText}`, layout);
+        say(`Скопировано сообщений: ${copies.length}; копии размещены под оригиналами и выбраны${skippedText}`);
     }
 
     function handleBulkDelete() {
         const layout = readLayout();
         const { layout: next, removedIds, skipped } = removeBlocks(layout, selectedInOrder());
         if (!removedIds.length) {
-            selectionNote.textContent = '选中的都是内置块，内置块不能删除';
+            selectionNote.textContent = 'Выбраны только встроенные блоки; их удалять нельзя';
             say(selectionNote.textContent);
             return;
         }
@@ -1039,10 +1039,10 @@ export function createPromptLayoutEditor({
             expanded.delete(id);
         }
         commit(next);
-        const skippedText = skipped.length ? `；${skipped.length} 个内置块保留` : '';
-        selectionNote.textContent = skipped.length ? `${skipped.length} 个内置块保留` : '';
-        showUndo(`已删除 ${removedIds.length} 条消息${skippedText}`, layout);
-        say(`已删除 ${removedIds.length} 条消息${skippedText}`);
+        const skippedText = skipped.length ? `; встроенных блоков сохранено: ${skipped.length}` : '';
+        selectionNote.textContent = skipped.length ? `Встроенных блоков сохранено: ${skipped.length}` : '';
+        showUndo(`Удалено сообщений: ${removedIds.length}${skippedText}`, layout);
+        say(`Удалено сообщений: ${removedIds.length}${skippedText}`);
     }
 
     function handleBulkEnable() {
@@ -1051,7 +1051,7 @@ export function createPromptLayoutEditor({
         const layout = readLayout();
         const anyEnabled = blocksOf(layout).some(block => ids.includes(block.id) && block.enabled);
         commit(setBlocksEnabled(layout, ids, !anyEnabled));
-        say(anyEnabled ? `已停用 ${ids.length} 条消息` : `已启用 ${ids.length} 条消息`);
+        say(anyEnabled ? `Отключено сообщений: ${ids.length}` : `Включено сообщений: ${ids.length}`);
     }
 
     function handleReorder(orderedIdsNext, meta = {}) {
@@ -1062,16 +1062,16 @@ export function createPromptLayoutEditor({
         commit(next);
         if (meta?.group?.length > 1) {
             const positions = meta.group.map(id => nextIds.indexOf(id) + 1).filter(position => position > 0);
-            say(`已移动 ${meta.group.length} 项，现在位于第 ${Math.min(...positions)}–${Math.max(...positions)} 位，共 ${nextIds.length} 位`);
+            say(`Перемещено элементов: ${meta.group.length}; теперь они на позициях ${Math.min(...positions)}–${Math.max(...positions)} из ${nextIds.length}`);
             return;
         }
         const movedId = findMovedId(oldIds, orderedIdsNext);
-        if (movedId === APPROVAL_MARKER_ID) say('“提交确认”已移动位置');
+        if (movedId === APPROVAL_MARKER_ID) say('«Подтверждение отправки» перемещено');
         else if (movedId) {
             const blocks = blocksOf(next);
             const block = blocks.find(item => item.id === movedId);
             const position = blocks.findIndex(item => item.id === movedId) + 1;
-            say(`“${block ? labelOf(block) : movedId}”已移到第 ${position} 位，共 ${nextIds.length} 位`);
+            say(`«${block ? labelOf(block) : movedId}» перемещён на позицию ${position} из ${nextIds.length}`);
         }
     }
 
@@ -1135,7 +1135,7 @@ export function createPromptLayoutEditor({
     listen(copyButton, 'click', handleBulkCopy);
     listen(bulkDeleteButton, 'click', handleBulkDelete);
     listen(bulkEnableButton, 'click', handleBulkEnable);
-    listen(clearSelectionButton, 'click', () => { clearSelection({ leaveMode: true }); say('已取消选择'); });
+    listen(clearSelectionButton, 'click', () => { clearSelection({ leaveMode: true }); say('Выбор снят'); });
     listen(undoButton, 'click', handleUndo);
     listen(undoClose, 'click', clearUndo);
 

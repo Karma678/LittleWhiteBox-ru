@@ -21,7 +21,7 @@ export function logScenePlannerValidationFailure(failure, context = {}, logger =
     } catch (caughtError) {
         console.warn({ source: ERROR_SOURCE, operation: "logScenePlannerValidationFailure" }, caughtError);
     }
-    return logScenePlannerDiagnostic('Tool 返回未通过校验', {
+    return logScenePlannerDiagnostic('Результат инструмента не прошёл проверку', {
         event: 'scene_planner_tool_validation_failed',
         ...context,
         attempt: failure.attempt,
@@ -39,7 +39,7 @@ export function logScenePlannerValidationFailure(failure, context = {}, logger =
 }
 
 export function logScenePlannerArgumentsRepair(repair, context = {}, logger = console) {
-    return logScenePlannerDiagnostic('已修复 Tool 参数末尾括号', {
+    return logScenePlannerDiagnostic('Исправлена закрывающая скобка в параметрах инструмента', {
         event: 'scene_planner_tool_arguments_repaired',
         ...context,
         ...repair,

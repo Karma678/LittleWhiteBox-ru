@@ -134,7 +134,7 @@ export function applyPromptSlots(text, slotValues = {}) {
 export function wrapPromptExpansionError(error) {
     if (error instanceof ScenePlannerError) return error;
     return new ScenePlannerError(
-        `Prompt 宏展开失败：${error?.message || '未知错误'}`,
+        `Не удалось подставить макросы в промпте: ${error?.message || 'неизвестная ошибка'}`,
         'PROMPT_EXPANSION_FAILED',
         null,
         { cause: error },

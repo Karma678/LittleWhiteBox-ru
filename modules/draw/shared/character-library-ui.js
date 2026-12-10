@@ -47,11 +47,11 @@ const CARD_CLASS = 'sd-char-card';
 const DRAG_START_THRESHOLD_PX = 3;
 const DOWNLOAD_REVOKE_DELAY_MS = 1000;
 // 分组开关的文案：开关是分组自己的状态，与组内各角色自己的启用开关互相独立（有效启用 = 分组开 且 角色开）。
-const GROUP_SWITCH_TITLE_ON = '已开启。点击关闭分组：组内角色不再参与出图，各角色自己的开关保持不变';
-const GROUP_SWITCH_TITLE_OFF = '已关闭。点击开启分组：组内角色按各自的开关参与出图';
-const GROUP_SWITCH_TEXT_ON = '已开启';
-const GROUP_SWITCH_TEXT_OFF = '已关闭';
-const GROUP_OFF_NOTE = '分组已关闭';
+const GROUP_SWITCH_TITLE_ON = 'Включена. Нажмите, чтобы отключить группу: персонажи в ней перестанут участвовать в генерации, индивидуальные переключатели не изменятся';
+const GROUP_SWITCH_TITLE_OFF = 'Отключена. Нажмите, чтобы включить группу: персонажи участвуют в генерации согласно своим переключателям';
+const GROUP_SWITCH_TEXT_ON = 'Включено';
+const GROUP_SWITCH_TEXT_OFF = 'Выключено';
+const GROUP_OFF_NOTE = 'Группа отключена';
 const GROUP_OFF_NOTE_TITLE = '本分组已关闭，组内角色当前不参与出图；角色自己的开关保持不变';
 // 上锁只保护导入替换；角色锁与分组锁独立，显示文案与 NovelAI 共用。
 const {
@@ -372,7 +372,7 @@ export function createCharacterLibraryUi(options = {}) {
                 'data-lwb-group-action': 'collapse',
                 'aria-expanded': String(!collapsed),
                 'aria-label': `${collapsed ? '展开' : '折叠'}分组 ${group.name}`,
-                title: collapsed ? '展开' : '折叠',
+                title: collapsed ? 'Развернуть' : 'Свернуть',
             },
         }, [iconNode(document, `fa-solid ${collapsed ? 'fa-chevron-right' : 'fa-chevron-down'}`)]);
         header.appendChild(collapseButton);
@@ -398,7 +398,7 @@ export function createCharacterLibraryUi(options = {}) {
         // 分组名：真实分组是就地改名输入框（未分组只是文字）。
         header.appendChild(group.virtual
             ? create(document, 'span', { className: 'lwb-cl-group-name', text: group.name, attrs: { title: group.name } })
-            : create(document, 'input', { className: 'lwb-cl-group-name inline-name', attrs: { type: 'text', value: group.name, placeholder: '分组名称', title: '点一下改名（Enter 确认，Esc 还原）', 'aria-label': `分组名称 ${group.name}`, autocomplete: 'off' } }));
+            : create(document, 'input', { className: 'lwb-cl-group-name inline-name', attrs: { type: 'text', value: group.name, placeholder: '分组名称', title: 'Нажмите, чтобы переименовать (Enter — подтвердить, Esc — вернуть)', 'aria-label': `分组名称 ${group.name}`, autocomplete: 'off' } }));
         // 窄栏里分组名优先：计数只写“自己开着数/总数”，完整含义放在 title 里（updateGroupHeader 会按卡片当前状态刷新）。
         header.appendChild(create(document, 'span', {
             className: 'lwb-cl-group-count',
@@ -422,7 +422,7 @@ export function createCharacterLibraryUi(options = {}) {
         if (!group.virtual) {
             addAction('toggle-enabled', '', 'fa-solid fa-toggle-on', ' lwb-cl-group-switch', GROUP_SWITCH_TEXT_ON);
         }
-        addAction('add', '在本组添加角色', 'fa-solid fa-plus');
+        addAction('add', 'Добавить персонажа в эту группу', 'fa-solid fa-plus');
         if (!group.virtual) {
             // 上锁分组与删除分组收进最右边的“…”菜单（与角色卡同一个菜单控制器，同一时间只开一个）。
             const menuItem = (extraClass, action, title, iconClass, text) => create(document, 'button', {
@@ -434,7 +434,7 @@ export function createCharacterLibraryUi(options = {}) {
                 attrs: {
                     type: 'button',
                     'data-lwb-group-action': 'menu',
-                    title: '更多操作',
+                    title: 'Другие действия',
                     'aria-label': `更多操作 ${group.name}`,
                     'aria-haspopup': 'menu',
                     'aria-expanded': 'false',
@@ -445,7 +445,7 @@ export function createCharacterLibraryUi(options = {}) {
                 attrs: { role: 'menu', 'aria-label': `更多操作 ${group.name}`, hidden: '' },
             }, [
                 menuItem(' lwb-cl-group-lock', 'toggle-lock', '', 'fa-solid fa-lock-open', CARD_LOCK_ACTION_OFF),
-                menuItem(' lwb-cl-menu-danger', 'delete', '删除分组', 'fa-solid fa-trash', '删除分组'),
+                menuItem(' lwb-cl-menu-danger', 'delete', 'Удалить группу', 'fa-solid fa-trash', 'Удалить группу'),
             ]);
             actions.appendChild(create(document, 'span', { className: 'lwb-cl-menu-wrap', attrs: { 'data-card-menu': '' } }, [moreButton, menu]));
         }
@@ -513,7 +513,7 @@ export function createCharacterLibraryUi(options = {}) {
     function syncCardLock(card, groupId = groupIdOfCard(card)) {
         const own = card.dataset.characterLocked === 'true';
         const inherited = isGroupLocked({ characters: [], groups: state.groups }, groupId);
-        const label = String(card.querySelector(nameFieldSelector)?.value || '').trim() || '新角色';
+        const label = String(card.querySelector(nameFieldSelector)?.value || '').trim() || 'Новый персонаж';
         const button = card.querySelector('.lwb-cl-card-lock');
         if (button) {
             const title = own ? CARD_LOCK_TITLE_ON : (inherited ? CARD_LOCK_TITLE_INHERITED : CARD_LOCK_TITLE_OFF);
@@ -550,7 +550,7 @@ export function createCharacterLibraryUi(options = {}) {
     /** 给卡片加上拖拽手柄、选择框与复制按钮（换分组走拖拽、批量“移到”或分组头的“在本组添加”，卡片上不再放分组下拉框）。卡片本身的字段与既有事件不受影响。 */
     function decorateCard(card, character) {
         const id = cardId(card);
-        const label = String(character?.name || '').trim() || '新角色';
+        const label = String(character?.name || '').trim() || 'Новый персонаж';
         const title = card.querySelector('.sd-char-card-title');
         if (title) {
             const tools = create(document, 'span', { className: 'lwb-cl-card-tools' });
@@ -568,7 +568,7 @@ export function createCharacterLibraryUi(options = {}) {
             if (state.selectMode) {
                 tools.appendChild(create(document, 'input', {
                     className: 'lwb-cl-select',
-                    attrs: { type: 'checkbox', 'data-select-char': id, 'aria-label': `选择 ${label}` },
+                    attrs: { type: 'checkbox', 'data-select-char': id, 'aria-label': `Выбрать ${label}` },
                 }));
             }
             title.insertBefore(tools, title.firstChild);
@@ -582,13 +582,13 @@ export function createCharacterLibraryUi(options = {}) {
                 attrs: { type: 'button', role: 'menuitem', 'data-id': id, ...attrs },
             }, [iconNode(document, iconClass), create(document, 'span', { className: 'lwb-cl-menu-label', text })]);
             const lock = menuItem(' lwb-cl-card-lock', { 'data-lwb-card-action': 'toggle-lock' }, 'fa-solid fa-lock-open', CARD_LOCK_ACTION_OFF);
-            const duplicate = menuItem('', { 'data-lwb-card-action': 'duplicate', title: '复制人设', 'aria-label': `复制人设 ${label}` }, 'fa-solid fa-clone', '复制人设');
+            const duplicate = menuItem('', { 'data-lwb-card-action': 'duplicate', title: 'Дублировать описание', 'aria-label': `复制人设 ${label}` }, 'fa-solid fa-clone', 'Дублировать описание');
             const items = [lock, duplicate];
             const remove = actions.querySelector('[data-sd-char-delete]');
             if (remove) {
                 remove.className = 'lwb-cl-menu-item lwb-cl-menu-danger';
                 remove.setAttribute('role', 'menuitem');
-                remove.setAttribute('title', '删除');
+                remove.setAttribute('title', 'Удалить');
                 remove.setAttribute('aria-label', `删除 ${label}`);
                 items.push(remove);
             }
@@ -598,7 +598,7 @@ export function createCharacterLibraryUi(options = {}) {
                     type: 'button',
                     'data-lwb-card-action': 'menu',
                     'data-id': id,
-                    title: '更多操作',
+                    title: 'Другие действия',
                     'aria-label': `更多操作 ${label}`,
                     'aria-haspopup': 'menu',
                     'aria-expanded': 'false',
@@ -644,7 +644,7 @@ export function createCharacterLibraryUi(options = {}) {
         bar.append(addGroup, selectToggle, hint);
 
         const batch = create(document, 'div', { className: 'lwb-cl-batch-bar', attrs: { 'data-role': 'batch-bar', hidden: '' } });
-        const count = create(document, 'span', { className: 'lwb-cl-batch-count', text: '已选 0 个', attrs: { 'data-role': 'batch-count' } });
+        const count = create(document, 'span', { className: 'lwb-cl-batch-count', text: 'Выбрано: 0', attrs: { 'data-role': 'batch-count' } });
         batch.appendChild(count);
         const batchButton = (action, text, { needsSelection = true, danger = false, title = '' } = {}) => {
             const button = create(document, 'button', {
@@ -657,19 +657,19 @@ export function createCharacterLibraryUi(options = {}) {
         };
         const target = create(document, 'select', {
             className: 'input lwb-cl-batch-target',
-            attrs: { 'aria-label': '目标分组', 'data-role': 'batch-target' },
+            attrs: { 'aria-label': 'Целевая группа', 'data-role': 'batch-target' },
         });
         batch.append(
             batchButton('select-all', '全选', { needsSelection: false }),
-            batchButton('enable', '启用'),
-            batchButton('disable', '停用'),
+            batchButton('enable', 'Включить'),
+            batchButton('disable', 'Отключён'),
             target,
-            batchButton('move', '移到'),
-            batchButton('copy-to', '复制到'),
-            batchButton('copy', '就地复制'),
-            batchButton('export', '导出所选', { title: '把所选角色（可跨组）导出为文件' }),
-            batchButton('delete', '删除', { danger: true }),
-            batchButton('exit', '完成', { needsSelection: false }),
+            batchButton('move', 'Переместить в'),
+            batchButton('copy-to', 'Копировать в'),
+            batchButton('copy', 'Дублировать на месте'),
+            batchButton('export', 'Экспортировать выбранное', { title: 'Экспортировать выбранных персонажей (в том числе из разных групп) в файл' }),
+            batchButton('delete', 'Удалить', { danger: true }),
+            batchButton('exit', 'Готово', { needsSelection: false }),
         );
         toolbar.append(bar, batch);
         toolbarNodes = { addGroup, selectToggle, batch, count, target };
@@ -734,7 +734,7 @@ export function createCharacterLibraryUi(options = {}) {
         try {
             return action();
         } catch (error) {
-            notify.error(error?.message || '操作失败');
+            notify.error(error?.message || 'Действие не выполнено');
             return undefined;
         }
     }
@@ -761,7 +761,7 @@ export function createCharacterLibraryUi(options = {}) {
         if (button) {
             const name = section.querySelector('.lwb-cl-group-name')?.textContent || '';
             button.setAttribute('aria-expanded', String(!collapsed));
-            button.setAttribute('title', collapsed ? '展开' : '折叠');
+            button.setAttribute('title', collapsed ? 'Развернуть' : 'Свернуть');
             button.setAttribute('aria-label', `${collapsed ? '展开' : '折叠'}分组 ${name}`);
             button.querySelector('i')?.setAttribute('class', `fa-solid ${collapsed ? 'fa-chevron-right' : 'fa-chevron-down'}`);
         }
@@ -832,7 +832,7 @@ export function createCharacterLibraryUi(options = {}) {
             } else if (action === 'add') {
                 addCharacter({ groupId });
             } else if (action === 'delete') {
-                if (!askConfirm(`确定删除分组“${group?.name || ''}”？`)) return;
+                if (!askConfirm(`Удалить группу «${group?.name || ''}»?`)) return;
                 let removeMembers = false;
                 if (members.length) {
                     removeMembers = askConfirm(`该分组有 ${members.length} 个角色。\n\n确定：连同角色一起删除\n取消：保留角色，移到“未分组”`);
@@ -857,7 +857,7 @@ export function createCharacterLibraryUi(options = {}) {
 
     function createNewGroup() {
         run(() => {
-            const name = askPrompt('新分组名称', '');
+            const name = askPrompt('Название новой группы', '');
             if (name === null || name === undefined) return;
             apply(createGroup(getLibrary(), name, { makeId }).library);
         });
@@ -895,7 +895,7 @@ export function createCharacterLibraryUi(options = {}) {
             } else if (action === 'export') {
                 exportFile({ scope: 'selection', ids });
             } else if (action === 'delete') {
-                if (!askConfirm(`确定删除选中的 ${ids.length} 个角色？`)) return;
+                if (!askConfirm(`Удалить выбранных персонажей (${ids.length})?`)) return;
                 deleteCharacters(ids);
             }
         });
@@ -955,21 +955,21 @@ export function createCharacterLibraryUi(options = {}) {
         if (file.size > MAX_IMPORT_FILE_BYTES) {
             const limitMb = MAX_IMPORT_FILE_BYTES / 1024 / 1024;
             const sizeMb = Math.ceil(file.size / 1024 / 1024 * 10) / 10;
-            notify.error(`导入失败：文件过大（${sizeMb.toFixed(1)} MB），不能超过 ${limitMb} MB`);
+            notify.error(`Не удалось импортировать: файл слишком большой (${sizeMb.toFixed(1)} MB), максимум ${limitMb} MB`);
             return;
         }
         let payload;
         try {
             payload = JSON.parse(await file.text());
         } catch {
-            notify.error('导入失败：不是有效的 JSON 文件');
+            notify.error('Не удалось импортировать: файл не является корректным JSON');
             return;
         }
         let parsed;
         try {
             parsed = parseCharacterImport(payload, { makeId });
         } catch (error) {
-            notify.error(`导入失败：${error instanceof TypeError ? error.message : '无法识别的文件'}`);
+            notify.error(`Не удалось импортировать: ${error instanceof TypeError ? error.message : 'неизвестная ошибка файла'}`);
             return;
         }
         importDialog?.close();
@@ -982,9 +982,9 @@ export function createCharacterLibraryUi(options = {}) {
             onConfirm: ({ plan }) => {
                 const { added, replaced, keptBoth, groupsCreated } = plan.summary;
                 apply(plan.library);
-                const parts = [`新增 ${added}`, `替换 ${replaced}`];
-                if (keptBoth) parts.push(`保留两者 ${keptBoth}`);
-                if (groupsCreated) parts.push(`新建分组 ${groupsCreated}`);
+                const parts = [`Добавлено: ${added}`, `Заменено: ${replaced}`];
+                if (keptBoth) parts.push(`Оставлены оба: ${keptBoth}`);
+                if (groupsCreated) parts.push(`Создано групп: ${groupsCreated}`);
                 notify.success(`已导入：${parts.join('、')}。尚未保存，请点击“保存角色”`);
             },
             onClose: () => { importDialog = null; },

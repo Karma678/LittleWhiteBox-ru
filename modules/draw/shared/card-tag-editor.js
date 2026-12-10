@@ -17,7 +17,7 @@ export function tagSavedNotice(before, after) {
 
 export function getCharacterTagEditGroups(characterPrompts = []) {
     return (characterPrompts || []).flatMap((character, index) => {
-        const name = character.name || `角色 ${index + 1}`;
+        const name = character.name || `Персонаж ${index + 1}`;
         return [
             { label: name, value: character.prompt || '', type: 'char', index },
             { label: `${name} 负向`, value: character.uc || '', type: 'uc', index },

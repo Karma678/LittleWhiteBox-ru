@@ -478,7 +478,7 @@ def expressions_of(value):
 def validate(kind, raw, new, extra):
     if not isinstance(new, str) or not new.strip():
         return 'translation must be a non-empty string'
-    if '${' in raw and expressions_of(raw) != expressions_of(new):
+    if '${' in raw and sorted(expressions_of(raw)) != sorted(expressions_of(new)):
         return 'template expressions ${...} were changed'
     if kind == 'js':
         quote = extra

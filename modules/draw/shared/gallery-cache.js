@@ -1573,7 +1573,7 @@ function createGalleryOverlay() {
     const overlay = document.createElement('div');
     overlay.id = 'nd-gallery-overlay';
     // eslint-disable-next-line no-unsanitized/property -- Template-only UI markup.
-    overlay.innerHTML = `<button class="nd-gallery-close" id="nd-gallery-close">✕</button><div class="nd-gallery-main"><button class="nd-gallery-nav" id="nd-gallery-prev">‹</button><div class="nd-gallery-img-wrap"><img class="nd-gallery-img" id="nd-gallery-img" src="" alt=""><div class="nd-gallery-saved-badge" id="nd-gallery-saved-badge" style="display:none">已保存</div></div><button class="nd-gallery-nav" id="nd-gallery-next">›</button></div><div class="nd-gallery-thumbs" id="nd-gallery-thumbs"></div><div class="nd-gallery-actions" id="nd-gallery-actions"><button class="nd-gallery-btn primary" id="nd-gallery-use">使用此图</button><button class="nd-gallery-btn" id="nd-gallery-save">${IMAGE_SAVE_LABEL_HTML}</button><button class="nd-gallery-btn danger" id="nd-gallery-delete">🗑️ 删除</button></div><div class="nd-gallery-info" id="nd-gallery-info"></div>`;
+    overlay.innerHTML = `<button class="nd-gallery-close" id="nd-gallery-close">✕</button><div class="nd-gallery-main"><button class="nd-gallery-nav" id="nd-gallery-prev">‹</button><div class="nd-gallery-img-wrap"><img class="nd-gallery-img" id="nd-gallery-img" src="" alt=""><div class="nd-gallery-saved-badge" id="nd-gallery-saved-badge" style="display:none">Сохранено</div></div><button class="nd-gallery-nav" id="nd-gallery-next">›</button></div><div class="nd-gallery-thumbs" id="nd-gallery-thumbs"></div><div class="nd-gallery-actions" id="nd-gallery-actions"><button class="nd-gallery-btn primary" id="nd-gallery-use">Использовать эту картинку</button><button class="nd-gallery-btn" id="nd-gallery-save">${IMAGE_SAVE_LABEL_HTML}</button><button class="nd-gallery-btn danger" id="nd-gallery-delete">🗑️ 删除</button></div><div class="nd-gallery-info" id="nd-gallery-info"></div>`;
     document.body.appendChild(overlay);
 
     document.getElementById('nd-gallery-close').addEventListener('click', closeGallery);
@@ -1842,7 +1842,7 @@ async function saveCurrentGalleryImage() {
         if (!await updatePreviewSavedUrl(current.imgId, url)) return;
         metadata.savedUrl = url;
         await setSlotSelection(slotId, current.imgId);
-        drawNotify.success(`已保存: ${url}`, undefined, { timeOut: 4000 });
+        drawNotify.success(`Сохранено: ${url}`, undefined, { timeOut: 4000 });
         if (currentGalleryData === view) { renderGalleryThumbs(); renderGallery(); }
         if (callbacks.onSave) callbacks.onSave(current.imgId, url);
     } catch (e) {
@@ -1859,7 +1859,7 @@ async function deleteCurrentGalleryImage() {
     const current = await getPreview(previews[currentIndex]?.imgId);
     if (!current || currentGalleryData !== view) return;
 
-    const msg = current.savedUrl ? '确定删除这条记录吗？服务器上的图片文件不会被删除。' : '确定删除这张图片吗？';
+    const msg = current.savedUrl ? 'Удалить эту запись? Файл картинки на сервере не будет удалён.' : 'Удалить эту картинку?';
     if (!confirm(msg)) return;
 
     try {

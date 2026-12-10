@@ -16,7 +16,7 @@ const DEFAULT_MAX_RETRY_DELAY = 10_000;
 export const IMAGE_BATCH_JOBS_CAPABILITY = 'image-batch-jobs-v1';
 export const DRAW_WORK_CANCELLATION_CAPABILITY = 'draw-work-cancellation-v1';
 export const REQUIRED_IMAGE_JOBS_PLUGIN_VERSION = SERVER_PLUGIN_VERSION;
-export const IMAGE_JOBS_UNAVAILABLE_MESSAGE = `小白X后台任务不可用。${SERVER_PLUGIN_COPY.install}`;
+export const IMAGE_JOBS_UNAVAILABLE_MESSAGE = `Фоновые задачи 小白X недоступны. ${SERVER_PLUGIN_COPY.install}`;
 
 export function hasDrawWorkCancellationCapability(status) {
     return status?.ready === true && Array.isArray(status.capabilities)
@@ -78,7 +78,7 @@ function createAbortError() {
 }
 
 function createDetachedError(jobId) {
-    const error = new ImageBackendJobsError('前端已停止监控，后台任务继续运行', {
+    const error = new ImageBackendJobsError('Страница больше не отслеживает задачу; фоновая задача продолжает выполняться', {
         code: 'backend_job_detached',
     });
     error.detached = true;
@@ -92,14 +92,14 @@ export function createBackendItemError(item, { imageApi } = {}) {
     // alreadyDelivered 的项是成功事实（早先已交付并 ACK），调用方必须从画廊恢复而不是报错。
     if (item?.alreadyDelivered === true) return null;
     if (item?.state === 'cancelled') {
-        return new ImageBackendJobsError('已取消', { code: 'cancelled' });
+        return new ImageBackendJobsError('Отменено', { code: 'cancelled' });
     }
     const raw = item?.error || null;
     if (raw?.code === 'timeout') {
         if (imageApi === 'responses') return formatOpenAiImageError({ code: protocol.OPENAI_IMAGE_CODES.timedOut });
-        return new ImageBackendJobsError(raw.message || '请求超时', { code: 'timeout' });
+        return new ImageBackendJobsError(raw.message || 'Время запроса истекло', { code: 'timeout' });
     }
-    const error = new ImageBackendJobsError(String(raw?.message || '后端生图失败'), {
+    const error = new ImageBackendJobsError(String(raw?.message || 'Серверный плагин не смог сгенерировать картинку'), {
         status: Number.isInteger(raw?.status) ? raw.status : 0,
         code: String(raw?.code || 'backend_item_failed'),
     });
@@ -112,10 +112,10 @@ export async function readImageBlobBase64(blob) {
         const reader = new FileReader();
         reader.onload = () => {
             const base64 = String(reader.result || '').split(',')[1] || '';
-            if (!base64) reject(new Error('图片结果为空'));
+            if (!base64) reject(new Error('Пустой результат картинки'));
             else resolve(base64);
         };
-        reader.onerror = () => reject(reader.error || new Error('图片读取失败'));
+        reader.onerror = () => reject(reader.error || new Error('Не удалось прочитать картинку'));
         reader.readAsDataURL(blob);
     });
 }
@@ -125,7 +125,7 @@ export async function readImageBackendResultBase64(response) {
         return await readImageBlobBase64(await response.blob());
     } catch (error) {
         if (error instanceof ImageBackendJobsError) throw error;
-        throw new ImageBackendJobsError('后端图片结果读取中断', {
+        throw new ImageBackendJobsError('Чтение результата картинки с сервера прервано', {
             code: 'backend_result_interrupted',
             retriable: true,
             cause: error,
@@ -267,7 +267,7 @@ export function createImageBackendJobsClient({
     }
 
     function createRetryExhaustedError(error) {
-        return new ImageBackendJobsError('后端图片任务服务持续不可用，请检查连接后重试', {
+        return new ImageBackendJobsError('Сервис фоновых задач рисования на сервере остаётся недоступным. Проверьте подключение и повторите попытку', {
             status: error.status,
             code: 'backend_job_retry_exhausted',
             cause: error,
@@ -327,15 +327,15 @@ export function createImageBackendJobsClient({
             } catch (error) {
                 // 响应头已到但正文中断（代理重置、后端重启）与"200 但正文不是 JSON"在浏览器里
                 // 无法区分，两者都按可重试的连接故障处理；重试次数有上限，不会无限循环。
-                throw createConnectionError('后端图片任务响应读取中断', error);
+                throw createConnectionError('Чтение ответа сервиса фоновых задач прервано', error);
             }
             if (!data || data.ok !== true) {
-                throw new ImageBackendJobsError('后端图片任务响应无效');
+                throw new ImageBackendJobsError('Недопустимый ответ сервиса фоновых задач');
             }
             return data;
         } catch (error) {
             if (error instanceof ImageBackendJobsError) throw error;
-            throw createConnectionError('无法连接后端图片任务服务', error);
+            throw createConnectionError('Не удаётся подключиться к сервису фоновых задач рисования', error);
         } finally {
             scope.dispose();
         }
@@ -343,7 +343,7 @@ export function createImageBackendJobsClient({
 
     async function createJob(request, { signals = [] } = {}) {
         const data = await requestJson(JOBS_ENDPOINT, { method: 'POST', body: request, signals });
-        if (!data.job?.id) throw new ImageBackendJobsError('后端未返回任务 ID');
+        if (!data.job?.id) throw new ImageBackendJobsError('Сервер не вернул ID задачи');
         return data.job;
     }
 
@@ -355,7 +355,7 @@ export function createImageBackendJobsClient({
     async function getJob(jobId, { signal } = {}) {
         const data = await requestJson(`${JOBS_ENDPOINT}/${encodeURIComponent(jobId)}`, { signal });
         if (!data.job || !Array.isArray(data.job.items)) {
-            throw new ImageBackendJobsError('后端图片任务状态无效');
+            throw new ImageBackendJobsError('Недопустимое состояние фоновой задачи рисования');
         }
         return data.job;
     }
@@ -384,7 +384,7 @@ export function createImageBackendJobsClient({
             });
         } catch (error) {
             if (error instanceof ImageBackendJobsError) throw error;
-            throw createConnectionError('无法获取后端图片任务结果', error);
+            throw createConnectionError('Не удалось получить результат фоновой задачи рисования', error);
         } finally {
             if (!keepScope) scope.dispose();
         }

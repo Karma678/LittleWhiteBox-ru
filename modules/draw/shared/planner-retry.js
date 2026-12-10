@@ -147,7 +147,7 @@ export function retryScenePlanning(run, { maxRetries, signal, onStateChange } = 
 }
 
 function createAbortError() {
-    const error = new Error('已取消');
+    const error = new Error('Отменено');
     error.name = 'AbortError';
     error.code = 'REQUEST_ABORTED';
     return error;

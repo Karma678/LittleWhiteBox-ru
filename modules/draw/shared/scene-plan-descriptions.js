@@ -1,4 +1,4 @@
-const INVALID_DESCRIPTIONS = '字段说明格式无效：需要字段路径到说明文本的 JSON 对象。';
+const INVALID_DESCRIPTIONS = 'Недопустимый формат описаний полей: нужен объект JSON с путями полей и текстами описаний.';
 
 // Preset import, editing and model requests share the same file-format boundary.
 export function parseFieldDescriptions(value = '') {

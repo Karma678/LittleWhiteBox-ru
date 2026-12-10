@@ -2,10 +2,10 @@ function syncCharacterEnabledControl(card, input, status) {
     const enabled = input.checked === true;
     card.dataset.characterEnabled = String(enabled);
     card.classList.toggle('character-disabled', !enabled);
-    status.textContent = enabled ? '已启用' : '已停用';
+    status.textContent = enabled ? 'Включено' : '已停用';
 }
 
-export function createCharacterEnabledControl(document, card, { enabled = true, label = '角色' } = {}) {
+export function createCharacterEnabledControl(document, card, { enabled = true, label = 'Персонаж' } = {}) {
     const control = document.createElement('label');
     control.className = 'check-row character-enabled-control';
 

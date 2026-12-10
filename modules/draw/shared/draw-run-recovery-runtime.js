@@ -37,8 +37,8 @@ function clearLocalMarker(ctx, entry, completeAutomatic = false) {
 }
 
 function notifyTerminal(run) {
-    if (run?.state === 'failed') drawNotify.error(run.error?.message || run.error || '后台场景规划失败。', '小白X画图');
-    else if (run?.state === 'cancelled') drawNotify.info('后台画图任务已取消。', '小白X画图');
+    if (run?.state === 'failed') drawNotify.error(run.error?.message || run.error || 'Фоновое планирование сцены не удалось.', 'Рисование 小白X');
+    else if (run?.state === 'cancelled') drawNotify.info('Фоновая задача рисования отменена.', 'Рисование 小白X');
 }
 
 export async function runDrawRunRecoveryPass({ excludedRunIds = new Set(), acknowledgedRunIds = new Set(),

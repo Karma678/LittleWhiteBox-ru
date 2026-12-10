@@ -53,7 +53,7 @@ function randomToken(random = Math.random) {
 }
 
 function abortError() {
-    const error = new Error('已取消');
+    const error = new Error('Отменено');
     error.name = 'AbortError';
     return error;
 }
@@ -115,7 +115,7 @@ export function createSandboxToolHost({
         if (!sandbox) return;
         sandboxes.delete(blockId);
         sandbox.frame.dispose();
-        for (const entry of sandbox.pending.values()) entry.reject(entry.failure || new Error('沙盒已关闭'));
+        for (const entry of sandbox.pending.values()) entry.reject(entry.failure || new Error('Песочница закрыта'));
         sandbox.pending.clear();
         for (const [name, id] of Array.from(byName)) if (id === blockId) byName.delete(name);
     }
@@ -138,7 +138,7 @@ export function createSandboxToolHost({
             if (!entry) return;
             pending.delete(data.id);
             if (data.ok) entry.resolve(data.value);
-            else entry.reject(new Error(String(data.error || '工具执行失败')));
+            else entry.reject(new Error(String(data.error || 'Не удалось выполнить инструмент')));
         });
         sandboxes.set(blockId, sandbox);
         return sandbox;
@@ -147,7 +147,7 @@ export function createSandboxToolHost({
     // 向沙盒发一条请求并等回复；超时 / 取消时关掉整个沙盒。
     async function request(blockId, message, { limitMs, signal, label }) {
         const sandbox = sandboxes.get(blockId);
-        if (!sandbox) throw new Error('沙盒不存在');
+        if (!sandbox) throw new Error('Песочницы не существует');
         if (signal?.aborted) {
             drop(blockId);
             throw abortError();
@@ -160,7 +160,7 @@ export function createSandboxToolHost({
                 const entry = { resolve, reject };
                 sandbox.pending.set(id, entry);
                 timer = setTimeout(() => {
-                    entry.failure = new Error(`${label}超时（${Math.round(limitMs / 1000)} 秒），已终止这段代码`);
+                    entry.failure = new Error(`${label}: время истекло (${Math.round(limitMs / 1000)} сек.), выполнение кода прервано`);
                     drop(blockId);
                 }, limitMs);
                 onAbort = () => {
@@ -186,7 +186,7 @@ export function createSandboxToolHost({
             open(key);
             let raw;
             try {
-                raw = await request(key, { type: 'define', code: String(code ?? '') }, { limitMs: defineTimeoutMs, signal, label: '读取工具定义' });
+                raw = await request(key, { type: 'define', code: String(code ?? '') }, { limitMs: defineTimeoutMs, signal, label: 'Чтение определения инструмента' });
             } catch (error) {
                 drop(key);
                 throw error;
@@ -196,8 +196,8 @@ export function createSandboxToolHost({
         },
         async invoke(name, args, { signal } = {}) {
             const blockId = byName.get(String(name));
-            if (blockId === undefined) throw new Error(`没有名为 ${name} 的自定义工具`);
-            const value = await request(blockId, { type: 'invoke', args }, { limitMs: timeoutMs, signal, label: `工具 ${name} 执行` });
+            if (blockId === undefined) throw new Error(`Нет пользовательского инструмента с именем ${name}`);
+            const value = await request(blockId, { type: 'invoke', args }, { limitMs: timeoutMs, signal, label: `Выполнение инструмента ${name}` });
             return formatToolResult(value);
         },
         dispose() {

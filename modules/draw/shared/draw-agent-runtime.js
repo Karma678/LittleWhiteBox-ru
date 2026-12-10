@@ -234,7 +234,7 @@ async function runCustomToolCalls({ host, calls, attempt, signal }) {
                 text = await host.invoke(call.name, parsed.args, { signal });
             } catch (error) {
                 if (signal?.aborted) throw error;
-                failure = String(error?.message || error || '工具执行失败');
+                failure = String(error?.message || error || 'Не удалось выполнить инструмент');
             }
         }
         const content = failure ? JSON.stringify({ error: failure }) : String(text ?? '');
@@ -446,7 +446,7 @@ export function beginDrawScenePlannerDiagnostic(initial = {}, onDiagnosticUpdate
             Object.assign(record, {
                 status: 'error',
                 errorCode: String(error?.code || 'SCENE_PLANNER_ERROR'),
-                errorMessage: String(error?.message || '场景规划失败'),
+                errorMessage: String(error?.message || 'Не удалось спланировать сцену'),
             }, patch);
             publish();
         },
@@ -476,7 +476,7 @@ export function assertDrawScenePlannerTask(task, diagnostic, { customTools = [] 
         }
     }
     const error = new ScenePlannerError(
-        'Scene Planner 的工具表必须依次注册提交工具、完整的交接工具组（如有）和已启用的自定义工具。',
+        'Таблица инструментов планировщика сцены должна регистрировать по порядку инструмент отправки, полную группу инструментов передачи (если есть) и включённые пользовательские инструменты.',
         'TOOL_CONTRACT_INVALID',
         null,
         { cause },
@@ -492,13 +492,13 @@ export function assertDrawScenePlannerTask(task, diagnostic, { customTools = [] 
 function mapProviderError(error, abortScope, upstreamSignal) {
     if (error instanceof ScenePlannerError) return error;
     if (upstreamSignal?.aborted) {
-        return new ScenePlannerError('场景规划已取消。', 'REQUEST_ABORTED', null, { cause: error });
+        return new ScenePlannerError('Планирование сцены отменено.', 'REQUEST_ABORTED', null, { cause: error });
     }
     if (abortScope.isTimedOut()) {
-        return new ScenePlannerError('场景规划请求超时。', 'REQUEST_TIMEOUT', null, { cause: error });
+        return new ScenePlannerError('Время запроса на планирование сцены истекло.', 'REQUEST_TIMEOUT', null, { cause: error });
     }
     if (error?.name === 'AbortError' || error?.code === 'ABORT_ERR') {
-        return new ScenePlannerError('场景规划已取消。', 'REQUEST_ABORTED', null, { cause: error });
+        return new ScenePlannerError('Планирование сцены отменено.', 'REQUEST_ABORTED', null, { cause: error });
     }
     if (error?.code === 'DSML_TOOL_CALL_INVALID' || error?.code === 'TAGGED_TOOL_CALL_INVALID') {
         return new ScenePlannerError(error.message, error.code, {
@@ -509,14 +509,14 @@ function mapProviderError(error, abortScope, upstreamSignal) {
     const blockReason = findBlockReason(error);
     if (blockReason) {
         const finish = error.reason && error.reason !== blockReason ? `（finish: ${error.reason}）` : '';
-        return new ScenePlannerError(`供应商拦截了内容：${blockReason}${finish}`, 'PROVIDER_REQUEST_FAILED', null, { cause: error });
+        return new ScenePlannerError(`Провайдер заблокировал содержимое: ${blockReason}${finish}`, 'PROVIDER_REQUEST_FAILED', null, { cause: error });
     }
     const timeoutText = `${error?.name || ''} ${error?.code || ''} ${error?.message || ''}`;
     if (/(?:time[ -]?out|timedout|etimedout)/i.test(timeoutText)) {
-        return new ScenePlannerError('场景规划请求超时。', 'REQUEST_TIMEOUT', null, { cause: error });
+        return new ScenePlannerError('Время запроса на планирование сцены истекло.', 'REQUEST_TIMEOUT', null, { cause: error });
     }
     return new ScenePlannerError(
-        `Provider 请求失败：${error?.message || '未知错误'}`,
+        `Запрос к провайдеру не удался: ${error?.message || 'неизвестная ошибка'}`,
         'PROVIDER_REQUEST_FAILED',
         null,
         { cause: error },
@@ -529,7 +529,7 @@ export function resolveRunCustomTools(options = {}, diagnostic = null) {
     if (!definitions.length) return [];
     if (typeof options.customToolHost?.invoke !== 'function') {
         const error = new ScenePlannerError(
-            '请求结构里有启用的“附带工具”，需要在浏览器里运行；后台任务不会执行自定义代码。',
+            'В структуре запроса есть включённые «прикреплённые инструменты», для которых нужен браузер; фоновые задачи не выполняют пользовательский код.',
             'CUSTOM_TOOL_HOST_MISSING',
         );
         diagnostic?.fail(error, { stage: 'config' });
@@ -558,7 +558,7 @@ export async function callDrawScenePlannerAgentRuntime(options = {}) {
     if (!providerConfig || typeof providerConfig !== 'object'
         || !agentCore || typeof agentCore.createAgentAdapter !== 'function') {
         const error = new ScenePlannerError(
-            'Scene Planner 执行器缺少已解析的 Provider 配置或 Agent Core。',
+            'В исполнителе планировщика сцены нет разобранной конфигурации провайдера или Agent Core.',
             'AGENT_CONTEXT_REQUIRED',
         );
         diagnostic.fail(error, { stage: 'config' });
@@ -573,7 +573,7 @@ export async function callDrawScenePlannerAgentRuntime(options = {}) {
         });
     } catch (rawError) {
         const error = new ScenePlannerError(
-            rawError?.message || '共享 Agent Adapter 创建失败。',
+            rawError?.message || 'Не удалось создать общий адаптер агента.',
             'AGENT_PRESET_INVALID',
             null,
             { cause: rawError },
@@ -649,7 +649,7 @@ export async function callDrawScenePlannerAgentRuntime(options = {}) {
             });
 
             const startedAt = Date.now();
-            logScenePlannerDiagnostic('开始请求', { ...logContext, attempt, startedAt });
+            logScenePlannerDiagnostic('Начало запроса', { ...logContext, attempt, startedAt });
             let result;
             try {
                 result = await adapter.chat(agentTask);
@@ -671,7 +671,7 @@ export async function callDrawScenePlannerAgentRuntime(options = {}) {
                     ...(rawAssistantMessage !== undefined ? { rawAssistantMessage } : {}),
                 };
                 attempts.push(failedAttempt);
-                logScenePlannerDiagnostic('请求失败', { ...logContext, ...failedAttempt, errorMessage: error.message });
+                logScenePlannerDiagnostic('Запрос не удался', { ...logContext, ...failedAttempt, errorMessage: error.message });
                 diagnostic.fail(error, {
                     stage: protocolFailure ? 'parse' : 'request',
                     attempts,
@@ -707,7 +707,7 @@ export async function callDrawScenePlannerAgentRuntime(options = {}) {
                 ...captureDiagnosticModelOutput(result, { limit: DIAGNOSTIC_MODEL_OUTPUT_MAX_CHARS }),
             };
             attempts.push(attemptRecord);
-            logScenePlannerDiagnostic('请求完成', { ...logContext, ...attemptRecord });
+            logScenePlannerDiagnostic('Запрос завершён', { ...logContext, ...attemptRecord });
             diagnostic.update({
                 stage: 'request',
                 ...buildInspectionDiagnosticPatch(inspection),

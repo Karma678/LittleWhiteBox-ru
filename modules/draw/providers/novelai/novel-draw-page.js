@@ -1539,7 +1539,7 @@ function renderCharacterReference(char) {
         <img ${file ? `src="${escapeHtml(characterReferenceUrl(file))}"` : 'hidden'} alt="${REF_COPY.label}">
         <button type="button" class="btn btn-sm" data-action="pick-reference"${disabled}>${file ? REF_COPY.replace : REF_COPY.add}</button>
         <button type="button" class="btn btn-sm" data-action="remove-reference"${disabled}${file ? '' : ' hidden'}>${REF_COPY.remove}</button>
-        <input  (отключено)лючено)"file" class="nd-character-reference-input" accept="${CHARACTER_REFERENCE_FORMATS}" hidden>
+        <input  (отключено)лючено)лючено)лючено)"file" class="nd-character-reference-input" accept="${CHARACTER_REFERENCE_FORMATS}" hidden>
         <small class (отключено)m-hint">${REF_COPY.cost}</small>
         <span class="status-text ${save?.pending ? '' : 'error'}" role="status">${escapeHtml(save?.text || '')}</span>`;
 }

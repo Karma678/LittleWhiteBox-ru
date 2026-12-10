@@ -75,7 +75,7 @@ export function createImageJobItemDelivery({ journal, jobId, leaseId, guard }) {
 // 占位符没能写进正文：用户在这段时间里改了这条消息，规划已经不适用了。
 // 这不是故障，是正常的竞争结果，调用方按「本次没配图」处理即可。
 export class PlacementNotCommittedError extends Error {
-    constructor(message = '正文已变化，未写入图片占位符。') {
+    constructor(message = 'Текст изменился, метка места для картинки не записана.') {
         super(message);
         this.name = 'PlacementNotCommittedError';
         this.code = 'PLACEMENT_NOT_COMMITTED';
@@ -93,7 +93,7 @@ function preserveUndeliveredResults(result, jobId) {
     }
     const pendingCount = pendingIndexes.size;
     if (pendingCount === 0) return;
-    const error = new Error(`后台生图任务 ${jobId} 有 ${pendingCount} 张结果尚未落库`);
+    const error = new Error(`У фоновой задачи генерации ${jobId} ещё ${pendingCount} результатов не сохранены в хранилище`);
     error.code = 'backend_results_preserved';
     error.detached = true;
     error.jobId = jobId;
@@ -183,8 +183,8 @@ export async function submitRecoverableImageJob({
     beforeForget,
     afterForget,
 } = {}) {
-    if (!client) throw new Error('缺少后台生图客户端');
-    if (typeof commitPlacements !== 'function') throw new Error('缺少占位符持久化回调');
+    if (!client) throw new Error('Отсутствует клиент фоновой генерации');
+    if (typeof commitPlacements !== 'function') throw new Error('Отсутствует callback сохранения меток места');
 
     const jobId = createJobId();
     registerDrawCancellationJob(cancelSignal, jobId);
@@ -352,9 +352,9 @@ export async function reattachRecoverableImageJob({
     beforeForget,
     afterForget,
 } = {}) {
-    if (!client) throw new Error('缺少后台生图客户端');
+    if (!client) throw new Error('Отсутствует клиент фоновой генерации');
     const { jobId, leaseId } = record || {};
-    if (!jobId || !leaseId) throw new Error('恢复记录缺少 jobId 或 leaseId');
+    if (!jobId || !leaseId) throw new Error('В записи восстановления нет jobId или leaseId');
 
     const keeper = createJournalKeeper({ journal, jobId, leaseId, cancelSignal });
     const fenceLease = async () => keeper.observe(await journal.fenceLease(jobId, leaseId));

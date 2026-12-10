@@ -6,27 +6,26 @@
   <div class="inline-drawer-content">
     <div class="littlewhitebox settings-grid">
       <div class="settings-menu-vertical">
-        <div class="menu-tab active" data-target="js-memory"><span class="vertical-text">渲染交互</span></div>
-        <div class="menu-tab" data-target="task"><span class="vertical-text">循环任务</span></div>
-        <div class="menu-tab" data-target="template"><span class="vertical-text">数据互动</span></div>
-        <div class="menu-tab" data-target="wallhaven"><span class="vertical-text">辅助工具</span></div>
+        <div class="menu-tab active" data-target="js-memory"><span class="vertical-text">Рендер и взаимодействие</span></div>
+        <div class="menu-tab" data-target="task"><span class="vertical-text">Регулярные задачи</span></div>
+        <div class="menu-tab" data-target="template"><span class="vertical-text">Работа с данными</span></div>
+        <div class="menu-tab" data-target="wallhaven"><span class="vertical-text">Вспомогательные инструменты</span></div>
       </div>
       <div class="settings-content">
         <div class="js-memory settings-section" style="display:block;">
-          <div class="section-divider littlewhitebox-section-divider-top">总开关</div>
+          <div class="section-divider littlewhitebox-section-divider-top">Главный переключатель</div>
           <hr class="sysHR" />
           <div class="flex-container alignItemsCenter littlewhitebox-setting-row littlewhitebox-wrap-row">
             <input type="checkbox" id="xiaobaix_enabled" />
-            <label for="xiaobaix_enabled" class="has-tooltip" data-tooltip="控制小白X全部功能的启用与停用">启用小白X</label>
+            <label for="xiaobaix_enabled" class="has-tooltip" data-tooltip="Включает и выключает все функции 小白X">Включить 小白X</label>
           </div>
-          <div class="section-divider">渲染模式
+          <div class="section-divider">Режим рендера
             <hr class="sysHR" />
           </div>
           <div class="flex-container alignItemsCenter littlewhitebox-setting-row littlewhitebox-wrap-row littlewhitebox-render-row">
             <input type="checkbox" id="xiaobaix_render_enabled" />
-            <label for="xiaobaix_render_enabled" class="has-tooltip" data-tooltip="控制代码块转换为iframe渲染的功能
-关闭后将清理所有已渲染的iframe">渲染开关</label>
-            <label for="xiaobaix_max_rendered" class="littlewhitebox-inline-label">渲染楼层</label>
+            <label for="xiaobaix_render_enabled" class="has-tooltip" data-tooltip="Управляет преобразованием блоков кода в отрисовку через iframe. После выключения все отрисованные iframe будут убраны">Рендер</label>
+            <label for="xiaobaix_max_rendered" class="littlewhitebox-inline-label">Сообщений для рендера</label>
             <input id="xiaobaix_max_rendered"
                    type="number"
                    class="text_pole dark-number-input littlewhitebox-render-count-input"
@@ -34,207 +33,205 @@
           </div>
           <div class="flex-container littlewhitebox-setting-row">
             <input type="checkbox" id="xiaobaix_use_blob" />
-            <label for="xiaobaix_use_blob" class="has-tooltip" data-tooltip="大型html适用">启用Blob渲染</label>
+            <label for="xiaobaix_use_blob" class="has-tooltip" data-tooltip="Подходит для больших HTML">Включить рендер через Blob</label>
           </div>
           <br>
-          <div class="section-divider">流式，非基础的渲染
+          <div class="section-divider">Потоковый рендер (не базовый)
             <hr class="sysHR" />
           </div>
           <div class="flex-container littlewhitebox-setting-row">
             <input type="checkbox" id="xiaobaix_template_enabled" />
-            <label for="xiaobaix_template_enabled" class="has-tooltip" data-tooltip="流式多楼层动态渲染">启用沉浸式模板</label>
+            <label for="xiaobaix_template_enabled" class="has-tooltip" data-tooltip="Потоковый динамический рендер нескольких сообщений">Включить иммерсивные шаблоны</label>
           </div>
           <div id="current_template_settings">
             <div class="template-replacer-header">
-              <div class="template-replacer-title">当前角色模板设置</div>
+              <div class="template-replacer-title">Настройки шаблона текущего персонажа</div>
               <div class="template-replacer-controls">
                 <button id="open_template_editor" class="menu_button menu_button_icon">
                   <i class="fa-solid fa-pen-to-square"></i>
-                  <small>编辑模板</small>
+                  <small>Изменить шаблон</small>
                 </button>
               </div>
             </div>
             <div class="template-replacer-status" id="template_character_status">
-              请选择一个角色
+              Выберите персонажа
             </div>
           </div>
-          <div class="section-divider">功能说明
+          <div class="section-divider">Описание функций
             <hr class="sysHR" />
           </div>
           <div class="flex-container alignItemsCenter littlewhitebox-setting-row littlewhitebox-wrap-row">
-            <div><a id="xiaobaix_docs_link" class="download-link" target="_blank" rel="noopener noreferrer">功能文档</a></div>
-            <button id="xiaobaix_reset_btn" class="menu_button menu_button_icon" type="button" title="把小白X的功能按钮重置回默认功能设定">
-              <small>默认开关</small>
+            <div><a id="xiaobaix_docs_link" class="download-link" target="_blank" rel="noopener noreferrer">Документация</a></div>
+            <button id="xiaobaix_reset_btn" class="menu_button menu_button_icon" type="button" title="Вернуть кнопки функций 小白X к настройкам по умолчанию">
+              <small>Переключатели по умолчанию</small>
             </button>
-            <button id="xiaobaix_xposition_btn" class="menu_button menu_button_icon" type="button" title="切换X按钮的位置，仅两种">
-              <small>X按钮:右</small>
+            <button id="xiaobaix_xposition_btn" class="menu_button menu_button_icon" type="button" title="Переключает положение кнопки X, всего два варианта">
+              <small>Кнопка X: справа</small>
             </button>
           </div>
         </div>
         <div class="wallhaven settings-section" style="display:none;">
-          <div class="section-divider">消息日志与拦截
+          <div class="section-divider">Журнал сообщений и перехват
             <hr class="sysHR">
           </div>
           <div class="flex-container alignItemsCenter littlewhitebox-log-toggle-row">
             <input type="checkbox" id="xiaobaix_recorded_enabled" />
-            <label for="xiaobaix_recorded_enabled" class="has-tooltip" data-tooltip="每条消息添加图标，点击可看到发送给时AI的记录">Log记录</label>
+            <label for="xiaobaix_recorded_enabled" class="has-tooltip" data-tooltip="Добавляет значок к каждому сообщению; по нажатию видно, что было отправлено ИИ">Журнал сообщений</label>
             <input type="checkbox" id="xiaobaix_preview_enabled" />
-            <label for="xiaobaix_preview_enabled" class="has-tooltip" data-tooltip="在聊天框显示图标，点击可拦截将发送给AI的消息并显示">Log拦截</label>
+            <label for="xiaobaix_preview_enabled" class="has-tooltip" data-tooltip="Показывает значок в поле ввода; по нажатию перехватывает сообщение, которое будет отправлено ИИ, и показывает его">Перехват сообщений</label>
           </div>
-          <div class="section-divider">视觉增强
+          <div class="section-divider">Визуальное улучшение
             <hr class="sysHR" />
           </div>
           <div class="flex-container">
             <input type="checkbox" id="xiaobaix_immersive_enabled" />
-            <label for="xiaobaix_immersive_enabled" class="has-tooltip" data-tooltip="重构界面布局与细节优化">沉浸布局显示(边框窄化)</label>
+            <label for="xiaobaix_immersive_enabled" class="has-tooltip" data-tooltip="Перестраивает макет интерфейса и улучшает детали">Иммерсивный макет (узкие рамки)</label>
           </div>
-          <div class="section-divider">AI 画图
+          <div class="section-divider">ИИ-рисование
             <hr class="sysHR" />
           </div>
           <div class="flex-container alignItemsCenter littlewhitebox-setting-row littlewhitebox-select-row">
-            <label for="xiaobaix_draw_provider" class="has-tooltip" data-tooltip="选择小白X使用的画图渠道。使用 SD WebUI 时，请在小白X设置里填写连接地址。">画图后端</label>
+            <label for="xiaobaix_draw_provider" class="has-tooltip" data-tooltip="Выбор сервиса рисования для 小白X. При использовании SD WebUI укажите адрес подключения в настройках 小白X.">Сервис рисования</label>
             <select id="xiaobaix_draw_provider" class="text_pole littlewhitebox-compact-select">
-              <option value="disabled">关闭</option>
+              <option value="disabled">Закрыть</option>
               <option value="novelai">NovelAI</option>
               <option value="sdwebui">SD WebUI</option>
               <option value="comfyui">ComfyUI</option>
               <option value="gemini">Gemini</option>
               <option value="openai">GPT Image</option>
             </select>
-            <button id="xiaobaix_draw_open_settings" class="menu_button menu_button_icon littlewhitebox-row-action" type="button" title="打开画图详细设置">
+            <button id="xiaobaix_draw_open_settings" class="menu_button menu_button_icon littlewhitebox-row-action" type="button" title="Открыть подробные настройки рисования">
               <i class="fa-solid fa-palette"></i>
-              <small>画图设置</small>
+              <small>Настройки рисования</small>
             </button>
           </div>
-          <div class="section-divider">豆包 语音
+          <div class="section-divider">Голос Doubao
             <hr class="sysHR" />
           </div>
           <div class="flex-container littlewhitebox-setting-row">
             <input type="checkbox" id="xiaobaix_tts_enabled" />
             <label for="xiaobaix_tts_enabled" class="has-tooltip"
-                   data-tooltip="AI 回复渲染后自动朗读。首次使用前，请先在 config.yaml 开启 enableCorsProxy: true 并重启酒馆。">
-              启用 TTS 语音
+                   data-tooltip="Автоматически озвучивает ответы ИИ после рендера. Перед первым использованием включите enableCorsProxy: true в config.yaml и перезапустите SillyTavern.">
+              Включить озвучку (TTS)
             </label>
             <button id="xiaobaix_tts_open_settings" class="menu_button menu_button_icon littlewhitebox-row-action"
                     type="button"
-                    title="打开 TTS 设置（音色/复刻/跳过规则）">
+                    title="Открыть настройки TTS (голоса, клонирование, правила пропуска)">
               <i class="fa-solid fa-microphone-lines"></i>
-              <small>语音设置</small>
+              <small>Настройки озвучки</small>
             </button>
           </div>
         </div>
         <div class="task settings-section" style="display:none;">
-          <div class="section-divider">循环任务
+          <div class="section-divider">Регулярные задачи
             <hr class="sysHR" />
           </div>
           <div class="flex-container littlewhitebox-setting-row">
             <input type="checkbox" id="scheduled_tasks_enabled" />
-            <label for="scheduled_tasks_enabled" class="has-tooltip" data-tooltip="自动执行设定好的斜杠命令
-                        输入/xbqte {{任务名称}}可以手动激活任务
-                        导出/入角色卡时, 角色任务会随角色卡一起导出/入">启用循环任务</label>
-            <div id="toggle_task_bar" class="menu_button menu_button_icon littlewhitebox-row-action" title="显示/隐藏按钮栏">
-              <small>按钮栏</small>
+            <label for="scheduled_tasks_enabled" class="has-tooltip" data-tooltip="Автоматически выполняет заданные команды-слэши. Введите /xbqte {{任务名称}}, чтобы запустить задачу вручную. При экспорте и импорте карточки персонажа его задачи сохраняются вместе с ней">Включить регулярные задачи</label>
+            <div id="toggle_task_bar" class="menu_button menu_button_icon littlewhitebox-row-action" title="Показать или скрыть панель кнопок">
+              <small>Панель кнопок</small>
             </div>
           </div>
           <hr class="sysHR" />
           <div class="flex-container task-tab-bar">
-            <div class="task-tab active" data-target="global_tasks_block">全局任务<span class="task-count" id="global_task_count"></span></div>
-            <div class="task-tab" data-target="character_tasks_block">角色任务<span class="task-count" id="character_task_count"></span></div>
-            <div class="task-tab" data-target="preset_tasks_block">预设任务<span class="task-count" id="preset_task_count"></span></div>
+            <div class="task-tab active" data-target="global_tasks_block">Общие задачи<span class="task-count" id="global_task_count"></span></div>
+            <div class="task-tab" data-target="character_tasks_block">Задачи персонажа<span class="task-count" id="character_task_count"></span></div>
+            <div class="task-tab" data-target="preset_tasks_block">Задачи пресета<span class="task-count" id="preset_task_count"></span></div>
           </div>
           <div class="flex-container littlewhitebox-task-actions">
-            <div id="add_global_task" class="menu_button menu_button_icon" title="添加全局任务">
-              <small>+全局</small>
+            <div id="add_global_task" class="menu_button menu_button_icon" title="Добавить общую задачу">
+              <small>+Общая</small>
             </div>
-            <div id="add_character_task" class="menu_button menu_button_icon" title="添加角色任务">
-              <small>+角色</small>
+            <div id="add_character_task" class="menu_button menu_button_icon" title="Добавить задачу персонажа">
+              <small>+Персонаж</small>
             </div>
-            <div id="add_preset_task" class="menu_button menu_button_icon" title="添加预设任务">
-              <small>+预设</small>
+            <div id="add_preset_task" class="menu_button menu_button_icon" title="Добавить задачу пресета">
+              <small>+Пресет</small>
             </div>
-            <div id="cloud_tasks_button" class="menu_button menu_button_icon" title="从云端获取任务脚本">
+            <div id="cloud_tasks_button" class="menu_button menu_button_icon" title="Получить скрипты задач из облака">
               <i class="fa-solid fa-cloud-arrow-down"></i>
-              <small>任务下载</small>
+              <small>Загрузка задач</small>
             </div>
-            <div id="import_global_tasks" class="menu_button menu_button_icon" title="导入任务">
+            <div id="import_global_tasks" class="menu_button menu_button_icon" title="Импортировать задачу">
               <i class="fa-solid fa-download"></i>
-              <small>导入</small>
+              <small>Импортировать</small>
             </div>
           </div>
           <hr class="sysHR">
           <div class="task-panel-group">
             <div id="global_tasks_block" class="padding5 task-panel" data-panel="global_tasks_block">
-              <small>这些任务在所有角色中的聊天都会执行</small>
+              <small>Эти задачи выполняются в чатах со всеми персонажами</small>
               <div id="global_tasks_list" class="flex-container task-container flexFlowColumn"></div>
             </div>
             <div id="character_tasks_block" class="padding5 task-panel" data-panel="character_tasks_block" style="display:none;">
-              <small>这些任务只在当前角色的聊天中执行</small>
+              <small>Эти задачи выполняются только в чатах с текущим персонажем</small>
               <div id="character_tasks_list" class="flex-container task-container flexFlowColumn"></div>
             </div>
             <div id="preset_tasks_block" class="padding5 task-panel" data-panel="preset_tasks_block" style="display:none;">
-              <small>这些任务会在使用<small id="preset_tasks_hint" class="preset-task-hint">未选择</small>预设时执行</small>
+              <small>Эти задачи выполняются при использовании пресета: <small id="preset_tasks_hint" class="preset-task-hint">не выбран</small>.</small>
               <div id="preset_tasks_list" class="flex-container task-container flexFlowColumn"></div>
             </div>
           </div>
           <input type="file" id="import_tasks_file" accept=".json" style="display:none;" />
         </div>
         <div class="template settings-section" style="display:none;">
-          <div class="section-divider">小白agent</div>
+          <div class="section-divider">Агент 小白X</div>
           <hr class="sysHR" />
           <div class="flex-container littlewhitebox-setting-row">
             <input type="checkbox" id="xiaobaix_os_enabled" />
-            <label for="xiaobaix_os_enabled" class="has-tooltip" data-tooltip="在普通聊天发送栏启用小白 OS 入口">小白 OS</label>
+            <label for="xiaobaix_os_enabled" class="has-tooltip" data-tooltip="Добавляет вход в 小白OS в обычной строке отправки сообщений">小白OS</label>
           </div>
           <div class="flex-container littlewhitebox-agent-actions">
-            <button id="xiaobaix_assistant_open_settings" class="menu_button menu_button_icon littlewhitebox-agent-action-button" type="button" title="打开小白助手">
-              <span>小白助手</span>
+            <button id="xiaobaix_assistant_open_settings" class="menu_button menu_button_icon littlewhitebox-agent-action-button" type="button" title="Открыть помощника 小白X">
+              <span>Помощник 小白X</span>
             </button>
-            <button id="xiaobaix_ebook_open_settings" class="menu_button menu_button_icon littlewhitebox-agent-action-button" type="button" title="打开小白电纸书">
-              <span>电纸书</span>
+            <button id="xiaobaix_ebook_open_settings" class="menu_button menu_button_icon littlewhitebox-agent-action-button" type="button" title="Открыть электронную книгу 小白X">
+              <span>Электронная книга</span>
             </button>
-            <button id="xiaobaix_tavern_open_settings" class="menu_button menu_button_icon littlewhitebox-agent-action-button" type="button" title="打开小白酒馆">
-              <span>小白酒馆</span>
+            <button id="xiaobaix_tavern_open_settings" class="menu_button menu_button_icon littlewhitebox-agent-action-button" type="button" title="Открыть таверну 小白X">
+              <span>Таверна 小白X</span>
             </button>
           </div>
           <br>
-          <div class="section-divider">剧情管理</div>
+          <div class="section-divider">Управление сюжетом</div>
           <hr class="sysHR" />
           <div class="flex-container littlewhitebox-setting-row">
             <input type="checkbox" id="xiaobaix_story_summary_enabled" />
-            <label for="xiaobaix_story_summary_enabled" class="has-tooltip" data-tooltip="启用剧情总结模块；可在剧情总结面板中对当前聊天单独开关">剧情总结</label>
+            <label for="xiaobaix_story_summary_enabled" class="has-tooltip" data-tooltip="Включает модуль сводки сюжета; для текущего чата его можно включить или выключить отдельно на панели сводки">Сводка сюжета</label>
           </div>
           <div class="flex-container littlewhitebox-setting-row">
             <input type="checkbox" id="xiaobaix_story_outline_enabled" />
-            <label for="xiaobaix_story_outline_enabled" class="has-tooltip" data-tooltip="在X按钮区域添加地图图标，点击可打开可视化剧情地图编辑器">小白板</label>
+            <label for="xiaobaix_story_outline_enabled" class="has-tooltip" data-tooltip="Добавляет значок карты в область кнопки X; по нажатию открывается визуальный редактор карты сюжета">Доска 小白X</label>
           </div>
           <div class="flex-container littlewhitebox-setting-row littlewhitebox-toggle-row">
             <input type="checkbox" id="xiaobaix_ena_planner_enabled" />
-            <label for="xiaobaix_ena_planner_enabled" class="has-tooltip littlewhitebox-toggle-label" data-tooltip="发送前剧情规划，自动注入 plot/note">剧情规划</label>
-            <button id="xiaobaix_ena_planner_open_settings" class="menu_button menu_button_icon littlewhitebox-toggle-action" type="button" title="打开剧情规划设置">
+            <label for="xiaobaix_ena_planner_enabled" class="has-tooltip littlewhitebox-toggle-label" data-tooltip="Планирование сюжета перед отправкой с автоматической вставкой plot/note">Планирование сюжета</label>
+            <button id="xiaobaix_ena_planner_open_settings" class="menu_button menu_button_icon littlewhitebox-toggle-action" type="button" title="Открыть настройки планирования">
               <i class="fa-solid fa-compass-drafting"></i>
-              <small>规划设置</small>
+              <small>Настройки планирования</small>
             </button>
           </div>
           <br>
-          <div class="section-divider">变量控制</div>
+          <div class="section-divider">Управление переменными</div>
           <hr class="sysHR" />
           <div class="flex-container littlewhitebox-setting-row littlewhitebox-select-row littlewhitebox-variables-row">
             <input type="checkbox" id="xiaobaix_variables_core_enabled" />
-            <label for="xiaobaix_variables_core_enabled">变量管理</label>
+            <label for="xiaobaix_variables_core_enabled">Управление переменными</label>
 
             <select id="xiaobaix_variables_mode" class="text_pole littlewhitebox-compact-select">
               <option value="1.0">1.0 (plot-log)</option>
               <option value="2.0">2.0 (state)</option>
-              <option value="3.0">3.0 · 卡规则与结算</option>
+              <option value="3.0">3.0 · Правила карточек и расчёт</option>
             </select>
             <button id="xiaobaix_variables_open_settings" class="menu_button menu_button_icon littlewhitebox-toggle-action" type="button">
-              <i class="fa-solid fa-sliders"></i><small>变量更新</small>
+              <i class="fa-solid fa-sliders"></i><small>Обновление переменных</small>
             </button>
           </div>
 
           <div class="flex-container littlewhitebox-setting-row">
             <input type="checkbox" id="xiaobaix_variables_panel_enabled" />
-            <label for="xiaobaix_variables_panel_enabled">变量面板</label>
+            <label for="xiaobaix_variables_panel_enabled">Панель переменных</label>
           </div>
         </div>
       </div>
@@ -566,7 +563,7 @@
     const onReady = fn => { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn, { once: true }); else fn(); };
     function setupXBtnPositionButton() {
       const KEY = 'xiaobaix_x_btn_position';
-      const LABEL = { 'edit-right': 'X按钮:左', 'name-left': 'X按钮:右' };
+      const LABEL = { 'edit-right': 'Кнопка X: слева', 'name-left': 'Кнопка X: справа' };
       const readLS = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
       const writeLS = (v) => { try { localStorage.setItem(KEY, v); } catch (caughtError) { console.warn('[LittleWhiteBox settings.html]', caughtError); } };
       let cur = window?.extension_settings?.LittleWhiteBox?.xBtnPosition || readLS() || 'name-left';
@@ -740,64 +737,64 @@
 
 <div id="task_editor_template" style="display:none;">
   <div class="task_editor">
-    <h3>任务编辑器</h3>
+    <h3>Редактор задач</h3>
     <div class="flex-container flexFlowColumn">
       <div class="flex1">
-        <label for="task_name_edit">任务名称</label>
-        <input class="task_name_edit text_pole textarea_compact" type="text" placeholder="输入任务名称" />
+        <label for="task_name_edit">Название задачи</label>
+        <input class="task_name_edit text_pole textarea_compact" type="text" placeholder="Введите название задачи" />
       </div>
       <div class="flex1">
-        <label for="task_commands_edit">脚本命令</label>
-        <textarea class="task_commands_edit text_pole wide100p textarea_compact" style="height:200px;" placeholder="输入要执行的斜杠命令或js, eg: &#10;&lt;&lt;taskjs&gt;&gt;&#10;count++;&#10;&lt;&lt;/taskjs&gt;&gt;&#10;/echo 已完成脚本！"></textarea>
+        <label for="task_commands_edit">Команды скрипта</label>
+        <textarea class="task_commands_edit text_pole wide100p textarea_compact" style="height:200px;" placeholder="Введите команду-слэш или js, например: &#10;&lt;&lt;taskjs&gt;&gt;&#10;count++;&#10;&lt;&lt;/taskjs&gt;&gt;&#10;/echo Скрипт выполнен!"></textarea>
       </div>
       <div class="flex-container">
         <div class="flex1">
-          <label for="task_interval_edit">楼层间隔</label>
+          <label for="task_interval_edit">Интервал сообщений</label>
           <input class="task_interval_edit text_pole textarea_compact" type="number" min="0" max="100" />
-          <small>设为0即只手动激活，非自动执行</small>
+          <small>Значение 0 означает, что задача запускается только вручную и не выполняется автоматически</small>
         </div>
         <div class="flex1">
-          <label for="task_floor_type_edit">楼层类型</label>
+          <label for="task_floor_type_edit">Тип сообщений</label>
           <select class="task_floor_type_edit text_pole textarea_compact">
-            <option value="all">全部楼层</option>
-            <option value="user">用户楼层</option>
-            <option value="llm">LLM楼层</option>
+            <option value="all">Все сообщения</option>
+            <option value="user">Сообщения пользователя</option>
+            <option value="llm">Сообщения LLM</option>
           </select>
-          <small>消息会以第0层开始计算层数</small>
+          <small>Номера сообщений начинаются с 0</small>
         </div>
       </div>
       <div class="flex-container">
         <div class="flex1">
-          <label for="task_type_edit">任务类型</label>
+          <label for="task_type_edit">Тип задачи</label>
           <select class="task_type_edit text_pole textarea_compact">
-            <option value="global">全局任务</option>
-            <option value="character">角色任务</option>
-            <option value="preset">预设任务</option>
+            <option value="global">Общие задачи</option>
+            <option value="character">Задачи персонажа</option>
+            <option value="preset">Задачи пресета</option>
           </select>
           <br>
           <div class="flex1">
             <label class="checkbox flex-container">
               <input type="checkbox" class="task_enabled_edit" />
-              <span>启用任务</span>
+              <span>Включить задачу</span>
             </label>
             <label class="checkbox flex-container">
               <input type="checkbox" class="task_button_activated_edit" />
-              <span>注册任务按钮到主界面</span>
+              <span>Добавить кнопку задачи на главный экран</span>
             </label>
           </div>
         </div>
         <div class="flex1">
-          <label for="task_trigger_timing_edit">触发时机</label>
+          <label for="task_trigger_timing_edit">Момент запуска</label>
           <select class="task_trigger_timing_edit text_pole textarea_compact">
-            <option value="after_ai">AI消息后</option>
-            <option value="before_user">用户消息前</option>
-            <option value="any_message">任意对话</option>
-            <option value="initialization">角色卡初始化</option>
-            <option value="plugin_init">插件初始化</option>
-            <option value="chat_changed">切换聊天后</option>
-            <option value="only_this_floor">仅在“间隔楼层”的那个楼层执行一次</option>
+            <option value="after_ai">После сообщения ИИ</option>
+            <option value="before_user">Перед сообщением пользователя</option>
+            <option value="any_message">При любом сообщении</option>
+            <option value="initialization">При инициализации карточки персонажа</option>
+            <option value="plugin_init">При запуске плагина</option>
+            <option value="chat_changed">После переключения чата</option>
+            <option value="only_this_floor">Выполнять один раз только в сообщении с заданным интервалом</option>
           </select>
-          <small>选择任务何时运行</small>
+          <small>Когда должна запускаться задача</small>
         </div>
       </div>
     </div>
@@ -811,35 +808,35 @@
     <div class="flex-container flexnowrap">
       <label class="checkbox flex-container">
         <input type="checkbox" class="disable_task" />
-        <span class="task-toggle-on fa-solid fa-toggle-on" title="禁用任务"></span>
-        <span class="task-toggle-off fa-solid fa-toggle-off" title="启用任务"></span>
+        <span class="task-toggle-on fa-solid fa-toggle-on" title="Отключить задачу"></span>
+        <span class="task-toggle-off fa-solid fa-toggle-off" title="Включить задачу"></span>
       </label>
-      <div class="edit_task menu_button" title="编辑任务"><i class="fa-solid fa-pencil"></i></div>
-      <div class="export_task menu_button" title="导出任务"><i class="fa-solid fa-upload"></i></div>
-      <div class="delete_task menu_button" title="删除任务"><i class="fa-solid fa-trash"></i></div>
+      <div class="edit_task menu_button" title="Изменить задачу"><i class="fa-solid fa-pencil"></i></div>
+      <div class="export_task menu_button" title="Экспортировать задачу"><i class="fa-solid fa-upload"></i></div>
+      <div class="delete_task menu_button" title="Удалить задачу"><i class="fa-solid fa-trash"></i></div>
     </div>
   </div>
 </div>
 
 <div id="cloud_tasks_modal_template" style="display:none;">
   <div class="cloud-tasks-modal">
-    <h3>任务下载</h3>
+    <h3>Загрузка задач</h3>
     <div class="cloud-tasks-loading" style="text-align:center;padding:20px;">
-      <i class="fa-solid fa-spinner fa-spin"></i> 正在加载云端任务...
+      <i class="fa-solid fa-spinner fa-spin"></i> Загрузка облачных задач...
     </div>
     <div class="cloud-tasks-content" style="display:none;">
       <div class="cloud-tasks-section">
-        <h4>全局任务</h4>
+        <h4>Общие задачи</h4>
         <div class="cloud-tasks-list cloud-global-tasks"></div>
       </div>
       <hr style="margin:15px 0;" />
       <div class="cloud-tasks-section">
-        <h4>角色任务</h4>
+        <h4>Задачи персонажа</h4>
         <div class="cloud-tasks-list cloud-character-tasks"></div>
       </div>
     </div>
     <div class="cloud-tasks-error" style="display:none;color:#ff6b6b;text-align:center;padding:20px;"></div>
-    <small>云端任务由贡献者提供并经过基础审核。由于脚本具有较高权限，使用前请查看源码并检查安全性，确认适配您的场景。</small>
+    <small>Облачные задачи предоставлены участниками проекта и прошли базовую проверку. Скрипты обладают широкими правами, поэтому перед использованием изучите исходный код и проверьте безопасность, а также убедитесь, что задача подходит для вашей ситуации.</small>
   </div>
 </div>
 
@@ -847,8 +844,8 @@
   <div class="cloud-task-item" style="border:1px solid var(--SmartThemeBorderColor);padding:10px;margin:8px 0;border-radius:4px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
       <strong class="cloud-task-name"></strong>
-      <button class="cloud-task-download menu_button menu_button_icon" title="下载并导入此任务">
-        <small>导入</small>
+      <button class="cloud-task-download menu_button menu_button_icon" title="Скачать и импортировать эту задачу">
+        <small>Импортировать</small>
       </button>
     </div>
     <div class="cloud-task-intro" style="color:#888;font-size:.9em;text-align:left;"></div>

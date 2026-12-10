@@ -56,7 +56,7 @@ function createSerializableSnapshot(value) {
         return JSON.parse(serialized);
     } catch (error) {
         throw new ScenePlannerError(
-            `Scene Planner 预处理结果无法序列化：${error?.message || '未知错误'}`,
+            `Результат предварительной обработки планировщика сцены не удаётся сериализовать: ${error?.message || 'неизвестная ошибка'}`,
             'PREPARED_INPUT_INVALID',
             null,
             { cause: error },
@@ -133,7 +133,7 @@ export function buildCharacterInfoForLLM(presentCharacters, { hasContinuity = fa
         }
         if (multi) lines.push(`  form: ${character.formName} ${type}${danbooru}`);
         const pad = multi ? '    ' : '  ';
-        const outfits = formatReferenceList(character.outfits, '服装');
+        const outfits = formatReferenceList(character.outfits, 'Одежда');
         if (character.appearance) lines.push(`${pad}固定外貌: ${character.appearance}`);
         if (includeExclusions && character.negativeTags) lines.push(`${pad}排除项: ${character.negativeTags}`);
         if (outfits) lines.push(`${pad}服装参考: ${outfits}`);
@@ -243,17 +243,17 @@ async function buildScenePlannerRequest(options = {}) {
     const centerMode = profile.promptStyle === 'natural' ? 'none' : profile.centerMode === 'normalized' ? 'normalized' : 'grid';
     const sceneSource = providedSceneSource || createSceneSource(messageText);
     if (!String(sceneSource.content || '').trim()) {
-        throw new ScenePlannerError('消息内容为空。', 'EMPTY_MESSAGE');
+        throw new ScenePlannerError('Сообщение пусто.', 'EMPTY_MESSAGE');
     }
     const insertPointCount = Array.isArray(sceneSource.points) ? sceneSource.points.length : 0;
     if (!insertPointCount) {
-        throw new ScenePlannerError('正文中没有可用的插图位置。', 'NO_INSERT_POINTS');
+        throw new ScenePlannerError('В тексте нет доступных мест для иллюстраций.', 'NO_INSERT_POINTS');
     }
     const effectiveMaxImages = resolveRequestedMaxImages(maxImages);
     const requestedPlanCapacity = resolveRequestedMaxImages(maxPlanImages);
     if (requestedPlanCapacity && effectiveMaxImages > requestedPlanCapacity) {
         throw new ScenePlannerError(
-            `后台画图单批最多支持 ${requestedPlanCapacity} 张；请把本次图片数调低后重试。`,
+            `Фоновое рисование поддерживает не более ${requestedPlanCapacity} картинок за партию. Уменьшите количество картинок и повторите попытку.`,
             'IMAGE_LIMIT_EXCEEDED',
         );
     }

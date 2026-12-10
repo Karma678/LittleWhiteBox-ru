@@ -26,11 +26,11 @@ import { observeBackgroundTask } from '../../../shared/common/async-errors.js';
 
 // 标题行右侧的按钮；改名是行内名称输入框，删除是每一行“…”菜单里的项（都作用于那一行）。
 const ACTIONS = [
-    { action: 'save-as', icon: 'fa-plus', label: '新建', title: API_PRESET_COPY.saveAs, className: 'btn' },
-    { action: 'overwrite', icon: 'fa-floppy-disk', label: '覆盖保存', title: API_PRESET_COPY.overwrite, className: 'btn btn-primary' },
+    { action: 'save-as', icon: 'fa-plus', label: 'Создать', title: API_PRESET_COPY.saveAs, className: 'btn' },
+    { action: 'overwrite', icon: 'fa-floppy-disk', label: 'Перезаписать', title: API_PRESET_COPY.overwrite, className: 'btn btn-primary' },
 ];
 const MENU_ITEMS = [
-    { action: 'delete', label: '删除', icon: 'fa-trash', danger: true },
+    { action: 'delete', label: 'Удалить', icon: 'fa-trash', danger: true },
 ];
 
 function create(document, tag, { className, text, attrs } = {}, children = []) {
@@ -92,7 +92,7 @@ export function createApiPresetBar(options = {}) {
     }
     const toggle = create(document, 'button', {
         className: 'preset-list-toggle',
-        attrs: { type: 'button', title: '折叠 / 展开', 'aria-label': '折叠 API 配置预设列表', 'aria-expanded': 'true' },
+        attrs: { type: 'button', title: 'Свернуть / развернуть', 'aria-label': 'Свернуть список пресетов настроек API', 'aria-expanded': 'true' },
     }, [create(document, 'i', { className: 'fa-solid fa-chevron-down', attrs: { 'aria-hidden': 'true' } })]);
     const header = create(document, 'div', { className: 'preset-list-header' }, [
         create(document, 'div', { className: 'preset-list-title' }, [toggle, create(document, 'div', { className: 'card-title', text: API_PRESET_COPY.selectLabel })]),
@@ -310,7 +310,7 @@ export function createApiPresetBar(options = {}) {
         getToggle: () => toggle,
         getPresets: () => readState().apiPresets,
         getCurrentId: () => readState().activeApiPresetId,
-        noun: 'API 配置预设',
+        noun: 'Пресет настроек API',
         listId: 'api-presets',
         menuItems: MENU_ITEMS,
         onSelect: (id) => { if (!busy) task(handleSelect(id), 'select'); },

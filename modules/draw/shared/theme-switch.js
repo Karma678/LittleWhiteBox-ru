@@ -119,8 +119,8 @@ export function mountThemeSwitch({ document, storage = defaultStorage(document),
     const unsubscribe = runtime.subscribe(theme => {
         const dark = theme === 'dark';
         icon.className = `draw-icon fa-solid fa-${dark ? 'sun' : 'moon'}`;
-        const action = `切换绘图${dark ? '浅色' : '深色'}主题`;
-        button.title = `${action}（界面、楼层、悬浮按钮）`;
+        const action = `Переключить тему рисования на ${dark ? 'светлую' : 'тёмную'}`;
+        button.title = `${action} (интерфейс, сообщения, плавающая кнопка)`;
         button.setAttribute('aria-label', action);
     });
     const toggle = event => {

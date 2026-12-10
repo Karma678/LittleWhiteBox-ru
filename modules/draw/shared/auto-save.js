@@ -7,9 +7,9 @@
 export const AUTO_SAVE_DELAY_MS = 600;
 
 export const AUTO_SAVE_COPY = Object.freeze({
-    saved: '已保存',
-    saving: '保存中…',
-    unsaved: reason => `未保存：${reason || '保存失败'}`,
+    saved: 'Сохранено',
+    saving: 'Сохранение…',
+    unsaved: reason => `Не сохранено: ${reason || 'не удалось сохранить'}`,
 });
 
 /**
@@ -49,10 +49,10 @@ export function createAutoSave({ read, save, onStatus = () => {}, delay = AUTO_S
         let failure = '';
         try {
             const result = await save(snapshot.value);
-            if (result === false) failure = '保存失败';
-            else if (result && typeof result === 'object' && result.ok === false) failure = String(result.error || '保存失败');
+            if (result === false) failure = 'Не удалось сохранить';
+            else if (result && typeof result === 'object' && result.ok === false) failure = String(result.error || 'Не удалось сохранить');
         } catch (error) {
-            failure = error instanceof Error ? error.message : String(error || '保存失败');
+            failure = error instanceof Error ? error.message : String(error || 'Не удалось сохранить');
         }
         if (failure) {
             status('error', AUTO_SAVE_COPY.unsaved(failure));

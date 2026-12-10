@@ -9,8 +9,8 @@ export function renderScenePlannerChain(container, chain, { getEditable, onField
     container.replaceChildren();
 
     const previewText = (section, full) => {
-        const content = typeof section.content === 'string' ? section.content : '(运行时按本次请求生成)';
-        return !full && content.length > 1200 ? `${content.slice(0, 1200)}\n...(已截断)` : content;
+        const content = typeof section.content === 'string' ? section.content : '(формируется во время запроса)';
+        return !full && content.length > 1200 ? `${content.slice(0, 1200)}\n...(обрезано)` : content;
     };
     const focusEditable = (key) => {
         const target = getEditable?.(key);
@@ -53,7 +53,7 @@ export function renderScenePlannerChain(container, chain, { getEditable, onField
                     const edit = document.createElement('button');
                     edit.type = 'button';
                     edit.className = 'chain-editable';
-                    edit.textContent = '编辑';
+                    edit.textContent = 'Изменить';
                     edit.addEventListener('click', (event) => {
                         event.stopPropagation();
                         focusEditable(section.key);
@@ -116,7 +116,7 @@ export function renderScenePlannerChain(container, chain, { getEditable, onField
                         const reset = document.createElement('button');
                         reset.type = 'button';
                         reset.className = 'chain-field-reset';
-                        reset.title = '恢复内置文案';
+                        reset.title = 'Вернуть встроенный текст';
                         reset.setAttribute('aria-label', `${reset.title} ${field.path}`);
                         reset.textContent = '↺';
                         reset.addEventListener('click', (event) => {

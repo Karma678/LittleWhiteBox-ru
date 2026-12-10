@@ -95,14 +95,14 @@ export function buildScenePlannerChainPreview({ profile, descriptions = {}, layo
     const effective = normalizeScenePlannerProfile(profile);
     const submit = createSubmitScenePlanTool({ profile: effective, descriptions }).function;
     const sections = {
-        opening: { key: 'topSystem', editable: true, summary: '开场与视角' },
-        frame: { key: 'frame', summary: '材料说明与输出去向', content: buildScenePlannerFrameText(effective) },
-        tools: { key: 'toolDeclaration', summary: '工具配置' },
-        worldInfo: { key: 'worldInfo', summary: '世界书', content: WORLD_INFO_TEMPLATE },
-        content: { key: 'content', summary: '角色与正文', content: CONTENT_TEMPLATE },
-        guide: { key: 'tagGuide', editable: true, summary: `${effective.imageModelName} ${effective.promptStyle === 'natural' ? '绘图指南' : 'Tag 指南'}` },
-        rules: { key: 'sceneRules', editable: true, summary: '场景规则' },
-        limits: { key: 'limits', summary: '本次数量约束：可用插图点数、images 数量、每图人数上限' },
+        opening: { key: 'topSystem', editable: true, summary: 'Вступление и точка зрения' },
+        frame: { key: 'frame', summary: 'Описание материалов и куда отправляется результат', content: buildScenePlannerFrameText(effective) },
+        tools: { key: 'toolDeclaration', summary: 'Настройка инструментов' },
+        worldInfo: { key: 'worldInfo', summary: 'Лорбук', content: WORLD_INFO_TEMPLATE },
+        content: { key: 'content', summary: 'Персонажи и текст', content: CONTENT_TEMPLATE },
+        guide: { key: 'tagGuide', editable: true, summary: `${effective.imageModelName} ${effective.promptStyle === 'natural' ? 'Руководство по рисованию' : 'Руководство по тегам'}` },
+        rules: { key: 'sceneRules', editable: true, summary: 'Правила сцены' },
+        limits: { key: 'limits', summary: 'Ограничения количества для этого запроса: число точек вставки, количество images, максимум персонажей на картинку' },
     };
     for (const [id, section] of Object.entries(sections)) {
         if (id !== 'tools' && Object.hasOwn(builtinTexts, id)) section.content = builtinTexts[id];
@@ -111,7 +111,7 @@ export function buildScenePlannerChainPreview({ profile, descriptions = {}, layo
     if (Object.hasOwn(builtinTexts, 'rules')) sections.rules.content = buildScenePlannerRulesSection(builtinTexts.rules);
     const texts = Object.fromEntries(Object.entries(sections).map(([id, section]) => [id, Object.hasOwn(section, 'content') ? section.content : (id === 'opening' ? id : '')]));
     for (const block of normalizeLayout(layout).layout.blocks) {
-        if (!sections[block.id]) sections[block.id] = { key: block.id, summary: block.name || '自定义消息', content: block.content };
+        if (!sections[block.id]) sections[block.id] = { key: block.id, summary: block.name || 'Пользовательское сообщение', content: block.content };
     }
     const { templates, documents } = planScenePlannerMessages({ layout, builtinTexts: texts });
     const documentTexts = Object.fromEntries(documents.flatMap(({ blocks }) => blocks.map(({ id, template }) => [id, template])));
@@ -143,8 +143,8 @@ export function buildScenePlannerChainPreview({ profile, descriptions = {}, layo
             const key = `message-${index}`;
             const summary = items.length ? items.map(section => section.summary).join('、')
                 : SCENE_PLANNER_STAGES.find(stage => stage.id === item.stageId)?.label
-                    || ({ requirements: '工作要求', approval: item.approved ? '确认提交' : '申请提交' })[item.stageId]
-                    || '执行步骤';
+                    || ({ requirements: 'Требования к работе', approval: item.approved ? 'Подтверждённая отправка' : 'Запрос на отправку' })[item.stageId]
+                    || 'Шаги выполнения';
             return { role: item.role, roleLabel, key, summary,
                 sections: items.length ? items : [{ key, summary, content: renderScenePlannerMessage(item, item.template).content }],
                 ...(item.tool_calls ? { tool_calls: item.tool_calls } : {}),
@@ -164,7 +164,7 @@ export function buildScenePlannerChainPreview({ profile, descriptions = {}, layo
             role: 'tools',
             roleLabel: PROMPT_ROLE_LABELS.tools,
             key: 'handoffTools',
-            summary: '绘图交接工具说明',
+            summary: 'Описание инструментов передачи рисования',
             sections: handoffSections,
         },
     ];

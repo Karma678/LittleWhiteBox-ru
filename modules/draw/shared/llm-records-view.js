@@ -3,7 +3,7 @@
 // 默认列出全部记录（成功、失败、进行中）；勾选“只看失败”后只列失败的。每条默认折叠，展开后分“模型返回 / 请求 / 原始 JSON”。
 // 只用 DOM API + textContent，不拼 HTML：返回内容里有故事文本和供应商原文。
 
-const STATUS_LABELS = { success: '成功', error: '失败', running: '进行中' };
+const STATUS_LABELS = { success: 'Успешно', error: 'Сбой', running: 'Выполняется' };
 
 // ───────────── 纯函数（不依赖 DOM，便于测试）─────────────
 
@@ -16,7 +16,7 @@ export function filterRecords(records, { failedOnly = false } = {}) {
 export function formatDuration(ms) {
     const number = Number(ms);
     if (!Number.isFinite(number) || number < 0) return '';
-    return number < 1000 ? `${Math.round(number)} 毫秒` : `${(number / 1000).toFixed(1)} 秒`;
+    return number < 1000 ? `${Math.round(number)} мс` : `${(number / 1000).toFixed(1)} с`;
 }
 
 function formatClock(timestamp) {
@@ -29,13 +29,13 @@ function formatClock(timestamp) {
 /** 一条记录在列表里的摘要：状态、标题（时间 + 模型）和若干说明。 */
 export function describeRecord(record) {
     const status = record?.status === 'error' ? 'error' : record?.status === 'success' ? 'success' : 'running';
-    const model = [record?.provider, record?.model].filter(Boolean).join(' / ') || '未知模型';
+    const model = [record?.provider, record?.model].filter(Boolean).join(' / ') || 'Неизвестная модель';
     const meta = [];
     const duration = formatDuration(record?.durationMs);
     if (duration) meta.push(duration);
-    if (record?.retryCount > 0) meta.push(`重试 ${record.retryCount} 次`);
-    if (status === 'success' && Number.isFinite(record?.imageTaskCount)) meta.push(`${record.imageTaskCount} 张图`);
-    if (status === 'error') meta.push(record?.blockReason || record?.errorCode || '失败');
+    if (record?.retryCount > 0) meta.push(`Повторов: ${record.retryCount}`);
+    if (status === 'success' && Number.isFinite(record?.imageTaskCount)) meta.push(`Картинок: ${record.imageTaskCount}`);
+    if (status === 'error') meta.push(record?.blockReason || record?.errorCode || 'Сбой');
     else if (record?.finishReason) meta.push(`finish: ${record.finishReason}`);
     return { status, statusLabel: STATUS_LABELS[status], time: formatClock(record?.timestamp), model, meta };
 }
@@ -57,21 +57,21 @@ function normalizeArguments(value) {
 function sectionsFromModelOutput(modelOutput, truncated) {
     const parsed = parseJson(modelOutput);
     if (!parsed.ok) {
-        return [{ title: truncated ? '模型返回（已截断，不是完整 JSON）' : '模型返回（原文）', kind: 'text', text: String(modelOutput) }];
+        return [{ title: truncated ? 'Ответ модели (обрезан, не полный JSON)' : 'Ответ модели (как есть)', kind: 'text', text: String(modelOutput) }];
     }
     const output = parsed.value && typeof parsed.value === 'object' ? parsed.value : {};
     const sections = [];
     for (const call of Array.isArray(output.toolCalls) ? output.toolCalls : []) {
-        sections.push({ title: `工具调用 ${call?.name || ''}`.trim(), ...normalizeArguments(call?.arguments) });
+        sections.push({ title: `Вызов инструмента ${call?.name || ''}`.trim(), ...normalizeArguments(call?.arguments) });
     }
-    if (output.text) sections.push({ title: '文本', kind: 'text', text: String(output.text) });
+    if (output.text) sections.push({ title: 'Текст', kind: 'text', text: String(output.text) });
     if (output.thoughts) {
         sections.push(typeof output.thoughts === 'string'
-            ? { title: '思考', kind: 'text', text: output.thoughts }
-            : { title: '思考', kind: 'json', value: output.thoughts });
+            ? { title: 'Размышления', kind: 'text', text: output.thoughts }
+            : { title: 'Размышления', kind: 'json', value: output.thoughts });
     }
-    if (output.usage) sections.push({ title: '用量', kind: 'json', value: output.usage });
-    if (truncated) sections.push({ title: '提示', kind: 'text', text: '返回内容过长，记录里已截断。' });
+    if (output.usage) sections.push({ title: 'Расход токенов', kind: 'json', value: output.usage });
+    if (truncated) sections.push({ title: 'Примечание', kind: 'text', text: 'Ответ слишком длинный и обрезан в записи.' });
     return sections;
 }
 
@@ -88,7 +88,7 @@ export function buildReturnAttempts(record) {
         const sections = [];
         if (failure) {
             sections.push({
-                title: '校验失败',
+                title: 'Проверка не пройдена',
                 kind: 'json',
                 value: {
                     code: failure.errorCode,
@@ -106,7 +106,7 @@ export function buildReturnAttempts(record) {
         }
         if (attempt?.errorCode) {
             sections.push({
-                title: '失败原因',
+                title: 'Причина сбоя',
                 kind: 'json',
                 value: {
                     code: attempt.errorCode,
@@ -116,18 +116,18 @@ export function buildReturnAttempts(record) {
                 },
             });
         }
-        if (attempt?.responseInfo !== undefined) sections.push({ title: '供应商回复摘要', kind: 'json', value: attempt.responseInfo });
+        if (attempt?.responseInfo !== undefined) sections.push({ title: 'Краткая сводка ответа провайдера', kind: 'json', value: attempt.responseInfo });
         if (attempt?.partialTextHead) {
             sections.push({
-                title: `已收到的文本（前 ${attempt.partialTextHead.length} 字，共 ${attempt.partialTextLength} 字）`,
+                title: `Полученный текст (первые ${attempt.partialTextHead.length} символов из ${attempt.partialTextLength})`,
                 kind: 'text',
                 text: attempt.partialTextHead,
             });
         }
-        if (attempt?.rawAssistantMessage !== undefined) sections.push({ title: '供应商原始消息', kind: 'json', value: attempt.rawAssistantMessage });
+        if (attempt?.rawAssistantMessage !== undefined) sections.push({ title: 'Исходное сообщение провайдера', kind: 'json', value: attempt.rawAssistantMessage });
         return {
             key: `${attempt?.retry ?? 0}-${attempt?.attempt ?? index + 1}`,
-            label: `第 ${attempt?.attempt ?? index + 1} 次请求${attempt?.retry ? `（重试 ${attempt.retry}）` : ''}`,
+            label: `Запрос № ${attempt?.attempt ?? index + 1}${attempt?.retry ? ` (повтор ${attempt.retry})` : ''}`,
             tone: attempt?.errorCode ? 'error' : failure ? 'warn' : 'ok',
             meta: [formatDuration(attempt?.durationMs), attempt?.finishReason ? `finish: ${attempt.finishReason}` : ''].filter(Boolean),
             sections,
@@ -143,9 +143,9 @@ export function buildToolCallSections(record) {
     const calls = Array.isArray(record?.customToolCalls) ? record.customToolCalls : [];
     return calls.map((call, index) => {
         const duration = formatDuration(call?.durationMs);
-        const title = [`${index + 1}. ${call?.name || '未命名工具'}`, call?.attempt ? `第 ${call.attempt} 次请求后` : '', duration].filter(Boolean).join(' · ');
+        const title = [`${index + 1}. ${call?.name || 'Инструмент без названия'}`, call?.attempt ? `После запроса № ${call.attempt}` : '', duration].filter(Boolean).join(' · ');
         return {
-            title: call?.error ? `${title} · 出错` : title,
+            title: call?.error ? `${title} · ошибка` : title,
             kind: 'json',
             value: {
                 arguments: call?.arguments,
@@ -259,8 +259,8 @@ export function createLlmRecordsView({ document, container, getRecords }) {
     const label = create(document, 'label');
     const checkbox = create(document, 'input');
     checkbox.setAttribute('type', 'checkbox');
-    checkbox.setAttribute('aria-label', '只看失败');
-    label.append(checkbox, create(document, 'span', '', '只看失败'));
+    checkbox.setAttribute('aria-label', 'Только неудачные');
+    label.append(checkbox, create(document, 'span', '', 'Только неудачные'));
     const count = create(document, 'span');
     toolbar.append(label, count);
     const list = create(document, 'div', 'lr-list');
@@ -291,21 +291,21 @@ export function createLlmRecordsView({ document, container, getRecords }) {
 
         const body = create(document, 'div', 'lr-body');
         const actions = create(document, 'div', 'lr-actions');
-        const copy = create(document, 'button', 'btn btn-sm', '复制本条');
+        const copy = create(document, 'button', 'btn btn-sm', 'Копировать запись');
         copy.setAttribute('type', 'button');
         const copyStatus = create(document, 'span', 'lr-copy-status');
         copy.addEventListener('click', () => {
             copyText(document, stringify(record))
-                .then(() => { copyStatus.textContent = '已复制'; })
-                .catch(() => { copyStatus.textContent = '复制失败，请从“原始 JSON”里手动复制'; });
+                .then(() => { copyStatus.textContent = 'Скопировано'; })
+                .catch(() => { copyStatus.textContent = 'Не удалось скопировать, скопируйте вручную из «Исходного JSON»'; });
         });
         actions.append(copy, copyStatus);
         body.appendChild(actions);
 
-        const returns = createSection(document, '模型返回');
+        const returns = createSection(document, 'Ответ модели');
         const attempts = buildReturnAttempts(record);
         if (!attempts.length) {
-            returns.body.appendChild(create(document, 'div', 'lr-meta', '还没有收到模型返回。'));
+            returns.body.appendChild(create(document, 'div', 'lr-meta', 'Ответ модели ещё не получен.'));
         }
         for (const attempt of attempts) {
             const box = attempts.length === 1 ? create(document, 'div', 'lr-attempt') : create(document, 'details', 'lr-attempt');
@@ -314,30 +314,30 @@ export function createLlmRecordsView({ document, container, getRecords }) {
             head.append(create(document, 'strong', 'lr-attempt-title', attempt.label), create(document, 'span', 'lr-meta', attempt.meta.join(' · ')));
             box.appendChild(head);
             if (attempt.sections.length) renderBlocks(document, box, attempt.sections);
-            else box.appendChild(create(document, 'div', 'lr-meta', '这次请求没有留下返回内容。'));
+            else box.appendChild(create(document, 'div', 'lr-meta', 'Этот запрос не оставил ответа.'));
             returns.body.appendChild(box);
         }
         body.appendChild(returns.details);
 
         const toolSections = buildToolCallSections(record);
         if (toolSections.length) {
-            const tools = createSection(document, '自定义工具调用');
+            const tools = createSection(document, 'Вызовы пользовательских инструментов');
             renderBlocks(document, tools.body, toolSections);
             body.appendChild(tools.details);
         }
 
-        const request = createSection(document, '请求');
+        const request = createSection(document, 'Запрос');
         const notices = Array.isArray(record?.notices) ? record.notices.filter(Boolean) : [];
-        if (notices.length) renderBlocks(document, request.body, [{ title: '提示', kind: 'text', text: notices.join('\n') }]);
+        if (notices.length) renderBlocks(document, request.body, [{ title: 'Примечание', kind: 'text', text: notices.join('\n') }]);
         const sdkBody = record?.request?.request?.body;
         const systemInstruction = sdkBody?.chatCreate?.config?.systemInstruction ?? sdkBody?.session?.config?.systemInstruction;
         if (systemInstruction !== undefined) renderBlocks(document, request.body, [{
-            title: '系统设定', kind: typeof systemInstruction === 'string' ? 'text' : 'json', text: systemInstruction, value: systemInstruction,
+            title: 'Системные установки', kind: typeof systemInstruction === 'string' ? 'text' : 'json', text: systemInstruction, value: systemInstruction,
         }]);
-        renderBlocks(document, request.body, [{ title: '请求参数（含会话上下文）', kind: record?.request === undefined ? 'text' : 'json', text: '这条记录没有请求内容。', value: record?.request }]);
+        renderBlocks(document, request.body, [{ title: 'Параметры запроса (включая контекст диалога)', kind: record?.request === undefined ? 'text' : 'json', text: 'В этой записи нет содержимого запроса.', value: record?.request }]);
         body.appendChild(request.details);
 
-        const raw = createSection(document, '原始 JSON');
+        const raw = createSection(document, 'Исходный JSON');
         raw.body.appendChild(create(document, 'pre', 'lr-pre', stringify(record)));
         body.appendChild(raw.details);
 
@@ -349,11 +349,11 @@ export function createLlmRecordsView({ document, container, getRecords }) {
         const all = Array.isArray(records) ? records : [];
         const shown = filterRecords(all, { failedOnly: checkbox.checked });
         while (list.firstChild) list.removeChild(list.firstChild);
-        count.textContent = `${shown.length} / ${all.length} 条`;
+        count.textContent = `Записей: ${shown.length} / ${all.length}`;
         if (!shown.length) {
             const text = all.length
-                ? '最近没有失败的记录。'
-                : '暂无请求记录，请先触发一次画图分析。';
+                ? 'За последнее время неудачных записей нет.'
+                : 'Записей пока нет. Сначала запустите анализ сцены для рисования.';
             list.appendChild(create(document, 'div', 'lr-empty', text));
             return;
         }

@@ -55,12 +55,12 @@ export const FloatState = {
 };
 
 export const SIZE_OPTIONS = [
-    { value: 'default', label: '跟随预设', width: null, height: null },
-    { value: '832x1216', label: '832 × 1216  竖图', width: 832, height: 1216 },
-    { value: '1216x832', label: '1216 × 832  横图', width: 1216, height: 832 },
-    { value: '1024x1024', label: '1024 × 1024  方图', width: 1024, height: 1024 },
-    { value: '768x1280', label: '768 x 1280  大竖', width: 768, height: 1280 },
-    { value: '1280x768', label: '1280 x 768  大横', width: 1280, height: 768 },
+    { value: 'default', label: 'Как в пресете', width: null, height: null },
+    { value: '832x1216', label: '832 × 1216  вертикальная', width: 832, height: 1216 },
+    { value: '1216x832', label: '1216 × 832  горизонтальная', width: 1216, height: 832 },
+    { value: '1024x1024', label: '1024 × 1024  квадратная', width: 1024, height: 1024 },
+    { value: '768x1280', label: '768 x 1280  большая вертикальная', width: 768, height: 1280 },
+    { value: '1280x768', label: '1280 x 768  большая горизонтальная', width: 1280, height: 768 },
 ];
 
 const STYLES = `
@@ -421,7 +421,7 @@ export function createProviderFloatingPanel({
     // 常驻菜单按钮：非空闲状态（生成中/成功/失败等）idle 层被隐藏时，仍可点开菜单与设置
     function createPersistMenuBtn(arrow) {
         const btn = createEl('button', 'nd-btn-menu nd-btn-menu-persist');
-        btn.title = '展开菜单';
+        btn.title = 'Открыть меню';
         btn.appendChild(createEl('span', 'nd-arrow', arrow));
         return btn;
     }
@@ -435,7 +435,7 @@ export function createProviderFloatingPanel({
         presets.forEach((preset) => {
             const opt = document.createElement('option');
             opt.value = preset.id;
-            opt.textContent = preset.name || '未命名';
+            opt.textContent = preset.name || 'Без названия';
             if (preset.id === currentId) opt.selected = true;
             selectEl.appendChild(opt);
         });
@@ -493,11 +493,11 @@ export function createProviderFloatingPanel({
         const inner = createEl('div', 'nd-inner');
         const layerIdle = createEl('div', 'nd-layer nd-layer-idle');
         const drawBtn = createEl('button', 'nd-btn-draw');
-        drawBtn.title = '点击生成配图';
+        drawBtn.title = 'Нажмите, чтобы создать иллюстрацию';
         drawBtn.append(createEl('span', '', '🎨'), createEl('span', 'nd-auto-dot'));
         const sep = createEl('div', 'nd-sep');
         const menuBtn = createEl('button', 'nd-btn-menu');
-        menuBtn.title = '展开菜单';
+        menuBtn.title = 'Открыть меню';
         menuBtn.append(createEl('span', 'nd-arrow', '▼'));
         layerIdle.append(drawBtn, sep, menuBtn);
 
@@ -520,20 +520,20 @@ export function createProviderFloatingPanel({
         const detailRowResult = createEl('div', 'nd-detail-row');
         detailRowResult.append(
             createEl('span', 'nd-detail-icon', '📊'),
-            createEl('span', 'nd-detail-label', '结果'),
+            createEl('span', 'nd-detail-label', 'Результат'),
             createEl('span', 'nd-detail-value nd-result', '-'),
         );
         const detailRowError = createEl('div', 'nd-detail-row nd-error-row');
         detailRowError.style.display = 'none';
         detailRowError.append(
             createEl('span', 'nd-detail-icon', '💡'),
-            createEl('span', 'nd-detail-label', '原因'),
+            createEl('span', 'nd-detail-label', 'Причина'),
             createEl('span', 'nd-detail-value error nd-error', '-'),
         );
         const detailRowTime = createEl('div', 'nd-detail-row');
         detailRowTime.append(
             createEl('span', 'nd-detail-icon', '⏱'),
-            createEl('span', 'nd-detail-label', '耗时'),
+            createEl('span', 'nd-detail-label', 'Время'),
             createEl('span', 'nd-detail-value nd-time', '-'),
         );
         detail.append(detailRowResult, detailRowError, detailRowTime);
@@ -544,13 +544,13 @@ export function createProviderFloatingPanel({
         const menu = createEl('div', 'nd-menu');
         const card = createEl('div', 'nd-card');
         const rowPreset = createEl('div', 'nd-row');
-        rowPreset.appendChild(createEl('span', 'nd-label', '预设'));
+        rowPreset.appendChild(createEl('span', 'nd-label', 'Пресет'));
         const presetSelect = createEl('select', 'nd-select nd-preset-select');
         fillPresetSelect(presetSelect);
         rowPreset.appendChild(presetSelect);
         const innerSep = createEl('div', 'nd-inner-sep');
         const rowSize = createEl('div', 'nd-row');
-        rowSize.appendChild(createEl('span', 'nd-label', '尺寸'));
+        rowSize.appendChild(createEl('span', 'nd-label', 'Размер'));
         const sizeSelect = createEl('select', 'nd-select size nd-size-select');
         fillSizeSelect(sizeSelect);
         rowSize.appendChild(sizeSelect);
@@ -560,10 +560,10 @@ export function createProviderFloatingPanel({
         const autoToggle = createEl('div', `nd-auto${isAuto ? ' on' : ''} nd-auto-toggle`);
         autoToggle.append(
             createEl('span', 'nd-dot'),
-            createEl('span', 'nd-auto-text', '自动配图'),
+            createEl('span', 'nd-auto-text', 'Автоиллюстрации'),
         );
         const settingsBtn = createEl('button', 'nd-gear nd-settings-btn', '⚙');
-        settingsBtn.title = '打开设置';
+        settingsBtn.title = 'Открыть настройки';
         controls.append(autoToggle, settingsBtn);
         menu.append(card, controls);
         return menu;
@@ -809,12 +809,12 @@ export function createProviderFloatingPanel({
         const elapsed = result.startTime ? ((Date.now() - result.startTime) / 1000).toFixed(1) : '-';
         if (state === FloatState.SUCCESS || state === FloatState.PARTIAL) {
             if (resultEl) {
-                resultEl.textContent = `${result.success}/${result.total} 成功`;
+                resultEl.textContent = `Успешно: ${result.success}/${result.total}`;
                 resultEl.className = `nd-detail-value ${state === FloatState.SUCCESS ? 'success' : 'warning'}`;
             }
             if (errorRow) errorRow.style.display = state === FloatState.PARTIAL ? 'flex' : 'none';
             if (errorEl && state === FloatState.PARTIAL) {
-                errorEl.textContent = `${result.total - result.success} 张失败`;
+                errorEl.textContent = `Не удалось: ${result.total - result.success}`;
             }
         } else if (state === FloatState.ERROR) {
             if (resultEl) {
@@ -822,7 +822,7 @@ export function createProviderFloatingPanel({
                 resultEl.className = 'nd-detail-value error';
             }
             if (errorRow) errorRow.style.display = 'flex';
-            if (errorEl) errorEl.textContent = result.error?.desc || '未知错误';
+            if (errorEl) errorEl.textContent = result.error?.desc || 'Неизвестная ошибка';
         }
         if (timeEl) timeEl.textContent = `${elapsed}s`;
     }
@@ -872,7 +872,7 @@ export function createProviderFloatingPanel({
                 setState: state => setFloorState(getContext().chat.indexOf(target.message), state),
             });
             if (aborted && isDrawCancellationTargetCurrent(target)) {
-                drawNotify.info('正在中止');
+                drawNotify.info('Остановка…');
             }
             if (isDrawCancellationTargetCurrent(target)) {
                 const liveId = getContext().chat.indexOf(target.message);
@@ -1256,17 +1256,17 @@ export function createProviderFloatingPanel({
         if (!detailResult) return;
         const elapsed = floatingResult.startTime ? ((Date.now() - floatingResult.startTime) / 1000).toFixed(1) : '-';
         if (floatingState === FloatState.SUCCESS || floatingState === FloatState.PARTIAL) {
-            detailResult.textContent = `${floatingResult.success}/${floatingResult.total} 成功`;
+            detailResult.textContent = `Успешно: ${floatingResult.success}/${floatingResult.total}`;
             detailResult.className = `nd-detail-value ${floatingState === FloatState.SUCCESS ? 'success' : 'warning'}`;
             detailErrorRow.style.display = floatingState === FloatState.PARTIAL ? 'flex' : 'none';
             if (floatingState === FloatState.PARTIAL) {
-                detailError.textContent = `${floatingResult.total - floatingResult.success} 张失败`;
+                detailError.textContent = `Не удалось: ${floatingResult.total - floatingResult.success}`;
             }
         } else if (floatingState === FloatState.ERROR) {
             detailResult.textContent = floatingResult.error?.label || DRAW_SLOT_COPY.redrawFailed;
             detailResult.className = 'nd-detail-value error';
             detailErrorRow.style.display = 'flex';
-            detailError.textContent = floatingResult.error?.desc || '未知错误';
+            detailError.textContent = floatingResult.error?.desc || 'Неизвестная ошибка';
         }
         detailTime.textContent = `${elapsed}s`;
     }
@@ -1340,7 +1340,7 @@ export function createProviderFloatingPanel({
         if (floatingState !== FloatState.IDLE) return;
         const messageId = findLastAIMessageId();
         if (messageId < 0) {
-            drawNotify.warning('没有可配图的AI消息');
+            drawNotify.warning('Нет сообщений ИИ, к которым можно создать иллюстрацию');
             return;
         }
         floatingMessageId = messageId;
@@ -1373,7 +1373,7 @@ export function createProviderFloatingPanel({
                 setState: setFloatingState,
             });
             if (aborted && isDrawCancellationTargetCurrent(target)) {
-                drawNotify.info('正在中止');
+                drawNotify.info('Остановка…');
             }
             if (messageId >= 0 && isDrawCancellationTargetCurrent(target)) {
                 const liveId = getContext().chat.indexOf(target.message);
@@ -1437,11 +1437,11 @@ export function createProviderFloatingPanel({
         const inner = createEl('div', 'nd-inner');
         const layerIdle = createEl('div', 'nd-layer nd-layer-idle');
         const drawBtn = createEl('button', 'nd-btn-draw');
-        drawBtn.title = '点击为最后一条AI消息生成配图';
+        drawBtn.title = 'Нажмите, чтобы создать иллюстрацию к последнему сообщению ИИ';
         drawBtn.append(createEl('span', '', '🎨'), createEl('span', 'nd-auto-dot'));
         const sep = createEl('div', 'nd-sep');
         const menuBtn = createEl('button', 'nd-btn-menu');
-        menuBtn.title = '展开菜单';
+        menuBtn.title = 'Открыть меню';
         menuBtn.append(createEl('span', 'nd-arrow', '▼'));
         layerIdle.append(drawBtn, sep, menuBtn);
         const layerActive = createEl('div', 'nd-layer nd-layer-active');

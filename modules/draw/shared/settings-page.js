@@ -12,7 +12,7 @@ for (const [attribute, text] of [['auto-label', IMAGE_SAVE_COPY.autoLabel], ['au
     document.querySelectorAll(`[data-image-save-${attribute}]`).forEach(element => { element.textContent = text; });
 }
 
-const PLANNER_RETRY_HINT = '场景分析失败时自动重试，填 0 关闭。不重试出图。重试会增加 API 消耗。';
+const PLANNER_RETRY_HINT = 'Автоматический повтор при сбое анализа сцены; 0 — выключить. Генерация картинок не повторяется. Повторы увеличивают расход API.';
 document.querySelectorAll('[data-planner-retry-hint]').forEach(element => {
     element.textContent = PLANNER_RETRY_HINT;
 });

@@ -89,14 +89,14 @@ export function createContinuityMemoryPanel({
     const toggle = create(document, 'button', 'char-section-toggle');
     toggle.type = 'button';
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('title', '展开 / 折叠');
+    toggle.setAttribute('title', 'Развернуть / свернуть');
     const chevron = create(document, 'i', 'fa-solid fa-chevron-down char-section-chevron');
     chevron.setAttribute('aria-hidden', 'true');
     const title = create(document, 'span', 'char-section-title', '服装记忆（当前聊天）');
     const count = create(document, 'span', 'char-section-count');
     toggle.append(chevron, title, count);
     const actions = create(document, 'span', 'char-section-actions');
-    const refreshButton = create(document, 'button', 'btn btn-sm', '刷新');
+    const refreshButton = create(document, 'button', 'btn btn-sm', 'Обновить');
     refreshButton.type = 'button';
     const resetButton = create(document, 'button', 'btn btn-sm', '恢复按图记忆');
     resetButton.type = 'button';
@@ -165,7 +165,7 @@ export function createContinuityMemoryPanel({
         const rowToggle = create(document, 'button', 'named-tag-toggle');
         rowToggle.type = 'button';
         rowToggle.setAttribute('aria-expanded', 'false');
-        rowToggle.setAttribute('title', '展开 / 折叠');
+        rowToggle.setAttribute('title', 'Развернуть / свернуть');
         rowToggle.setAttribute('aria-label', `展开 / 折叠 ${name} 的记忆`);
         const rowChevron = create(document, 'i', 'fa-solid fa-chevron-down named-tag-chevron');
         rowChevron.setAttribute('aria-hidden', 'true');
@@ -181,7 +181,7 @@ export function createContinuityMemoryPanel({
         handle.setAttribute('role', 'button');
         handle.setAttribute('tabindex', '0');
         handle.setAttribute('data-cm-drag', '');
-        handle.setAttribute('title', '拖动调整顺序，也可聚焦后按 ↑ / ↓');
+        handle.setAttribute('title', 'Перетащите, чтобы изменить порядок, или выберите элемент и нажимайте ↑ / ↓');
         handle.setAttribute('aria-label', `拖动调整 ${name} 的顺序`);
         header.append(handle, rowToggle, label, floor, preview, edited, remove);
         const rowBody = create(document, 'div', 'named-tag-body cm-body');

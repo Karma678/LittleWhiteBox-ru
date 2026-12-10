@@ -79,7 +79,7 @@ const GALLERY_DELIVERY_REASONS = new Set(['', 'source_changed', 'slots_missing',
 // 既不能继续向后端提交，也不能再动正文或删记录——那些都归新持有者负责。
 export class PendingImageJobLostError extends Error {
     constructor(jobId, reason) {
-        super(`后台生图恢复记录 ${jobId} 已不属于当前流程（${reason}）`);
+        super(`Запись восстановления фоновой генерации ${jobId} больше не относится к текущему процессу (${reason})`);
         this.name = 'PendingImageJobLostError';
         this.code = 'PENDING_JOB_LEASE_LOST';
         this.jobId = jobId;
@@ -89,7 +89,7 @@ export class PendingImageJobLostError extends Error {
 
 export class PendingImageJobConflictError extends Error {
     constructor(jobId) {
-        super(`后台生图恢复记录 ${jobId} 已存在`);
+        super(`Запись восстановления фоновой генерации ${jobId} уже существует`);
         this.name = 'PendingImageJobConflictError';
         this.code = 'PENDING_JOB_CONFLICT';
         this.jobId = jobId;
@@ -327,7 +327,7 @@ async function addPendingImageJob(record, state, { conflictIsNull = false } = {}
         adoptionPhase: state === PendingJobState.ADOPTING ? PendingJobAdoptionPhase.PENDING : null,
         leaseId: createLeaseId(),
     });
-    if (!normalized) throw new Error('后台生图恢复记录不完整，拒绝落盘');
+    if (!normalized) throw new Error('Запись восстановления фоновой генерации неполная, запись на диск отклонена');
     normalized.leaseExpiresAt = Date.now() + PENDING_JOB_LEASE_MS;
     const added = await runTransaction('readwrite', (store, setOutput, fail) => {
         const request = store.get(normalized.jobId);
@@ -463,7 +463,7 @@ export async function fencePendingImageJobLease(jobId, leaseId, options) {
     const current = await getPendingImageJob(jobId);
     throw new PendingImageJobLostError(
         jobId,
-        current ? '记录已被其他页面接管' : '记录已被清理',
+        current ? 'Запись передана другой странице' : 'Запись была очищена',
     );
 }
 
@@ -645,27 +645,27 @@ async function patchPendingImageJob(jobId, leaseId, update, {
             const request = store.get(key);
             request.onsuccess = () => {
                 const record = normalizePendingImageJob(request.result);
-                if (!record) return fail(new PendingImageJobLostError(key, '记录已被清理'));
+                if (!record) return fail(new PendingImageJobLostError(key, 'Запись была очищена'));
                 if (record.leaseId !== leaseId) {
-                    return fail(new PendingImageJobLostError(key, '记录已被其他页面接管'));
+                    return fail(new PendingImageJobLostError(key, 'Запись передана другой странице'));
                 }
                 if (requireState && record.state !== requireState) {
-                    return fail(new PendingImageJobLostError(key, `记录状态已变为 ${record.state}`));
+                    return fail(new PendingImageJobLostError(key, `Состояние записи изменилось на ${record.state}`));
                 }
                 if (requireAdoptionPhase && record.adoptionPhase !== requireAdoptionPhase) {
-                    return fail(new PendingImageJobLostError(key, `adoption 阶段已变为 ${record.adoptionPhase || 'none'}`));
+                    return fail(new PendingImageJobLostError(key, `Этап подключения изменился на ${record.adoptionPhase || 'none'}`));
                 }
                 if (requireOriginRunId && record.originRunId !== requireOriginRunId) {
-                    return fail(new PendingImageJobLostError(key, 'Draw Run 来源已经变化'));
+                    return fail(new PendingImageJobLostError(key, 'Источник Draw Run изменился'));
                 }
                 if (requireOriginRunAckReady && record.originRunAckReady !== true) {
-                    return fail(new PendingImageJobLostError(key, 'Draw Run ACK gate 尚未打开'));
+                    return fail(new PendingImageJobLostError(key, 'Шлюз подтверждения Draw Run ещё не открыт'));
                 }
                 if (requireItemIndex !== undefined && !record.items.some(item => item.index === requireItemIndex)) {
                     return fail(new RangeError('PENDING_IMAGE_ITEM_NOT_FOUND'));
                 }
                 const updated = normalizePendingImageJob(update(record));
-                if (!updated) return fail(new Error(`后台生图恢复记录 ${key} 更新后无效`));
+                if (!updated) return fail(new Error(`Запись восстановления фоновой генерации ${key} недействительна после обновления`));
                 store.put(updated);
                 setOutput(updated);
             };
@@ -704,9 +704,9 @@ export async function forgetPendingImageJob(jobId, leaseId) {
             const request = store.get(key);
             request.onsuccess = () => {
                 const record = normalizePendingImageJob(request.result);
-                if (!record) return fail(new PendingImageJobLostError(key, '记录已被清理'));
+                if (!record) return fail(new PendingImageJobLostError(key, 'Запись была очищена'));
                 if (record.leaseId !== leaseId) {
-                    return fail(new PendingImageJobLostError(key, '记录已被其他页面接管'));
+                    return fail(new PendingImageJobLostError(key, 'Запись передана другой странице'));
                 }
                 store.delete(key);
                 setOutput(true);

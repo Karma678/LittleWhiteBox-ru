@@ -46,7 +46,7 @@ export async function loadAgentCoreBrowser() {
     } catch (error) {
         agentCoreModulePromise = null;
         throw new ScenePlannerError(
-            `AgentCore 浏览器组件加载失败：${error?.message || '未知错误'}`,
+            `Не удалось загрузить браузерный компонент AgentCore: ${error?.message || 'неизвестная ошибка'}`,
             'AGENT_CORE_LOAD_FAILED',
             null,
             { cause: error },
@@ -62,7 +62,7 @@ async function readAgentSettings(overrides = {}) {
         return await reader();
     } catch (error) {
         throw new ScenePlannerError(
-            `共享 Agent 设置读取失败：${error?.message || '未知错误'}`,
+            `Не удалось прочитать общие настройки агента: ${error?.message || 'неизвестная ошибка'}`,
             'AGENT_SETTINGS_LOAD_FAILED',
             null,
             { cause: error },
@@ -80,13 +80,13 @@ function assertCurrentPreset(rawSettings, normalizedSettings) {
         && Object.prototype.hasOwnProperty.call(rawPresets, requestedName);
     if (requestedName && !hasRequestedPreset) {
         throw new ScenePlannerError(
-            `共享 Agent 当前主预设「${requestedName}」不存在。`,
+            `Текущий основной пресет общего агента «${requestedName}» не существует.`,
             'AGENT_PRESET_INVALID',
         );
     }
     const normalizedName = String(normalizedSettings?.currentPresetName || '').trim();
     if (!normalizedName || !normalizedSettings?.presets?.[normalizedName]) {
-        throw new ScenePlannerError('共享 Agent 当前主预设无法解析。', 'AGENT_PRESET_INVALID');
+        throw new ScenePlannerError('Не удалось разобрать текущий основной пресет общего агента.', 'AGENT_PRESET_INVALID');
     }
 }
 
@@ -109,7 +109,7 @@ function resolveDrawProviderConfig(rawSettings, timeout) {
     } catch (error) {
         if (error instanceof ScenePlannerError) throw error;
         throw new ScenePlannerError(
-            `共享 Agent 当前主预设无法解析：${error?.message || '未知错误'}`,
+            `Не удалось разобрать текущий основной пресет общего агента: ${error?.message || 'неизвестная ошибка'}`,
             'AGENT_PRESET_INVALID',
             null,
             { cause: error },
@@ -118,7 +118,7 @@ function resolveDrawProviderConfig(rawSettings, timeout) {
 
     if (!String(providerConfig.model || '').trim()) {
         throw new ScenePlannerError(
-            `共享主预设「${providerConfig.currentPresetName || settings.currentPresetName}」尚未选择模型。`,
+            `В основном общем пресете «${providerConfig.currentPresetName || settings.currentPresetName}» ещё не выбрана модель.`,
             'MODEL_MISSING',
         );
     }
@@ -141,7 +141,7 @@ async function loadDrawAgentCoreForProvider(providerConfig, options = {}) {
     } catch (error) {
         if (error instanceof ScenePlannerError) throw error;
         throw new ScenePlannerError(
-            `AgentCore 浏览器组件加载失败：${error?.message || '未知错误'}`,
+            `Не удалось загрузить браузерный компонент AgentCore: ${error?.message || 'неизвестная ошибка'}`,
             'AGENT_CORE_LOAD_FAILED',
             null,
             { cause: error },
@@ -157,7 +157,7 @@ async function loadDrawAgentCoreForProvider(providerConfig, options = {}) {
         } catch (error) {
             if (error instanceof ScenePlannerError) throw error;
             throw new ScenePlannerError(
-                `酒馆请求头组件加载失败：${error?.message || '未知错误'}`,
+                `Не удалось загрузить компонент заголовков запросов SillyTavern: ${error?.message || 'неизвестная ошибка'}`,
                 'HOST_REQUEST_HEADERS_LOAD_FAILED',
                 null,
                 { cause: error },

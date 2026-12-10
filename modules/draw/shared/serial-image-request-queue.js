@@ -1,7 +1,7 @@
 
 import { observeBackgroundTask } from '../../../shared/common/async-errors.js';
 function defaultAbortError() {
-    const error = new Error('已取消');
+    const error = new Error('Отменено');
     error.name = 'AbortError';
     return error;
 }

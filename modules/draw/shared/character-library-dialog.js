@@ -132,7 +132,7 @@ export function openCharacterImportDialog({ document, library, parsed, fileName 
     addMeta('file', '文件', fileName || '（未命名）', true);
     addMeta('version', '版本', `v${parsed.version}`);
     addMeta('characters', '角色数', parsed.entries.length);
-    addMeta('groups', '分组数', (parsed.groups || []).length);
+    addMeta('groups', 'Групп', (parsed.groups || []).length);
     addMeta('skipped', '已跳过', parsed.skipped || 0);
     body.appendChild(meta);
 
@@ -162,7 +162,7 @@ export function openCharacterImportDialog({ document, library, parsed, fileName 
     const existingRow = makeRadioRow('existing-group', '导入到已有分组');
     const groupSelect = create(document, 'select', {
         className: 'lwb-cid-input',
-        attrs: { 'aria-label': '目标分组', 'data-role': 'group-select' },
+        attrs: { 'aria-label': 'Целевая группа', 'data-role': 'group-select' },
     });
     for (const group of groups) {
         groupSelect.appendChild(create(document, 'option', { text: group.name, attrs: { value: group.id } }));
@@ -178,7 +178,7 @@ export function openCharacterImportDialog({ document, library, parsed, fileName 
     const newRow = makeRadioRow('new-group', '导入到新分组');
     const nameInput = create(document, 'input', {
         className: 'lwb-cid-input',
-        attrs: { type: 'text', 'aria-label': '新分组名称', 'data-role': 'new-group-name', placeholder: '新分组名称', autocomplete: 'off' },
+        attrs: { type: 'text', 'aria-label': 'Название новой группы', 'data-role': 'new-group-name', placeholder: 'Название новой группы', autocomplete: 'off' },
     });
     nameInput.value = state.newGroupName;
     newRow.appendChild(nameInput);
@@ -243,8 +243,8 @@ export function openCharacterImportDialog({ document, library, parsed, fileName 
     // 按钮
     const footer = create(document, 'div', { className: 'lwb-cid-footer' });
     footer.appendChild(create(document, 'p', { className: 'lwb-cid-tip', text: '建议先导出全部再导入。', attrs: { 'data-role': 'tip' } }));
-    const cancelBtn = create(document, 'button', { className: 'lwb-cid-btn', text: '取消', attrs: { type: 'button', 'data-role': 'cancel' } });
-    const confirmBtn = create(document, 'button', { className: 'lwb-cid-btn lwb-cid-btn-primary', text: '导入', attrs: { type: 'button', 'data-role': 'confirm' } });
+    const cancelBtn = create(document, 'button', { className: 'lwb-cid-btn', text: 'Отмена', attrs: { type: 'button', 'data-role': 'cancel' } });
+    const confirmBtn = create(document, 'button', { className: 'lwb-cid-btn lwb-cid-btn-primary', text: 'Импортировать', attrs: { type: 'button', 'data-role': 'confirm' } });
     footer.appendChild(cancelBtn);
     footer.appendChild(confirmBtn);
     panel.appendChild(footer);
@@ -567,8 +567,8 @@ export function openCharacterExportDialog({ document, library, selectedIds, onCo
 
     const footer = create(document, 'div', { className: 'lwb-cid-footer' });
     footer.appendChild(create(document, 'p', { className: 'lwb-cid-tip', text: '分组导出只包含该分组的角色。', attrs: { 'data-role': 'tip' } }));
-    const cancelBtn = create(document, 'button', { className: 'lwb-cid-btn', text: '取消', attrs: { type: 'button', 'data-role': 'cancel' } });
-    const confirmBtn = create(document, 'button', { className: 'lwb-cid-btn lwb-cid-btn-primary', text: '导出', attrs: { type: 'button', 'data-role': 'confirm' } });
+    const cancelBtn = create(document, 'button', { className: 'lwb-cid-btn', text: 'Отмена', attrs: { type: 'button', 'data-role': 'cancel' } });
+    const confirmBtn = create(document, 'button', { className: 'lwb-cid-btn lwb-cid-btn-primary', text: 'Экспортировать', attrs: { type: 'button', 'data-role': 'confirm' } });
     footer.appendChild(cancelBtn);
     footer.appendChild(confirmBtn);
     panel.appendChild(footer);

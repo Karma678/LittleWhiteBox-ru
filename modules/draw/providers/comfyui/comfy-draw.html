@@ -216,54 +216,54 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 <div class="app-container">
     <header class="app-header">
         <div class="header-logo"><i class="fa-solid fa-wand-magic-sparkles"></i><span>ComfyUI Draw</span></div>
-        <div class="header-badge on"><i class="fa-solid fa-circle"></i><span>已启用</span></div>
+        <div class="header-badge on"><i class="fa-solid fa-circle"></i><span>Включено</span></div>
         <span class="header-credit"></span>
         <div class="header-spacer"></div>
         <div class="header-toggles">
             <label class="header-toggle">
                 <input type="checkbox" id="comfy-show-floor">
-                <span>楼层</span>
+                <span>У сообщений</span>
             </label>
             <label class="header-toggle">
                 <input type="checkbox" id="comfy-show-floating">
-                <span>悬浮</span>
+                <span>Плавающая кнопка</span>
             </label>
         </div>
         <div class="header-mode">
-            <button type="button" data-comfy-mode="manual" class="active">手动</button>
-            <button type="button" data-comfy-mode="auto">自动</button>
+            <button type="button" data-comfy-mode="manual" class="active">Вручную</button>
+            <button type="button" data-comfy-mode="auto">Автоматически</button>
         </div>
-        <button aria-label="关闭绘图设置" id="comfy-draw-close" class="header-close" type="button">✕</button>
+        <button aria-label="Закрыть настройки рисования" id="comfy-draw-close" class="header-close" type="button">✕</button>
     </header>
 
     <div class="app-body">
         <nav class="app-sidebar">
-            <div tabindex="0" role="button" class="nav-item active" data-comfy-view="test"><i class="fa-solid fa-flask"></i>快速测试</div>
-            <div tabindex="0" role="button" class="nav-item" data-comfy-view="api"><i class="fa-solid fa-key"></i>API 配置</div>
+            <div tabindex="0" role="button" class="nav-item active" data-comfy-view="test"><i class="fa-solid fa-flask"></i>Быстрый тест</div>
+            <div tabindex="0" role="button" class="nav-item" data-comfy-view="api"><i class="fa-solid fa-key"></i>Настройки API</div>
             <div class="nav-divider"></div>
             <div tabindex="0" role="button" class="nav-item" data-comfy-view="workflow"><i class="fa-solid fa-microchip"></i>工作流配置</div>
-            <div tabindex="0" role="button" class="nav-item" data-comfy-view="params"><i class="fa-solid fa-sliders"></i>绘图参数</div>
-            <div tabindex="0" role="button" class="nav-item" data-comfy-view="llm"><i class="fa-solid fa-robot"></i>场景 Agent</div>
-            <div tabindex="0" role="button" class="nav-item comfy-advanced-only" data-comfy-view="prompts"><i class="fa-solid fa-file-code"></i>提示词模板</div>
-            <div tabindex="0" role="button" class="nav-item" data-comfy-view="worldbook"><i class="fa-solid fa-book-atlas"></i>世界书</div>
+            <div tabindex="0" role="button" class="nav-item" data-comfy-view="params"><i class="fa-solid fa-sliders"></i>Параметры рисования</div>
+            <div tabindex="0" role="button" class="nav-item" data-comfy-view="llm"><i class="fa-solid fa-robot"></i>Агент сцены</div>
+            <div tabindex="0" role="button" class="nav-item comfy-advanced-only" data-comfy-view="prompts"><i class="fa-solid fa-file-code"></i>Шаблоны промптов</div>
+            <div tabindex="0" role="button" class="nav-item" data-comfy-view="worldbook"><i class="fa-solid fa-book-atlas"></i>Лорбук</div>
             <div class="nav-divider"></div>
-            <div tabindex="0" role="button" class="nav-item" data-comfy-view="characters"><i class="fa-solid fa-user-group"></i>角色标签</div>
-            <div tabindex="0" role="button" class="nav-item" data-comfy-view="gallery"><i class="fa-solid fa-images"></i>图片管理</div>
+            <div tabindex="0" role="button" class="nav-item" data-comfy-view="characters"><i class="fa-solid fa-user-group"></i>Библиотека персонажей</div>
+            <div tabindex="0" role="button" class="nav-item" data-comfy-view="gallery"><i class="fa-solid fa-images"></i>Управление картинками</div>
         </nav>
 
         <main class="app-main">
             <section class="view active" data-comfy-view-panel="test">
                 <div class="view-header">
-                    <h2 class="view-title">快速测试</h2>
+                    <h2 class="view-title">Быстрый тест</h2>
 
                 </div>
 
                 <div class="card">
                     <div class="form-group">
-                        <label class="form-label">测试 TAG</label>
+                        <label class="form-label">Промпт для теста</label>
                         <div class="input-row">
                             <input id="comfy-draw-test-prompt" class="input" type="text" placeholder="1girl, smile, upper body, simple background">
-                            <button id="comfy-draw-test-generate" class="btn btn-primary" type="button"><i class="fa-solid fa-play"></i> 生成</button>
+                            <button id="comfy-draw-test-generate" class="btn btn-primary" type="button"><i class="fa-solid fa-play"></i> Сгенерировать</button>
                         </div>
                     </div>
                     <div class="form-group">
@@ -285,7 +285,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
             <section class="view" data-comfy-view-panel="api">
                 <div class="view-header">
-                    <h2 class="view-title">API 配置</h2>
+                    <h2 class="view-title">Настройки API</h2>
 
                 </div>
 
@@ -304,7 +304,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                         <label class="form-label">ComfyUI 地址</label>
                         <div class="input-row">
                             <input id="comfy-draw-host" class="input" type="text" placeholder="http://127.0.0.1:8188">
-                            <button id="comfy-draw-test" class="btn"><i class="fa-solid fa-plug"></i> 测试连接</button>
+                            <button id="comfy-draw-test" class="btn"><i class="fa-solid fa-plug"></i> Проверить соединение</button>
                         </div>
                         <p id="comfy-host-hint" class="form-hint">填写酒馆服务器能访问到的 ComfyUI 地址。</p>
                     </div>
@@ -323,7 +323,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                         <div id="comfy-backend-guide" class="hidden"></div>
                     </div>
                     <div class="btn-group" style="margin-top:16px;">
-                        <button id="comfy-draw-save" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> 保存</button>
+                        <button id="comfy-draw-save" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Сохранить</button>
                     </div>
                     <div id="comfy-draw-api-status" class="status-text">当前由酒馆连接 ComfyUI。</div>
                 </fieldset>
@@ -357,7 +357,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                     <div class="card">
                         <div class="card-title">模型选择</div>
                         <div class="form-group">
-                            <label class="form-label">模型</label>
+                            <label class="form-label">Модель</label>
                             <div class="input-row">
                                 <select id="comfy-draw-model" class="input">
                                     <option value="">请先拉取模型列表</option>
@@ -374,7 +374,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                         <div class="card-title" style="display:flex;align-items:center;justify-content:space-between;">
                             <span>高级参数</span>
                             <button type="button" id="comfy-toggle-advanced-params" class="btn btn-sm" style="font-size:11px;">
-                                <i class="fa-solid fa-chevron-down"></i> 展开
+                                <i class="fa-solid fa-chevron-down"></i> Развернуть
                             </button>
                         </div>
                         <p class="form-hint">通常使用默认值即可。如需调整采样器、步数等参数可展开。</p>
@@ -382,7 +382,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                         <div id="comfy-advanced-params-section" class="hidden" style="margin-top:16px;">
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label class="form-label">采样器</label>
+                                    <label class="form-label">Сэмплер</label>
                                     <select id="comfy-draw-sampler" class="input">
                                         <option value="euler">Euler</option>
                                         <option value="euler_ancestral">Euler a</option>
@@ -400,7 +400,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label">调度器</label>
+                                    <label class="form-label">Планировщик</label>
                                     <select id="comfy-draw-scheduler" class="input">
                                         <option value="normal">Normal</option>
                                         <option value="karras">Karras</option>
@@ -457,10 +457,10 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                         <div class="preset-bar" style="margin-bottom:16px;">
                             <select id="comfy-workflow-preset-select" class="input"></select>
                             <div class="btn-group">
-                                <button id="comfy-workflow-preset-add" class="btn btn-icon" type="button" title="新建"><i class="fa-solid fa-plus"></i></button>
+                                <button id="comfy-workflow-preset-add" class="btn btn-icon" type="button" title="Создать"><i class="fa-solid fa-plus"></i></button>
                                 <button id="comfy-workflow-preset-rename" class="btn btn-icon" type="button" title="重命名"><i class="fa-solid fa-pen"></i></button>
-                                <button id="comfy-workflow-preset-save" class="btn btn-primary" type="button" title="保存"><i class="fa-solid fa-floppy-disk"></i></button>
-                                <button id="comfy-workflow-preset-delete" class="btn btn-danger btn-icon" type="button" title="删除"><i class="fa-solid fa-trash"></i></button>
+                                <button id="comfy-workflow-preset-save" class="btn btn-primary" type="button" title="Сохранить"><i class="fa-solid fa-floppy-disk"></i></button>
+                                <button id="comfy-workflow-preset-delete" class="btn btn-danger btn-icon" type="button" title="Удалить"><i class="fa-solid fa-trash"></i></button>
                             </div>
                             <div id="comfy-workflow-preset-status" class="status-text inline-status"></div>
                         </div>
@@ -540,30 +540,30 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
             <section class="view" data-comfy-view-panel="params">
                 <div class="view-header">
-                    <h2 class="view-title">绘图参数</h2>
+                    <h2 class="view-title">Параметры рисования</h2>
 
                 </div>
 
                 <div class="preset-bar">
                     <select id="comfy-draw-preset-select" class="input"></select>
                     <div class="btn-group">
-                        <button id="comfy-draw-preset-add" class="btn btn-icon" type="button" title="新建"><i class="fa-solid fa-plus"></i></button>
+                        <button id="comfy-draw-preset-add" class="btn btn-icon" type="button" title="Создать"><i class="fa-solid fa-plus"></i></button>
                         <button id="comfy-draw-preset-rename" class="btn btn-icon" type="button" title="重命名"><i class="fa-solid fa-pen"></i></button>
-                        <button id="comfy-draw-preset-save" class="btn btn-primary" type="button" title="保存"><i class="fa-solid fa-floppy-disk"></i></button>
-                        <button id="comfy-draw-preset-delete" class="btn btn-danger btn-icon" type="button" title="删除"><i class="fa-solid fa-trash"></i></button>
+                        <button id="comfy-draw-preset-save" class="btn btn-primary" type="button" title="Сохранить"><i class="fa-solid fa-floppy-disk"></i></button>
+                        <button id="comfy-draw-preset-delete" class="btn btn-danger btn-icon" type="button" title="Удалить"><i class="fa-solid fa-trash"></i></button>
                     </div>
                     <div id="comfy-draw-params-status" class="status-text inline-status"></div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">全局标签</div>
+                    <div class="card-title">Общие теги</div>
                     <div class="form-group">
                         <label class="form-label">正向固定</label>
                         <textarea id="comfy-draw-positive-prefix" class="input" rows="3" placeholder="masterpiece, best quality..."></textarea>
                         <p class="form-hint">API 出图不会读取 ComfyUI 网页上的 tag，请把正向固定 tag 填在这里。</p>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">负向固定</label>
+                        <label class="form-label">Фиксированный негатив</label>
                         <textarea id="comfy-draw-negative-prefix" class="input" rows="3" placeholder="lowres, bad anatomy..."></textarea>
                         <p class="form-hint">API 出图不会读取 ComfyUI 网页上的 tag，请把负向固定 tag 填在这里。</p>
                     </div>
@@ -573,7 +573,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                     <div class="card-title">场景规划</div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">要求出图数</label>
+                            <label class="form-label">Количество картинок</label>
                             <input id="comfy-draw-max-images" class="input" type="number" min="0" step="1" placeholder="2">
                             <p class="form-hint">0 表示不指定；大于 0 时要求 LLM 规划这个数量的图片。</p>
                         </div>
@@ -590,18 +590,18 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                     <p class="form-hint" style="margin-bottom:12px;">设置生成图片的尺寸。</p>
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">尺寸预设</label>
+                            <label class="form-label">Пресет размера</label>
                             <select id="comfy-draw-size-preset" class="input">
                                 <option value="832x1216">832 × 1216 竖图</option>
                                 <option value="1216x832">1216 × 832 横图</option>
                                 <option value="1024x1024">1024 × 1024 方图</option>
                                 <option value="768x1280">768 × 1280 竖图</option>
                                 <option value="1280x768">1280 × 768 横图</option>
-                                <option value="custom">自定义...</option>
+                                <option value="custom">Свой...</option>
                             </select>
                             <div id="comfy-draw-custom-size" class="input-row hidden" style="margin-top:6px;">
-                                <input id="comfy-draw-width" class="input" type="number" min="64" max="2048" step="8" placeholder="宽度">
-                                <input id="comfy-draw-height" class="input" type="number" min="64" max="2048" step="8" placeholder="高度">
+                                <input id="comfy-draw-width" class="input" type="number" min="64" max="2048" step="8" placeholder="Ширина">
+                                <input id="comfy-draw-height" class="input" type="number" min="64" max="2048" step="8" placeholder="Высота">
                             </div>
                         </div>
                     </div>
@@ -610,20 +610,20 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
             <section class="view" data-comfy-view-panel="llm">
                 <div class="view-header">
-                    <h2 class="view-title">Agent API 配置</h2>
+                    <h2 class="view-title">Настройки API агента</h2>
 
                 </div>
 
                 <div id="comfy-agent-settings-surface" class="draw-agent-settings-surface xb-agent-settings-surface">
-                    <div class="draw-agent-settings-state"><i class="fa-solid fa-spinner fa-spin"></i><span>正在读取共享 Agent 主预设…</span></div>
+                    <div class="draw-agent-settings-state"><i class="fa-solid fa-spinner fa-spin"></i><span>Чтение основного пресета общего агента…</span></div>
                 </div>
 
                 <div class="card" style="margin-top:12px;">
-                    <div class="card-title">失败自动重试</div>
+                    <div class="card-title">Автоповтор при сбое</div>
                     <div class="planner-retry-row">
-                        <label for="comfy-planner-retries">失败重试次数：</label>
+                        <label for="comfy-planner-retries">Число повторов при сбое:</label>
                         <input id="comfy-planner-retries" type="number" class="input" min="0" max="10" step="1" value="3" inputmode="numeric">
-                        <span>次</span>
+                        <span>раз</span>
                     </div>
                     <p class="form-hint" data-planner-retry-hint></p>
                 </div>
@@ -631,73 +631,73 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
             <section class="view" data-comfy-view-panel="prompts">
                 <div class="view-header">
-                    <h2 class="view-title">提示词模板</h2>
+                    <h2 class="view-title">Шаблоны промптов</h2>
 
                 </div>
 
                 <div class="preset-bar">
                     <select id="comfy-prompt-preset-select" class="input"></select>
                     <div class="btn-group">
-                        <button id="comfy-prompt-preset-add" class="btn btn-icon" type="button" title="新建"><i class="fa-solid fa-plus"></i></button>
+                        <button id="comfy-prompt-preset-add" class="btn btn-icon" type="button" title="Создать"><i class="fa-solid fa-plus"></i></button>
                         <button id="comfy-prompt-preset-rename" class="btn btn-icon" type="button" title="重命名"><i class="fa-solid fa-pen"></i></button>
-                        <button id="comfy-prompt-preset-save" class="btn btn-primary" type="button" title="保存"><i class="fa-solid fa-floppy-disk"></i></button>
-                        <label class="btn btn-icon" title="导入为新预设" style="cursor:pointer;"><i class="fa-solid fa-download"></i><input type="file" id="comfy-prompt-preset-import" accept=".json" style="display:none;"></label>
+                        <button id="comfy-prompt-preset-save" class="btn btn-primary" type="button" title="Сохранить"><i class="fa-solid fa-floppy-disk"></i></button>
+                        <label class="btn btn-icon" title="Импортировать как новый пресет" style="cursor:pointer;"><i class="fa-solid fa-download"></i><input type="file" id="comfy-prompt-preset-import" accept=".json" style="display:none;"></label>
                         <button id="comfy-prompt-preset-export" class="btn btn-icon" type="button" title="导出当前预设"><i class="fa-solid fa-upload"></i></button>
-                        <button id="comfy-prompt-preset-delete" class="btn btn-danger btn-icon" type="button" title="删除"><i class="fa-solid fa-trash"></i></button>
+                        <button id="comfy-prompt-preset-delete" class="btn btn-danger btn-icon" type="button" title="Удалить"><i class="fa-solid fa-trash"></i></button>
                     </div>
                     <div id="comfy-prompt-preset-status" class="status-text inline-status"></div>
                 </div>
 
-                <details name="comfy-prompt-content" class="draw-disclosure prompt-text-section"><summary>开场与视角</summary>
+                <details name="comfy-prompt-content" class="draw-disclosure prompt-text-section"><summary>Вступление и точка зрения</summary>
                     <div class="prompt-card-header">
 
-                        <button class="btn btn-sm" id="comfy-prompt-reset-system" type="button"><i class="fa-solid fa-rotate-left"></i> 恢复默认</button>
+                        <button class="btn btn-sm" id="comfy-prompt-reset-system" type="button"><i class="fa-solid fa-rotate-left"></i> Вернуть по умолчанию</button>
                     </div>
-                    <p class="form-hint">规划器是谁、要做什么、正文用什么视角写成。第一人称预设在这里说明 &lt;user&gt; 是相机、默认不出镜。</p>
-                    <textarea aria-label="开场与视角" id="comfy-prompt-system" class="prompt-textarea" rows="8"></textarea>
+                    <p class="form-hint">Кто такой планировщик и что он должен делать, а также от какого лица написан текст. В пресете от первого лица здесь объясняется, что &lt;user&gt; — это камера и по умолчанию он не появляется в кадре.</p>
+                    <textarea aria-label="Вступление и точка зрения" id="comfy-prompt-system" class="prompt-textarea" rows="8"></textarea>
                 </details>
 
-                <details name="comfy-prompt-content" class="draw-disclosure prompt-text-section"><summary>模型 Tag 指南</summary>
+                <details name="comfy-prompt-content" class="draw-disclosure prompt-text-section"><summary>Руководство по тегам модели</summary>
                     <div class="prompt-card-header">
 
-                        <button class="btn btn-sm" id="comfy-prompt-reset-guide" type="button"><i class="fa-solid fa-rotate-left"></i> 恢复默认</button>
+                        <button class="btn btn-sm" id="comfy-prompt-reset-guide" type="button"><i class="fa-solid fa-rotate-left"></i> Вернуть по умолчанию</button>
                     </div>
                     <p class="form-hint">ComfyUI 认哪些 tag、权重和语法怎么写。</p>
-                    <textarea aria-label="模型 Tag 指南" id="comfy-prompt-guide" class="prompt-textarea" rows="8"></textarea>
+                    <textarea aria-label="Руководство по тегам модели" id="comfy-prompt-guide" class="prompt-textarea" rows="8"></textarea>
                 </details>
 
-                <details name="comfy-prompt-content" class="draw-disclosure prompt-text-section"><summary>场景规则</summary>
+                <details name="comfy-prompt-content" class="draw-disclosure prompt-text-section"><summary>Правила сцены</summary>
                     <div class="prompt-card-header">
 
-                        <button class="btn btn-sm" id="comfy-prompt-reset-format" type="button"><i class="fa-solid fa-rotate-left"></i> 恢复默认</button>
+                        <button class="btn btn-sm" id="comfy-prompt-reset-format" type="button"><i class="fa-solid fa-rotate-left"></i> Вернуть по умолчанию</button>
                     </div>
-                    <p class="form-hint">画什么、怎么画：分级、构图、角色外貌与服装、动作、光影、物理约束与内容偏好。</p>
-                    <textarea aria-label="场景规则" id="comfy-prompt-format" class="prompt-textarea" rows="8"></textarea>
+                    <p class="form-hint">Что и как рисовать: рейтинг, композиция, внешность и одежда персонажей, действия, освещение, физические ограничения и предпочтения по содержанию.</p>
+                    <textarea aria-label="Правила сцены" id="comfy-prompt-format" class="prompt-textarea" rows="8"></textarea>
                 </details>
 
                 <div class="action-status-row">
                     <div class="btn-group">
                         <button id="comfy-prompts-save" class="btn btn-primary" type="button"><i class="fa-solid fa-floppy-disk"></i> 保存到当前预设</button>
-                        <button id="comfy-prompts-reset-all" class="btn btn-danger" type="button"><i class="fa-solid fa-rotate-left"></i> 全部恢复默认</button>
+                        <button id="comfy-prompts-reset-all" class="btn btn-danger" type="button"><i class="fa-solid fa-rotate-left"></i> Вернуть всё по умолчанию</button>
                     </div>
                     <div id="comfy-prompts-status" class="status-text"></div>
                 </div>
 
                 <details class="card prompt-advanced-card">
                     <summary class="prompt-card-header">
-                        <div class="card-title"><i class="fa-solid fa-filter"></i> 消息过滤规则</div>
+                        <div class="card-title"><i class="fa-solid fa-filter"></i> Правила фильтрации сообщений</div>
                         <span class="chain-toggle-icon" aria-hidden="true"></span>
                     </summary>
-                    <p class="form-hint" style="margin-bottom:8px;">发送前过滤 RP 消息中匹配的思考块等干扰内容；起始留空表示从消息开头过滤；结束留空表示过滤到消息末尾。<br>默认匹配内容既不供 AI 读取，也不插入图片；勾选「发给 AI」后供 AI 读取，但不允许插入图片。常用于对话美化等。</p>
-                    <div class="filter-rule-head" aria-hidden="true"><span>发给 AI</span></div>
+                    <p class="form-hint" style="margin-bottom:8px;">Перед отправкой убирать из сообщений RP найденные помехи, например блоки размышлений. Пустое начало — фильтровать с начала сообщения; пустой конец — фильтровать до конца сообщения.<br>По умолчанию совпавший текст не читается ИИ и в него не вставляются картинки; после отметки «Отправлять ИИ» текст читается ИИ, но вставка картинок по-прежнему запрещена. Часто нужно для оформления диалогов и т. п.</p>
+                    <div class="filter-rule-head" aria-hidden="true"><span>Отправить ИИ</span></div>
                     <div id="comfy-filter-rules-list"></div>
                     <div class="btn-group" style="margin-top:8px;">
-                        <button id="comfy-filter-add" class="btn btn-sm">+ 添加规则</button>
-                        <button id="comfy-filter-reset" class="btn btn-sm">恢复默认</button>
+                        <button id="comfy-filter-add" class="btn btn-sm">+ Добавить правило</button>
+                        <button id="comfy-filter-reset" class="btn btn-sm">Вернуть по умолчанию</button>
                     </div>
                     <div class="action-status-row">
                         <div class="btn-group">
-                            <button id="comfy-filter-save" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> 保存规则</button>
+                            <button id="comfy-filter-save" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Сохранить правила</button>
                         </div>
                         <div id="comfy-filter-status" class="status-text"></div>
                     </div>
@@ -705,7 +705,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
                 <details class="card prompt-advanced-card">
                     <summary class="prompt-card-header">
-                        <div class="card-title"><i class="fa-solid fa-link"></i> 请求结构</div>
+                        <div class="card-title"><i class="fa-solid fa-link"></i> Структура запроса</div>
                         <span class="chain-toggle-icon" aria-hidden="true"></span>
                     </summary>
                     <p class="form-hint">实际请求由 1 条 system、1 条 user 和 1 个工具组成；点击各段查看内容，工具一节列出模型读到的字段说明。</p>
@@ -714,12 +714,12 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
                 <details class="card prompt-advanced-card">
                     <summary class="prompt-card-header">
-                        <div class="card-title"><i class="fa-solid fa-code"></i> 最近请求记录</div>
+                        <div class="card-title"><i class="fa-solid fa-code"></i> Последние запросы</div>
                         <span class="chain-toggle-icon" aria-hidden="true"></span>
                     </summary>
-                    <p class="form-hint">最近几次场景分析的请求与模型返回，默认成功和失败都列出；勾选“只看失败”只列失败的。</p>
+                    <p class="form-hint">Запросы и ответы модели за последние анализы сцены. По умолчанию показаны и успешные, и неудачные; отметьте «Только неудачные», чтобы видеть лишь неудачные.</p>
                     <div class="btn-group" style="margin-top:8px;">
-                        <button id="comfy-llm-request-refresh" class="btn btn-sm" type="button">刷新最近请求</button>
+                        <button id="comfy-llm-request-refresh" class="btn btn-sm" type="button">Обновить список запросов</button>
                     </div>
                     <div id="comfy-llm-request-preview"></div>
                 </details>
@@ -727,52 +727,52 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
             <section class="view" data-comfy-view-panel="worldbook">
                 <div class="view-header">
-                    <h2 class="view-title">世界书</h2>
+                    <h2 class="view-title">Лорбук</h2>
 
                 </div>
 
                 <div class="card">
-                    <div class="card-title">酒馆当前世界书</div>
-                    <label class="check-row"><input type="checkbox" id="comfy-shared-use-worldinfo"> 使用酒馆当前世界书</label>
-                    <p class="form-hint" style="margin-left:12px;">使用 SillyTavern 当前已启用的世界书，按酒馆原生规则扫描蓝灯、绿灯条目后注入。</p>
+                    <div class="card-title">Текущий лорбук SillyTavern</div>
+                    <label class="check-row"><input type="checkbox" id="comfy-shared-use-worldinfo"> Использовать текущий лорбук SillyTavern</label>
+                    <p class="form-hint" style="margin-left:12px;">Использовать лорбуки, включённые в SillyTavern сейчас: записи с синим и зелёным индикатором сканируются по штатным правилам SillyTavern и затем вставляются.</p>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">画图上传世界书</div>
-                    <label class="check-row"><input type="checkbox" id="comfy-wb-enabled"> 启用画图上传世界书</label>
-                    <p class="form-hint" style="margin-left:12px;">支持常驻、关键词、禁用的简化过滤；可与酒馆当前世界书同时开启。</p>
-                    <p class="form-hint" style="margin-top:12px;">支持酒馆导出的 .json 世界书文件，可多选。</p>
+                    <div class="card-title">Лорбуки, загруженные для рисования</div>
+                    <label class="check-row"><input type="checkbox" id="comfy-wb-enabled"> Включить лорбуки, загруженные для рисования</label>
+                    <p class="form-hint" style="margin-left:12px;">Поддерживается упрощённая фильтрация постоянных записей, записей по ключевым словам и отключённых; можно включать одновременно с текущим лорбуком SillyTavern.</p>
+                    <p class="form-hint" style="margin-top:12px;">Поддерживаются файлы лорбуков .json, экспортированные из SillyTavern; можно выбрать несколько.</p>
                     <input type="file" id="comfy-wb-file-input" multiple accept=".json" style="display:none;">
                     <div id="comfy-wb-dropzone" class="wb-dropzone">
                         <i class="fa-solid fa-cloud-arrow-up" style="font-size:24px;opacity:0.5;"></i>
-                        <p>点击或拖拽 .json 文件到此处</p>
+                        <p>Нажмите или перетащите сюда файлы .json</p>
                     </div>
                     <div id="comfy-wb-uploaded-list" class="wb-book-list" style="margin-top:12px;"></div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">过滤设置</div>
+                    <div class="card-title">Настройки фильтрации</div>
                     <div class="form-group">
-                        <label class="form-label">过滤模式</label>
+                        <label class="form-label">Режим фильтрации</label>
                         <select id="comfy-wb-filter-mode" class="input">
-                            <option value="auto">自动 (简化关键词过滤)</option>
-                            <option value="all_active">全部激活条目</option>
+                            <option value="auto">Автоматический (упрощённая фильтрация по ключевым словам)</option>
+                            <option value="all_active">Все активные записи</option>
                         </select>
-                        <p class="form-hint">自动模式：常驻条目始终注入；普通条目按关键词匹配；禁用条目排除。该过滤是画图模块简化规则，不完全等同酒馆原生世界书。</p>
+                        <p class="form-hint">Автоматический режим: постоянные записи вставляются всегда; обычные записи — при совпадении ключевых слов; отключённые записи пропускаются. Это упрощённые правила модуля рисования, они не полностью совпадают со штатной работой лорбуков SillyTavern.</p>
                     </div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">条目预览</div>
-                    <p class="form-hint">点击已上传的世界书可预览其条目</p>
+                    <div class="card-title">Просмотр записей</div>
+                    <p class="form-hint">Нажмите на загруженный лорбук, чтобы просмотреть его записи</p>
                     <div id="comfy-wb-entries" class="wb-entry-list">
-                        <p class="form-hint">请先上传世界书</p>
+                        <p class="form-hint">Сначала загрузите лорбук</p>
                     </div>
                 </div>
 
                 <div class="action-status-row">
                     <div class="btn-group">
-                        <button class="btn btn-primary" type="button" data-comfy-save-shared="" data-comfy-status="comfy-worldbook-status"><i class="fa-solid fa-floppy-disk"></i> 保存配置</button>
+                        <button class="btn btn-primary" type="button" data-comfy-save-shared="" data-comfy-status="comfy-worldbook-status"><i class="fa-solid fa-floppy-disk"></i> Сохранить настройки</button>
                     </div>
                     <div id="comfy-worldbook-status" class="status-text"></div>
                 </div>
@@ -780,35 +780,35 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
             <section class="view wide" data-comfy-view-panel="characters">
                 <div class="view-header">
-                    <h2 class="view-title">角色标签</h2>
+                    <h2 class="view-title">Библиотека персонажей</h2>
 
                 </div>
 
-                <div class="char-management-layout sticky-tools"><div class="char-quick-tools"><input aria-label="搜索角色" id="comfy-char-search" type="text" class="input" placeholder="搜索角色、别名或标签"><button id="comfy-shared-char-add" class="btn btn-sm" type="button"><i class="fa-solid fa-plus"></i> 添加角色</button><button class="btn btn-sm btn-primary" type="button" data-comfy-save-shared=""><i class="fa-solid fa-floppy-disk"></i> 保存角色</button></div>
-                    <details class="draw-disclosure char-library-options"><summary>角色库设置</summary><aside class="char-management-sidebar">
+                <div class="char-management-layout sticky-tools"><div class="char-quick-tools"><input aria-label="Поиск персонажей" id="comfy-char-search" type="text" class="input" placeholder="Поиск по имени, псевдониму или тегам персонажа"><button id="comfy-shared-char-add" class="btn btn-sm" type="button"><i class="fa-solid fa-plus"></i> Добавить персонажа</button><button class="btn btn-sm btn-primary" type="button" data-comfy-save-shared=""><i class="fa-solid fa-floppy-disk"></i> Сохранить персонажей</button></div>
+                    <details class="draw-disclosure char-library-options"><summary>Настройки библиотеки персонажей</summary><aside class="char-management-sidebar">
                         <div class="card">
-                            <div class="card-title">角色概览</div>
+                            <div class="card-title">Обзор персонажей</div>
                             <div class="char-summary-grid">
                                 <div class="char-summary-item">
-                                    <div class="char-summary-label">总角色数</div>
+                                    <div class="char-summary-label">Всего персонажей</div>
                                     <div id="comfy-draw-summary-characters-side" class="char-summary-value accent">0</div>
                                 </div>
                                 <div class="char-summary-item">
-                                    <div class="char-summary-label">当前预设</div>
-                                    <div id="comfy-draw-summary-preset" class="char-summary-value">默认</div>
+                                    <div class="char-summary-label">Текущий пресет</div>
+                                    <div id="comfy-draw-summary-preset" class="char-summary-value">По умолчанию</div>
                                 </div>
                             </div>
                         </div>
                         <div class="card">
-                            <div class="card-title">导入与导出</div>
+                            <div class="card-title">Импорт и экспорт</div>
                             <div class="btn-group">
 
-                                <button id="comfy-shared-char-clear" class="btn btn-danger btn-sm" type="button"><i class="fa-solid fa-trash-can"></i> 清除全部</button>
-                                <button id="comfy-shared-char-export" class="btn btn-sm" type="button"><i class="fa-solid fa-upload"></i> 导出</button>
-                                <label class="btn btn-sm" style="cursor:pointer;"><i class="fa-solid fa-download"></i> 导入<input type="file" id="comfy-shared-char-import" accept=".json" style="display:none;"></label>
+                                <button id="comfy-shared-char-clear" class="btn btn-danger btn-sm" type="button"><i class="fa-solid fa-trash-can"></i> Очистить всё</button>
+                                <button id="comfy-shared-char-export" class="btn btn-sm" type="button"><i class="fa-solid fa-upload"></i> Экспортировать</button>
+                                <label class="btn btn-sm" style="cursor:pointer;"><i class="fa-solid fa-download"></i> Импортировать<input type="file" id="comfy-shared-char-import" accept=".json" style="display:none;"></label>
 
                             </div>
-                            <p class="form-hint" style="margin-top:10px;">角色名、别名、外观、服装参考、动态标签、角色负向标签都会被画图流程直接使用。</p>
+                            <p class="form-hint" style="margin-top:10px;">Имя, псевдонимы, внешность, референсы одежды, динамические теги и негативные теги персонажа напрямую используются при рисовании.</p>
                         </div>
                         <div class="card">
                             <div id="comfy-group-preset-root"></div>
@@ -819,7 +819,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                                 <input type="checkbox" id="comfy-danbooru-local">
                                 <span>启用本地角色库</span>
                             </label>
-                            <div id="comfy-danbooru-local-status" class="status-text">未加载</div>
+                            <div id="comfy-danbooru-local-status" class="status-text">Не загружено</div>
                             <p class="form-hint">启用后可离线搜索角色官方 tag，并自动填入固定外貌。</p>
                         </div>
                     </aside></details>
@@ -828,7 +828,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                         <div class="card char-list-card">
                             <div class="char-list-card-header">
                                 <div>
-                                    <div class="card-title">角色列表</div>
+                                    <div class="card-title">Список персонажей</div>
 
                                 </div>
                                 <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
@@ -847,7 +847,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
             <section class="view wide" data-comfy-view-panel="gallery">
                 <div class="view-header">
-                    <h2 class="view-title">图片管理</h2>
+                    <h2 class="view-title">Управление картинками</h2>
 
                 </div>
 
@@ -856,24 +856,24 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                         <div style="display:flex;gap:32px;">
                             <div style="text-align:center;">
                                 <div style="font-size:28px;font-weight:700;color:var(--accent);" id="comfy-gallery-count">0</div>
-                                <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">图片数量</div>
+                                <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">Количество картинок</div>
                             </div>
                             <div style="text-align:center;">
                                 <div style="font-size:28px;font-weight:700;" id="comfy-gallery-size">0 MB</div>
-                                <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">占用空间</div>
+                                <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">Занято места</div>
                             </div>
                         </div>
                         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                             <div style="display:flex;align-items:center;gap:6px;background:var(--bg-input);padding:6px 10px;border-radius:8px;border:1px solid var(--border);">
-                                <span style="font-size:12px;color:var(--text-secondary);">自动清理</span>
+                                <span style="font-size:12px;color:var(--text-secondary);">Автоочистка</span>
                                 <input id="comfy-gallery-cache-days" type="number" class="input" style="width:50px;padding:4px 6px;min-height:28px;text-align:center;" value="3" min="1" max="30">
-                                <span style="font-size:12px;color:var(--text-secondary);">天</span>
+                                <span style="font-size:12px;color:var(--text-secondary);">дн.</span>
                                 <button id="comfy-gallery-save-cache-days" class="btn btn-sm btn-icon" style="min-height:28px;width:28px;padding:0;"><i class="fa-solid fa-check"></i></button>
                             </div>
                             <div id="comfy-gallery-status" class="status-text" style="flex:1 1 220px;min-width:180px;margin-top:0;"></div>
-                            <button id="comfy-gallery-clear-expired" class="btn btn-sm"><i class="fa-solid fa-broom"></i> 清理过期</button>
-                            <button id="comfy-gallery-clear-all" class="btn btn-sm btn-danger"><i class="fa-solid fa-trash"></i> 清空全部</button>
-                            <button id="comfy-gallery-refresh" class="btn btn-sm"><i class="fa-solid fa-arrows-rotate"></i> 刷新</button>
+                            <button id="comfy-gallery-clear-expired" class="btn btn-sm"><i class="fa-solid fa-broom"></i> Удалить старые</button>
+                            <button id="comfy-gallery-clear-all" class="btn btn-sm btn-danger"><i class="fa-solid fa-trash"></i> Очистить всё</button>
+                            <button id="comfy-gallery-refresh" class="btn btn-sm"><i class="fa-solid fa-arrows-rotate"></i> Обновить</button>
                         </div>
                     </div>
                     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-size:12px;color:var(--text-secondary);">
@@ -898,15 +898,15 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                             </label>
                             <span id="comfy-gallery-save-by-folder-hint" data-image-save-folder-hint style="display:block;margin-left:22px;"></span>
                         </div>
-                        <div><button id="comfy-gallery-open-folder" class="btn btn-sm" type="button">打开文件夹</button></div>
+                        <div><button id="comfy-gallery-open-folder" class="btn btn-sm" type="button">Открыть папку</button></div>
                     </div>
                 </div>
 
                 <div id="comfy-gallery-container" class="gallery-grid"></div>
                 <div id="comfy-gallery-empty" class="gallery-empty" style="display:none;">
                     <i class="fa-solid fa-images"></i>
-                    <div>暂无图片</div>
-                    <p>楼层里生成的配图会出现在这里，点击缩略图可打开共享图库查看历史版本</p>
+                    <div>Картинок пока нет</div>
+                    <p>Здесь появляются иллюстрации, созданные для сообщений; щёлкните миниатюру, чтобы открыть общую галерею и посмотреть историю версий</p>
                 </div>
             </section>
         </main>
@@ -914,15 +914,15 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
     <nav class="mobile-nav">
         <div class="mobile-nav-inner">
-            <div tabindex="0" role="button" class="mobile-nav-item active" data-comfy-view="test"><i class="fa-solid fa-flask"></i><span>测试</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item active" data-comfy-view="test"><i class="fa-solid fa-flask"></i><span>Тест</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item" data-comfy-view="api"><i class="fa-solid fa-key"></i><span>API</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item" data-comfy-view="workflow"><i class="fa-solid fa-microchip"></i><span>工作流</span></div>
-            <div tabindex="0" role="button" class="mobile-nav-item" data-comfy-view="params"><i class="fa-solid fa-sliders"></i><span>参数</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item" data-comfy-view="params"><i class="fa-solid fa-sliders"></i><span>Параметры</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item" data-comfy-view="llm"><i class="fa-solid fa-robot"></i><span>Agent</span></div>
-            <div tabindex="0" role="button" class="mobile-nav-item comfy-advanced-only" data-comfy-view="prompts"><i class="fa-solid fa-file-code"></i><span>提示词</span></div>
-            <div tabindex="0" role="button" class="mobile-nav-item" data-comfy-view="worldbook"><i class="fa-solid fa-book-atlas"></i><span>世界书</span></div>
-            <div tabindex="0" role="button" class="mobile-nav-item" data-comfy-view="characters"><i class="fa-solid fa-user-group"></i><span>角色</span></div>
-            <div tabindex="0" role="button" class="mobile-nav-item" data-comfy-view="gallery"><i class="fa-solid fa-images"></i><span>图片</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item comfy-advanced-only" data-comfy-view="prompts"><i class="fa-solid fa-file-code"></i><span>Промпт</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item" data-comfy-view="worldbook"><i class="fa-solid fa-book-atlas"></i><span>Лорбук</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item" data-comfy-view="characters"><i class="fa-solid fa-user-group"></i><span>Персонаж</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item" data-comfy-view="gallery"><i class="fa-solid fa-images"></i><span>Картинка</span></div>
         </div>
     </nav>
 </div>

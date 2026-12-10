@@ -7,19 +7,19 @@ export function mountProviderSettingsSections(document, { danbooru = false } = {
         filter: `
                 <details class="card prompt-advanced-card">
                     <summary class="prompt-card-header">
-                        <div class="card-title"><i class="fa-solid fa-filter"></i> 消息过滤规则</div>
+                        <div class="card-title"><i class="fa-solid fa-filter"></i> Правила фильтрации сообщений</div>
                         <span class="chain-toggle-icon" aria-hidden="true"></span>
                     </summary>
-                    <p class="form-hint" style="margin-bottom:8px;">发送前过滤 RP 消息中匹配的思考块等干扰内容；起始留空表示从消息开头过滤；结束留空表示过滤到消息末尾。<br>默认匹配内容既不供 AI 读取，也不插入图片；勾选「发给 AI」后供 AI 读取，但不允许插入图片。常用于对话美化等。</p>
-                    <div class="filter-rule-head" aria-hidden="true"><span>发给 AI</span></div>
+                    <p class="form-hint" style="margin-bottom:8px;">Перед отправкой убирать из сообщений RP найденные помехи, например блоки размышлений. Пустое начало — фильтровать с начала сообщения; пустой конец — фильтровать до конца сообщения.<br>По умолчанию совпавший текст не читается ИИ и в него не вставляются картинки; после отметки «Отправлять ИИ» текст читается ИИ, но вставка картинок по-прежнему запрещена. Часто нужно для оформления диалогов и т. п.</p>
+                    <div class="filter-rule-head" aria-hidden="true"><span>Отправить ИИ</span></div>
                     <div id="sd-filter-rules-list"></div>
                     <div class="btn-group" style="margin-top:8px;">
-                        <button id="sd-filter-add" class="btn btn-sm">+ 添加规则</button>
-                        <button id="sd-filter-reset" class="btn btn-sm">恢复默认</button>
+                        <button id="sd-filter-add" class="btn btn-sm">+ Добавить правило</button>
+                        <button id="sd-filter-reset" class="btn btn-sm">Вернуть по умолчанию</button>
                     </div>
                     <div class="action-status-row">
                         <div class="btn-group">
-                            <button id="sd-filter-save" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> 保存规则</button>
+                            <button id="sd-filter-save" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Сохранить правила</button>
                         </div>
                         <div id="sd-filter-status" class="status-text"></div>
                     </div>
@@ -27,87 +27,87 @@ export function mountProviderSettingsSections(document, { danbooru = false } = {
 `,
         worldbook: `
                 <div class="view-header">
-                    <h2 class="view-title">世界书</h2>
+                    <h2 class="view-title">Лорбук</h2>
 
                 </div>
 
                 <div class="card">
-                    <div class="card-title">酒馆当前世界书</div>
-                    <label class="check-row"><input type="checkbox" id="sd-shared-use-worldinfo"> 使用酒馆当前世界书</label>
-                    <p class="form-hint" style="margin-left:12px;">使用 SillyTavern 当前已启用的世界书，按酒馆原生规则扫描蓝灯、绿灯条目后注入。</p>
+                    <div class="card-title">Текущий лорбук SillyTavern</div>
+                    <label class="check-row"><input type="checkbox" id="sd-shared-use-worldinfo"> Использовать текущий лорбук SillyTavern</label>
+                    <p class="form-hint" style="margin-left:12px;">Использовать лорбуки, включённые в SillyTavern сейчас: записи с синим и зелёным индикатором сканируются по штатным правилам SillyTavern и затем вставляются.</p>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">画图上传世界书</div>
-                    <label class="check-row"><input type="checkbox" id="sd-wb-enabled"> 启用画图上传世界书</label>
-                    <p class="form-hint" style="margin-left:12px;">支持常驻、关键词、禁用的简化过滤；可与酒馆当前世界书同时开启。</p>
-                    <p class="form-hint" style="margin-top:12px;">支持酒馆导出的 .json 世界书文件，可多选。</p>
+                    <div class="card-title">Лорбуки, загруженные для рисования</div>
+                    <label class="check-row"><input type="checkbox" id="sd-wb-enabled"> Включить лорбуки, загруженные для рисования</label>
+                    <p class="form-hint" style="margin-left:12px;">Поддерживается упрощённая фильтрация постоянных записей, записей по ключевым словам и отключённых; можно включать одновременно с текущим лорбуком SillyTavern.</p>
+                    <p class="form-hint" style="margin-top:12px;">Поддерживаются файлы лорбуков .json, экспортированные из SillyTavern; можно выбрать несколько.</p>
                     <input type="file" id="sd-wb-file-input" multiple accept=".json" style="display:none;">
                     <div id="sd-wb-dropzone" class="wb-dropzone">
                         <i class="fa-solid fa-cloud-arrow-up" style="font-size:24px;opacity:0.5;"></i>
-                        <p>点击或拖拽 .json 文件到此处</p>
+                        <p>Нажмите или перетащите сюда файлы .json</p>
                     </div>
                     <div id="sd-wb-uploaded-list" class="wb-book-list" style="margin-top:12px;"></div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">过滤设置</div>
+                    <div class="card-title">Настройки фильтрации</div>
                     <div class="form-group">
-                        <label class="form-label">过滤模式</label>
+                        <label class="form-label">Режим фильтрации</label>
                         <select id="sd-wb-filter-mode" class="input">
-                            <option value="auto">自动 (简化关键词过滤)</option>
-                            <option value="all_active">全部激活条目</option>
+                            <option value="auto">Автоматический (упрощённая фильтрация по ключевым словам)</option>
+                            <option value="all_active">Все активные записи</option>
                         </select>
-                        <p class="form-hint">自动模式：常驻条目始终注入；普通条目按关键词匹配；禁用条目排除。该过滤是画图模块简化规则，不完全等同酒馆原生世界书。</p>
+                        <p class="form-hint">Автоматический режим: постоянные записи вставляются всегда; обычные записи — при совпадении ключевых слов; отключённые записи пропускаются. Это упрощённые правила модуля рисования, они не полностью совпадают со штатной работой лорбуков SillyTavern.</p>
                     </div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">条目预览</div>
-                    <p class="form-hint">点击已上传的世界书可预览其条目</p>
+                    <div class="card-title">Просмотр записей</div>
+                    <p class="form-hint">Нажмите на загруженный лорбук, чтобы просмотреть его записи</p>
                     <div id="sd-wb-entries" class="wb-entry-list">
-                        <p class="form-hint">请先上传世界书</p>
+                        <p class="form-hint">Сначала загрузите лорбук</p>
                     </div>
                 </div>
 
                 <div class="action-status-row">
                     <div class="btn-group">
-                        <button class="btn btn-primary" type="button" data-sd-save-shared="" data-sd-status="sd-worldbook-status"><i class="fa-solid fa-floppy-disk"></i> 保存配置</button>
+                        <button class="btn btn-primary" type="button" data-sd-save-shared="" data-sd-status="sd-worldbook-status"><i class="fa-solid fa-floppy-disk"></i> Сохранить настройки</button>
                     </div>
                     <div id="sd-worldbook-status" class="status-text"></div>
                 </div>
 `,
         characters: `
                 <div class="view-header">
-                    <h2 class="view-title">角色标签</h2>
+                    <h2 class="view-title">Библиотека персонажей</h2>
 
                 </div>
 
-                <div class="char-management-layout sticky-tools"><div class="char-quick-tools"><input aria-label="搜索角色" id="sd-char-search" type="text" class="input" placeholder="搜索角色、别名或标签"><button id="sd-shared-char-add" class="btn btn-sm" type="button"><i class="fa-solid fa-plus"></i> 添加角色</button><button class="btn btn-sm btn-primary" type="button" data-sd-save-shared=""><i class="fa-solid fa-floppy-disk"></i> 保存角色</button></div>
-                    <details class="draw-disclosure char-library-options"><summary>角色库设置</summary><aside class="char-management-sidebar">
+                <div class="char-management-layout sticky-tools"><div class="char-quick-tools"><input aria-label="Поиск персонажей" id="sd-char-search" type="text" class="input" placeholder="Поиск по имени, псевдониму или тегам персонажа"><button id="sd-shared-char-add" class="btn btn-sm" type="button"><i class="fa-solid fa-plus"></i> Добавить персонажа</button><button class="btn btn-sm btn-primary" type="button" data-sd-save-shared=""><i class="fa-solid fa-floppy-disk"></i> Сохранить персонажей</button></div>
+                    <details class="draw-disclosure char-library-options"><summary>Настройки библиотеки персонажей</summary><aside class="char-management-sidebar">
                         <div class="card">
-                            <div class="card-title">角色概览</div>
+                            <div class="card-title">Обзор персонажей</div>
                             <div class="char-summary-grid">
                                 <div class="char-summary-item">
-                                    <div class="char-summary-label">总角色数</div>
+                                    <div class="char-summary-label">Всего персонажей</div>
                                     <div id="sd-draw-summary-characters-side" class="char-summary-value accent">0</div>
                                 </div>
                                 <div class="char-summary-item">
-                                    <div class="char-summary-label">当前预设</div>
-                                    <div id="sd-draw-summary-preset" class="char-summary-value">默认</div>
+                                    <div class="char-summary-label">Текущий пресет</div>
+                                    <div id="sd-draw-summary-preset" class="char-summary-value">По умолчанию</div>
                                 </div>
                             </div>
                         </div>
                         <div class="card">
-                            <div class="card-title">导入与导出</div>
+                            <div class="card-title">Импорт и экспорт</div>
                             <div class="btn-group">
 
-                                <button id="sd-shared-char-clear" class="btn btn-danger btn-sm" type="button"><i class="fa-solid fa-trash-can"></i> 清除全部</button>
-                                <button id="sd-shared-char-export" class="btn btn-sm" type="button"><i class="fa-solid fa-upload"></i> 导出</button>
-                                <label class="btn btn-sm" style="cursor:pointer;"><i class="fa-solid fa-download"></i> 导入<input type="file" id="sd-shared-char-import" accept=".json" style="display:none;"></label>
+                                <button id="sd-shared-char-clear" class="btn btn-danger btn-sm" type="button"><i class="fa-solid fa-trash-can"></i> Очистить всё</button>
+                                <button id="sd-shared-char-export" class="btn btn-sm" type="button"><i class="fa-solid fa-upload"></i> Экспортировать</button>
+                                <label class="btn btn-sm" style="cursor:pointer;"><i class="fa-solid fa-download"></i> Импортировать<input type="file" id="sd-shared-char-import" accept=".json" style="display:none;"></label>
 
                             </div>
-                            <p class="form-hint" style="margin-top:10px;">角色名、别名、外观、服装参考、动态标签、角色负向标签都会被画图流程直接使用。</p>
+                            <p class="form-hint" style="margin-top:10px;">Имя, псевдонимы, внешность, референсы одежды, динамические теги и негативные теги персонажа напрямую используются при рисовании.</p>
                         </div>
                         <div class="card">
                             <div id="sd-group-preset-root"></div>
@@ -128,7 +128,7 @@ ${danbooru ? `                        <div class="card">
                         <div class="card char-list-card">
                             <div class="char-list-card-header">
                                 <div>
-                                    <div class="card-title">角色列表</div>
+                                    <div class="card-title">Список персонажей</div>
 
                                 </div>
                                 <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
@@ -146,7 +146,7 @@ ${danbooru ? `                        <div class="card">
 `,
         gallery: `
                 <div class="view-header">
-                    <h2 class="view-title">图片管理</h2>
+                    <h2 class="view-title">Управление картинками</h2>
 
                 </div>
 
@@ -155,24 +155,24 @@ ${danbooru ? `                        <div class="card">
                         <div style="display:flex;gap:32px;">
                             <div style="text-align:center;">
                                 <div style="font-size:28px;font-weight:700;color:var(--accent);" id="sd-gallery-count">0</div>
-                                <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">图片数量</div>
+                                <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">Количество картинок</div>
                             </div>
                             <div style="text-align:center;">
                                 <div style="font-size:28px;font-weight:700;" id="sd-gallery-size">0 MB</div>
-                                <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">占用空间</div>
+                                <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">Занято места</div>
                             </div>
                         </div>
                         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                             <div style="display:flex;align-items:center;gap:6px;background:var(--bg-input);padding:6px 10px;border-radius:8px;border:1px solid var(--border);">
-                                <span style="font-size:12px;color:var(--text-secondary);">自动清理</span>
+                                <span style="font-size:12px;color:var(--text-secondary);">Автоочистка</span>
                                 <input id="sd-gallery-cache-days" type="number" class="input" style="width:50px;padding:4px 6px;min-height:28px;text-align:center;" value="3" min="1" max="30">
-                                <span style="font-size:12px;color:var(--text-secondary);">天</span>
+                                <span style="font-size:12px;color:var(--text-secondary);">дн.</span>
                                 <button id="sd-gallery-save-cache-days" class="btn btn-sm btn-icon" style="min-height:28px;width:28px;padding:0;"><i class="fa-solid fa-check"></i></button>
                             </div>
                             <div id="sd-gallery-status" class="status-text" style="flex:1 1 220px;min-width:180px;margin-top:0;"></div>
-                            <button id="sd-gallery-clear-expired" class="btn btn-sm"><i class="fa-solid fa-broom"></i> 清理过期</button>
-                            <button id="sd-gallery-clear-all" class="btn btn-sm btn-danger"><i class="fa-solid fa-trash"></i> 清空全部</button>
-                            <button id="sd-gallery-refresh" class="btn btn-sm"><i class="fa-solid fa-arrows-rotate"></i> 刷新</button>
+                            <button id="sd-gallery-clear-expired" class="btn btn-sm"><i class="fa-solid fa-broom"></i> Удалить старые</button>
+                            <button id="sd-gallery-clear-all" class="btn btn-sm btn-danger"><i class="fa-solid fa-trash"></i> Очистить всё</button>
+                            <button id="sd-gallery-refresh" class="btn btn-sm"><i class="fa-solid fa-arrows-rotate"></i> Обновить</button>
                         </div>
                     </div>
                     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-size:12px;color:var(--text-secondary);">
@@ -197,15 +197,15 @@ ${danbooru ? `                        <div class="card">
                             </label>
                             <span id="sd-gallery-save-by-folder-hint" data-image-save-folder-hint style="display:block;margin-left:22px;"></span>
                         </div>
-                        <div><button id="sd-gallery-open-folder" class="btn btn-sm" type="button">打开文件夹</button></div>
+                        <div><button id="sd-gallery-open-folder" class="btn btn-sm" type="button">Открыть папку</button></div>
                     </div>
                 </div>
 
                 <div id="sd-gallery-container" class="gallery-grid"></div>
                 <div id="sd-gallery-empty" class="gallery-empty" style="display:none;">
                     <i class="fa-solid fa-images"></i>
-                    <div>暂无图片</div>
-                    <p>楼层里生成的配图会出现在这里，点击缩略图可打开共享图库查看历史版本</p>
+                    <div>Картинок пока нет</div>
+                    <p>Здесь появляются иллюстрации, созданные для сообщений; щёлкните миниатюру, чтобы открыть общую галерею и посмотреть историю версий</p>
                 </div>
 `,
     };

@@ -29,11 +29,11 @@ export function isDrawRunPendingError(error) {
 export function isDrawRunCancelledError(error) {
     return error?.name === 'AbortError'
         || error?.code === 'DRAW_RUN_CANCELLED'
-        || error?.message === '已取消';
+        || error?.message === 'Отменено';
 }
 
 function userAbortError() {
-    const error = new Error('已取消');
+    const error = new Error('Отменено');
     error.name = 'AbortError';
     return error;
 }
@@ -83,7 +83,7 @@ export async function submitProviderDrawRun({
 } = {}) {
     const normalizedProvider = String(provider || '').trim();
     if (!ctx || !message || !Number.isSafeInteger(messageId) || messageId < 0) {
-        throw new DrawRunProductionError('当前楼层不可用，无法提交后台画图。', 'DRAW_RUN_TARGET_INVALID');
+        throw new DrawRunProductionError('Текущее сообщение недоступно, фоновое рисование не отправлено.', 'DRAW_RUN_TARGET_INVALID');
     }
     if (!normalizedProvider || typeof preparePlanner !== 'function'
         || typeof createGenerationRecipe !== 'function') {
@@ -91,7 +91,7 @@ export async function submitProviderDrawRun({
     }
     const targetSwipeIndex = Number.isInteger(message.swipe_id) ? message.swipe_id : 0;
     if (!Number.isSafeInteger(targetSwipeIndex) || targetSwipeIndex < 0) {
-        throw new DrawRunProductionError('当前 swipe 不可用，无法提交后台画图。', 'DRAW_RUN_TARGET_INVALID');
+        throw new DrawRunProductionError('Текущий swipe недоступен, фоновое рисование не отправлено.', 'DRAW_RUN_TARGET_INVALID');
     }
     const targetHash = hashSceneSource(String(message.mes ?? ''));
     const targetLength = String(message.mes ?? '').length;
@@ -99,7 +99,7 @@ export async function submitProviderDrawRun({
     // 完成后再次配图会追加新槽位，不替换既有图片；切换 Provider 也遵守同一入口约束。
     if (listActiveSwipeDrawRunMarkers(message).length > 0) {
         throw new DrawRunProductionError(
-            '该楼层当前版本已有后台画图任务，请等待完成或先取消。',
+            'Для текущей версии этого сообщения уже есть фоновая задача рисования. Дождитесь её завершения или сначала отмените её.',
             'DRAW_RUN_ALREADY_PENDING',
         );
     }
@@ -111,7 +111,7 @@ export async function submitProviderDrawRun({
         pendingJobs = await pendingJobsLoader();
     } catch (error) {
         throw new DrawRunProductionError(
-            '暂时无法确认该楼层是否仍有后台图片任务，请稍后重试。',
+            'Сейчас не удалось проверить, есть ли у этого сообщения активная фоновая задача рисования. Повторите попытку позже.',
             'DRAW_RUN_IMAGE_JOURNAL_UNAVAILABLE',
             { cause: error },
         );
@@ -125,27 +125,27 @@ export async function submitProviderDrawRun({
     ));
     if (hasLiveImageJob) {
         throw new DrawRunProductionError(
-            '该楼层当前版本仍有后台图片任务，请等待完成后再重新配图。',
+            'Для текущей версии этого сообщения всё ещё выполняется фоновая задача рисования. Дождитесь её завершения и создайте иллюстрацию заново.',
             'DRAW_RUN_IMAGE_JOB_PENDING',
         );
     }
 
-    emit(onStateChange, 'submitting', { label: '提交后台' });
+    emit(onStateChange, 'submitting', { label: 'Отправка в фон' });
     const status = await runBeforeMarker(() => statusLoader({ getHeaders, signal }), signal);
     if (signal?.aborted) {
-        const error = new Error('已取消');
+        const error = new Error('Отменено');
         error.name = 'AbortError';
         throw error;
     }
     if (status?.ready !== true) {
         throw new DrawRunProductionError(
-            `后台画图服务不可用。${SERVER_PLUGIN_COPY.install}也可关闭“后台任务”后使用浏览器流程。`,
+            `Сервис фонового рисования недоступен. ${SERVER_PLUGIN_COPY.install} Можно также выключить «Фоновые задачи» и работать через браузер.`,
             'DRAW_RUN_BACKEND_UNAVAILABLE',
         );
     }
     if (!isDrawingRuntimeHostCompatible(status)) {
         throw new DrawRunProductionError(
-            '请完成这一次后台升级，以后绘图功能随扩展更新。' + SERVER_PLUGIN_COPY.update,
+            'Завершите это одно обновление серверного плагина, дальше функции рисования будут обновляться вместе с расширением.' + SERVER_PLUGIN_COPY.update,
             'DRAW_RUN_BACKEND_OUTDATED',
         );
     }
@@ -156,7 +156,7 @@ export async function submitProviderDrawRun({
         signal,
     );
     if (signal?.aborted) {
-        const error = new Error('已取消');
+        const error = new Error('Отменено');
         error.name = 'AbortError';
         throw error;
     }

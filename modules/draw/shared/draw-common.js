@@ -77,25 +77,25 @@ export const ImageState = {
 };
 
 export const ErrorType = {
-    INPUT: { code: 'input', label: '正文输入', desc: '正文没有可用的配图内容' },
-    NETWORK: { code: 'network', label: '网络', desc: '连接超时或网络不稳定' },
-    AUTH: { code: 'auth', label: '认证', desc: '认证信息无效或过期' },
-    QUOTA: { code: 'quota', label: '额度', desc: '额度不足' },
-    BUSY: { code: 'busy', label: '繁忙', desc: '当前并发繁忙，请稍后重试' },
-    PARSE: { code: 'parse', label: '解析失败', desc: 'LLM 输出未解析为图片任务' },
-    LLM: { code: 'llm', label: 'LLM失败', desc: '场景分析失败' },
-    LLM_EMPTY: { code: 'llm_empty', label: '空回', desc: 'LLM 未返回内容' },
-    TIMEOUT: { code: 'timeout', label: '超时', desc: '请求超时' },
-    AGENT_CONFIG: { code: 'agent_config', label: 'Agent 配置', desc: '共享 Agent 主预设不可用' },
-    PROMPT_EXPANSION: { code: 'prompt_expansion', label: 'Prompt 展开', desc: 'Prompt 宏展开失败，请检查提示词中的变量宏' },
-    TOOL_PROTOCOL: { code: 'tool_protocol', label: 'Tool 协议', desc: '模型没有按要求调用场景规划 Tool' },
-    SCENE_SCHEMA: { code: 'scene_schema', label: '计划校验', desc: '模型提交的场景计划不符合契约' },
-    PROVIDER: { code: 'provider', label: 'Provider', desc: '模型 Provider 请求失败' },
-    SCENE_PLACEMENT: { code: 'scene_placement', label: '插图位置', desc: '正文位置已变化，未写入图片' },
-    ABORTED: { code: 'aborted', label: '已取消', desc: '场景规划已取消' },
-    UNKNOWN: { code: 'unknown', label: '错误', desc: '未知错误' },
-    JOB_EXPIRED: { code: 'job_expired', label: '后台任务已失效', desc: '后台任务已过期或被清理，可重新生成' },
-    JOB_NOT_SUBMITTED: { code: 'job_not_submitted', label: '任务未提交', desc: '后台任务未提交成功，可重新生成' },
+    INPUT: { code: 'input', label: 'Исходный текст', desc: 'В тексте нет содержимого для иллюстрации' },
+    NETWORK: { code: 'network', label: 'Сеть', desc: 'Время соединения истекло или сеть нестабильна' },
+    AUTH: { code: 'auth', label: 'Авторизация', desc: 'Данные авторизации недействительны или истекли' },
+    QUOTA: { code: 'quota', label: 'Лимит', desc: 'Исчерпан лимит' },
+    BUSY: { code: 'busy', label: 'Занято', desc: 'Сервер занят, повторите попытку позже' },
+    PARSE: { code: 'parse', label: 'Ошибка разбора', desc: 'Ответ LLM не удалось разобрать как задания для картинок' },
+    LLM: { code: 'llm', label: 'Сбой LLM', desc: 'Не удалось проанализировать сцену' },
+    LLM_EMPTY: { code: 'llm_empty', label: 'Пустой ответ', desc: 'LLM не вернула содержимое' },
+    TIMEOUT: { code: 'timeout', label: 'Таймаут', desc: 'Время запроса истекло' },
+    AGENT_CONFIG: { code: 'agent_config', label: 'Настройки агента', desc: 'Основной пресет общего агента недоступен' },
+    PROMPT_EXPANSION: { code: 'prompt_expansion', label: 'Подстановка промпта', desc: 'Не удалось подставить макросы в промпте. Проверьте макросы переменных в промпте' },
+    TOOL_PROTOCOL: { code: 'tool_protocol', label: 'Протокол инструментов', desc: 'Модель не вызвала инструмент планирования сцены, как требовалось' },
+    SCENE_SCHEMA: { code: 'scene_schema', label: 'Проверка плана', desc: 'План сцены, отправленный моделью, не соответствует контракту' },
+    PROVIDER: { code: 'provider', label: 'Provider', desc: 'Запрос к провайдеру модели не удался' },
+    SCENE_PLACEMENT: { code: 'scene_placement', label: 'Позиция иллюстрации', desc: 'Позиция в тексте изменилась, картинка не вставлена' },
+    ABORTED: { code: 'aborted', label: 'Отменено', desc: 'Планирование сцены отменено' },
+    UNKNOWN: { code: 'unknown', label: 'Ошибка', desc: 'Неизвестная ошибка' },
+    JOB_EXPIRED: { code: 'job_expired', label: 'Фоновая задача больше недействительна', desc: 'Фоновая задача устарела или была очищена; можно запустить генерацию заново' },
+    JOB_NOT_SUBMITTED: { code: 'job_not_submitted', label: 'Задача не отправлена', desc: 'Фоновая задача не была отправлена; можно запустить генерацию заново' },
 };
 
 export { DEFAULT_MESSAGE_FILTER_RULES } from './message-filter-rules.js';
@@ -187,14 +187,14 @@ export function classifyError(error) {
     const msg = String(error?.message || error || '').toLowerCase();
     if (msg.includes('network') || msg.includes('fetch') || msg.includes('failed to fetch')) return ErrorType.NETWORK;
     if (msg.includes('401') || msg.includes('key') || msg.includes('auth')) return ErrorType.AUTH;
-    if (msg.includes('429') || msg.includes('too many requests') || msg.includes('rate limit') || msg.includes('请求频繁') || msg.includes('busy')) return ErrorType.BUSY;
+    if (msg.includes('429') || msg.includes('too many requests') || msg.includes('rate limit') || msg.includes('Слишком много запросов') || msg.includes('busy')) return ErrorType.BUSY;
     if (msg.includes('402') || msg.includes('anlas') || msg.includes('quota')) return ErrorType.QUOTA;
     if (msg.includes('timeout') || msg.includes('abort')) return ErrorType.TIMEOUT;
-    if (msg.includes('输出为空') || msg.includes('empty_output') || msg.includes('未返回内容')) return ErrorType.LLM_EMPTY;
+    if (msg.includes('Пустой вывод') || msg.includes('empty_output') || msg.includes('Нет содержимого в ответе')) return ErrorType.LLM_EMPTY;
     if (msg.includes('parse') || msg.includes('json')) return ErrorType.PARSE;
-    if (msg.includes('无法解析') || msg.includes('未解析到图片任务')) return ErrorType.PARSE;
+    if (msg.includes('Не удалось разобрать') || msg.includes('Не найдено заданий для картинок')) return ErrorType.PARSE;
     if (msg.includes('llm') || msg.includes('xbgenraw')) return ErrorType.LLM;
-    return { ...ErrorType.UNKNOWN, desc: error?.message || '未知错误' };
+    return { ...ErrorType.UNKNOWN, desc: error?.message || 'Неизвестная ошибка' };
 }
 
 export function ensureDrawImageStyles(document = globalThis.document) {
@@ -329,7 +329,7 @@ export function buildImageHtml({ slotId, imgId, url, tags, title = '', positive,
     const isBusy = state === ImageState.SAVING || state === ImageState.REFRESHING;
     let indicator = '';
     if (state === ImageState.SAVING) indicator = IMAGE_SAVING_INDICATOR_HTML;
-    else if (state === ImageState.REFRESHING) indicator = '<div class="xb-nd-indicator"><i class="fa-solid fa-rotate" aria-hidden="true"></i> 生成中...</div>';
+    else if (state === ImageState.REFRESHING) indicator = '<div class="xb-nd-indicator"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Генерация...</div>';
 
     const lazyAttr = String(url || '').startsWith('data:') ? '' : 'loading="lazy"';
     // 标题只取 AI 生成的 title；缺省（旧数据/模型漏填）时宁可不显示，也不拿 TAG 充数。
@@ -337,19 +337,19 @@ export function buildImageHtml({ slotId, imgId, url, tags, title = '', positive,
     const titleMode = resolveImageTitleMode();
     const displayVersion = historyCount - currentIndex;
     const navPill = `<div class="xb-nd-nav-pill" data-total="${historyCount}" data-current="${currentIndex}">
-        <button class="xb-nd-nav-arrow" data-action="nav-prev" title="上一版本" ${currentIndex >= historyCount - 1 ? 'disabled' : ''}>${drawIconHtml('chevron-left')}</button>
+        <button class="xb-nd-nav-arrow" data-action="nav-prev" title="Предыдущая версия" ${currentIndex >= historyCount - 1 ? 'disabled' : ''}>${drawIconHtml('chevron-left')}</button>
         <span class="xb-nd-nav-text">${displayVersion} / ${historyCount}</span>
-        <button class="xb-nd-nav-arrow" data-action="nav-next" title="${currentIndex === 0 ? '重新生成' : '下一版本'}">${drawIconHtml('chevron-right')}</button>
+        <button class="xb-nd-nav-arrow" data-action="nav-next" title="${currentIndex === 0 ? 'Сгенерировать заново' : 'Следующая версия'}">${drawIconHtml('chevron-right')}</button>
     </div>`;
     const menuBusy = isBusy ? ' busy' : '';
     const menuHtml = `<div class="xb-nd-menu-wrap${menuBusy}">
-        <button class="xb-nd-menu-trigger" data-action="toggle-menu" title="操作">${drawIconHtml('ellipsis')}</button>
+        <button class="xb-nd-menu-trigger" data-action="toggle-menu" title="Действия">${drawIconHtml('ellipsis')}</button>
         <div class="xb-nd-dropdown">
             ${isPreview ? IMAGE_SAVE_BUTTON_HTML : ''}
-            <button data-action="open-gallery" title="放大">⤢</button>
-            <button data-action="refresh-image" title="重新生成">${drawIconHtml('rotate')}</button>
-            <button data-action="edit-tags" title="编辑TAG">${drawIconHtml('pen')}</button>
-            <button data-action="delete-image" title="删除">${drawIconHtml('xmark')}</button>
+            <button data-action="open-gallery" title="Увеличить">⤢</button>
+            <button data-action="refresh-image" title="Сгенерировать заново">${drawIconHtml('rotate')}</button>
+            <button data-action="edit-tags" title="Изменить теги">${drawIconHtml('pen')}</button>
+            <button data-action="delete-image" title="Удалить">${drawIconHtml('xmark')}</button>
         </div>
     </div>`;
 
@@ -461,7 +461,7 @@ function buildTagEditor(tags, failed) {
 // 未完成槽位的统一占位卡。label 由调用方按真实状态给出（等待生成 / 接回后台任务 /
 // 等待重新连接…），绝不伪造进度：chat 正文里只持久化 [image:slotId] 这个排版事实，
 // 状态文案永远是当前运行时和后端状态动态渲染出来的。
-export function buildPendingImageHtml({ slotId, messageId, index = 0, total = 0, label = '等待生成', loading = false }) {
+export function buildPendingImageHtml({ slotId, messageId, index = 0, total = 0, label = 'Ожидание генерации', loading = false }) {
     const progress = total > 0 ? `${Math.max(1, Number(index) || 1)} / ${total}` : '';
     return `<div class="xb-nd-img" data-slot-id="${escapeHtml(slotId)}" data-mesid="${escapeHtml(messageId)}" data-state="pending"${loading ? ' data-xb-draw-loading' : ''}>
 <div class="xb-nd-indicator">${drawIconHtml('clock')} ${escapeHtml(label)}${progress ? ` · ${progress}` : ''}</div>
@@ -946,7 +946,7 @@ async function renderPreviewsForMessageNow(messageId, {
                     messageId,
                     index: (activity || pendingSlot).index + 1,
                     total: (activity || pendingSlot).total,
-                    label: activity?.label || (pendingSlot.state === PendingJobState.CANCELLING ? '正在取消' : DRAW_SLOT_COPY.generating),
+                    label: activity?.label || (pendingSlot.state === PendingJobState.CANCELLING ? 'Отмена' : DRAW_SLOT_COPY.generating),
                 });
             } else if (displayData.isUngenerated) {
                 replacementHtml = buildUngeneratedImageHtml({ slotId, messageId,

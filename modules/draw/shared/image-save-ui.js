@@ -1,4 +1,4 @@
-const SAVE_LABEL = '保存到服务器';
+const SAVE_LABEL = 'Сохранить на сервер';
 const SAVING_LABEL = '保存中...';
 
 // Draw-owned static markup, shared by image cards, provider transitions and the gallery.

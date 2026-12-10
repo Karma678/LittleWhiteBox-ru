@@ -36,7 +36,7 @@ async function readBody(response) {
     try {
         text = await response.text();
     } catch (cause) {
-        throw new DrawRunClientError('读取后台 Draw Run 响应时连接中断', {
+        throw new DrawRunClientError('Соединение прервано при чтении ответа фоновой службы Draw Run', {
             code: 'draw_run_body_interrupted',
             retriable: true,
             cause,
@@ -62,7 +62,7 @@ export function createDrawRunClient({
 
     function requireActiveRequest(signal) {
         if (signal?.aborted) {
-            throw new DrawRunClientError('后台 Draw Run 请求已取消', {
+            throw new DrawRunClientError('Запрос к фоновой службе Draw Run отменён', {
                 code: 'draw_run_aborted',
             });
         }
@@ -94,7 +94,7 @@ export function createDrawRunClient({
                 });
             }
             if (body?.ok !== true) {
-                throw new DrawRunClientError('后台 Draw Run 返回了无效响应', {
+                throw new DrawRunClientError('Фоновая служба Draw Run вернула недопустимый ответ', {
                     code: 'draw_run_invalid_response',
                     status: response.status,
                 });
@@ -103,7 +103,7 @@ export function createDrawRunClient({
         } catch (error) {
             if (error instanceof DrawRunClientError) {
                 if (!timedOut || error.code !== 'draw_run_body_interrupted') throw error;
-                throw new DrawRunClientError('后台 Draw Run 请求超时', {
+                throw new DrawRunClientError('Время запроса к фоновой службе Draw Run истекло', {
                     code: 'draw_run_timeout',
                     retriable: true,
                     cause: error,
@@ -112,10 +112,10 @@ export function createDrawRunClient({
             const externallyAborted = signal?.aborted === true;
             throw new DrawRunClientError(
                 externallyAborted
-                    ? '后台 Draw Run 请求已取消'
+                    ? 'Запрос к фоновой службе Draw Run отменён'
                     : timedOut
-                        ? '后台 Draw Run 请求超时'
-                        : '无法连接后台 Draw Run 服务',
+                        ? 'Время запроса к фоновой службе Draw Run истекло'
+                        : 'Не удаётся подключиться к фоновой службе Draw Run',
                 {
                     code: externallyAborted
                         ? 'draw_run_aborted'
@@ -136,7 +136,7 @@ export function createDrawRunClient({
         async listRuns(options = {}) {
             const body = await request('', options);
             if (!Array.isArray(body.runs)) {
-                throw new DrawRunClientError('后台 Draw Run 列表格式无效', { code: 'draw_run_invalid_response' });
+                throw new DrawRunClientError('Недопустимый формат списка от фоновой службы Draw Run', { code: 'draw_run_invalid_response' });
             }
             return body.runs;
         },
@@ -144,7 +144,7 @@ export function createDrawRunClient({
             const expectedRunId = String(runId || '');
             const body = await request(`/${encodeURIComponent(expectedRunId)}`, options);
             if (!body.run || typeof body.run !== 'object' || body.run.id !== expectedRunId) {
-                throw new DrawRunClientError('后台 Draw Run 详情格式无效', { code: 'draw_run_invalid_response' });
+                throw new DrawRunClientError('Недопустимый формат сведений от фоновой службы Draw Run', { code: 'draw_run_invalid_response' });
             }
             return body.run;
         },
@@ -159,7 +159,7 @@ export function createDrawRunClient({
                 return { id: expectedRunId, state: 'cancelled' };
             }
             if (!body.run || typeof body.run !== 'object' || body.run.id !== expectedRunId) {
-                throw new DrawRunClientError('后台 Draw Run 取消响应格式无效', { code: 'draw_run_invalid_response' });
+                throw new DrawRunClientError('Недопустимый формат ответа на отмену от фоновой службы Draw Run', { code: 'draw_run_invalid_response' });
             }
             return body.run;
         },

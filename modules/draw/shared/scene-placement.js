@@ -12,7 +12,7 @@ export class ScenePlacementError extends Error {
 export function assertSceneSourceUnchanged(sourceText, expectedHash) {
     const actualHash = hashSceneSource(sourceText);
     if (!expectedHash || actualHash !== expectedHash) {
-        throw new ScenePlacementError('正文已在场景规划后发生变化，已拒绝写入图片占位符。', 'SCENE_SOURCE_CHANGED');
+        throw new ScenePlacementError('Текст изменился после планирования сцены; запись метки места для картинки отклонена.', 'SCENE_SOURCE_CHANGED');
     }
     return actualHash;
 }
@@ -27,16 +27,16 @@ export function bindScenePlanSource(tasks, sceneSource, currentText) {
 function resolvePlacementOffset(sourceText, placement, sourceHash) {
     if (placement?.mode === 'tail') return sourceText.length;
     if (placement?.mode !== 'source') {
-        throw new ScenePlacementError('图片任务缺少有效 placement。');
+        throw new ScenePlacementError('В задаче рисования нет допустимого placement.');
     }
     const expected = Number.isSafeInteger(placement.sourceLength)
         ? hashSceneSource(sourceText.slice(0, placement.sourceLength)) : sourceHash;
     if (placement.sourceHash !== expected) {
-        throw new ScenePlacementError('图片任务不属于当前正文。', 'SCENE_SOURCE_CHANGED');
+        throw new ScenePlacementError('Задача рисования не относится к текущему тексту.', 'SCENE_SOURCE_CHANGED');
     }
     const offset = Number(placement.offset);
     if (!Number.isInteger(offset) || offset < 0 || offset > sourceText.length) {
-        throw new ScenePlacementError('图片任务包含无效正文 offset。');
+        throw new ScenePlacementError('Задача рисования содержит недопустимое смещение (offset) в тексте.');
     }
     return offset;
 }

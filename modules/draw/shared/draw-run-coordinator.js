@@ -25,9 +25,9 @@ export class DrawRunSubmissionError extends Error {
 
 function emit(onStateChange, phase, detail = {}) {
     try {
-        onStateChange?.(phase, { label: phase === 'submitting' ? '提交后台'
-            : phase === 'accepted' ? '提交后台完成，可关闭页面'
-                : phase === 'uncertain' ? '正在确认后台任务' : '提交失败', ...detail });
+        onStateChange?.(phase, { label: phase === 'submitting' ? 'Отправка в фон'
+            : phase === 'accepted' ? 'Задача отправлена в фон, страницу можно закрыть'
+                : phase === 'uncertain' ? 'Подтверждение фоновой задачи' : 'Не удалось отправить', ...detail });
     } catch (error) { console.warn('[Draw Run] 状态提示失败:', error); }
 }
 
@@ -88,24 +88,24 @@ export async function submitDrawRun({ ctx, getCurrentContext, message, messageId
     const marker = createDrawRunMarker({ provider: envelope.imageProvider, sourceHash: envelope.sourceHash,
         targetHash, sourceLength: targetLength, createdAt: now(), automatic });
     const assertTarget = () => {
-        if (signal?.aborted) throw new DrawRunSubmissionError('已取消', 'DRAW_RUN_CANCELLED');
+        if (signal?.aborted) throw new DrawRunSubmissionError('Отменено', 'DRAW_RUN_CANCELLED');
         const live = getCurrentContext();
         if (live?.chat !== ctx?.chat || live?.chat?.[messageId] !== message
             || (message.swipe_id ?? 0) !== targetSwipeIndex) {
-            throw new DrawRunSubmissionError('聊天或楼层已切换，未提交后台画图。', 'DRAW_RUN_TARGET_CHANGED');
+            throw new DrawRunSubmissionError('Чат или сообщение переключены, фоновое рисование не отправлено.', 'DRAW_RUN_TARGET_CHANGED');
         }
         const prefix = String(message.mes ?? '').slice(0, targetLength);
         if (hashSceneSource(prefix) !== targetHash
             || hashSceneSource(normalizeMessageSceneSourceText(prefix)) !== envelope.sourceHash) {
-            throw new DrawRunSubmissionError('原有正文已修改，未提交后台画图。', 'DRAW_RUN_SOURCE_CHANGED');
+            throw new DrawRunSubmissionError('Исходный текст изменён, фоновое рисование не отправлено.', 'DRAW_RUN_SOURCE_CHANGED');
         }
-        if (isMessageBeingEdited(messageId)) throw new DrawRunSubmissionError('请先结束楼层编辑。', 'DRAW_RUN_MESSAGE_EDITING');
+        if (isMessageBeingEdited(messageId)) throw new DrawRunSubmissionError('Сначала завершите редактирование сообщения.', 'DRAW_RUN_MESSAGE_EDITING');
     };
     assertTarget();
     if (listActiveSwipeDrawRunMarkers(message).length) {
-        throw new DrawRunSubmissionError('该楼层已有后台画图任务。', 'DRAW_RUN_ALREADY_PENDING');
+        throw new DrawRunSubmissionError('Для этого сообщения уже есть фоновая задача рисования.', 'DRAW_RUN_ALREADY_PENDING');
     }
-    if (!owner) throw new DrawRunSubmissionError('当前聊天不可用。', 'DRAW_RUN_TARGET_INVALID');
+    if (!owner) throw new DrawRunSubmissionError('Текущий чат недоступен.', 'DRAW_RUN_TARGET_INVALID');
     const headers = { ...ctx.getRequestHeaders(), ...runtimeHeaders };
     const target = { ctx, message, messageId, swipeIndex: targetSwipeIndex, runId, marker, syncActiveSwipe, requestSave };
     setDrawRunMarker(target);
@@ -117,7 +117,7 @@ export async function submitDrawRun({ ctx, getCurrentContext, message, messageId
             submission: { owner, marker, messageDate: message.send_date ?? null },
             delivery: { mode: 'slots', chatId: String(ctx.chatId), messageId: String(messageId), swipeIndex: targetSwipeIndex, retainWithoutSlot: true },
             gallery: { chatId: String(ctx.chatId), messageId: String(messageId), characterName: message.name || '' }, items: [] });
-        if (!record) throw new DrawRunSubmissionError('该楼层已有后台画图任务。', 'DRAW_RUN_ALREADY_PENDING');
+        if (!record) throw new DrawRunSubmissionError('Для этого сообщения уже есть фоновая задача рисования.', 'DRAW_RUN_ALREADY_PENDING');
         assertTarget();
     } catch (error) {
         clearDrawRunMarker(target);
@@ -157,7 +157,7 @@ export async function submitDrawRun({ ctx, getCurrentContext, message, messageId
             await journal.forget(record.jobId, record.leaseId);
             record = null;
             emit(onStateChange, 'failed', { runId, reason: body.code });
-            throw new DrawRunSubmissionError(body.error || `后台拒绝了画图任务（HTTP ${response.status}）。`,
+            throw new DrawRunSubmissionError(body.error || `Сервер отклонил задачу рисования (HTTP ${response.status}).`,
                 body.code || 'DRAW_RUN_REJECTED', { status: response.status });
         }
         emit(onStateChange, 'uncertain', { runId, status: response.status });

@@ -76,26 +76,26 @@ function isPlainObject(value) {
  * @param {{ usedNames?: string[] }} [options]
  */
 export function normalizeToolDefinition(raw, { usedNames = [] } = {}) {
-    if (!isPlainObject(raw)) throw new Error('代码必须 return 一个对象：{ name, description, parameters, action }');
+    if (!isPlainObject(raw)) throw new Error('Код должен возвращать через return объект: { name, description, parameters, action }');
     const name = typeof raw.name === 'string' ? raw.name.trim() : '';
     if (!TOOL_NAME_PATTERN.test(name)) {
-        throw new Error(`工具名无效：“${name}”。只能用字母、数字、下划线，不能以数字开头，最长 64 字符`);
+        throw new Error(`Недопустимое имя инструмента: «${name}». Допустимы только буквы, цифры и подчёркивания, имя не может начинаться с цифры, максимум 64 символа`);
     }
-    if (name === SUBMIT_SCENE_PLAN_TOOL_NAME) throw new Error(`工具名不能叫 ${SUBMIT_SCENE_PLAN_TOOL_NAME}（它是场景规划的提交工具）`);
-    if (SCENE_PLANNER_HANDOFF_NAMES.includes(name)) throw new Error(`工具名不能叫 ${name}（它是场景规划的交接工具）`);
-    if (new Set(usedNames).has(name)) throw new Error(`工具名重复：${name}`);
-    if (raw.description !== undefined && typeof raw.description !== 'string') throw new Error('description 必须是字符串');
+    if (name === SUBMIT_SCENE_PLAN_TOOL_NAME) throw new Error(`Имя инструмента не может быть ${SUBMIT_SCENE_PLAN_TOOL_NAME} (это инструмент отправки плана сцены)`);
+    if (SCENE_PLANNER_HANDOFF_NAMES.includes(name)) throw new Error(`Имя инструмента не может быть ${name} (это инструмент передачи данных планирования сцены)`);
+    if (new Set(usedNames).has(name)) throw new Error(`Имя инструмента повторяется: ${name}`);
+    if (raw.description !== undefined && typeof raw.description !== 'string') throw new Error('description должен быть строкой');
     const parameters = raw.parameters === undefined ? { type: 'object', properties: {} } : raw.parameters;
     if (!isPlainObject(parameters) || parameters.type !== 'object') {
-        throw new Error('parameters 必须是 JSON Schema 对象，且 type 为 "object"');
+        throw new Error('parameters должен быть объектом JSON Schema с type "object"');
     }
-    if (parameters.properties !== undefined && !isPlainObject(parameters.properties)) throw new Error('parameters.properties 必须是对象');
-    if (parameters.required !== undefined && !Array.isArray(parameters.required)) throw new Error('parameters.required 必须是数组');
+    if (parameters.properties !== undefined && !isPlainObject(parameters.properties)) throw new Error('parameters.properties должен быть объектом');
+    if (parameters.required !== undefined && !Array.isArray(parameters.required)) throw new Error('parameters.required должен быть массивом');
     let cloned;
     try {
         cloned = JSON.parse(JSON.stringify(parameters));
     } catch {
-        throw new Error('parameters 必须能序列化成 JSON');
+        throw new Error('parameters должен быть сериализуем в JSON');
     }
     return {
         name,
@@ -130,7 +130,7 @@ export function normalizeToolDefinitions(rawList) {
 
 export function clipText(text, limit) {
     const value = String(text ?? '');
-    return value.length > limit ? `${value.slice(0, limit)}…（已截断，共 ${value.length} 字）` : value;
+    return value.length > limit ? `${value.slice(0, limit)}… (обрезано, всего символов: ${value.length})` : value;
 }
 
 /** 工具返回值 → 给模型的文本：字符串原样，其余 JSON 化；undefined 视作空对象。 */
@@ -169,13 +169,13 @@ export async function resolveCustomToolDefinitions(layout, host, { signal } = {}
     if (!blocks.length) return [];
     if (!host || typeof host.define !== 'function') {
         throw new ScenePlannerError(
-            '附带工具缺少执行环境，无法运行。',
+            'Для прикреплённого инструмента нет среды выполнения, запустить его невозможно.',
             'CUSTOM_TOOL_HOST_MISSING',
         );
     }
     const definitions = [];
     for (const block of blocks) {
-        const label = String(block.name || '').trim() || '附带工具';
+        const label = String(block.name || '').trim() || 'Прикреплённый инструмент';
         try {
             assertToolCodeLength(block.tool.code);
             const raw = await host.define(block.id, block.tool.code, { signal });
@@ -183,7 +183,7 @@ export async function resolveCustomToolDefinitions(layout, host, { signal } = {}
         } catch (error) {
             if (error?.name === 'AbortError') throw error;
             throw new ScenePlannerError(
-                `消息“${label}”的附带工具无法使用：${error?.message || '未知错误'}`,
+                `Прикреплённый инструмент сообщения «${label}» недоступен: ${error?.message || 'неизвестная ошибка'}`,
                 'CUSTOM_TOOL_INVALID',
                 { blockId: block.id },
                 { cause: error },

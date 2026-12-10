@@ -212,7 +212,7 @@ async function readError(response, signal) {
         return body.toString('utf8') || `HTTP ${status}`;
     } catch (error) {
         if (signal?.aborted) throw error;
-        return `HTTP ${status}（错误响应读取失败：${String(error?.message || error).slice(0, 200)}）`;
+        return `HTTP ${status} (не удалось прочитать ответ с ошибкой: ${String(error?.message || error).slice(0, 200)})`;
     }
 }
 
@@ -440,7 +440,7 @@ async function testConnection({ url, baseUrl, key, payload, multipart, insecure,
     // 400/402 视为“连通”（鉴权通过但参数/额度问题），401 视为 key 无效。
     if (status === 401) {
         response.destroy();
-        return { ok: false, status, error: 'API Key 无效' };
+        return { ok: false, status, error: 'Недействительный API-ключ' };
     }
     if (responseIsSuccessful(response) || status === 400 || status === 402) {
         response.destroy();

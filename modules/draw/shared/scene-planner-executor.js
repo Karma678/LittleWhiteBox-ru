@@ -28,7 +28,7 @@ const ERROR_SOURCE = "modules/draw/shared/scene-planner-executor.js";
 // 只在确实重试过（N>0）时才加；不改错误码，也不影响是否重试的判定（判定发生在这之前）。
 function annotateRetryCount(error, retryCount) {
     if (!(retryCount > 0) || !error || typeof error !== 'object') return error;
-    const suffix = `（已自动重试 ${retryCount} 次）`;
+    const suffix = ` (автоматических повторов: ${retryCount})`;
     try {
         if (typeof error.message === 'string' && !error.message.endsWith(suffix)) error.message += suffix;
         const details = error.details;
@@ -49,12 +49,12 @@ function assertPreparedScenePlanner(prepared) {
         || !prompt
         || typeof prompt.systemPrompt !== 'string'
         || !validationContext?.sceneSource) {
-        throw new ScenePlannerError('Scene Planner 预处理结果无效。', 'PREPARED_INPUT_INVALID');
+        throw new ScenePlannerError('Недопустимый результат предварительной обработки планировщика сцены.', 'PREPARED_INPUT_INVALID');
     }
     try {
         assertScenePlannerMessages(prompt.messages);
     } catch (error) {
-        throw new ScenePlannerError(`Scene Planner 预处理消息无效：${error.message}`, 'PREPARED_INPUT_INVALID', null, { cause: error });
+        throw new ScenePlannerError(`Недопустимое сообщение предварительной обработки планировщика сцены: ${error.message}`, 'PREPARED_INPUT_INVALID', null, { cause: error });
     }
     assertSubmitScenePlanTool(prepared.planner.tool);
     try { assertScenePlannerHandoffContext(prompt.messages, prepared.planner.handoffTools); }
@@ -72,7 +72,7 @@ function readPreparedCustomTools(prepared) {
     try {
         return normalizeToolDefinitions(raw);
     } catch (error) {
-        throw new ScenePlannerError(`Scene Planner 预处理结果里的自定义工具无效：${error?.message || '未知错误'}`, 'PREPARED_INPUT_INVALID', null, { cause: error });
+        throw new ScenePlannerError(`Недопустимый пользовательский инструмент в результате предварительной обработки планировщика сцены: ${error?.message || 'неизвестная ошибка'}`, 'PREPARED_INPUT_INVALID', null, { cause: error });
     }
 }
 
@@ -185,7 +185,7 @@ export async function executePreparedScenePlanner(prepared, options = {}) {
     // 已解析的工具定义必须配对本次运行的沙盒宿主。
     if (customTools.length && typeof options.customToolHost?.invoke !== 'function') {
         const error = new ScenePlannerError(
-            '附带工具缺少执行环境，无法运行。',
+            'Для прикреплённого инструмента нет среды выполнения, запустить его невозможно.',
             'CUSTOM_TOOL_HOST_MISSING',
         );
         diagnostic.fail(error, { stage: 'config' });
@@ -213,7 +213,7 @@ export async function executePreparedScenePlanner(prepared, options = {}) {
             throw error instanceof ScenePlannerError
                 ? error
                 : new ScenePlannerError(
-                    `场景计划校验失败：${error?.message || '未知错误'}`,
+                    `План сцены не прошёл проверку: ${error?.message || 'неизвестная ошибка'}`,
                     'TOOL_ARGUMENTS_SCHEMA_INVALID',
                     null,
                     { cause: error },
@@ -266,10 +266,10 @@ export async function executePreparedScenePlanner(prepared, options = {}) {
                 );
                 const delayMs = computePlannerRetryDelay(retryNumber, retry, options.random);
                 (logger?.warn || logger?.info)?.call(logger, 'novelDrawLlm',
-                    `Scene Planner 请求失败，${delayMs}ms 后进行第 ${retryNumber}/${retry.maxRetries} 次重试: ${error?.message || error}`,
+                    `Запрос планировщика сцены не удался; повтор ${retryNumber}/${retry.maxRetries} через ${delayMs} мс: ${error?.message || error}`,
                     { code: error?.code });
                 // xbLog 默认不写 console，F12 看不到；和 scene-planner-debug 一样直接输出一行（console.log，不走被监控的 warn/error）。
-                logScenePlannerDiagnostic(`请求失败，第 ${retryNumber}/${retry.maxRetries} 次重试将在 ${delayMs}ms 后开始`, {
+                logScenePlannerDiagnostic(`Запрос не удался; повтор ${retryNumber}/${retry.maxRetries} начнётся через ${delayMs} мс`, {
                     requestId: diagnostic.id,
                     ...(Number.isInteger(failedAttempt) && failedAttempt > 0 ? { attempt: failedAttempt } : {}),
                     retry: retryNumber,
@@ -291,12 +291,12 @@ export async function executePreparedScenePlanner(prepared, options = {}) {
                     await sleep(delayMs, options.signal);
                     continue;
                 } catch {
-                    const aborted = new ScenePlannerError('场景规划已取消。', 'REQUEST_ABORTED', null, { cause: error });
+                    const aborted = new ScenePlannerError('Планирование сцены отменено.', 'REQUEST_ABORTED', null, { cause: error });
                     diagnostic.fail(aborted, { stage: 'request', terminationReason: 'abort' });
                     throw aborted;
                 }
             }
-            logger?.error?.('novelDrawLlm', `Scene Planner 请求失败: ${error?.message || error}`, {
+            logger?.error?.('novelDrawLlm', `Запрос планировщика сцены не удался: ${error?.message || error}`, {
                 code: error?.code,
                 ...(retryNumber ? { retries: retryNumber } : {}),
             });
@@ -311,7 +311,7 @@ export async function executePreparedScenePlanner(prepared, options = {}) {
                 throw error;
             }
             const wrapped = annotateRetryCount(new ScenePlannerError(
-                `Scene Planner 请求失败：${error?.message || '未知错误'}`,
+                `Запрос планировщика сцены не удался: ${error?.message || 'неизвестная ошибка'}`,
                 'PROVIDER_REQUEST_FAILED',
                 null,
                 { cause: error },
@@ -340,7 +340,7 @@ export async function executePreparedScenePlanner(prepared, options = {}) {
     });
 
     diagnostic.succeed({ stage: 'parse', imageTaskCount: tasks.length });
-    logger?.info?.('novelDrawLlm', `submit_scene_plan 已接收 ${tasks.length} 个图片任务`, {
+    logger?.info?.('novelDrawLlm', `submit_scene_plan принял задач для картинок: ${tasks.length}`, {
         provider: response.providerConfig?.provider,
         model: response.providerConfig?.model,
     });

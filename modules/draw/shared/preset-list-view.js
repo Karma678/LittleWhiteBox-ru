@@ -36,9 +36,9 @@ export function writeCollapsed(document, listId, collapsed) {
 }
 
 const DEFAULT_MENU_ITEMS = [
-    { action: 'duplicate', label: '复制', icon: 'fa-clone' },
-    { action: 'export', label: '导出', icon: 'fa-share-from-square' },
-    { action: 'delete', label: '删除', icon: 'fa-trash', danger: true },
+    { action: 'duplicate', label: 'Создать копию', icon: 'fa-clone' },
+    { action: 'export', label: 'Экспортировать', icon: 'fa-share-from-square' },
+    { action: 'delete', label: 'Удалить', icon: 'fa-trash', danger: true },
 ];
 
 /**
@@ -116,13 +116,13 @@ export function createPresetListView({
             const thumb = String(preset[thumbnailKey] || '').trim();
             return `
         <div class="preset-row preset-card-grid${selected ? ' selected' : ''}" role="listitem" tabindex="0" data-preset-id="${pid}"${selected ? ' aria-current="true"' : ''}>
-            <span class="preset-thumb" role="button" tabindex="0" data-preset-drag="${pid}" title="按住拖动调整顺序，也可聚焦后按 ↑ / ↓" aria-label="拖动调整${escapeHtml(noun)} ${pname} 的顺序">${thumb
+            <span class="preset-thumb" role="button" tabindex="0" data-preset-drag="${pid}" title="Удерживайте и перетаскивайте, чтобы изменить порядок; также можно выбрать элемент и нажимать ↑ / ↓" aria-label="Перетащите, чтобы изменить порядок: ${escapeHtml(noun)} ${pname}">${thumb
                 ? `<img src="${escapeHtml(thumb)}" alt="" draggable="false">`
                 : ''}</span>
-            <input type="text" class="preset-row-name inline-name" value="${pname}" placeholder="${escapeHtml(noun)}名称" title="点一下改名（Enter 确认，Esc 还原）" aria-label="${escapeHtml(noun)}名称" autocomplete="off">
+            <input type="text" class="preset-row-name inline-name" value="${pname}" placeholder="Название (${escapeHtml(noun)})" title="Нажмите, чтобы переименовать (Enter — подтвердить, Esc — вернуть)" aria-label="Название (${escapeHtml(noun)})" autocomplete="off">
             <span class="char-menu-wrap" data-card-menu>
-                <button type="button" class="char-action-button char-menu-button" data-preset-action="menu" data-preset-id="${pid}" title="更多操作" aria-label="更多操作 ${pname}" aria-haspopup="menu" aria-expanded="false"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button>
-                <div class="char-menu" role="menu" aria-label="更多操作 ${pname}" hidden>${items}
+                <button type="button" class="char-action-button char-menu-button" data-preset-action="menu" data-preset-id="${pid}" title="Другие действия" aria-label="Другие действия: ${pname}" aria-haspopup="menu" aria-expanded="false"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button>
+                <div class="char-menu" role="menu" aria-label="Другие действия: ${pname}" hidden>${items}
                 </div>
             </span>
         </div>`;
@@ -130,10 +130,10 @@ export function createPresetListView({
         return `
         <div class="preset-row${selected ? ' selected' : ''}" role="listitem" tabindex="0" data-preset-id="${pid}"${selected ? ' aria-current="true"' : ''}>
             ${withHandle ? `<span class="char-drag-handle" role="button" tabindex="0" data-preset-drag="${pid}" title="拖动调整顺序，也可聚焦后按 ↑ / ↓" aria-label="拖动调整${escapeHtml(noun)} ${pname} 的顺序">⋮⋮</span>` : ''}
-            <input type="text" class="preset-row-name inline-name" value="${pname}" placeholder="${escapeHtml(noun)}名称" title="点一下改名（Enter 确认，Esc 还原）" aria-label="${escapeHtml(noun)}名称" autocomplete="off">
+            <input type="text" class="preset-row-name inline-name" value="${pname}" placeholder="Название (${escapeHtml(noun)})" title="Нажмите, чтобы переименовать (Enter — подтвердить, Esc — вернуть)" aria-label="Название (${escapeHtml(noun)})" autocomplete="off">
             <span class="char-menu-wrap" data-card-menu>
-                <button type="button" class="char-action-button char-menu-button" data-preset-action="menu" data-preset-id="${pid}" title="更多操作" aria-label="更多操作 ${pname}" aria-haspopup="menu" aria-expanded="false"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button>
-                <div class="char-menu" role="menu" aria-label="更多操作 ${pname}" hidden>${items}
+                <button type="button" class="char-action-button char-menu-button" data-preset-action="menu" data-preset-id="${pid}" title="Другие действия" aria-label="Другие действия: ${pname}" aria-haspopup="menu" aria-expanded="false"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button>
+                <div class="char-menu" role="menu" aria-label="Другие действия: ${pname}" hidden>${items}
                 </div>
             </span>
         </div>`;
@@ -251,7 +251,7 @@ export function createPresetListView({
         const folded = isCollapsed();
         toggle.classList.toggle('collapsed', folded);
         toggle.setAttribute('aria-expanded', String(!folded));
-        toggle.setAttribute('aria-label', `${folded ? '展开' : '折叠'}${noun}列表`);
+        toggle.setAttribute('aria-label', `${folded ? 'Развернуть' : 'Свернуть'} список (${noun})`);
         if (boundToggle !== toggle) {
             boundToggle?.removeEventListener('click', handleToggle);
             toggle.addEventListener('click', handleToggle);
@@ -277,7 +277,7 @@ export function createPresetListView({
         // eslint-disable-next-line no-unsanitized/property -- 名称与 id 都经注入的 escapeHtml 转义，其余是固定标记
         list.innerHTML = shown.length
             ? shown.map(preset => rowMarkup(preset, current, !folded)).join('')
-            : `<div class="preset-list-empty">暂无${escapeHtml(noun)}</div>`;
+            : `<div class="preset-list-empty">Пока нет: ${escapeHtml(noun)}</div>`;
         syncToggle();
         bind();
         ensureSortable();

@@ -45,7 +45,7 @@ export function isCharacterRowToggleTarget(target) {
 }
 
 /** 吸顶栏里的保存状态（已保存 / 保存中… / 未保存：原因）；state 同 auto-save.js 的 onStatus。 */
-export function renderCharacterSaveStatus(state = 'saved', text = '已保存', escapeHtml = defaultEscapeHtml) {
+export function renderCharacterSaveStatus(state = 'saved', text = 'Сохранено', escapeHtml = defaultEscapeHtml) {
     return `<span class="char-save-status" role="status" aria-live="polite" data-state="${escapeHtml(state)}">${escapeHtml(text)}</span>`;
 }
 

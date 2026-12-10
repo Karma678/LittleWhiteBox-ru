@@ -12,9 +12,9 @@ let requestGeneration = 0;
 
 function createAbortError() {
     try {
-        return new DOMException('图片生成已取消', 'AbortError');
+        return new DOMException('Генерация картинки отменена', 'AbortError');
     } catch {
-        const error = new Error('图片生成已取消');
+        const error = new Error('Генерация картинки отменена');
         error.name = 'AbortError';
         return error;
     }
@@ -26,7 +26,7 @@ function getDrawFacade() {
         typeof facade.prepareGeneration !== 'function'
         && typeof facade.generateImage !== 'function'
     )) {
-        throw new Error('画图模块未启用');
+        throw new Error('Модуль рисования не включён');
     }
     return facade;
 }
@@ -35,7 +35,7 @@ async function buildDescriptor(input = {}) {
     const facade = getDrawFacade();
     const payload = typeof input === 'string' ? { prompt: input } : (input || {});
     const prompt = String(payload.prompt || '').trim();
-    if (!prompt) throw new Error('无效的图片标签');
+    if (!prompt) throw new Error('Недопустимый тег картинки');
     const cacheEnabled = payload.cache !== false;
     const provider = String(facade.getProvider?.() || 'disabled');
     const generationPlan = typeof facade.prepareGeneration === 'function'

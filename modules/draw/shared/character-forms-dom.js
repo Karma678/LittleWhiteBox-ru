@@ -15,13 +15,13 @@ export const FORM_FIELD_KEY = 'sdFormField';
 const FORM_FIELD_ATTR = 'data-sd-form-field';
 
 const FIELD_SPECS = Object.freeze([
-    { field: 'name', label: '形态名称', placeholder: '形态名称' },
-    { field: 'type', label: '类型', placeholder: '例如 girl / boy / no humans' },
+    { field: 'name', label: 'Название формы', placeholder: 'Название формы' },
+    { field: 'type', label: 'Тип', placeholder: '例如 girl / boy / no humans' },
     { field: 'appearance', group: 'fixedAppearance' }, // 与 negativeTags 一起放进“固定外貌”分组（createFixedAppearanceGroup）
     { field: 'negativeTags', group: 'fixedAppearance' },
     { field: 'danbooruTag', label: 'Danbooru Tag', placeholder: '可选' },
-    { field: 'outfits', label: '服装参考（每行一套，行首加 # 停用）', placeholder: '校服 = white shirt, pleated skirt', multiline: true },
-    { field: 'dynamicStates', label: `${EXTRA_TAGS_COPY.title}（每行一条，行首加 # 停用）`, placeholder: '脸红 = blush, looking away', multiline: true },
+    { field: 'outfits', label: 'Референсы одежды (по одному на строку; # в начале строки отключает)', placeholder: 'школьная форма = white shirt, pleated skirt', multiline: true },
+    { field: 'dynamicStates', label: `${EXTRA_TAGS_COPY.title} (по одному на строку; # в начале строки отключает)`, placeholder: 'румянец = blush, looking away', multiline: true },
 ]);
 
 /**

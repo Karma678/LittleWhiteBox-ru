@@ -74,31 +74,31 @@ export function normalizeDrawRunHandoff(run, marker) {
     const manifest = run?.handoffManifest;
     if (!runId || !['dispatched', 'child_expired'].includes(run?.state)
         || !provider || !sourceHash || !targetHash || !manifest) {
-        throw new DrawRunAdoptionError('Draw Run 尚未产生可接管的图片任务');
+        throw new DrawRunAdoptionError('Draw Run ещё не создал задач рисования для подключения');
     }
     if (marker?.version !== DRAW_RUN_MARKER_VERSION
         || marker?.provider !== provider
         || marker?.sourceHash !== sourceHash
         || !Number.isFinite(Number(marker?.createdAt))
         || Number(marker.createdAt) <= 0) {
-        throw new DrawRunAdoptionError('Draw Run 与聊天标记不属于同一次规划', 'DRAW_RUN_MARKER_MISMATCH');
+        throw new DrawRunAdoptionError('Draw Run и метка чата относятся к разным сеансам планирования', 'DRAW_RUN_MARKER_MISMATCH');
     }
     const childJobId = text(manifest.childJobId).trim();
     if (childJobId !== deriveDrawRunChildJobId(runId)
         || manifest.provider !== provider
         || manifest.sourceHash !== sourceHash
         || manifest.placementContract !== 1) {
-        throw new DrawRunAdoptionError('Draw Run handoff manifest 不符合当前契约');
+        throw new DrawRunAdoptionError('Манифест передачи Draw Run не соответствует текущему контракту');
     }
     if (!Array.isArray(manifest.items) || manifest.items.length === 0) {
-        throw new DrawRunAdoptionError('Draw Run handoff manifest 没有图片项');
+        throw new DrawRunAdoptionError('В манифесте передачи Draw Run нет пунктов для картинок');
     }
     const items = manifest.items.map((item, index) => {
         const ids = deriveDrawRunItemIds(runId, index);
         const insertOffset = Number(item?.insertOffset);
         if (item?.index !== index || item?.slotId !== ids.slotId || item?.imgId !== ids.imgId
             || !Number.isSafeInteger(insertOffset) || insertOffset < 0) {
-            throw new DrawRunAdoptionError(`Draw Run 第 ${index + 1} 项 handoff 无效`);
+            throw new DrawRunAdoptionError(`Недопустимый пункт передачи ${index + 1} в Draw Run`);
         }
         return {
             index,
@@ -138,7 +138,7 @@ async function acquireRecord({ handoff, marker, resolveTarget, chatTarget, journ
     let record = await journal.get(handoff.childJobId);
     if (record) {
         if (record.originRunId !== handoff.runId || record.provider !== handoff.provider) {
-            throw new DrawRunAdoptionError('图片任务已被另一条恢复记录占用', 'DRAW_RUN_CHILD_CONFLICT');
+            throw new DrawRunAdoptionError('Задача рисования уже занята другой записью восстановления', 'DRAW_RUN_CHILD_CONFLICT');
         }
         if (record.state !== PendingJobState.ADOPTING) return { record, owned: false };
         const farewellMatches = farewell?.kind === 'job'

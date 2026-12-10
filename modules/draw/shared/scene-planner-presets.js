@@ -49,11 +49,11 @@ export function installScenePlannerPresets(settings, defaults, targetVersion, { 
     }
     for (const key of ['topSystem', 'topSystemPov', 'sceneRules']) {
         if (typeof defaults?.[key] !== 'string' || !defaults[key].trim()) {
-            throw new Error(`提示词模板尚未加载：${key}`);
+            throw new Error(`Шаблон промпта ещё не загружен: ${key}`);
         }
     }
     if (Object.hasOwn(defaults, 'tagGuideContent') && !defaults.tagGuideContent?.trim()) {
-        throw new Error('提示词模板尚未加载：tagGuideContent');
+        throw new Error('Шаблон промпта ещё не загружен: tagGuideContent');
     }
     const existing = Array.isArray(source.promptPresets) ? source.promptPresets : [];
     if (Number(source._promptTemplateVersion) >= installVersion) {
@@ -82,4 +82,4 @@ export function installScenePlannerPresets(settings, defaults, targetVersion, { 
 
 /** Load-time toast after an install into existing settings. */
 export const SCENE_PLANNER_PRESET_INSTALL_NOTICE =
-    `提示词预设已升级：当前已切换到「${SCENE_PLANNER_PRESET_NAMES.normal}」系列，旧预设仍保留在列表中可随时切回。`;
+    `Пресеты промптов обновлены: сейчас используется серия «${SCENE_PLANNER_PRESET_NAMES.normal}»; старые пресеты остались в списке, и к ним можно вернуться в любой момент.`;

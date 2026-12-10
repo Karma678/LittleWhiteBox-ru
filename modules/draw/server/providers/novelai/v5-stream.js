@@ -19,7 +19,7 @@ function createDecodedStream(response) {
                 : null;
     if (!decoder) {
         response.destroy();
-        throw new NovelV5StreamError(`NovelAI V5 使用了不支持的响应压缩：${encoding}`);
+        throw new NovelV5StreamError(`NovelAI V5 использовала неподдерживаемое сжатие ответа: ${encoding}`);
     }
     response.pipe(decoder);
     return decoder;
@@ -27,7 +27,7 @@ function createDecodedStream(response) {
 
 async function readNovelV5FinalImage(response, options = {}) {
     if (!response || typeof response.pipe !== 'function') {
-        throw new NovelV5StreamError('NovelAI V5 响应没有可读取的数据流');
+        throw new NovelV5StreamError('В ответе NovelAI V5 нет потока данных для чтения');
     }
 
     const decodedStream = createDecodedStream(response);

@@ -221,7 +221,7 @@ export function createGroupPresetRuntime(deps = {}) {
     }
 
     async function persistGroupPresets(raw) {
-        if (!Array.isArray(raw)) return { status: 'invalid', message: '预设数据格式不正确', saved: false };
+        if (!Array.isArray(raw)) return { status: 'invalid', message: 'Неверный формат данных пресета', saved: false };
         await settings.load();
         const ok = await settings.update((draft) => {
             // 以保存时最新的分组为准规范化：指向已删除分组的键在这里被清理；只写预设，不碰其它键，应用记录由设置层按新预设校正。

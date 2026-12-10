@@ -25,7 +25,7 @@ import {
 } from './character-forms.js';
 
 export const UNGROUPED_ID = '';
-export const UNGROUPED_NAME = '未分组';
+export const UNGROUPED_NAME = 'Без группы';
 export const CHARACTER_EXPORT_TYPE = 'novel-draw-characters';
 export const CHARACTER_EXPORT_VERSION = 4;
 // 文件里含有形态（formName / forms）时导出的版本号：旧版本读到会提示“来自更新的版本，无法识别的字段会被忽略”，只会用到第一形态。

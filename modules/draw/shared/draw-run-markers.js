@@ -50,7 +50,7 @@ function extraForSwipe(message, index, create = false) {
         return message.extra || null;
     }
     if (!hasSwipeExtra(message, index)) {
-        if (create) throw new Error('目标 swipe 不存在，无法保存 Draw Run marker');
+        if (create) throw new Error('Целевой swipe не существует, сохранить метку Draw Run невозможно');
         return null;
     }
     const swipe = message.swipe_info[index];
@@ -68,7 +68,7 @@ function syncActiveMarker({ message, messageId, swipeIndex, syncActiveSwipe }) {
         throw new TypeError('活动 swipe 的 Draw Run marker 必须通过 syncMesToSwipe 镜像');
     }
     if (syncActiveSwipe(messageId) !== true) {
-        throw new Error('活动 swipe 的 Draw Run marker 镜像失败');
+        throw new Error('Не удалось создать копию метки Draw Run для активного swipe');
     }
 }
 

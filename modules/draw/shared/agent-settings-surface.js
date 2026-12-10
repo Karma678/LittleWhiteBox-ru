@@ -40,20 +40,20 @@ function escapeHtml(text = '') {
 }
 
 function buildRuntimeSummary({ draft = {}, providerLabel = '' } = {}) {
-    const presetName = String(draft.currentPresetName || '默认');
-    const model = String(draft.model || '').trim() || '未选择模型';
-    return `预设「${presetName}」 · ${providerLabel || getProviderLabel(draft.provider)} / ${model}`;
+    const presetName = String(draft.currentPresetName || 'По умолчанию');
+    const model = String(draft.model || '').trim() || 'Модель не выбрана';
+    return `Пресет «${presetName}» · ${providerLabel || getProviderLabel(draft.provider)} / ${model}`;
 }
 
 export function buildDrawAgentSettingsSurfaceMarkup(state = {}) {
     if (state.loading) {
-        return '<div class="draw-agent-settings-state"><i class="fa-solid fa-spinner fa-spin"></i><span>正在读取共享 Agent API 配置…</span></div>';
+        return '<div class="draw-agent-settings-state"><i class="fa-solid fa-spinner fa-spin"></i><span>Чтение общих настроек API агента…</span></div>';
     }
     if (state.loadError) {
-        return `<div class="draw-agent-settings-state is-error"><i class="fa-solid fa-triangle-exclamation"></i><span>${escapeHtml(state.loadError)}</span><button type="button" data-draw-agent-settings-retry>重新读取</button></div>`;
+        return `<div class="draw-agent-settings-state is-error"><i class="fa-solid fa-triangle-exclamation"></i><span>${escapeHtml(state.loadError)}</span><button type="button" data-draw-agent-settings-retry>Прочитать заново</button></div>`;
     }
     return buildAgentSettingsPanelMarkup({
-            directProviderLabel: '直连 API',
+            directProviderLabel: 'Прямое API',
             configSave: state.configSave,
             runtimeText: '',
             inlineToastText: state.inlineToastText,
@@ -117,7 +117,7 @@ export function createDrawAgentSettingsSurface(options = {}) {
                 settingsPanel.completePresetSave(requestId, { ok: false });
                 completeSave(requestId, {
                     ok: false,
-                    error: String(result?.error || '共享 Agent API 配置保存失败'),
+                    error: String(result?.error || 'Не удалось сохранить общие настройки API агента'),
                 });
                 return { ok: false };
             }
@@ -163,7 +163,7 @@ export function createDrawAgentSettingsSurface(options = {}) {
         refreshSequence += 1;
         clearResetTimer();
         state.configSave = { status: 'saving', requestId, error: '' };
-        state.inlineToastText = '正在保存共享 API 配置…';
+        state.inlineToastText = 'Сохранение общих настроек API…';
         syncTransientUi();
     }
 
@@ -172,9 +172,9 @@ export function createDrawAgentSettingsSurface(options = {}) {
         state.configSave = {
             status: ok ? 'success' : 'error',
             requestId: requestId || state.configSave.requestId || '',
-            error: ok ? '' : String(error || '保存失败'),
+            error: ok ? '' : String(error || 'Не удалось сохранить'),
         };
-        state.inlineToastText = ok ? '配置已保存' : state.configSave.error;
+        state.inlineToastText = ok ? 'Настройки сохранены' : state.configSave.error;
         render();
         scheduleSaveStateReset();
     }
@@ -277,11 +277,11 @@ export function createDrawAgentSettingsSurface(options = {}) {
         } catch (error) {
             if (destroyed || sequence !== refreshSequence) return null;
             if (background) {
-                state.inlineToastText = `共享 Agent API 配置刷新失败：${describeError(error)}`;
+                state.inlineToastText = `Не удалось обновить общие настройки API агента: ${describeError(error)}`;
                 syncTransientUi();
             } else {
                 state.loading = false;
-                state.loadError = `共享 Agent API 配置读取失败：${describeError(error)}`;
+                state.loadError = `Не удалось прочитать общие настройки API агента: ${describeError(error)}`;
                 renderedMode = '';
                 render();
             }

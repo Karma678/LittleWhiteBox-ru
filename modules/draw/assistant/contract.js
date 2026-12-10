@@ -2,7 +2,7 @@ import { DRAW_REQUEST_PROPERTIES } from '../shared/request-contract.js';
 export const DRAW_IMAGE = 'DrawImage';
 export const DRAW_PRESETS = 'DrawPresets';
 export const SAVE_DRAW_IMAGES = 'SaveDrawImages';
-export const DRAW_SKILL = Object.freeze({ id: 'builtin-drawing', title: '画图与图片制作',
+export const DRAW_SKILL = Object.freeze({ id: 'builtin-drawing', title: 'Рисование и создание картинок',
     summary: 'Write drawing requests for the user\'s NovelAI, SD WebUI, ComfyUI, Gemini or GPT Image service, check the generated workspace images, and use them in any project.',
     path: 'modules/draw/assistant/SKILL.md', tools: [] });
 // The model preset decides whether returned images reach the model; the description states that fact.
@@ -32,27 +32,27 @@ export function drawTools({ imageInput = true } = {}) {
         parameters: { type: 'object', properties: { receiptId: { type: 'string', description: 'Batch to save. Omit to list pending batches.' }, outputDir: { type: 'string', description: 'Workspace directory under local/. Default: the directory given to DrawImage.' } }, additionalProperties: false } } },
     ];
 }
-const SAVE_LABEL = '保存已生成图片';
-export const DRAW_COPY = Object.freeze({ generate: '生成图片', presets: '查看绘图预设', save: SAVE_LABEL, pending: '查看待保存图片',
-    unavailable: '绘图功能尚未加载。请在小白X设置中确认插件已开启并选择绘图服务；若已开启，请重新加载页面。',
-    saved: count => `已保存 ${count} 张图片`,
-    savedAt: images => `已保存 ${images.length} 张图片到工作区：\n${images.map(image => image.path).join('\n')}`,
-    saveBatch: (count, prompt) => `${SAVE_LABEL}（${count} 张${prompt ? ` · ${prompt.slice(0, 40)}` : ''}）`,
-    saveFailed: `图片已生成，但尚未保存到工作区。请点击“${SAVE_LABEL}”重试保存。`,
-    expired: '这批临时图片已不可用，可能已保存或页面已重新加载。请检查工作区，或绘图设置中的“图片管理”。',
-    noImages: '绘图服务没有返回图片。', generating: '正在绘图', savingAction: '正在保存图片…', savedAction: '已保存到工作区',
-    expiredAction: '临时图片已不可用',
-    refreshFailed: `绘图结果已保留，但工作区列表刷新失败。请重新打开助手查看；尚未保存的图片仍可点击“${SAVE_LABEL}”。`,
-    invalidDirectory: '请选择 local/ 里面的有效目录保存图片，路径不能包含上级目录跳转。',
-    saving: '这批图片正在保存，请等待当前保存完成。',
-    cancelled: '已停止等待绘图，已收到或稍后收到的图片仍会保存到工作区。',
+const SAVE_LABEL = 'Сохранить созданные картинки';
+export const DRAW_COPY = Object.freeze({ generate: 'Создать картинку', presets: 'Открыть пресеты рисования', save: SAVE_LABEL, pending: 'Открыть картинки для сохранения',
+    unavailable: 'Функции рисования ещё не загрузились. Проверьте в настройках 小白X, что плагин включён и выбран сервис рисования; если всё включено, обновите страницу.',
+    saved: count => `Сохранено картинок: ${count}`,
+    savedAt: images => `Сохранено картинок в рабочую область: ${images.length}\n${images.map(image => image.path).join('\n')}`,
+    saveBatch: (count, prompt) => `${SAVE_LABEL} (${count} шт.${prompt ? ` · ${prompt.slice(0, 40)}` : ''})`,
+    saveFailed: `Картинки созданы, но ещё не сохранены в рабочую область. Нажмите «${SAVE_LABEL}», чтобы повторить сохранение.`,
+    expired: 'Эти временные картинки больше недоступны: возможно, они уже сохранены или страница была перезагружена. Проверьте рабочую область или «Управление картинками» в настройках рисования.',
+    noImages: 'Сервис рисования не вернул картинок.', generating: 'Рисование', savingAction: 'Сохранение картинки…', savedAction: 'Сохранено в рабочую область',
+    expiredAction: 'Временные картинки больше недоступны',
+    refreshFailed: `Результат рисования сохранён, но не удалось обновить список рабочей области. Откройте помощника заново; несохранённые картинки всё ещё можно сохранить кнопкой «${SAVE_LABEL}».`,
+    invalidDirectory: 'Выберите допустимую папку внутри local/ для сохранения картинок; путь не должен содержать переходов на уровень выше.',
+    saving: 'Эти картинки сохраняются, дождитесь завершения текущего сохранения.',
+    cancelled: 'Ожидание рисования остановлено; картинки, которые уже получены или придут позже, всё равно будут сохранены в рабочую область.',
 });
 
 // Assistant-facing explanations belong to drawing, not the shared media API.
 export const DRAW_ERRORS = Object.freeze({
     drawing_unavailable: DRAW_COPY.unavailable,
-    disabled: '绘图功能未启用。请在小白X设置中开启插件，并选择 NovelAI、SD WebUI、ComfyUI、Gemini 或 GPT Image 绘图服务。',
-    not_configured: '绘图服务尚未配置完整。请打开所选服务的绘图设置 → API 配置，检查连接地址和密钥；使用 ComfyUI 时还需检查工作流配置。',
-    partial_result: '只取得了部分图片，其余图片未能取得。',
-    collection_failed: '图片已生成，但未能保存到“图片管理”。',
+    disabled: 'Рисование не включено. Включите плагин в настройках 小白X и выберите сервис рисования: NovelAI, SD WebUI, ComfyUI, Gemini или GPT Image.',
+    not_configured: 'Сервис рисования настроен не полностью. Откройте настройки рисования выбранного сервиса → «Настройки API» и проверьте адрес подключения и ключ; для ComfyUI проверьте также настройки воркфлоу.',
+    partial_result: 'Получена только часть картинок, остальные получить не удалось.',
+    collection_failed: 'Картинки созданы, но их не удалось сохранить в «Управление картинками».',
 });

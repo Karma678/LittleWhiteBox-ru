@@ -24,8 +24,8 @@ export function createFilterRuleHandle(document) {
     handle.setAttribute('role', 'button');
     handle.setAttribute('tabindex', '0');
     handle.setAttribute('data-filter-drag', '');
-    handle.setAttribute('title', '拖动调整顺序，也可聚焦后按 ↑ / ↓');
-    handle.setAttribute('aria-label', '拖动调整规则顺序');
+    handle.setAttribute('title', 'Перетащите, чтобы изменить порядок, или выберите элемент и нажимайте ↑ / ↓');
+    handle.setAttribute('aria-label', 'Перетащите, чтобы изменить порядок правил');
     handle.textContent = '⋮⋮';
     return handle;
 }

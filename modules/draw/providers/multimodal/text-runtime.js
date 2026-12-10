@@ -9,11 +9,11 @@ import protocol from '../../shared/multimodal-image-protocol.cjs';
 function textGalleryMeta(options) {
     if (options.source === 'ebook') {
         const bookId = String(options.bookId || '').trim();
-        const bookTitle = String(options.bookTitle || options.title || '未命名书稿').trim();
+        const bookTitle = String(options.bookTitle || options.title || 'Рукопись без названия').trim();
         const chapterPath = String(options.chapterPath || '').trim();
-        const chapterTitle = String(options.chapterTitle || options.title || chapterPath || '章节').trim();
+        const chapterTitle = String(options.chapterTitle || options.title || chapterPath || 'Глава').trim();
         return { source: 'ebook', bookId, bookTitle, chapterPath, chapterTitle,
-            chatId: bookId ? `ebook:${bookId}` : 'ebook', characterName: `电纸书 / ${bookTitle}`,
+            chatId: bookId ? `ebook:${bookId}` : 'ebook', characterName: `Электронная книга / ${bookTitle}`,
             messageId: `ebook:${bookId || 'unknown'}:${chapterPath || chapterTitle}` };
     }
     if (options.source === 'tavern') {
@@ -21,7 +21,7 @@ function textGalleryMeta(options) {
         const order = Number.isFinite(Number(options.messageOrder)) ? Math.max(0, Math.floor(Number(options.messageOrder))) : null;
         const role = String(options.role || options.title || 'assistant').trim();
         return { source: 'tavern', chatId: sessionId || 'tavern',
-            characterName: String(options.characterName || '小白酒馆').trim(),
+            characterName: String(options.characterName || 'Таверна 小白X').trim(),
             messageId: sessionId ? `tavern:${sessionId}:${order ?? role}` : `tavern:${order ?? role}` };
     }
     return {};

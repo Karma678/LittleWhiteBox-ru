@@ -65,7 +65,7 @@ export function createProviderSettingsSections({
             cacheDaysEl.value = String(getSharedDrawSettings().cacheDays);
         }
 
-        container.textContent = '加载中...';
+        container.textContent = 'Загрузка...';
         empty.style.display = 'none';
 
         let summary = {};
@@ -106,7 +106,7 @@ export function createProviderSettingsSections({
             title.textContent = charName;
             const meta = document.createElement('div');
             meta.className = 'gallery-char-meta';
-            meta.textContent = `${charSummary.count || 0} 张 · ${slotIds.length} 组 · ${formatBytes(charSummary.totalSize || 0)}`;
+            meta.textContent = `${charSummary.count || 0} шт. · групп: ${slotIds.length} · ${formatBytes(charSummary.totalSize || 0)}`;
             head.append(title, meta);
 
             const grid = document.createElement('div');
@@ -129,11 +129,11 @@ export function createProviderSettingsSections({
 
                 const label = document.createElement('div');
                 label.className = 'gallery-slot-title';
-                label.textContent = `图组 ${index + 1}`;
+                label.textContent = `Группа картинок ${index + 1}`;
 
                 const sub = document.createElement('div');
                 sub.className = 'gallery-slot-sub';
-                sub.textContent = `${slotSummaries[slotId]?.count || 1} 个版本`;
+                sub.textContent = `Версий: ${slotSummaries[slotId]?.count || 1}`;
 
                 button.append(img, label, sub);
                 grid.appendChild(button);
@@ -265,9 +265,9 @@ export function createProviderSettingsSections({
         const icon = document.createElement('i');
         icon.className = 'fa-solid fa-user-plus';
         const title = document.createElement('strong');
-        title.textContent = '暂无角色配置';
+        title.textContent = 'Персонажей пока нет';
         const desc = document.createElement('p');
-        desc.textContent = '添加角色，保存外貌与服装标签。';
+        desc.textContent = 'Добавьте персонажа и сохраните теги внешности и одежды.';
         empty.append(icon, title, desc);
         return empty;
     }
@@ -286,7 +286,7 @@ export function createProviderSettingsSections({
         const titleIcon = document.createElement('i');
         titleIcon.className = 'fa-solid fa-user-group';
         const titleText = document.createElement('span');
-        titleText.textContent = tag.name || `角色 ${index + 1}`;
+        titleText.textContent = tag.name || `Персонаж ${index + 1}`;
         title.append(titleIcon, titleText);
         const delButton = document.createElement('button');
         delButton.className = 'btn btn-danger btn-sm';
@@ -295,13 +295,13 @@ export function createProviderSettingsSections({
         const delIcon = document.createElement('i');
         delIcon.className = 'fa-solid fa-trash';
         const delText = document.createElement('span');
-        delText.textContent = '删除';
+        delText.textContent = 'Удалить';
         delButton.append(delIcon, delText);
         const actions = document.createElement('div');
         actions.className = 'btn-group';
         const enabledControl = createCharacterEnabledControl(document, card, {
             enabled: tag.enabled !== false,
-            label: `角色 ${index + 1}${tag.name ? ` ${tag.name}` : ''}`,
+            label: `Персонаж ${index + 1}${tag.name ? ` ${tag.name}` : ''}`,
         });
         actions.append(enabledControl);
         if (danbooruReady) {
@@ -327,20 +327,20 @@ export function createProviderSettingsSections({
         const grid = document.createElement('div');
         grid.className = 'form-row';
         grid.append(
-            createCharacterField('角色名', 'name', tag.name || '', '例如 芙蕾雅'),
-            createCharacterField('类型', 'type', tag.type || 'girl', '例如 girl / boy'),
+            createCharacterField('Имя персонажа', 'name', tag.name || '', 'Например: Фрейя'),
+            createCharacterField('Тип', 'type', tag.type || 'girl', 'Например: girl / boy'),
         );
-        const formNameField = createCharacterField('形态名称（可选）', 'formName', tag.formName || '', '形态名称');
+        const formNameField = createCharacterField('Название формы (необязательно)', 'formName', tag.formName || '', 'Название формы');
 
         card.append(
             top,
             grid,
-            createCharacterField('别名（逗号分隔）', 'aliases', (tag.aliases || []).join(', '), '例如 小芙, Freya'),
+            createCharacterField('Псевдонимы (через запятую)', 'aliases', (tag.aliases || []).join(', '), 'Например: Фрейка, Freya'),
             formNameField,
             createFixedAppearanceGroup({ document, createField: createCharacterField, values: tag }),
-            ...(danbooruReady ? [createCharacterField('Danbooru Tag', 'danbooruTag', tag.danbooruTag || '', '可选，用于兼容原有角色提示逻辑')] : []),
-            createCharacterField('服装参考（每行一套，行首加 # 停用）', 'outfits', serializeNamedTagLines(tag.outfits || []), '校服 = white shirt, pleated skirt', { multiline: true }),
-            createCharacterField(`${EXTRA_TAGS_COPY.title}（每行一条，行首加 # 停用）`, 'dynamicStates', serializeNamedTagLines(tag.dynamicStates || []), '脸红 = blush, looking away', { multiline: true }),
+            ...(danbooruReady ? [createCharacterField('Danbooru Tag', 'danbooruTag', tag.danbooruTag || '', 'Необязательно; нужно для совместимости со старой логикой подсказок персонажа')] : []),
+            createCharacterField('Референсы одежды (по одному на строку; # в начале строки отключает)', 'outfits', serializeNamedTagLines(tag.outfits || []), 'школьная форма = white shirt, pleated skirt', { multiline: true }),
+            createCharacterField(`${EXTRA_TAGS_COPY.title} (по одному на строку; # в начале строки отключает)`, 'dynamicStates', serializeNamedTagLines(tag.dynamicStates || []), 'румянец = blush, looking away', { multiline: true }),
             createFormsEditor({ document, forms: tag.forms || [], createField: createCharacterField }),
         );
         if (danbooruReady) {
@@ -351,7 +351,7 @@ export function createProviderSettingsSections({
         }
         card.appendChild(createCharacterEditorNote(document));
         card.addEventListener('input', event => {
-            if (event.target.dataset.sdCharField === 'name') titleText.textContent = event.target.value || `角色 ${index + 1}`;
+            if (event.target.dataset.sdCharField === 'name') titleText.textContent = event.target.value || `Персонаж ${index + 1}`;
         });
         return card;
     }
@@ -389,10 +389,10 @@ export function createProviderSettingsSections({
         const ui = ensureCharacterLibraryUi();
         const current = ui ? ui.getCharacters({ keepEmpty: true }) : [];
         if (!current.length) {
-            drawNotify.warning('没有角色可清除');
+            drawNotify.warning('Нет персонажей для очистки');
             return;
         }
-        if (!confirm(`确定清空全部 ${current.length} 个角色？分组会保留；点击“保存角色”前不会真正生效。`)) return;
+        if (!confirm(`Удалить всех персонажей (${current.length})? Группы сохранятся; изменения вступят в силу только после нажатия «Сохранить персонажей».`)) return;
         ui.clearCharacters();
     }
 
@@ -421,7 +421,7 @@ export function createProviderSettingsSections({
 
         const start = document.createElement('input');
         start.type = 'text';
-        start.placeholder = '起始标记';
+        start.placeholder = 'Начальная метка';
         start.value = String(rule.start || '');
         start.dataset.sdFilterField = 'start';
 
@@ -431,7 +431,7 @@ export function createProviderSettingsSections({
 
         const end = document.createElement('input');
         end.type = 'text';
-        end.placeholder = '结束标记';
+        end.placeholder = 'Конечная метка';
         end.value = String(rule.end || '');
         end.dataset.sdFilterField = 'end';
 
@@ -439,8 +439,8 @@ export function createProviderSettingsSections({
         const keep = document.createElement('input');
         keep.type = 'checkbox';
         keep.className = 'rule-keep';
-        keep.title = '发给 AI';
-        keep.setAttribute('aria-label', '发给 AI');
+        keep.title = 'Отправить ИИ';
+        keep.setAttribute('aria-label', 'Отправить ИИ');
         keep.checked = rule.keep === true;
         keep.dataset.sdFilterField = 'keep';
 
@@ -479,7 +479,7 @@ export function createProviderSettingsSections({
     function parseWorldbookJson(jsonText, fileName) {
         const data = JSON.parse(jsonText);
         if (!data.entries || typeof data.entries !== 'object') {
-            throw new Error('不是有效的世界书文件（缺少 entries 字段）');
+            throw new Error('Файл не является лорбуком (нет поля entries)');
         }
         const entries = [];
         for (const [uid, entry] of Object.entries(data.entries)) {
@@ -498,7 +498,7 @@ export function createProviderSettingsSections({
             });
         }
         if (!entries.length) {
-            throw new Error('世界书中无有效条目（所有条目缺少 content）');
+            throw new Error('В лорбуке нет допустимых записей (у всех записей отсутствует content)');
         }
         return { name: fileName, uploadedAt: Date.now(), entries };
     }
@@ -511,7 +511,7 @@ export function createProviderSettingsSections({
 
         for (const file of Array.from(files || [])) {
             if (!file.name.toLowerCase().endsWith('.json')) {
-                errors.push(`${file.name}: 不是 .json 文件`);
+                errors.push(`${file.name}: не файл .json`);
                 continue;
             }
             try {
@@ -521,14 +521,14 @@ export function createProviderSettingsSections({
                 else uploaded.push(book);
                 added++;
             } catch (error) {
-                errors.push(`${file.name}: ${error?.message || '解析失败'}`);
+                errors.push(`${file.name}: ${error?.message || 'не удалось разобрать'}`);
             }
         }
 
         setWorldbooks({ ...worldbooks, uploadedBooks: uploaded });
         renderUploadedBooks(uploaded);
         if (added > 0) {
-            updateStatusText('sd-worldbook-status', 'success', `已读取 ${added} 个世界书，请点击保存配置`);
+            updateStatusText('sd-worldbook-status', 'success', `Прочитано лорбуков: ${added}. Нажмите «Сохранить настройки»`);
         }
         if (errors.length) {
             const container = getSettingsElement('sd-wb-entries');
@@ -549,13 +549,13 @@ export function createProviderSettingsSections({
         if (!normalized.length) {
             const empty = container.ownerDocument.createElement('p');
             empty.className = 'form-hint';
-            empty.textContent = '尚未上传世界书';
+            empty.textContent = 'Лорбуки пока не загружены';
             container.replaceChildren(empty);
             const entries = getSettingsElement('sd-wb-entries');
             if (entries) {
                 const hint = entries.ownerDocument.createElement('p');
                 hint.className = 'form-hint';
-                hint.textContent = '请先上传世界书';
+                hint.textContent = 'Сначала загрузите лорбук';
                 entries.replaceChildren(hint);
             }
             return;
@@ -569,15 +569,15 @@ export function createProviderSettingsSections({
             item.dataset.index = String(index);
             const name = doc.createElement('span');
             name.className = 'wb-book-name';
-            name.textContent = book.name || `世界书 ${index + 1}`;
+            name.textContent = book.name || `Лорбук ${index + 1}`;
             const count = doc.createElement('span');
             count.className = 'wb-book-count';
-            count.textContent = `${activeCount}/${entries.length} 条目`;
+            count.textContent = `Записей: ${activeCount}/${entries.length}`;
             const del = doc.createElement('button');
             del.className = 'wb-book-delete';
             del.dataset.index = String(index);
             del.type = 'button';
-            del.title = '移除';
+            del.title = 'Убрать';
             const icon = doc.createElement('i');
             icon.className = 'fa-solid fa-xmark';
             del.append(icon);
@@ -601,7 +601,7 @@ export function createProviderSettingsSections({
                 nextBooks.splice(Number(button.dataset.index), 1);
                 setWorldbooks({ ...worldbooks, uploadedBooks: nextBooks });
                 renderUploadedBooks(nextBooks);
-                updateStatusText('sd-worldbook-status', '', '已移除，请点击保存配置');
+                updateStatusText('sd-worldbook-status', '', 'Удалено. Нажмите «Сохранить настройки»');
             });
         });
     }
@@ -613,7 +613,7 @@ export function createProviderSettingsSections({
         if (!entries.length) {
             const empty = container.ownerDocument.createElement('p');
             empty.className = 'form-hint';
-            empty.textContent = `${book.name || '世界书'}: 无条目`;
+            empty.textContent = `${book.name || 'Лорбук'}: нет записей`;
             container.replaceChildren(empty);
             return;
         }
@@ -621,10 +621,10 @@ export function createProviderSettingsSections({
         const title = doc.createElement('p');
         title.className = 'form-hint';
         title.style.marginBottom = '8px';
-        title.textContent = `${book.name || '世界书'} (${entries.length} 条)`;
+        title.textContent = `${book.name || 'Лорбук'} (записей: ${entries.length})`;
         const entryItems = entries.map((entry) => {
                 const state = entry.disable ? 'disabled' : (entry.constant ? 'constant' : 'normal');
-                const label = entry.disable ? '已禁用' : (entry.constant ? '常驻' : '关键词触发');
+                const label = entry.disable ? 'Отключена' : (entry.constant ? 'Постоянная' : 'По ключевым словам');
                 const keys = (entry.key || []).filter(Boolean).join(', ');
                 const item = doc.createElement('div');
                 item.className = 'wb-entry-item';
@@ -635,12 +635,12 @@ export function createProviderSettingsSections({
                 info.className = 'wb-entry-info';
                 const entryTitle = doc.createElement('div');
                 entryTitle.className = 'wb-entry-title';
-                entryTitle.textContent = entry.comment || '(未命名)';
+                entryTitle.textContent = entry.comment || '(без названия)';
                 info.append(entryTitle);
                 if (keys) {
                     const keyLine = doc.createElement('div');
                     keyLine.className = 'wb-entry-keys';
-                    keyLine.textContent = `关键词: ${keys}`;
+                    keyLine.textContent = `Ключевые слова: ${keys}`;
                     info.append(keyLine);
                 }
                 const preview = doc.createElement('div');
@@ -682,11 +682,11 @@ export function createProviderSettingsSections({
             const nextDays = normalizeSharedCacheDays(getValue('sd-gallery-cache-days'), getSharedDrawSettings().cacheDays);
             const ok = await runSaveButtonTask(event.currentTarget, () => updateSharedDrawSettingsPersistent((settings) => {
                 settings.cacheDays = nextDays;
-            }, '自动清理设置已保存', { notify: false, silent: false }), {
+            }, 'Настройки автоочистки сохранены', { notify: false, silent: false }), {
                 statusElementId: 'sd-gallery-status',
-                pendingText: '正在保存...',
-                successText: `自动清理已设为 ${nextDays} 天`,
-                errorText: '保存失败，请重试',
+                pendingText: 'Сохранение...',
+                successText: `Автоочистка настроена на ${nextDays} дн.`,
+                errorText: 'Не удалось сохранить, повторите попытку',
             });
             if (ok) {
                 setValue('sd-gallery-cache-days', nextDays);
@@ -699,7 +699,7 @@ export function createProviderSettingsSections({
             checkbox.disabled = true;
             const ok = await withSaveTimeout(updateSharedDrawSettingsPersistent((settings) => {
                 settings.saveAsJpeg = nextJpeg;
-            }, '已保存', { notify: false, silent: false }));
+            }, 'Сохранено', { notify: false, silent: false }));
             updateStatusText('sd-gallery-status', ok ? 'success' : 'error',
                 ok ? GALLERY_JPEG_COPY.saved : GALLERY_JPEG_COPY.saveFailed);
             checkbox.checked = getSharedDrawSettings().saveAsJpeg === true;
@@ -710,31 +710,31 @@ export function createProviderSettingsSections({
             folder: querySettings('#sd-gallery-save-by-folder'),
             openButton: querySettings('#sd-gallery-open-folder'),
             getSettings: getSharedDrawSettings,
-            saveSettings: mutate => withSaveTimeout(updateSharedDrawSettingsPersistent(mutate, '已保存', { notify: false, silent: false })),
+            saveSettings: mutate => withSaveTimeout(updateSharedDrawSettingsPersistent(mutate, 'Сохранено', { notify: false, silent: false })),
             report: (state, text) => updateStatusText('sd-gallery-status', state === 'info' ? '' : state, text),
             openFolder: openImageFolder,
         });
         querySettings('#sd-gallery-clear-expired')?.addEventListener('click', async () => {
-            updateStatusText('sd-gallery-status', '', '正在清理...');
+            updateStatusText('sd-gallery-status', '', 'Очистка...');
             try {
                 const cleaned = await clearExpiredCache(getSharedDrawSettings().cacheDays);
-                updateStatusText('sd-gallery-status', 'success', `已清理/瘦身 ${cleaned} 条`);
+                updateStatusText('sd-gallery-status', 'success', `Очищено или уменьшено записей: ${cleaned}`);
                 await renderGalleryManagement();
             } catch (error) {
                 console.warn('[Draw settings] clearExpiredCache failed:', error);
-                updateStatusText('sd-gallery-status', 'error', '清理失败，请重试');
+                updateStatusText('sd-gallery-status', 'error', 'Не удалось очистить, повторите попытку');
             }
         });
         querySettings('#sd-gallery-clear-all')?.addEventListener('click', async () => {
-            if (!confirm('确定清空全部图片记录？已保存到服务器的文件不会被删除。')) return;
-            updateStatusText('sd-gallery-status', '', '正在清空...');
+            if (!confirm('Очистить все записи о картинках? Файлы, сохранённые на сервере, не будут удалены.')) return;
+            updateStatusText('sd-gallery-status', '', 'Удаление всех записей...');
             try {
                 await clearAllCache();
-                updateStatusText('sd-gallery-status', 'success', '已清空');
+                updateStatusText('sd-gallery-status', 'success', 'Очищено');
                 await renderGalleryManagement();
             } catch (error) {
                 console.warn('[Draw settings] clearAllCache failed:', error);
-                updateStatusText('sd-gallery-status', 'error', '清空失败，请重试');
+                updateStatusText('sd-gallery-status', 'error', 'Не удалось очистить, повторите попытку');
             }
         });
     }

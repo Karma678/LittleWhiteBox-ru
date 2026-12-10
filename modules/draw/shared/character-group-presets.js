@@ -123,7 +123,7 @@ export function normalizeBindings(raw) {
 
 // ───────────── 规范化 ─────────────
 
-const FALLBACK_PRESET_NAME = '未命名预设';
+const FALLBACK_PRESET_NAME = 'Пресет без названия';
 
 function takeUniqueName(base, usedKeys) {
     let name = base;

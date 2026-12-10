@@ -7,10 +7,10 @@ export const MAX_IMAGES_OVERRIDE_MIN = 0;
 export const MAX_IMAGES_OVERRIDE_MAX = 20;
 
 export const MAX_IMAGES_INPUT_COPY = Object.freeze({
-    label: '数目',
-    accessibleLabel: '出图数目',
-    followPreset: '跟随预设',
-    saveFailed: '出图数目保存失败，请重试',
+    label: 'Количество',
+    accessibleLabel: 'Количество картинок',
+    followPreset: 'Как в пресете',
+    saveFailed: 'Не удалось сохранить количество картинок, повторите попытку',
 });
 
 /** 0-20 的整数原样保留（0 = 不指定）；非法值（非整数、越界、空串、布尔等）一律视为“跟随预设”(null)。 */
@@ -40,12 +40,12 @@ export function pickPresetMaxImages(presets, selectedId) {
 }
 
 export const MAX_IMAGES_INVALID_INPUT_MESSAGE =
-    `出图数目需为 ${MAX_IMAGES_OVERRIDE_MIN}–${MAX_IMAGES_OVERRIDE_MAX} 的整数（0 = 不指定，留空 = 跟随预设）`;
+    `Количество картинок должно быть целым числом от ${MAX_IMAGES_OVERRIDE_MIN} до ${MAX_IMAGES_OVERRIDE_MAX} (0 = не ограничивать, пусто = как в пресете)`;
 
 /** 保存成功后的提示：null = 跟随预设，0 = 不指定，其余为具体张数。 */
 export function buildMaxImagesSavedMessage(value) {
-    if (value == null) return '出图数目：跟随预设';
-    return value === 0 ? '出图数目已设为 不指定' : `出图数目已设为 ${value}`;
+    if (value == null) return 'Количество картинок: как в пресете';
+    return value === 0 ? 'Количество картинок: не ограничивается' : `Количество картинок: ${value}`;
 }
 
 /**
@@ -65,11 +65,11 @@ export function parseMaxImagesInput(raw, { badInput = false } = {}) {
 /** “当前预设：n 张 / 不指定”。 */
 export function describePresetMaxImages(presetMaxImages) {
     const count = normalizePresetMaxImages(presetMaxImages);
-    return count > 0 ? `${count} 张` : '不指定';
+    return count > 0 ? `${count} шт.` : 'не ограничивать';
 }
 
 export function buildMaxImagesInputTitle(presetMaxImages) {
-    return `留空 = 跟随预设（当前预设：${describePresetMaxImages(presetMaxImages)}）；0 = 不指定`;
+    return `Пусто = как в пресете (сейчас в пресете: ${describePresetMaxImages(presetMaxImages)}); 0 = не ограничивать`;
 }
 
 function normalizePresetMaxImages(value) {

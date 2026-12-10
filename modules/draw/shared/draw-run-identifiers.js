@@ -12,7 +12,7 @@ export function assertDrawRunId(value) {
 
 export function createDrawRunId(cryptoImpl = globalThis.crypto) {
     if (typeof cryptoImpl?.getRandomValues !== 'function') {
-        throw new Error('当前环境无法生成 Draw Run 标识符');
+        throw new Error('В текущей среде невозможно создать идентификатор Draw Run');
     }
     return assertDrawRunId(createIdentifier(cryptoImpl));
 }

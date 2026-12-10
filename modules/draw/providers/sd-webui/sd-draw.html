@@ -55,53 +55,53 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 <div class="app-container">
     <header class="app-header">
         <div class="header-logo"><i class="fa-solid fa-palette"></i><span>SD WebUI Draw</span></div>
-        <div class="header-badge on"><i class="fa-solid fa-circle"></i><span>已启用</span></div>
+        <div class="header-badge on"><i class="fa-solid fa-circle"></i><span>Включено</span></div>
         <span class="header-credit"></span>
         <div class="header-spacer"></div>
         <div class="header-toggles">
             <label class="header-toggle">
                 <input type="checkbox" id="sd-show-floor">
-                <span>楼层</span>
+                <span>У сообщений</span>
             </label>
             <label class="header-toggle">
                 <input type="checkbox" id="sd-show-floating">
-                <span>悬浮</span>
+                <span>Плавающая кнопка</span>
             </label>
         </div>
         <div class="header-mode">
-            <button type="button" data-sd-mode="manual" class="active">手动</button>
-            <button type="button" data-sd-mode="auto">自动</button>
+            <button type="button" data-sd-mode="manual" class="active">Вручную</button>
+            <button type="button" data-sd-mode="auto">Автоматически</button>
         </div>
-        <button aria-label="关闭绘图设置" id="sd-draw-close" class="header-close" type="button">✕</button>
+        <button aria-label="Закрыть настройки рисования" id="sd-draw-close" class="header-close" type="button">✕</button>
     </header>
 
     <div class="app-body">
         <nav class="app-sidebar">
-            <div tabindex="0" role="button" class="nav-item active" data-sd-view="test"><i class="fa-solid fa-flask"></i>快速测试</div>
-            <div tabindex="0" role="button" class="nav-item" data-sd-view="api"><i class="fa-solid fa-key"></i>API 配置</div>
+            <div tabindex="0" role="button" class="nav-item active" data-sd-view="test"><i class="fa-solid fa-flask"></i>Быстрый тест</div>
+            <div tabindex="0" role="button" class="nav-item" data-sd-view="api"><i class="fa-solid fa-key"></i>Настройки API</div>
             <div class="nav-divider"></div>
-            <div tabindex="0" role="button" class="nav-item" data-sd-view="params"><i class="fa-solid fa-sliders"></i>绘图参数</div>
-            <div tabindex="0" role="button" class="nav-item" data-sd-view="llm"><i class="fa-solid fa-robot"></i>场景 Agent</div>
-            <div tabindex="0" role="button" class="nav-item sd-advanced-only" data-sd-view="prompts"><i class="fa-solid fa-file-code"></i>提示词模板</div>
-            <div tabindex="0" role="button" class="nav-item" data-sd-view="worldbook"><i class="fa-solid fa-book-atlas"></i>世界书</div>
+            <div tabindex="0" role="button" class="nav-item" data-sd-view="params"><i class="fa-solid fa-sliders"></i>Параметры рисования</div>
+            <div tabindex="0" role="button" class="nav-item" data-sd-view="llm"><i class="fa-solid fa-robot"></i>Агент сцены</div>
+            <div tabindex="0" role="button" class="nav-item sd-advanced-only" data-sd-view="prompts"><i class="fa-solid fa-file-code"></i>Шаблоны промптов</div>
+            <div tabindex="0" role="button" class="nav-item" data-sd-view="worldbook"><i class="fa-solid fa-book-atlas"></i>Лорбук</div>
             <div class="nav-divider"></div>
-            <div tabindex="0" role="button" class="nav-item" data-sd-view="characters"><i class="fa-solid fa-user-group"></i>角色标签</div>
-            <div tabindex="0" role="button" class="nav-item" data-sd-view="gallery"><i class="fa-solid fa-images"></i>图片管理</div>
+            <div tabindex="0" role="button" class="nav-item" data-sd-view="characters"><i class="fa-solid fa-user-group"></i>Библиотека персонажей</div>
+            <div tabindex="0" role="button" class="nav-item" data-sd-view="gallery"><i class="fa-solid fa-images"></i>Управление картинками</div>
         </nav>
 
         <main class="app-main">
             <section class="view active" data-sd-view-panel="test">
                 <div class="view-header">
-                    <h2 class="view-title">快速测试</h2>
+                    <h2 class="view-title">Быстрый тест</h2>
 
                 </div>
 
                 <div class="card">
                     <div class="form-group">
-                        <label class="form-label">测试 TAG</label>
+                        <label class="form-label">Промпт для теста</label>
                         <div class="input-row">
                             <input id="sd-draw-test-prompt" class="input" type="text" placeholder="1girl, smile, upper body, simple background">
-                            <button id="sd-draw-test-generate" class="btn btn-primary" type="button"><i class="fa-solid fa-play"></i> 生成</button>
+                            <button id="sd-draw-test-generate" class="btn btn-primary" type="button"><i class="fa-solid fa-play"></i> Сгенерировать</button>
                         </div>
                     </div>
                     <div class="form-group">
@@ -123,7 +123,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
             <section class="view" data-sd-view-panel="api">
                 <div class="view-header">
-                    <h2 class="view-title">API 配置</h2>
+                    <h2 class="view-title">Настройки API</h2>
 
                 </div>
 
@@ -133,7 +133,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                         <label class="form-label">SD WebUI 地址</label>
                         <div class="input-row">
                             <input id="sd-draw-host" class="input" type="text" placeholder="http://127.0.0.1:7860">
-                            <button id="sd-draw-test" class="btn"><i class="fa-solid fa-plug"></i> 测试连接</button>
+                            <button id="sd-draw-test" class="btn"><i class="fa-solid fa-plug"></i> Проверить соединение</button>
                         </div>
                         <p class="form-hint">填写酒馆服务器能访问到的地址。酒馆在 VPS、SD 在本机时，需要内网穿透、组网或公网地址。</p>
                     </div>
@@ -152,7 +152,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                         <div id="sd-backend-guide" class="hidden"></div>
                     </div>
                     <div class="btn-group" style="margin-top:16px;">
-                        <button id="sd-draw-save" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> 保存</button>
+                        <button id="sd-draw-save" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Сохранить</button>
                         <button id="sd-draw-refresh-options" class="btn"><i class="fa-solid fa-rotate"></i> 拉取模型 / 采样器</button>
                     </div>
                     <div id="sd-draw-api-status" class="status-text">当前由酒馆连接 SD WebUI。</div>
@@ -161,30 +161,30 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
             <section class="view" data-sd-view-panel="params">
                 <div class="view-header">
-                    <h2 class="view-title">绘图参数</h2>
+                    <h2 class="view-title">Параметры рисования</h2>
 
                 </div>
 
                 <div class="preset-bar">
                     <select id="sd-draw-preset-select" class="input"></select>
                     <div class="btn-group">
-                        <button id="sd-draw-preset-add" class="btn btn-icon" type="button" title="新建"><i class="fa-solid fa-plus"></i></button>
+                        <button id="sd-draw-preset-add" class="btn btn-icon" type="button" title="Создать"><i class="fa-solid fa-plus"></i></button>
                         <button id="sd-draw-preset-rename" class="btn btn-icon" type="button" title="重命名"><i class="fa-solid fa-pen"></i></button>
-                        <button id="sd-draw-preset-save" class="btn btn-primary" type="button" title="保存"><i class="fa-solid fa-floppy-disk"></i></button>
-                        <button id="sd-draw-preset-delete" class="btn btn-danger btn-icon" type="button" title="删除"><i class="fa-solid fa-trash"></i></button>
+                        <button id="sd-draw-preset-save" class="btn btn-primary" type="button" title="Сохранить"><i class="fa-solid fa-floppy-disk"></i></button>
+                        <button id="sd-draw-preset-delete" class="btn btn-danger btn-icon" type="button" title="Удалить"><i class="fa-solid fa-trash"></i></button>
                     </div>
                     <div id="sd-draw-params-status" class="status-text inline-status"></div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">全局标签</div>
+                    <div class="card-title">Общие теги</div>
                     <div class="form-group">
                         <label class="form-label">正向固定</label>
                         <textarea id="sd-draw-positive-prefix" class="input" rows="3" placeholder="masterpiece, best quality..."></textarea>
                         <p class="form-hint">API 出图不会读取 WebUI 网页上的 tag，请把正向固定 tag 填在这里。</p>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">负向固定</label>
+                        <label class="form-label">Фиксированный негатив</label>
                         <textarea id="sd-draw-negative-prefix" class="input" rows="3" placeholder="lowres, bad anatomy..."></textarea>
                         <p class="form-hint">API 出图不会读取 WebUI 网页上的 tag，请把负向固定 tag 填在这里。</p>
                     </div>
@@ -194,7 +194,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                     <div class="card-title">场景规划</div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">要求出图数</label>
+                            <label class="form-label">Количество картинок</label>
                             <input id="sd-draw-max-images" class="input" type="number" min="0" step="1" placeholder="2">
                             <p class="form-hint">0 表示不指定；大于 0 时要求 LLM 规划这个数量的图片。</p>
                         </div>
@@ -207,17 +207,17 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                 </div>
 
                 <div class="card">
-                    <div class="card-title">模型与采样</div>
+                    <div class="card-title">Модель и сэмплинг</div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">模型</label>
+                            <label class="form-label">Модель</label>
                             <select id="sd-draw-model" class="input">
                                 <option value="">不切换后端已加载模型</option>
                             </select>
                             <p class="form-hint">不选择模型时只是不发送切换模型指令；不是读取 WebUI 网页选择。</p>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">采样器</label>
+                            <label class="form-label">Сэмплер</label>
                             <select id="sd-draw-sampler" class="input">
                                 <option value="">不切换后端采样器</option>
                             </select>
@@ -227,21 +227,21 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
                 </div>
 
                 <div class="card">
-                    <div class="card-title">尺寸与参数</div>
+                    <div class="card-title">Размер и параметры</div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">尺寸预设</label>
+                            <label class="form-label">Пресет размера</label>
                             <select id="sd-draw-size-preset" class="input">
                                 <option value="832x1216">832 × 1216 竖图</option>
                                 <option value="1216x832">1216 × 832 横图</option>
                                 <option value="1024x1024">1024 × 1024 方图</option>
                                 <option value="768x1280">768 × 1280 竖图</option>
                                 <option value="1280x768">1280 × 768 横图</option>
-                                <option value="custom">自定义...</option>
+                                <option value="custom">Свой...</option>
                             </select>
                             <div id="sd-draw-custom-size" class="input-row hidden" style="margin-top:6px;">
-                                <input id="sd-draw-width" class="input" type="number" min="64" max="2048" step="8" placeholder="宽度">
-                                <input id="sd-draw-height" class="input" type="number" min="64" max="2048" step="8" placeholder="高度">
+                                <input id="sd-draw-width" class="input" type="number" min="64" max="2048" step="8" placeholder="Ширина">
+                                <input id="sd-draw-height" class="input" type="number" min="64" max="2048" step="8" placeholder="Высота">
                             </div>
                         </div>
                     </div>
@@ -304,20 +304,20 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
             <section class="view" data-sd-view-panel="llm">
                 <div class="view-header">
-                    <h2 class="view-title">Agent API 配置</h2>
+                    <h2 class="view-title">Настройки API агента</h2>
 
                 </div>
 
                 <div id="sd-agent-settings-surface" class="draw-agent-settings-surface xb-agent-settings-surface">
-                    <div class="draw-agent-settings-state"><i class="fa-solid fa-spinner fa-spin"></i><span>正在读取共享 Agent 主预设…</span></div>
+                    <div class="draw-agent-settings-state"><i class="fa-solid fa-spinner fa-spin"></i><span>Чтение основного пресета общего агента…</span></div>
                 </div>
 
                 <div class="card" style="margin-top:12px;">
-                    <div class="card-title">失败自动重试</div>
+                    <div class="card-title">Автоповтор при сбое</div>
                     <div class="planner-retry-row">
-                        <label for="sd-planner-retries">失败重试次数：</label>
+                        <label for="sd-planner-retries">Число повторов при сбое:</label>
                         <input id="sd-planner-retries" type="number" class="input" min="0" max="10" step="1" value="3" inputmode="numeric">
-                        <span>次</span>
+                        <span>раз</span>
                     </div>
                     <p class="form-hint" data-planner-retry-hint></p>
                 </div>
@@ -325,54 +325,54 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
             <section class="view" data-sd-view-panel="prompts">
                 <div class="view-header">
-                    <h2 class="view-title">提示词模板</h2>
+                    <h2 class="view-title">Шаблоны промптов</h2>
 
                 </div>
 
                 <div class="preset-bar">
                     <select id="sd-prompt-preset-select" class="input"></select>
                     <div class="btn-group">
-                        <button id="sd-prompt-preset-add" class="btn btn-icon" type="button" title="新建"><i class="fa-solid fa-plus"></i></button>
+                        <button id="sd-prompt-preset-add" class="btn btn-icon" type="button" title="Создать"><i class="fa-solid fa-plus"></i></button>
                         <button id="sd-prompt-preset-rename" class="btn btn-icon" type="button" title="重命名"><i class="fa-solid fa-pen"></i></button>
-                        <button id="sd-prompt-preset-save" class="btn btn-primary" type="button" title="保存"><i class="fa-solid fa-floppy-disk"></i></button>
-                        <label class="btn btn-icon" title="导入为新预设" style="cursor:pointer;"><i class="fa-solid fa-download"></i><input type="file" id="sd-prompt-preset-import" accept=".json" style="display:none;"></label>
+                        <button id="sd-prompt-preset-save" class="btn btn-primary" type="button" title="Сохранить"><i class="fa-solid fa-floppy-disk"></i></button>
+                        <label class="btn btn-icon" title="Импортировать как новый пресет" style="cursor:pointer;"><i class="fa-solid fa-download"></i><input type="file" id="sd-prompt-preset-import" accept=".json" style="display:none;"></label>
                         <button id="sd-prompt-preset-export" class="btn btn-icon" type="button" title="导出当前预设"><i class="fa-solid fa-upload"></i></button>
-                        <button id="sd-prompt-preset-delete" class="btn btn-danger btn-icon" type="button" title="删除"><i class="fa-solid fa-trash"></i></button>
+                        <button id="sd-prompt-preset-delete" class="btn btn-danger btn-icon" type="button" title="Удалить"><i class="fa-solid fa-trash"></i></button>
                     </div>
                     <div id="sd-prompt-preset-status" class="status-text inline-status"></div>
                 </div>
 
-                <details name="sd-prompt-content" class="draw-disclosure prompt-text-section"><summary>开场与视角</summary>
+                <details name="sd-prompt-content" class="draw-disclosure prompt-text-section"><summary>Вступление и точка зрения</summary>
                     <div class="prompt-card-header">
 
-                        <button class="btn btn-sm" id="sd-prompt-reset-system" type="button"><i class="fa-solid fa-rotate-left"></i> 恢复默认</button>
+                        <button class="btn btn-sm" id="sd-prompt-reset-system" type="button"><i class="fa-solid fa-rotate-left"></i> Вернуть по умолчанию</button>
                     </div>
-                    <p class="form-hint">规划器是谁、要做什么、正文用什么视角写成。第一人称预设在这里说明 &lt;user&gt; 是相机、默认不出镜。</p>
-                    <textarea aria-label="开场与视角" id="sd-prompt-system" class="prompt-textarea" rows="8"></textarea>
+                    <p class="form-hint">Кто такой планировщик и что он должен делать, а также от какого лица написан текст. В пресете от первого лица здесь объясняется, что &lt;user&gt; — это камера и по умолчанию он не появляется в кадре.</p>
+                    <textarea aria-label="Вступление и точка зрения" id="sd-prompt-system" class="prompt-textarea" rows="8"></textarea>
                 </details>
 
-                <details name="sd-prompt-content" class="draw-disclosure prompt-text-section"><summary>模型 Tag 指南</summary>
+                <details name="sd-prompt-content" class="draw-disclosure prompt-text-section"><summary>Руководство по тегам модели</summary>
                     <div class="prompt-card-header">
 
-                        <button class="btn btn-sm" id="sd-prompt-reset-guide" type="button"><i class="fa-solid fa-rotate-left"></i> 恢复默认</button>
+                        <button class="btn btn-sm" id="sd-prompt-reset-guide" type="button"><i class="fa-solid fa-rotate-left"></i> Вернуть по умолчанию</button>
                     </div>
                     <p class="form-hint">Stable Diffusion WebUI 认哪些 tag、权重和语法怎么写。</p>
-                    <textarea aria-label="模型 Tag 指南" id="sd-prompt-guide" class="prompt-textarea" rows="8"></textarea>
+                    <textarea aria-label="Руководство по тегам модели" id="sd-prompt-guide" class="prompt-textarea" rows="8"></textarea>
                 </details>
 
-                <details name="sd-prompt-content" class="draw-disclosure prompt-text-section"><summary>场景规则</summary>
+                <details name="sd-prompt-content" class="draw-disclosure prompt-text-section"><summary>Правила сцены</summary>
                     <div class="prompt-card-header">
 
-                        <button class="btn btn-sm" id="sd-prompt-reset-format" type="button"><i class="fa-solid fa-rotate-left"></i> 恢复默认</button>
+                        <button class="btn btn-sm" id="sd-prompt-reset-format" type="button"><i class="fa-solid fa-rotate-left"></i> Вернуть по умолчанию</button>
                     </div>
-                    <p class="form-hint">画什么、怎么画：分级、构图、角色外貌与服装、动作、光影、物理约束与内容偏好。</p>
-                    <textarea aria-label="场景规则" id="sd-prompt-format" class="prompt-textarea" rows="8"></textarea>
+                    <p class="form-hint">Что и как рисовать: рейтинг, композиция, внешность и одежда персонажей, действия, освещение, физические ограничения и предпочтения по содержанию.</p>
+                    <textarea aria-label="Правила сцены" id="sd-prompt-format" class="prompt-textarea" rows="8"></textarea>
                 </details>
 
                 <div class="action-status-row">
                     <div class="btn-group">
                         <button id="sd-prompts-save" class="btn btn-primary" type="button"><i class="fa-solid fa-floppy-disk"></i> 保存到当前预设</button>
-                        <button id="sd-prompts-reset-all" class="btn btn-danger" type="button"><i class="fa-solid fa-rotate-left"></i> 全部恢复默认</button>
+                        <button id="sd-prompts-reset-all" class="btn btn-danger" type="button"><i class="fa-solid fa-rotate-left"></i> Вернуть всё по умолчанию</button>
                     </div>
                     <div id="sd-prompts-status" class="status-text"></div>
                 </div>
@@ -381,7 +381,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
                 <details class="card prompt-advanced-card">
                     <summary class="prompt-card-header">
-                        <div class="card-title"><i class="fa-solid fa-link"></i> 请求结构</div>
+                        <div class="card-title"><i class="fa-solid fa-link"></i> Структура запроса</div>
                         <span class="chain-toggle-icon" aria-hidden="true"></span>
                     </summary>
                     <p class="form-hint">实际请求由 1 条 system、1 条 user 和 1 个工具组成；点击各段查看内容，工具一节列出模型读到的字段说明。</p>
@@ -390,12 +390,12 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
                 <details class="card prompt-advanced-card">
                     <summary class="prompt-card-header">
-                        <div class="card-title"><i class="fa-solid fa-code"></i> 最近请求记录</div>
+                        <div class="card-title"><i class="fa-solid fa-code"></i> Последние запросы</div>
                         <span class="chain-toggle-icon" aria-hidden="true"></span>
                     </summary>
-                    <p class="form-hint">最近几次场景分析的请求与模型返回，默认成功和失败都列出；勾选“只看失败”只列失败的。</p>
+                    <p class="form-hint">Запросы и ответы модели за последние анализы сцены. По умолчанию показаны и успешные, и неудачные; отметьте «Только неудачные», чтобы видеть лишь неудачные.</p>
                     <div class="btn-group" style="margin-top:8px;">
-                        <button id="sd-llm-request-refresh" class="btn btn-sm" type="button">刷新最近请求</button>
+                        <button id="sd-llm-request-refresh" class="btn btn-sm" type="button">Обновить список запросов</button>
                     </div>
                     <div id="sd-llm-request-preview"></div>
                 </details>
@@ -414,14 +414,14 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 
     <nav class="mobile-nav">
         <div class="mobile-nav-inner">
-            <div tabindex="0" role="button" class="mobile-nav-item active" data-sd-view="test"><i class="fa-solid fa-flask"></i><span>测试</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item active" data-sd-view="test"><i class="fa-solid fa-flask"></i><span>Тест</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item" data-sd-view="api"><i class="fa-solid fa-key"></i><span>API</span></div>
-            <div tabindex="0" role="button" class="mobile-nav-item" data-sd-view="params"><i class="fa-solid fa-sliders"></i><span>参数</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item" data-sd-view="params"><i class="fa-solid fa-sliders"></i><span>Параметры</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item" data-sd-view="llm"><i class="fa-solid fa-robot"></i><span>Agent</span></div>
-            <div tabindex="0" role="button" class="mobile-nav-item sd-advanced-only" data-sd-view="prompts"><i class="fa-solid fa-file-code"></i><span>提示词</span></div>
-            <div tabindex="0" role="button" class="mobile-nav-item" data-sd-view="worldbook"><i class="fa-solid fa-book-atlas"></i><span>世界书</span></div>
-            <div tabindex="0" role="button" class="mobile-nav-item" data-sd-view="characters"><i class="fa-solid fa-user-group"></i><span>角色</span></div>
-            <div tabindex="0" role="button" class="mobile-nav-item" data-sd-view="gallery"><i class="fa-solid fa-images"></i><span>图片</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item sd-advanced-only" data-sd-view="prompts"><i class="fa-solid fa-file-code"></i><span>Промпт</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item" data-sd-view="worldbook"><i class="fa-solid fa-book-atlas"></i><span>Лорбук</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item" data-sd-view="characters"><i class="fa-solid fa-user-group"></i><span>Персонаж</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item" data-sd-view="gallery"><i class="fa-solid fa-images"></i><span>Картинка</span></div>
         </div>
     </nav>
 </div>

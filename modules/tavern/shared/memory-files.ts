@@ -194,7 +194,7 @@ export function isReservedUserMemoryCharacterName(value: unknown = ''): boolean 
         '玩家',
         '主控',
         '我',
-        'Вы',
+        '你',
         '自己',
         '本人',
         '我方',

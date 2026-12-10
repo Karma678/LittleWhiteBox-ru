@@ -814,7 +814,7 @@ export function formatToolResultDisplay(message) {
             detailLines.push(`offset：${parsed.offset}`);
         }
         if (Array.isArray(parsed.suggestions) && parsed.suggestions.length) {
-            detailLines.push(`Возможные пути: ${parsed.suggestions.join('、')}`);
+            detailLines.push(`Возможные пути: ${parsed.suggestions.join(', ')}`);
         }
         if (parsed.raw && parsed.raw !== parsed.error) {
             detailLines.push(`Исходная ошибка: ${parsed.raw}`);
@@ -926,7 +926,7 @@ export function formatToolResultDisplay(message) {
         if (Number(parsed.skippedFiles) > 0) {
             lines.push(`Не удалось прочитать файлов (пропущены): ${parsed.skippedFiles}.`);
             if (Array.isArray(parsed.skippedPaths) && parsed.skippedPaths.length) {
-                lines.push(`Примеры пропущенных: ${parsed.skippedPaths.join('、')}`);
+                lines.push(`Примеры пропущенных: ${parsed.skippedPaths.join(', ')}`);
             }
         }
         const detailLines = [];
@@ -1148,7 +1148,7 @@ export function formatToolResultDisplay(message) {
             lines.push(`Недоступные API: ${execution.unavailableApis.join(', ')}`);
         }
         if (Array.isArray(execution.validationErrors) && execution.validationErrors.length) {
-            lines.push(`Проверка: ${execution.validationErrors.join('；')}`);
+            lines.push(`Проверка: ${execution.validationErrors.join('; ')}`);
         }
         if (execution.abortReason) {
             lines.push(`Причина прерывания: ${execution.abortReason}`);

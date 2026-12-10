@@ -1032,14 +1032,14 @@
 		openCurrent: "编辑当前角色卡",
 		openHint: "按名称编辑条目、正则和循环任务",
 		checkRules: "查看规则",
-		testRules: "让助手测试",
+		testRules: "Проверить с помощником",
 		testRequest: "请帮我测试当前文件涉及的变量玩法。有错误就修复并重新测试，告诉我结果。",
 		variableFiles: {
 			variables: "变量规则",
 			"definition.json": "规则定义",
 			functions: "计算函数",
-			tools: "模型工具",
-			scripts: "阶段脚本"
+			tools: "Инструменты модели",
+			scripts: "Скрипты этапов"
 		},
 		savedLater: "已写回点击时的内容，之后的编辑仍在工作区",
 		noCard: "请先打开一张角色卡",
@@ -1077,7 +1077,7 @@
 		documentSettings: "名称填写在 name，正文或脚本放在设置块后面；settings 只填写其他设置。",
 		duplicateIdentity: "有多个工作区文件指向同一个条目，请先合并编辑内容。",
 		unnamed: "Без названия",
-		body: "正文",
+		body: "Текст",
 		settings: "Настроить",
 		script: "执行脚本",
 		replacement: "替换内容",
@@ -1111,7 +1111,7 @@
 		},
 		fields: {
 			"design.md": "设计方案",
-			"card.json": "角色资料",
+			"card.json": "Материалы персонажа",
 			"description.md": "角色描述",
 			"personality.md": "性格",
 			"scenario.md": "Сцена",
@@ -1164,9 +1164,9 @@
 		unknown: "上传中断，未能确认酒馆是否收到存档。请检查连接后再试。",
 		http: (e) => `酒馆文件请求失败（${e}）。`
 	}, nr = Object.freeze({
-		pending: "待办",
+		pending: "Ожидает",
 		in_progress: "Выполняется",
-		completed: "已完成"
+		completed: "Выполнено"
 	}), ar = 12, ir = 160;
 	function sr(e) {
 		return Array.isArray(e) && e.length <= ar && e.every((r) => r && typeof r == "object" && Object.keys(r).length === 2 && typeof r.content == "string" && r.content.trim().length > 0 && r.content.length <= ir && !/[\r\n]/u.test(r.content) && typeof r.status == "string" && Object.hasOwn(nr, r.status));

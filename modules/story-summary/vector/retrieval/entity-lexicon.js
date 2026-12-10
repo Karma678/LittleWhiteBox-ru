@@ -19,7 +19,7 @@ export { extractEntitiesFromText, normalizeEntityTerm } from './entity-matcher.j
 
 // 人名词典黑名单：代词、标签词、明显非人物词
 const PERSON_LEXICON_BLACKLIST = new Set([
-    '我', 'Вы', '他', '她', '它', '我们', '你们', '他们', '她们', '它们',
+    '我', '你', '他', '她', '它', '我们', '你们', '他们', '她们', '它们',
     '自己', 'Другая сторона', 'Пользователь', 'Ассистент', 'user', 'assistant',
     '男人', '女性', '成熟女性', '主人', 'Главный герой',
     '龟头', '子宫', '阴道', '阴茎',

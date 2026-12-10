@@ -149,7 +149,7 @@ function isGenericActorKey(value: unknown): boolean {
         || text.startsWith('玩家')
         || text === 'Пользователь'
         || text.startsWith('Пользователь')
-        || text === 'Вы'
+        || text === '你'
         || text === '您';
 }
 

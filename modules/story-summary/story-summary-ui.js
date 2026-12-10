@@ -1957,7 +1957,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
                 </div>
                 <div class="struct-actions"><span>ID：${h(id)}</span></div>
             </div>`;
-        }).join('') + '<div style="margin-top:8px"><button type="button" class="btn btn-sm" id="event-add">＋ Добавить событие</button></div>');
+        }).join('') + '<div style="margin-top:8px"><button type="button" class="btn btn-sm" id="event-add">+ Добавить событие</button></div>');
 
         es.querySelectorAll('.event-item').forEach(addDeleteHandler);
 
@@ -1998,7 +1998,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
                 <div id="char-main-list">
                     ${(main.length ? main : ['']).map(n => `<div class="struct-row char-main-item"><input type="text" class="char-main-name" placeholder="Имя персонажа" value="${h(n || '')}"></div>`).join('')}
                 </div>
-                <div style="margin-top:8px"><button type="button" class="btn btn-sm" id="char-main-add">＋ Добавить персонажа</button></div>
+                <div style="margin-top:8px"><button type="button" class="btn btn-sm" id="char-main-add">+ Добавить персонажа</button></div>
             </div>
             <div class="struct-item">
                 <div class="struct-row"><strong>Связи персонажей</strong></div>
@@ -2012,7 +2012,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
                         </div>
                     `).join('')}
                 </div>
-                <div style="margin-top:8px"><button type="button" class="btn btn-sm" id="char-rel-add">＋ Добавить связь</button></div>
+                <div style="margin-top:8px"><button type="button" class="btn btn-sm" id="char-rel-add">+ Добавить связь</button></div>
             </div>
         `);
 
@@ -2058,7 +2058,7 @@ const VECTOR_API_TIMEOUT_NORMALIZERS = {
 
         setHtml(es, `
             <div id="alias-edit-list">${list.map(renderItem).join('')}</div>
-            <div style="margin-top:8px"><button type="button" class="btn btn-sm" id="alias-add">＋ Добавить сопоставление</button></div>
+            <div style="margin-top:8px"><button type="button" class="btn btn-sm" id="alias-add">+ Добавить сопоставление</button></div>
         `);
         es.querySelectorAll('.alias-edit-item').forEach(addDeleteHandler);
         $('alias-add').onclick = () => {

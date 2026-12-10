@@ -1296,7 +1296,7 @@ async function openAssistantPanel() {
 
 SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: 'xiaobaix',
-    aliases: ['Ассистент'],
+    aliases: ['助手'],
     callback: openAssistantPanel,
     helpString: '打开小白助手面板',
 }));

@@ -8,7 +8,7 @@ export const VAREVENT_COPY = Object.freeze({
     invalidRun: 'Текущая генерация завершена; продолжать работу с чатом нельзя.',
     saveError: 'Сначала исправьте отмеченные условия; введённые данные сохранятся.',
     invalidName: 'Имя события не может содержать перевод строки или правую квадратную скобку.',
-    eventName: 'События',
+    eventName: 'Событие',
 });
 
 export function eventErrorText(kind, event, error) {

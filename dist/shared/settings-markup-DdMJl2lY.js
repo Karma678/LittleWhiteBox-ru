@@ -45,7 +45,7 @@ import{r as C}from"./constants-RJ4jNr01.js";import{$ as w,A as Q,K as ee,M as te
         <span>API Key</span>
         <div class="xb-assistant-inline-input">
             <input id="${a}-api-key" type="password" />
-            <button id="${a}-toggle-key" type="button" class="secondary ghost">显示</button>
+            <button id="${a}-toggle-key" type="button" class="secondary ghost">Показать</button>
         </div>
     </label>
     ${me(e,t)}
@@ -57,7 +57,7 @@ import{r as C}from"./constants-RJ4jNr01.js";import{$ as w,A as Q,K as ee,M as te
     ${be(e)}
     <div class="xb-assistant-inline-input xb-assistant-model-row">
         <label class="xb-assistant-grow">
-            <span>已拉取模型</span>
+            <span>Полученные модели</span>
             <select id="${a}-model-pulled">
                 <option value="">${pe}</option>
             </select>

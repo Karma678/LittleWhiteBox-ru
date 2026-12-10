@@ -1070,7 +1070,7 @@ function renderBookEntryShell(options = {}) {
 function getFileGroup(path = '') {
     return STUDIO_FILE_SECTIONS.find((group) => group.matches(path)) || {
         key: 'other',
-        title: 'Другой',
+        title: 'Прочее',
         description: 'Другие файлы книги',
         badge: 'Файл',
         empty: 'Других файлов нет.',
@@ -1787,7 +1787,7 @@ function renderReaderShell(options = {}) {
             <nav class="xb-reader-edge" aria-label="Управление читалкой">
                 <div class="xb-reader-edge-actions">
                     <button class="xb-reader-edge-button" id="xb-entry-link" title="Назад ко входу" aria-label="Назад ко входу">←</button>
-                    <button class="xb-reader-edge-button xb-reader-index-toggle" id="xb-reader-index-toggle" type="button" title="каталог" aria-label="каталог">☰</button>
+                    <button class="xb-reader-edge-button xb-reader-index-toggle" id="xb-reader-index-toggle" type="button" title="Оглавление" aria-label="Оглавление">☰</button>
                     <button class="xb-reader-edge-button xb-reader-tts-toggle${ttsActive ? ' is-active' : ''}" id="xb-reader-tts-toggle" type="button" title="${escapeHtml(ttsTitle)}" aria-label="${escapeHtml(ttsTitle)}" ${ttsDisabledAttr}>${escapeHtml(ttsLabel)}</button>
                     <button class="xb-reader-edge-button xb-reader-theme-toggle" id="xb-theme-toggle" type="button" title="${escapeHtml(themeToggleTitle)}" aria-label="${escapeHtml(themeToggleTitle)}">${themeToggleIcon}</button>
                 </div>
@@ -1795,7 +1795,7 @@ function renderReaderShell(options = {}) {
             </nav>
             <main class="xb-reader-main">
                 <aside class="xb-reader-nav">
-                    <div class="xb-reader-index-title">каталог</div>
+                    <div class="xb-reader-index-title">Оглавление</div>
                     <div class="xb-reader-chapters">
                         ${renderReaderChapterButtons(chapters, activePath)}
                     </div>
@@ -1826,7 +1826,7 @@ function renderReaderShell(options = {}) {
             <button class="xb-reader-toc-scrim" id="xb-reader-index-scrim" type="button" title="Скрыть оглавление" aria-label="Скрыть оглавление"></button>
             <aside class="xb-reader-toc-sheet" aria-label="Список глав">
                 <button class="xb-reader-toc-handle" id="xb-reader-index-close" type="button" title="Скрыть оглавление" aria-label="Скрыть оглавление"></button>
-                <div class="xb-reader-index-title">каталог</div>
+                <div class="xb-reader-index-title">Оглавление</div>
                 <div class="xb-reader-chapters">
                     ${renderReaderChapterButtons(chapters, activePath)}
                 </div>

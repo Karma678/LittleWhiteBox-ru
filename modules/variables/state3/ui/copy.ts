@@ -18,7 +18,7 @@ export const COPY = {
     importedRules: 'Правила в карточке заменены; последующие обновления будут использовать новые правила. Существующий черновик сохранён.', exportedRules: 'Правила экспортированы',
     notEnabled: 'В этом чате правила 3.0 ещё не включены. Если в карточке есть правила, нажмите кнопку ниже, чтобы начать игру по ним; если правил нет, сначала откройте «Создание правил».',
     details: 'Подробности', parameterName: 'Параметры',
-    parameterTypes: { string: 'Текст', number: 'Число', integer: 'Целое число', boolean: 'Да или нет', array: 'Список', object: 'Субъект', null: 'Пустое значение' } as Record<string, string>,
+    parameterTypes: { string: 'Текст', number: 'Число', integer: 'Целое число', boolean: 'Да или нет', array: 'Список', object: 'Объект', null: 'Пустое значение' } as Record<string, string>,
     parameterErrors: {
         maximum: (name: string, p: Record<string, unknown>) => `${name}: не больше ${p.limit}`,
         minimum: (name: string, p: Record<string, unknown>) => `${name}: не меньше ${p.limit}`,
@@ -70,7 +70,7 @@ export const COPY = {
     undoReply: 'Отменить расчёт',
     recomputeConfirm: 'Пересчёт отменит все изменения переменных в этом и последующих сообщениях; прежний результат расчёта ИИ больше не сохранится. Продолжить?',
     undoConfirm: 'Все изменения переменных в этом и последующих сообщениях будут отменены. Продолжить?',
-    added: 'Добавить', removed: 'Удалить', annotation: 'Пояснение к отправке',
+    added: 'Добавлено', removed: 'Удалить', annotation: 'Пояснение к отправке',
     previewTitle: 'Результат пробного расчёта', empty: 'Переменные не изменились', success: 'Расчёт выполнен', previewLabel: 'Пробный расчёт', previewed: 'После выполнения переменные изменятся так:',
     noResult: 'Результатов расчёта пока нет', floorResult: (index: number) => `Сообщение ${index + 1}`,
     failed: 'В этот раз не применено', unconfirmed: 'Результат применён, но сохранение не подтверждено. Повторите сохранение, не выполняйте действия повторно.',
@@ -217,6 +217,6 @@ export function errorText(error: unknown, definition?: Definition): string {
         return [detail.actionTitle || detail.action || detail.rule, detail.parameters.map(parameterIssueText).join('；')].filter(Boolean).join(' · ');
     }
     const label = (COPY.errors as Record<string, string>)[detail.code] || detail.message || detail.code || COPY.failed;
-    return [typeof detail.opening === 'number' ? COPY.openingName(detail.opening) : '', typeof detail.operation === 'number' ? 'Сообщение ' + (detail.operation + 1) + ':' : '', Array.isArray(detail.path) ? detail.path.join(' → ') : typeof detail.path === 'string' ? detail.path : '', detail.rule,
+    return [typeof detail.opening === 'number' ? COPY.openingName(detail.opening) : '', typeof detail.operation === 'number' ? 'Операция ' + (detail.operation + 1) + ':' : '', Array.isArray(detail.path) ? detail.path.join(' → ') : typeof detail.path === 'string' ? detail.path : '', detail.rule,
         Array.isArray(detail.rules) ? detail.rules.join(' → ') : '', detail.functionId, label, detail.errorName, detail.message !== label ? detail.message : ''].filter(Boolean).join(' · ');
 }

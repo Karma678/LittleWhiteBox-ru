@@ -78,9 +78,9 @@ function toggleThought(roundIndex: number, event: Event) {
 }
 
 function toolStatusLabel(call: TavernAssistantToolCallDetail) {
-    if (call.status === 'running') {return '运行中';}
+    if (call.status === 'running') {return 'Выполняется';}
     if (call.status === 'error') {return 'Сбой';}
-    return '已返回';
+    return 'Получено';
 }
 
 function toolElapsedLabel(elapsedMs = 0) {

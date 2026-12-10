@@ -3308,7 +3308,7 @@ async function pushAssistantConfigToIframe(options = {}) {
         await loadAssistantSettings({ force: options.force === true });
         config = buildRuntimeConfig();
     } catch (error) {
-        configLoadError = `共享 Agent API 配置读取失败：${error instanceof Error ? error.message : String(error || 'unknown_error')}`;
+        configLoadError = `Не удалось прочитать общую конфигурацию API агента: ${error instanceof Error ? error.message : String(error || 'unknown_error')}`;
     }
     const runtimePayload = await buildAssistantRuntimePayload();
     const workspaceState = getLocalSourcesToolRuntime().getWorkspaceState();

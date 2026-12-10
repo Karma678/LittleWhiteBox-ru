@@ -69,8 +69,8 @@ export function createTavernPhoneAppRegistry(input: {
         },
         {
             id: TAVERN_PHONE_TASKS_APP_ID,
-            name: '任务',
-            shortName: '任务',
+            name: 'Задача',
+            shortName: 'Задача',
             iconComponent: markRaw(TavernTasksIcon),
             accent: '#71834d',
             rootPath: '/board',

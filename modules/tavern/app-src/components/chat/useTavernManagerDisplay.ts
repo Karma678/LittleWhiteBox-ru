@@ -98,7 +98,7 @@ export function useTavernManagerDisplay(options: TavernManagerDisplayOptions) {
             : managerRunDisplayStatus(runOrStatus);
         const labels: Record<string, string> = {
             queued: 'В очереди',
-            running: '运行中',
+            running: 'Выполняется',
             interrupted: '维护已中断',
             completed: 'Готово',
             failed: 'Сбой',
@@ -248,7 +248,7 @@ export function useTavernManagerDisplay(options: TavernManagerDisplayOptions) {
         return value
             .map((item, index) => {
                 const record = item && typeof item === 'object' ? item as Record<string, unknown> : {};
-                const name = String(record.name || '工具').trim() || '工具';
+                const name = String(record.name || 'Инструмент').trim() || 'Инструмент';
                 const status = String(record.status || '').trim();
                 const ok = record.ok !== false;
                 const elapsedMs = Math.max(0, Number(record.elapsedMs) || (
@@ -286,9 +286,9 @@ export function useTavernManagerDisplay(options: TavernManagerDisplayOptions) {
 
     function managerToolStatusLabel(item: { status?: string; ok?: boolean }, run?: TavernManagerRunRecord) {
         if (run && managerRunDisplayStatus(run) === 'interrupted' && item.status === 'running') {return '已中断';}
-        if (item.status === 'running') {return '运行中';}
+        if (item.status === 'running') {return 'Выполняется';}
         if (item.ok === false) {return 'Сбой';}
-        return '已返回';
+        return 'Получено';
     }
 
     function managerToolTone(item: { status?: string; ok?: boolean }, run?: TavernManagerRunRecord) {

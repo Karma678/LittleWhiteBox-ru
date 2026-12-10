@@ -90,7 +90,7 @@ const recruitmentTask = computed(() => [...publishedRecords.value, ...state.valu
 const listing = computed(() => state.value.board?.boardId === selectedListing.value?.boardId
     ? state.value.board?.listings.find(item => item.listingId === selectedListing.value?.listingId) ?? null : null);
 const isMainPage = computed(() => ['board', 'active', 'published', 'history'].includes(page.value));
-const pageTitle = computed(() => ({ board: '任务', active: '任务', published: '任务', history: '任务', settings: '任务设置', publish: '发布委托', detail: '委托详情', listing: '委托详情', recruit: '招募执行者' })[page.value]);
+const pageTitle = computed(() => ({ board: 'Задача', active: 'Задача', published: 'Задача', history: 'Задача', settings: '任务设置', publish: '发布委托', detail: '委托详情', listing: '委托详情', recruit: '招募执行者' })[page.value]);
 let detailRequest = 0;
 const boardBusy = computed(() => state.value.generation.state === 'running' && state.value.generation.kind === 'board');
 const candidateBusyTaskId = computed(() => (

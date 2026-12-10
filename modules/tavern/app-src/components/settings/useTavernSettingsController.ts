@@ -957,7 +957,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         let timeoutId: ReturnType<typeof setTimeout> | null = null;
         const timeout = new Promise<never>((_resolve, reject) => {
             timeoutId = setTimeout(() => {
-                reject(new Error('保存超时，请重试'));
+                reject(new Error('Таймаут сохранения, повторите попытку'));
                 controller?.abort();
             }, CHAT_PRESET_SAVE_TIMEOUT_MS);
             (timeoutId as { unref?: () => void }).unref?.();
@@ -1974,7 +1974,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         apiConfigSaveTimeout = window.setTimeout(() => {
             apiConfigSaveTimeout = null;
             if (apiConfigSave.value.requestId !== requestId || apiConfigSave.value.status !== 'saving') {return;}
-            apiConfigSave.value = { status: 'error', requestId, error: '保存超时，请重试' };
+            apiConfigSave.value = { status: 'error', requestId, error: 'Таймаут сохранения, повторите попытку' };
             apiSettingsPanel?.completePresetSave(requestId, { ok: false });
             apiSettingsPanelState.configSave = apiConfigSave.value;
             apiConfigStatus.value = '保存失败：保存超时，请重试';

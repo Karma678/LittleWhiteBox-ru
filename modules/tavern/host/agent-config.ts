@@ -28,7 +28,7 @@ export async function loadTavernAgentConfigPayload(): Promise<{
     } catch (error) {
         return {
             agentConfig: null,
-            agentConfigLoadError: `共享 Agent API 配置读取失败：${error instanceof Error ? error.message : String(error || 'unknown_error')}`,
+            agentConfigLoadError: `Не удалось прочитать общую конфигурацию API агента: ${error instanceof Error ? error.message : String(error || 'unknown_error')}`,
         };
     }
 }

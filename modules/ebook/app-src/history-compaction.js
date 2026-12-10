@@ -100,7 +100,7 @@ export function createEbookHistoryCompactionController(deps = {}) {
         onCompactionStart({
             currentTokens: initialTokens,
             triggerTokens: summaryTriggerTokens,
-            status: '正在释放较早对话，只保留最近创作上下文...',
+            status: 'Освобождаем ранние сообщения, оставляем только свежий контекст создания...',
         });
 
         for (const preservedTurns of [defaultPreservedTurns, minPreservedTurns]) {
@@ -112,11 +112,11 @@ export function createEbookHistoryCompactionController(deps = {}) {
             if (desiredArchivedTurnCount > state.archivedTurnCount) {
                 throwIfAborted(signal);
                 const previousStatus = state.status;
-                state.status = '正在释放较早对话...';
+                state.status = 'Освобождаем ранние сообщения...';
                 onCompactionProgress({
                     currentTokens: initialTokens,
                     triggerTokens: summaryTriggerTokens,
-                    status: `正在只保留最近 ${preservedTurns} 轮创作上下文...`,
+                    status: `Оставляем только контекст последних раундов (${preservedTurns})...`,
                 });
                 render();
                 try {
@@ -125,11 +125,11 @@ export function createEbookHistoryCompactionController(deps = {}) {
                     pruneArchivedTurnsFromState();
                     await persistConversation();
                 } catch (error) {
-                    state.status = previousStatus || '就绪';
+                    state.status = previousStatus || 'Готово';
                     render();
                     throw error;
                 }
-                state.status = previousStatus || '就绪';
+                state.status = previousStatus || 'Готово';
                 render();
                 throwIfAborted(signal);
                 context = await countContext(signal, buildMessages);
@@ -142,27 +142,27 @@ export function createEbookHistoryCompactionController(deps = {}) {
                 yieldTokens: currentTokens,
                 triggerTokens: summaryTriggerTokens,
                 status: currentTokens <= summaryTriggerTokens
-                    ? `已只保留最近 ${preservedTurns} 轮创作上下文。`
-                    : '最近创作上下文仍然过长，继续收缩...',
+                    ? `Оставлен только контекст последних раундов (${preservedTurns}).`
+                    : 'Свежий контекст создания всё ещё слишком велик, продолжаем сжимать...',
             });
             if (currentTokens <= summaryTriggerTokens) {
-                showToast(`已释放较早对话，只保留最近 ${preservedTurns} 轮。`);
+                showToast(`Освобождены ранние сообщения, оставлен только контекст последних раундов (${preservedTurns}).`);
                 onCompactionComplete({
                     currentTokens: initialTokens,
                     yieldTokens: currentTokens,
                     triggerTokens: summaryTriggerTokens,
-                    status: `已只保留最近 ${preservedTurns} 轮创作上下文。`,
+                    status: `Оставлен только контекст последних раундов (${preservedTurns}).`,
                 });
                 render();
                 return context;
             }
         }
 
-        showToast('当前这一轮上下文本身已经过长，请结束、拆分任务或重新开始。');
+        showToast('Контекст этого раунда уже слишком велик. Завершите или разделите задачу либо начните заново.');
         onCompactionUnable({
             currentTokens: initialTokens,
             triggerTokens: summaryTriggerTokens,
-            status: '当前这一轮过长，无法继续自动收缩。',
+            status: 'Текущий раунд слишком длинный, автоматическое сжатие невозможно.',
         });
         render();
         return context;

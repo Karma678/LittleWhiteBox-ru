@@ -605,7 +605,7 @@ watch(
                 <dd>{{ characterArchiveSyncState.result.counts.economy }}</dd>
               </div>
               <div>
-                <dt>任务</dt>
+                <dt>Задача</dt>
                 <dd>{{ characterArchiveSyncState.result.counts.tasks }}</dd>
               </div>
               <div>

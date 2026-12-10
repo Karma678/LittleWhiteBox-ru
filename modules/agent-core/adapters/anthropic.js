@@ -500,7 +500,7 @@ export class AnthropicAdapter {
                 .sort(([left], [right]) => Number(left) - Number(right))
                 .map(([, toolCall]) => ({
                     id: toolCall.id || 'anthropic-tool-draft',
-                    name: toolCall.name || '工具调用',
+                    name: toolCall.name || 'Вызов инструмента',
                     arguments: toolCall.inputJson || '{}',
                     draft: true,
                 }))
@@ -539,7 +539,7 @@ export class AnthropicAdapter {
                         : {};
                     toolDraftMap.set(event.index, {
                         id: event.content_block.id || `anthropic-tool-draft-${event.index + 1}`,
-                        name: event.content_block.name || '工具调用',
+                        name: event.content_block.name || 'Вызов инструмента',
                         inputJson: Object.keys(initialInput).length ? JSON.stringify(initialInput) : '',
                     });
                     emitToolDraftProgress();
@@ -548,7 +548,7 @@ export class AnthropicAdapter {
                 if (event?.type === 'content_block_delta' && event.delta?.type === 'input_json_delta') {
                     const existing = toolDraftMap.get(event.index) || {
                         id: `anthropic-tool-draft-${event.index + 1}`,
-                        name: '工具调用',
+                        name: 'Вызов инструмента',
                         inputJson: '',
                     };
                     toolDraftMap.set(event.index, {

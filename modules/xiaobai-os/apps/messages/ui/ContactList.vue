@@ -29,7 +29,7 @@ function time(value: number | null) {
             <p v-if="!filtered.length" class="messages-subtle">没有找到这个人。</p>
             <button v-for="contact in filtered" :key="contact.id" class="messages-contact-row" :aria-current="activeContactId === contact.id ? 'true' : undefined" @click="$emit('select', contact.id)">
                 <ContactAvatar :identity="contact.id" :name="contact.name" />
-                <span class="messages-contact-copy"><span class="messages-contact-heading"><strong>{{ contact.name }}</strong><time>{{ time(contact.lastAt) }}</time></span><span v-if="busyContactId === contact.id" class="messages-preview messages-preview-active">正在等待回复…</span><span v-else-if="drafts.get(contact.id)?.text.trim() || drafts.get(contact.id)?.image" class="messages-preview"><em>草稿</em> {{ drafts.get(contact.id)?.image ? '［图片］' : '' }}{{ drafts.get(contact.id)?.text }}</span><span v-else class="messages-preview">{{ contact.preview }}</span></span>
+                <span class="messages-contact-copy"><span class="messages-contact-heading"><strong>{{ contact.name }}</strong><time>{{ time(contact.lastAt) }}</time></span><span v-if="busyContactId === contact.id" class="messages-preview messages-preview-active">正在等待回复…</span><span v-else-if="drafts.get(contact.id)?.text.trim() || drafts.get(contact.id)?.image" class="messages-preview"><em>Черновик</em> {{ drafts.get(contact.id)?.image ? '［图片］' : '' }}{{ drafts.get(contact.id)?.text }}</span><span v-else class="messages-preview">{{ contact.preview }}</span></span>
             </button>
         </div>
     </section>

@@ -216,7 +216,7 @@ export function analyzeAssistantText(text = '', options = {}) {
         const name = firstTool.protocol === 'json'
             ? body.match(/["']?name["']?\s*:\s*["']([^"']+)/i)?.[1]
             : body.match(/<[｜|]+DSML[｜|]+\s*invoke\s+name="([^"]+)"/i)?.[1];
-        draft.push({ id: 'tagged-json-draft', name: name || '工具调用', arguments: '{}', draft: true });
+        draft.push({ id: 'tagged-json-draft', name: name || 'Вызов инструмента', arguments: '{}', draft: true });
     }
     return {
         scan,

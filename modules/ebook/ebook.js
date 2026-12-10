@@ -348,7 +348,7 @@ async function handleTtsPlay(payload = {}) {
         if (!playbackId) throw new Error('playback_id_required');
         if (!text) throw new Error('tts_text_required');
         if (!getTtsStatus().ready) {
-            throw new Error('TTS 语音模块未启用');
+            throw new Error('Голосовой модуль TTS не включён');
         }
         stopEbookTtsPlayback();
         activeTtsPlayback = {
@@ -399,7 +399,7 @@ async function handleDrawGenerate(payload = {}) {
     try {
         const facade = window.xiaobaixDraw;
         if (typeof facade?.generateImagesFromText !== 'function') {
-            throw new Error('画图模块未初始化');
+            throw new Error('Модуль рисования не инициализирован');
         }
         const result = await facade.generateImagesFromText({
             ...payload,

@@ -56,7 +56,7 @@ function submit(): void {
             <p v-if="claimableCount" class="bank-amount-help">另有 {{ claimableCount }} 笔到期资产，将随本次操作一并兑付至钱包。</p>
             <p v-if="disabledReason && !busy" class="bank-inline-error" role="status">{{ disabledReason }}</p>
             <p v-if="error" class="bank-inline-error" role="alert">{{ error }}</p>
-            <footer class="bank-dialog-actions"><button type="button" class="bank-secondary-button" :disabled="busy" autofocus @click="emit('cancel')">返回</button><button type="submit" class="bank-primary-button" :disabled="!canSubmit">{{ busy ? '正在保存…' : mode === 'withdraw' ? '确认支取' : mode === 'fund-open' ? '确认申购' : '确认存入' }}</button></footer>
+            <footer class="bank-dialog-actions"><button type="button" class="bank-secondary-button" :disabled="busy" autofocus @click="emit('cancel')">Назад</button><button type="submit" class="bank-primary-button" :disabled="!canSubmit">{{ busy ? '正在保存…' : mode === 'withdraw' ? '确认支取' : mode === 'fund-open' ? '确认申购' : '确认存入' }}</button></footer>
         </form>
     </AppDialog>
 </template>

@@ -923,7 +923,7 @@ function beginConfigSave(requestId) {
         state.configSave = {
             status: 'error',
             requestId,
-            error: '保存超时，请重试',
+            error: 'Таймаут сохранения, повторите попытку',
         };
         settingsPanel.completePresetSave(requestId, { ok: false });
         render();

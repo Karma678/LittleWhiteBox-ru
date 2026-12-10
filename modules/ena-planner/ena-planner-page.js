@@ -35,7 +35,7 @@ const PARENT_ORIGIN = (() => {
         span.style.color = 'var(--error)';
         span.textContent = text || 'Не удалось сохранить';
       } else {
-        el.textContent = '就绪';
+        el.textContent = 'Готово';
         return;
       }
       el.replaceChildren(span);

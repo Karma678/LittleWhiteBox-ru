@@ -3717,7 +3717,7 @@ function roleLabel(role = '') {
     }
     const labels: Record<string, string> = {
         system: 'Правила',
-        tool: '工具结果',
+        tool: 'Результат инструмента',
     };
     return labels[role] || role || 'Неизвестно';
 }
@@ -3737,7 +3737,7 @@ function thoughtBlocks(messageOrThoughts: TavernMessageRecord | Array<{ label?: 
 function thoughtSummaryLabel(messageOrThoughts: TavernMessageRecord | Array<{ label?: string; text?: string }> | null | undefined, streaming = false) {
     const thoughts = thoughtBlocks(messageOrThoughts);
     if (!thoughts.length) {return '';}
-    const prefix = streaming ? '正在思考' : '展开思考块';
+    const prefix = streaming ? 'Думает' : 'Показать блок мыслей';
     return thoughts.length > 1 ? `${prefix}（${thoughts.length} 段）` : prefix;
 }
 
@@ -4587,7 +4587,7 @@ async function runManagerQuestion(
     managerAssistantController.value = controller;
     isManagerAssistantRunning.value = true;
     isManagerAssistantCancelling.value = false;
-    managerInputStatus.value = '运行中';
+    managerInputStatus.value = 'Выполняется';
     managerAutoScroll.value = true;
     let userMessageAppended = false;
     let liveRun: TavernAssistantChatLiveRun | null = null;
@@ -4856,7 +4856,7 @@ function abortManagerAssistantForSession(sessionId = ''): void {
     if (!controller) {return;}
     if (managerAssistantController.value === controller) {
         isManagerAssistantCancelling.value = true;
-        managerInputStatus.value = '正在停止...';
+        managerInputStatus.value = 'Останавливаем...';
     }
     controller.abort();
 }
@@ -4865,7 +4865,7 @@ async function handleManagerSubmit() {
     if (isManagerAssistantRunning.value) {
         if (!isManagerAssistantCancelling.value) {
             isManagerAssistantCancelling.value = true;
-            managerInputStatus.value = '正在停止...';
+            managerInputStatus.value = 'Останавливаем...';
         }
         managerAssistantController.value?.abort();
         return;

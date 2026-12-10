@@ -11,7 +11,7 @@ import type { TaskRecord } from '../../../domains/tasks/types.js';
 export function createTasksManagement(tasks: TasksService): ManagementParticipant {
     const tools = createTasksManagementTools(id => String(id ?? ''));
     return {
-        id: 'tasks', label: '任务', prompt: TASKS_MANAGEMENT_PROMPT, tools, confirmPending: tasks.confirmPending,
+        id: 'tasks', label: 'Задача', prompt: TASKS_MANAGEMENT_PROMPT, tools, confirmPending: tasks.confirmPending,
         async open() {
             let records: TaskRecord[] = [];
             const saving = createManagementSave(tasks.confirmPending);

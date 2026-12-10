@@ -11,6 +11,6 @@ const emit = defineEmits<{ close: []; confirm: [] }>();
         <div class="tasks-dialog-copy"><slot /></div>
         <p v-if="error" class="tasks-dialog-error" role="alert">{{ error }}</p>
         <p v-if="disabledReason && !busy" class="tasks-hint">{{ disabledReason }}</p>
-        <footer><button type="button" class="tasks-secondary-button" :disabled="busy" autofocus @click="emit('close')">返回</button><button type="button" class="tasks-primary-button" :disabled="busy || Boolean(disabledReason)" @click="emit('confirm')">{{ busy ? '正在保存…' : confirmLabel }}</button></footer>
+        <footer><button type="button" class="tasks-secondary-button" :disabled="busy" autofocus @click="emit('close')">Назад</button><button type="button" class="tasks-primary-button" :disabled="busy || Boolean(disabledReason)" @click="emit('confirm')">{{ busy ? '正在保存…' : confirmLabel }}</button></footer>
     </AppDialog>
 </template>

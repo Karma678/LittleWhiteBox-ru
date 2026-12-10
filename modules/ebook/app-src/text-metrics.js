@@ -22,11 +22,11 @@ export function getTextMetrics(text = '') {
 
 export function formatTextMetrics(text = '') {
     const metrics = getTextMetrics(text);
-    return `${metrics.chars} 字 · ${metrics.lines} 行`;
+    return `Символов: ${metrics.chars} · строк: ${metrics.lines}`;
 }
 
 export function formatDraftMetrics(text = '') {
     const metrics = getTextMetrics(text);
     const pages = metrics.chars ? Math.max(1, Math.ceil(metrics.chars / 800)) : 0;
-    return `${metrics.chars} 字 · ${metrics.lines} 行 · 约 ${pages} 页`;
+    return `Символов: ${metrics.chars} · строк: ${metrics.lines} · страниц: ≈${pages}`;
 }

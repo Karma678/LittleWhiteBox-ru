@@ -151,7 +151,7 @@ function normalizeToolDisplay(
         elapsedMs,
         summary: compactText(summarySource, 360) || (
             status === 'running'
-                ? '工具运行中，等待返回。'
+                ? 'Инструмент работает, ждём результата.'
                 : status === 'error'
                     ? '工具执行失败。'
                     : '工具已返回。'
@@ -183,7 +183,7 @@ function buildToolCallDetails(
         return {
             displayKey: `assistant-tool-call:${roundRevisionKey}:${index + 1}`,
             protocolId: protocolId || String(toolMessage?.toolCallId || '').trim(),
-            name: compactText(toolMessage?.toolName || toolCall?.name || '工具', 120) || '工具',
+            name: compactText(toolMessage?.toolName || toolCall?.name || 'Инструмент', 120) || 'Инструмент',
             status: display.status,
             path: display.path,
             elapsedMs: display.elapsedMs,
@@ -196,7 +196,7 @@ function buildToolCallDetails(
         calls.push({
             displayKey: `assistant-tool-result:${assistantMessageRevisionKey(toolMessage)}:${index + 1}`,
             protocolId: String(toolMessage.toolCallId || '').trim(),
-            name: compactText(toolMessage.toolName || '工具', 120) || '工具',
+            name: compactText(toolMessage.toolName || 'Инструмент', 120) || 'Инструмент',
             status: display.status,
             path: display.path,
             elapsedMs: display.elapsedMs,

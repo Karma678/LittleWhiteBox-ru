@@ -20,8 +20,8 @@ defineEmits<{
     <button
       type="button"
       :class="{ visible: showTop }"
-      title="回到顶部"
-      aria-label="回到顶部"
+      title="Наверх"
+      aria-label="Наверх"
       @click="$emit('top')"
     >
       ▲
@@ -29,8 +29,8 @@ defineEmits<{
     <button
       type="button"
       :class="{ visible: showBottom }"
-      title="回到底部"
-      aria-label="回到底部"
+      title="Вниз"
+      aria-label="Вниз"
       @click="$emit('bottom')"
     >
       ▼

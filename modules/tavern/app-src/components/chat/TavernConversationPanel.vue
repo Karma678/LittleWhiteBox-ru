@@ -305,7 +305,7 @@ watch(isMobileActionTrayViewport, (isMobile) => {
             :class="{ 'is-active': chatLayout === 'balanced' }"
             @click="chatLayout = 'balanced'"
           >
-            平衡
+            Баланс
           </button>
           <button
             type="button"
@@ -728,7 +728,7 @@ watch(isMobileActionTrayViewport, (isMobile) => {
             type="submit"
             class="primary-action"
             :disabled="!canSendMessage"
-            :aria-label="isCancellingRun ? '正在停止' : isRunning ? 'Остановить' : 'Отправить'"
+            :aria-label="isCancellingRun ? 'Останавливаем' : isRunning ? 'Остановить' : 'Отправить'"
           >
             <span
               class="compose-send-icon"

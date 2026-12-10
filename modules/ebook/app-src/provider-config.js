@@ -8,7 +8,7 @@ import {
 
 export function getProviderLabel(provider = '') {
     return getAgentProviderLabel(provider, {
-        'sillytavern-openai-compatible': 'SillyTavern 代理',
+        'sillytavern-openai-compatible': 'Прокси SillyTavern',
     });
 }
 

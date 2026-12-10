@@ -3360,7 +3360,7 @@ async function handleFrameMessage(event) {
 
         case "REQUEST_CANCEL":
             if (activeSummaryExecution?.identity === getChatIdentity(getContext()) && cancelActiveSummaryExecution()) {
-                postToFrame({ type: "SUMMARY_STATUS", statusText: "正在停止..." });
+                postToFrame({ type: "SUMMARY_STATUS", statusText: "Останавливаем..." });
             }
             break;
 

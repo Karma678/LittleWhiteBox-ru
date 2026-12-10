@@ -1,5 +1,5 @@
 export const FOURTH_WALL_SESSION_COPY = Object.freeze({
-    title: '聊天记录',
+    title: 'История чата',
     add: '新建记录',
     newName: '新记录',
     namePrompt: '新记录名称',

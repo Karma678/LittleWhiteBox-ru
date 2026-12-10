@@ -161,7 +161,7 @@ export async function buildImportMaterial(kind = '') {
         case 'chat':
             return { path: 'book/sources/chat.md', label: 'Текущий чат', content: formatChatSource() };
         case 'character':
-            return { path: 'book/sources/character.md', label: '角色信息', content: formatCharacterSource() };
+            return { path: 'book/sources/character.md', label: 'Данные персонажа', content: formatCharacterSource() };
         case 'summary':
             return { path: 'book/sources/story-summary.md', label: 'Сводка сюжета', content: await formatSummarySource() };
         case 'worldbook':

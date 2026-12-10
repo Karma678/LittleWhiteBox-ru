@@ -153,7 +153,7 @@ function formatDrawProgress(stateName = '', data: Record<string, unknown> = {}) 
         case 'gen':
             return total ? `准备生成 ${total} 张图` : '准备生成图片';
         case 'queued':
-            return Number(data.ahead) > 0 ? `画图排队中，前方 ${Number(data.ahead)} 个任务` : `画图排队中${countText}`;
+            return Number(data.ahead) > 0 ? `画图排队中，前方 ${Number(data.ahead)} 个任务` : `Очередь на рисование${countText}`;
         case 'progress':
             return `正在生成图片${countText}`;
         case 'cooldown': {
@@ -511,7 +511,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
             finishDrawJobStatus(key, {
                 status: 'cancelled',
                 statusKind: 'error',
-                progressText: '配图已取消',
+                progressText: 'Создание иллюстраций отменено',
             }, 1800);
             return;
         }
@@ -683,7 +683,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
                 finishDrawJobStatus(jobKey, {
                     status: 'cancelled',
                     statusKind: 'error',
-                    progressText: '配图已取消',
+                    progressText: 'Создание иллюстраций отменено',
                 }, 1800);
                 options.flashMessageAction(currentMessage!, 'draw', false);
                 return;
@@ -703,7 +703,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
                 finishDrawJobStatus(jobKey, {
                     status: 'cancelled',
                     statusKind: 'error',
-                    progressText: '配图已取消',
+                    progressText: 'Создание иллюстраций отменено',
                 }, 1800);
                 options.flashMessageAction(latestMessage!, 'draw', false);
                 return;
@@ -845,7 +845,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
                 finishDrawJobStatus(jobKey, {
                     status: 'cancelled',
                     statusKind: 'error',
-                    progressText: '配图已取消',
+                    progressText: 'Создание иллюстраций отменено',
                 }, 1800);
             } else {
                 finishDrawJobStatus(jobKey, {

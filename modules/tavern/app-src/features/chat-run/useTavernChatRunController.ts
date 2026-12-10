@@ -237,7 +237,7 @@ export function useTavernChatRunController(options: TavernChatRunControllerOptio
         if (!state.isCancellingRun.value) {
             flushRuntimeStreamSnapshotNow();
             state.isCancellingRun.value = true;
-            state.runtimeText.value = state.runtimeText.value || '正在停止...';
+            state.runtimeText.value = state.runtimeText.value || 'Останавливаем...';
         }
         activeRunController.value.abort();
     }

@@ -600,7 +600,7 @@ async function handleDrawGenerate(payload: Record<string, unknown> = {}): Promis
     try {
         const facade = window.xiaobaixDraw;
         if (typeof facade?.generateImagesFromText !== 'function') {
-            throw new Error('画图模块未初始化');
+            throw new Error('Модуль рисования не инициализирован');
         }
         const drawPayload = payload.payload && typeof payload.payload === 'object'
             ? payload.payload as Record<string, unknown>
@@ -1050,7 +1050,7 @@ async function handleDrawImageRefresh(payload: Record<string, unknown> = {}): Pr
             failedInfo,
         };
         const facade = window.xiaobaixDraw;
-        if (typeof facade?.generateImage !== 'function') {throw new Error('画图模块未初始化');}
+        if (typeof facade?.generateImage !== 'function') {throw new Error('Модуль рисования не инициализирован');}
         const tags = String(source.tags || preview.tags || '').trim();
         const characterPrompts = getDrawPreviewCharacterPrompts(preview);
         const negativePrompt = getDrawPromptNegativeInput(facade, preview);

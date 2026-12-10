@@ -46,7 +46,7 @@ function handleDraftInput(event: Event) {
           :disabled="!documentAvailable"
           @click="$emit('preview')"
         >
-          阅读
+          Чтение
         </button>
         <button
           v-if="dirty"

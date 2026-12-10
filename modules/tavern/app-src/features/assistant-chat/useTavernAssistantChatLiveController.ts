@@ -491,7 +491,7 @@ export function useTavernAssistantChatLiveController(options: TavernAssistantCha
                 const calls = normalizeProtocolToolCalls(event.message).map((call, index) => ({
                     displayKey: `${key}:call:${index + 1}`,
                     protocolId: String(call.id || ''),
-                    name: compactText(call.name, 120) || '工具',
+                    name: compactText(call.name, 120) || 'Инструмент',
                     status: 'running' as const,
                     path: extractToolPath(call.arguments),
                     elapsedMs: 0,

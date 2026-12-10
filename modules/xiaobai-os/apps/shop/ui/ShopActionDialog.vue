@@ -48,7 +48,7 @@ function submit(): void {
             </div>
             <p v-if="disabledReason && !busy" class="shop-inline-error" role="status">{{ disabledReason }}</p>
             <p v-if="error" class="shop-inline-error" role="alert">{{ error }}</p>
-            <footer class="shop-dialog-actions"><button type="button" class="shop-secondary-button" :disabled="busy" autofocus @click="emit('cancel')">返回</button><button type="submit" class="shop-primary-button" :disabled="!canSubmit">{{ busy ? '正在保存…' : mode === 'purchase' ? '确认支付' : mode === 'deactivate' ? '确认关闭' : '确认使用' }}</button></footer>
+            <footer class="shop-dialog-actions"><button type="button" class="shop-secondary-button" :disabled="busy" autofocus @click="emit('cancel')">Назад</button><button type="submit" class="shop-primary-button" :disabled="!canSubmit">{{ busy ? '正在保存…' : mode === 'purchase' ? '确认支付' : mode === 'deactivate' ? '确认关闭' : '确认使用' }}</button></footer>
         </form>
     </AppDialog>
 </template>

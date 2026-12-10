@@ -30,7 +30,7 @@ export async function buildEbookFrameConfig() {
     try {
         config = await loadEbookAgentConfig();
     } catch (error) {
-        configLoadError = `共享 Agent API 配置读取失败：${error instanceof Error ? error.message : String(error || 'unknown_error')}`;
+        configLoadError = `Не удалось прочитать общую конфигурацию API агента: ${error instanceof Error ? error.message : String(error || 'unknown_error')}`;
     }
     return {
         config,

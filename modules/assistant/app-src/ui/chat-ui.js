@@ -142,7 +142,7 @@ export function createChatUi(deps) {
         }
         const title = message.thoughts.length > 1
             ? `${message.streaming ? '正在思考' : '展开思考块'}（${message.thoughts.length} 段）`
-            : (message.streaming ? '正在思考' : '展开思考块');
+            : (message.streaming ? 'Думает' : 'Показать блок мыслей');
         if (view.summary.textContent !== title) view.summary.textContent = title;
         if (view.thoughts === message.thoughts) return view.details;
 

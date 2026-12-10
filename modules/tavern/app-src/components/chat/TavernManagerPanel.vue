@@ -491,7 +491,7 @@ watch(session.selectedSessionId, () => {
           class="manager-work-section manager-work-tools"
         >
           <div class="manager-work-section-head">
-            <strong>工具调用</strong>
+            <strong>Вызов инструмента</strong>
             <small>{{ toolTraceSummary(currentManagerWorkRun.toolTrace, currentManagerWorkRun) }}</small>
           </div>
           <div class="manager-tool-list">
@@ -875,7 +875,7 @@ watch(session.selectedSessionId, () => {
             type="submit"
             class="primary-action"
             :disabled="!canSendManagerMessage"
-            :aria-label="isManagerAssistantCancelling ? '正在停止' : isManagerAssistantRunning ? 'Остановить' : 'Отправить'"
+            :aria-label="isManagerAssistantCancelling ? 'Останавливаем' : isManagerAssistantRunning ? 'Остановить' : 'Отправить'"
           >
             <span
               class="compose-send-icon"

@@ -421,7 +421,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
 
         const title = document.createElement('span');
         title.className = 'xb-tavern-image-failed-title';
-        title.textContent = errorType || (isFailed ? 'Ошибка генерации' : '配图未找到');
+        title.textContent = errorType || (isFailed ? 'Ошибка генерации' : 'Иллюстрация не найдена');
         wrap.append(title);
 
         const desc = document.createElement('span');
@@ -506,7 +506,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
 
         const image = document.createElement('img');
         image.src = url;
-        image.alt = result.tags ? `配图：${String(result.tags)}` : '配图';
+        image.alt = result.tags ? `配图：${String(result.tags)}` : 'Иллюстрация';
         image.loading = 'lazy';
         image.addEventListener('click', () => {
             observeBackgroundTask(openTavernImageGallery(slotId, figure), { source: import.meta.url, operation: "callback" });
@@ -680,7 +680,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
                 figure.classList.add('is-failed');
                 const placeholder = document.createElement('span');
                 placeholder.className = 'xb-tavern-image-placeholder';
-                placeholder.textContent = '配图加载失败';
+                placeholder.textContent = 'Не удалось загрузить иллюстрацию';
                 figure.replaceChildren(placeholder);
             });
     }
@@ -691,7 +691,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
         figure.dataset.tavernImageSlot = slotId;
         const placeholder = document.createElement('span');
         placeholder.className = 'xb-tavern-image-placeholder';
-        placeholder.textContent = '配图加载中';
+        placeholder.textContent = 'Иллюстрация загружается';
         figure.append(placeholder);
         return figure;
     }

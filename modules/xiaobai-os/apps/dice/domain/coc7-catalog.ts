@@ -11,7 +11,7 @@ export const COC7_ATTRIBUTES = {
 export type Coc7Attribute = keyof typeof COC7_ATTRIBUTES;
 
 export const COC7_SKILLS = {
-    athletics: capability('运动', ['攀爬', '游泳', '平衡', '闪避', '骑乘']),
+    athletics: capability('运动', ['攀爬', '游泳', 'Баланс', '闪避', '骑乘']),
     melee: capability('近战', ['徒手', '近身武器']),
     ranged: capability('远程', ['弓弩', '枪械', '投掷']),
     awareness: capability('侦察', ['观察', '聆听', '搜索']),

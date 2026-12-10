@@ -186,7 +186,7 @@ watch(dialog, (current) => {
       :class="{ 'has-data-error': !!phone.tasks.dataError.value }"
     >
       <header class="tavern-tasks-head">
-        <h2>任务</h2>
+        <h2>Задача</h2>
       </header>
       <nav
         class="tavern-task-tabs"

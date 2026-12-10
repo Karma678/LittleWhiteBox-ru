@@ -23,7 +23,7 @@ const WALLET_PAGE_SIZE = 18;
 const WALLET_SOURCE_LABELS: Readonly<Record<string, string>> = Object.freeze({
     economy: '小白OS',
     game: '游戏',
-    tasks: '任务',
+    tasks: 'Задача',
     bank: '银行',
     shop: '商店',
     dice: 'Dice',

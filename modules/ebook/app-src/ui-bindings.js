@@ -56,15 +56,15 @@ function isSaveShortcut(event) {
 function updateEditorMeta(root, state, bookController) {
     const meta = root.querySelector('#xb-editor-meta');
     if (!meta) return;
-    meta.textContent = `${bookController.isEditorDirty() ? '有未保存修改' : '已保存到书库'} · ${formatDraftMetrics(state.editorContent || '')}`;
+    meta.textContent = `${bookController.isEditorDirty() ? 'Есть несохранённые изменения' : 'Сохранено в библиотеке'} · ${formatDraftMetrics(state.editorContent || '')}`;
 }
 
 function updateComposeHint(root) {
     const hint = root.querySelector('#xb-compose-hint');
     if (!hint) return;
     hint.textContent = isEbookMobile()
-        ? 'Enter 换行 · 点击发送'
-        : 'Enter 发送 · Shift+Enter 换行';
+        ? 'Enter — новая строка · нажмите, чтобы отправить'
+        : 'Enter — отправить · Shift+Enter — новая строка';
 }
 
 function parsePixelValue(value, fallback = 0) {
@@ -144,7 +144,7 @@ function applyColorTheme(root, state) {
         node.classList.toggle('theme-light', theme === 'light');
         node.classList.toggle('theme-dark', theme !== 'light');
     });
-    const title = theme === 'light' ? '切换为深色视觉' : '切换为白底黑字';
+    const title = theme === 'light' ? 'Переключить на тёмное оформление' : 'Переключить на светлое оформление';
     root.querySelectorAll('#xb-theme-toggle, [data-theme-toggle]').forEach((themeToggle) => {
         themeToggle.replaceChildren(createThemeIconNode(themeToggle.ownerDocument || document, theme));
         themeToggle.setAttribute('title', title);
@@ -296,15 +296,15 @@ function hydrateReaderImages(root, bookController) {
                     const placeholder = document.createElement('div');
                     placeholder.className = 'xb-reader-image-placeholder';
                     placeholder.textContent = result?.isFailed
-                        ? (result.errorMessage || '配图生成失败')
-                        : '配图未找到';
+                        ? (result.errorMessage || 'Не удалось создать иллюстрацию')
+                        : 'Иллюстрация не найдена';
                     figure.replaceChildren(placeholder);
                     return;
                 }
                 figure.classList.add('is-loaded');
                 const image = document.createElement('img');
                 image.src = result.url;
-                image.alt = result.tags ? `章节配图：${result.tags}` : '章节配图';
+                image.alt = result.tags ? `Иллюстрация к главе: ${result.tags}` : 'Иллюстрация к главе';
                 image.loading = 'lazy';
                 figure.replaceChildren(image);
             })
@@ -313,7 +313,7 @@ function hydrateReaderImages(root, bookController) {
                 figure.classList.add('is-failed');
                 const placeholder = document.createElement('div');
                 placeholder.className = 'xb-reader-image-placeholder';
-                placeholder.textContent = '配图加载失败';
+                placeholder.textContent = 'Не удалось загрузить иллюстрацию';
                 figure.replaceChildren(placeholder);
             });
     });
@@ -437,7 +437,7 @@ export function bindEbookEvents(options = {}) {
     root.querySelector('#xb-agent-clear')?.addEventListener('click', async () => {
         if (state.isBusy) return;
         await clearConversation?.(state.book?.id);
-        showToast?.('创作对话已清空');
+        showToast?.('Диалог создания очищен');
         render();
     });
     root.querySelectorAll('.xb-book').forEach((button) => {
@@ -557,7 +557,7 @@ export function bindEbookEvents(options = {}) {
         if (action === 'copy') {
             const copied = await copyText(message.content);
             flashMessageActionButton(messageIndex, action, copied);
-            showToast?.(copied ? '已复制整条消息' : 'Не удалось скопировать');
+            showToast?.(copied ? 'Сообщение скопировано' : 'Не удалось скопировать');
             return;
         }
 
@@ -582,7 +582,7 @@ export function bindEbookEvents(options = {}) {
             const textarea = root.querySelector(`.xb-msg[data-message-index="${messageIndex}"] .xb-msg-editor`);
             const nextContent = String(textarea?.value || '').trim();
             if (!nextContent) {
-                showToast?.('消息内容不能为空');
+                showToast?.('Сообщение не может быть пустым');
                 return;
             }
             state.messages[messageIndex] = {
@@ -591,7 +591,7 @@ export function bindEbookEvents(options = {}) {
             };
             state.editingMessageIndex = -1;
             await persistConversation?.(state.book?.id);
-            showToast?.('消息已更新');
+            showToast?.('Сообщение обновлено');
             render();
             return;
         }
@@ -605,7 +605,7 @@ export function bindEbookEvents(options = {}) {
             }
             state.editingMessageIndex = -1;
             await persistConversation?.(state.book?.id);
-            showToast?.('消息已删除');
+            showToast?.('Сообщение удалено');
             render();
             return;
         }
@@ -614,7 +614,7 @@ export function bindEbookEvents(options = {}) {
             if (state.isBusy) return;
             const result = await agentRunner.rerunFromMessageIndex(messageIndex);
             if (result?.ok === false) {
-                showToast?.('这条消息前没有可重跑的用户输入');
+                showToast?.('Перед этим сообщением нет пользовательского ввода для повтора');
             }
         }
     }

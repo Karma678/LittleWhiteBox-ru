@@ -80,7 +80,7 @@ export function createEbookState() {
             requestId: '',
             error: '',
         },
-        status: '正在打开书架...',
+        status: 'Открываем полку...',
         toast: '',
     };
 }

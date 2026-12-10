@@ -17,7 +17,7 @@ export const ADMINISTRATOR_COPY = Object.freeze({
     adopt: '放弃未保存内容',
     budget: '应用输入预算', estimated: '估算用量', budgetNote: '应用工作预算，不代表模型实际窗口。',
     contextParts: { history: '聊天与摘要', rules: '规则与资料', tools: 'Описание инструментов', images: '图片预留', runtime: '本轮工具结果' },
-    phases: { preparing: 'Подготовка', waiting: '等待响应', thinking: '思考中', replying: '回复中', tools: '调用工具中', summarizing: '整理上下文', saving: '保存中', stopping: '正在停止' },
+    phases: { preparing: 'Подготовка', waiting: '等待响应', thinking: '思考中', replying: '回复中', tools: '调用工具中', summarizing: '整理上下文', saving: '保存中', stopping: 'Останавливаем' },
     elapsed: (seconds: number) => `已用 ${seconds} 秒`,
     operations: { preparing: '准备参数', reading: '读取中', saving: '保存中', read: '已读取', saved: 'Сохранено', unchanged: 'Правки не нужны', partial: 'Частично выполнено', failed: '未完成', unconfirmed: 'Сохранение ждёт подтверждения' },
     invalidImage: '请选择不超过 4MB、可打开的 PNG、JPG、WEBP 或 GIF 图片。',

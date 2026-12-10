@@ -36,7 +36,7 @@ const EBOOK_IMAGE_MARKER_REGEX = /\[ebook-image:([a-z0-9\-_]+)\]/gi;
 const MARKDOWN_LINK_REGEX = /!?\[([^\]]*)\]\([^)]+\)/g;
 const DRAW_COOLDOWN_TICK_MS = 500;
 const DRAW_COMPLETION_NOTICE_MS = 5000;
-const DRAW_COMPLETION_NOTICE_TEXT = '占位符已插入，请去阅读器查看';
+const DRAW_COMPLETION_NOTICE_TEXT = 'Метка вставлена, посмотрите в читалке';
 
 function isChapterPath(path = '') {
     return CHAPTER_PATH_REGEX.test(String(path || ''));
@@ -112,7 +112,7 @@ function formatChapterTitle(path = '') {
     const match = String(path || '').match(/^book\/chapters\/(.+)\.md$/);
     if (!match) return String(path || 'Глава');
     const raw = match[1];
-    if (/^\d+$/.test(raw)) return `第 ${Number(raw)} 章`;
+    if (/^\d+$/.test(raw)) return `Глава ${Number(raw)}`;
     return raw || 'Глава';
 }
 
@@ -146,24 +146,24 @@ export function formatDrawProgress(stateName = '', data = {}) {
     const countText = total ? ` ${current}/${total}` : '';
     switch (stateName) {
         case 'llm':
-            return '正在分析章节画面...';
+            return 'Анализируем сцену главы...';
         case 'gen':
-            return total ? `准备生成配图，共 ${total} 张` : '准备生成配图...';
+            return total ? `Готовим иллюстрации, всего: ${total}` : 'Готовим иллюстрации...';
         case 'queued':
-            return data.ahead > 0 ? `画图排队中，前方 ${data.ahead} 个任务` : `画图排队中${countText}`;
+            return data.ahead > 0 ? `Очередь на рисование, впереди задач: ${data.ahead}` : `Очередь на рисование${countText}`;
         case 'progress':
-            return `正在生成配图${countText}`;
+            return `Идёт генерация иллюстраций${countText}`;
         case 'cooldown': {
             const remainingMs = Number.isFinite(Number(data.remainingMs))
                 ? Number(data.remainingMs)
                 : Number(data.duration);
-            const remainingText = remainingMs > 0 ? `，剩余 ${(remainingMs / 1000).toFixed(1)}s` : '';
-            return `等待下一张配图${total ? ` ${data.nextIndex || current}/${total}` : ''}${remainingText}`;
+            const remainingText = remainingMs > 0 ? `, осталось ${(remainingMs / 1000).toFixed(1)} с` : '';
+            return `Ожидание следующей иллюстрации${total ? ` ${data.nextIndex || current}/${total}` : ''}${remainingText}`;
         }
         case 'success':
-            return `配图完成 ${Number(data.success) || 0}/${total || Number(data.success) || 0}`;
+            return `Иллюстрации готовы: ${Number(data.success) || 0}/${total || Number(data.success) || 0}`;
         default:
-            return '正在配图...';
+            return 'Создаём иллюстрации...';
     }
 }
 
@@ -345,7 +345,7 @@ export function createBookController(deps = {}) {
         await requestHost('xb-ebook:tts-stop', { playbackId }, {
             timeoutMs: EBOOK_TTS_REQUEST_TIMEOUT_MS,
         }).catch((error) => {
-            if (!silent) showToast?.(`停止朗读失败：${error?.message || error}`);
+            if (!silent) showToast?.(`Не удалось остановить озвучку: ${error?.message || error}`);
         });
         return true;
     }
@@ -366,15 +366,15 @@ export function createBookController(deps = {}) {
             return;
         }
         if (status === 'error') {
-            const message = payload.message || payload.info?.message || '朗读失败';
+            const message = payload.message || payload.info?.message || 'Ошибка озвучки';
             resetReaderTtsPlayback('idle');
-            showToast?.(`朗读失败：${message}`);
+            showToast?.(`Ошибка озвучки: ${message}`);
             render();
             return;
         }
         if (['ended', 'stopped', 'blocked'].includes(status)) {
             resetReaderTtsPlayback('idle');
-            if (status === 'blocked') showToast?.('朗读被浏览器阻止，请再点一次播放');
+            if (status === 'blocked') showToast?.('Браузер заблокировал озвучку, нажмите воспроизведение ещё раз');
             render();
         }
     }
@@ -383,7 +383,7 @@ export function createBookController(deps = {}) {
         if (state.isShelfLoading || state.shelfLoadError || state.isBusy) return;
         const book = await getBook(bookId);
         if (!book) return;
-        if (isEditorDirty() && !confirm('当前文件还没保存，确定切换书籍吗？')) return;
+        if (isEditorDirty() && !confirm('Текущий файл не сохранён. Переключиться на другую книгу?')) return;
         observeBackgroundTask(stopReaderTts({ renderAfter: false }), { source: import.meta.url, operation: "selectBook" });
         await setSelectedBookId(book.id);
         state.book = book;
@@ -396,7 +396,7 @@ export function createBookController(deps = {}) {
     }
 
     async function selectFile(path = '') {
-        if (isEditorDirty() && !confirm('当前文件还没保存，确定切换文件吗？')) return;
+        if (isEditorDirty() && !confirm('Текущий файл не сохранён. Переключиться на другой файл?')) return;
         const file = state.files.find((item) => item.path === path);
         if (!file) return;
         observeBackgroundTask(stopReaderTts({ renderAfter: false }), { source: import.meta.url, operation: "selectFile" });
@@ -419,7 +419,7 @@ export function createBookController(deps = {}) {
 
     async function showBookEntry() {
         if (!state.book) return;
-        if (isEditorDirty() && !confirm('当前文件还没保存，确定回到书本入口吗？')) return;
+        if (isEditorDirty() && !confirm('Текущий файл не сохранён. Вернуться ко входу в книгу?')) return;
         observeBackgroundTask(stopReaderTts({ renderAfter: false }), { source: import.meta.url, operation: "showBookEntry" });
         state.viewMode = 'book-entry';
         render();
@@ -427,7 +427,7 @@ export function createBookController(deps = {}) {
 
     async function showStudio() {
         if (!state.book) return;
-        if (isEditorDirty() && state.viewMode !== 'studio' && !confirm('当前文件还没保存，确定进入创作台吗？')) return;
+        if (isEditorDirty() && state.viewMode !== 'studio' && !confirm('Текущий файл не сохранён. Войти в мастерскую?')) return;
         observeBackgroundTask(stopReaderTts({ renderAfter: false }), { source: import.meta.url, operation: "showStudio" });
         state.viewMode = 'studio';
         render();
@@ -435,7 +435,7 @@ export function createBookController(deps = {}) {
 
     async function showReader() {
         if (!state.book) return;
-        if (isEditorDirty() && !confirm('当前文件还没保存，确定进入阅读器吗？')) return;
+        if (isEditorDirty() && !confirm('Текущий файл не сохранён. Открыть читалку?')) return;
         const chapter = state.files.find((file) => /^book\/chapters\/.+\.md$/.test(file.path));
         if (!state.readerPath && chapter) {
             state.readerPath = chapter.path;
@@ -455,7 +455,7 @@ export function createBookController(deps = {}) {
     }
 
     async function showLibrary() {
-        if (isEditorDirty() && !confirm('当前文件还没保存，确定回到书架吗？')) return;
+        if (isEditorDirty() && !confirm('Текущий файл не сохранён. Вернуться к полке?')) return;
         observeBackgroundTask(stopReaderTts({ renderAfter: false }), { source: import.meta.url, operation: "showLibrary" });
         state.viewMode = 'library';
         render();
@@ -495,19 +495,19 @@ export function createBookController(deps = {}) {
         if (!state.book) return;
         const chapter = getActiveReaderChapter();
         if (!chapter) {
-            showToast?.('还没有可朗读章节');
+            showToast?.('Нет глав для озвучки');
             return;
         }
         const status = await refreshTtsStatus();
         if (!status.enabled || !status.ready) {
-            showToast?.('TTS 语音模块未启用');
+            showToast?.('Голосовой модуль TTS не включён');
             render();
             return;
         }
         const chapterTitle = formatChapterTitle(chapter.path);
         const text = cleanReaderTtsText(stripDuplicateReaderTtsHeading(chapter.content, chapterTitle));
         if (!text) {
-            showToast?.('当前章节没有可朗读正文');
+            showToast?.('В текущей главе нет текста для озвучки');
             return;
         }
         const playbackId = createReaderTtsPlaybackId();
@@ -533,7 +533,7 @@ export function createBookController(deps = {}) {
         } catch (error) {
             if (state.readerTtsPlayback?.playbackId === playbackId) {
                 resetReaderTtsPlayback('idle');
-                showToast?.(`朗读失败：${error?.message || error}`);
+                showToast?.(`Ошибка озвучки: ${error?.message || error}`);
                 render();
             }
         }
@@ -556,7 +556,7 @@ export function createBookController(deps = {}) {
         drawAbortController.abort();
         clearDrawCooldownTimer();
         clearDrawCompletionNoticeTimer();
-        state.drawProgressText = '正在停止配图...';
+        state.drawProgressText = 'Останавливаем создание иллюстраций...';
         renderDrawSurface();
         return true;
     }
@@ -568,17 +568,17 @@ export function createBookController(deps = {}) {
         }
         if (!state.book || state.isBusy) return;
         if (!isChapterPath(state.selectedPath)) {
-            showToast?.('只有正文章节可以配图');
+            showToast?.('Иллюстрации можно создавать только для глав');
             return;
         }
         if (!stripEbookImageMarkers(state.editorContent)) {
-            showToast?.('当前章节没有正文');
+            showToast?.('В текущей главе нет текста');
             return;
         }
 
         const status = await refreshDrawStatus();
         if (!status.enabled || !status.ready) {
-            showToast?.('画图后端未启用');
+            showToast?.('Бэкенд рисования не включён');
             render();
             return;
         }
@@ -595,7 +595,7 @@ export function createBookController(deps = {}) {
         drawAbortController = new AbortController();
         const activeDrawController = drawAbortController;
         state.isDrawingChapter = true;
-        state.drawProgressText = '正在准备章节配图...';
+        state.drawProgressText = 'Готовим иллюстрации для главы...';
         renderDrawSurface();
 
         try {
@@ -612,17 +612,17 @@ export function createBookController(deps = {}) {
                 signal: activeDrawController.signal,
             });
             if (activeDrawController.signal.aborted || result?.aborted) {
-                showToast?.('配图已取消');
+                showToast?.('Создание иллюстраций отменено');
                 return;
             }
             const targetBook = await getBook(drawBookId);
             const storedTarget = await getBookFile(drawBookId, drawChapterPath);
             if (!targetBook) {
-                showToast?.('配图完成，但原书已删除，图片仍保留在画廊中');
+                showToast?.('Иллюстрации готовы, но исходная книга удалена; картинки остались в галерее');
                 return;
             }
             if (!storedTarget) {
-                showToast?.('配图完成，但原章节已删除，图片仍保留在画廊中');
+                showToast?.('Иллюстрации готовы, но исходная глава удалена; картинки остались в галерее');
                 return;
             }
             const isActiveTarget = () => state.book?.id === drawBookId && state.selectedPath === drawChapterPath;
@@ -638,7 +638,7 @@ export function createBookController(deps = {}) {
                 }
                 state.editorContent = insertion.content;
                 state.drawProgressText = '';
-                completionNotice = '图片占位符已插入，请保存章节';
+                completionNotice = 'Метка для картинки вставлена, сохраните главу';
                 showToast?.(completionNotice);
                 return true;
             };
@@ -646,9 +646,9 @@ export function createBookController(deps = {}) {
                 insertion = insertEbookImageMarkers(targetContent, result?.images || []);
             } catch (error) {
                 if (error instanceof ScenePlacementError) {
-                    tailFallbackAccepted = confirm('章节正文在配图期间发生了变化。本次图片已经生成，是否改为插到当前章节末尾？\n\n不会重新生成，也不会再次消耗额度。');
+                    tailFallbackAccepted = confirm('Текст главы изменился во время создания иллюстраций. Картинка уже готова — вставить её в конец текущей главы?\n\nПовторная генерация не запустится, кредиты не спишутся.');
                     if (!tailFallbackAccepted) {
-                        showToast?.('本次图片已保留在画廊中，未写入正文');
+                        showToast?.('Картинка сохранена в галерее и не записана в текст');
                         return;
                     }
                     targetContent = isActiveTarget() ? state.editorContent : storedTarget.content;
@@ -659,16 +659,16 @@ export function createBookController(deps = {}) {
             }
             if (!insertion.inserted) {
                 showToast?.(Number(result?.success) > 0
-                    ? '本次图片已经在章节中，无需重复插入'
-                    : `配图完成，但没有成功图片可插入（${result?.success || 0}/${result?.total || 0}）`);
+                    ? 'Картинка уже есть в главе, повторно вставлять не нужно'
+                    : `Генерация завершена, но вставить нечего: успешных картинок ${result?.success || 0}/${result?.total || 0}`);
                 return;
             }
 
             if (isActiveTarget() && state.editorContent !== targetContent) {
                 if (!tailFallbackAccepted) {
-                    tailFallbackAccepted = confirm('章节正文刚刚又发生了变化。本次图片已经生成，是否改为插到当前章节末尾？\n\n不会重新生成，也不会再次消耗额度。');
+                    tailFallbackAccepted = confirm('Текст главы только что снова изменился. Картинка уже готова — вставить её в конец текущей главы?\n\nПовторная генерация не запустится, кредиты не спишутся.');
                     if (!tailFallbackAccepted) {
-                        showToast?.('本次图片已保留在画廊中，未写入正文');
+                        showToast?.('Картинка сохранена в галерее и не записана в текст');
                         return;
                     }
                 }
@@ -687,9 +687,9 @@ export function createBookController(deps = {}) {
             );
             if (!writeResult.ok && writeResult.reason === 'conflict' && writeResult.current) {
                 if (!tailFallbackAccepted) {
-                    tailFallbackAccepted = confirm('章节正文刚刚在另一处被更新。本次图片已经生成，是否改为插到最新正文末尾？\n\n不会重新生成，也不会再次消耗额度。');
+                    tailFallbackAccepted = confirm('Текст главы только что обновился в другом месте. Картинка уже готова — вставить её в конец актуального текста?\n\nПовторная генерация не запустится, кредиты не спишутся.');
                     if (!tailFallbackAccepted) {
-                        showToast?.('本次图片已保留在画廊中，未写入正文');
+                        showToast?.('Картинка сохранена в галерее и не записана в текст');
                         return;
                     }
                 }
@@ -709,8 +709,8 @@ export function createBookController(deps = {}) {
             }
             if (!writeResult.ok) {
                 const message = writeResult.reason === 'missing'
-                    ? '原章节已删除，图片仍保留在画廊中'
-                    : '章节正文仍在变化，本次图片已保留在画廊中，未写入正文';
+                    ? 'Исходная глава удалена, картинка осталась в галерее'
+                    : 'Текст главы всё ещё меняется: картинка сохранена в галерее и не записана в текст';
                 showToast?.(message);
                 return;
             }
@@ -727,14 +727,14 @@ export function createBookController(deps = {}) {
             }
             state.drawProgressText = '';
             completionNotice = insertionAlreadyPresent
-                ? '本次图片已经在章节中，无需重复插入'
+                ? 'Картинка уже есть в главе, повторно вставлять не нужно'
                 : DRAW_COMPLETION_NOTICE_TEXT;
             showToast?.(completionNotice);
         } catch (error) {
             if (activeDrawController.signal.aborted || /已取消|abort/i.test(String(error?.message || error || ''))) {
-                showToast?.('配图已取消');
+                showToast?.('Создание иллюстраций отменено');
             } else {
-                showToast?.(`配图失败：${error?.message || error}`);
+                showToast?.(`Не удалось создать иллюстрацию: ${error?.message || error}`);
             }
         } finally {
             if (drawAbortController === activeDrawController) {
@@ -757,9 +757,9 @@ export function createBookController(deps = {}) {
 
     async function createNewBook() {
         if (state.isShelfLoading || state.shelfLoadError || state.isBusy) return;
-        const title = prompt('新书名', 'Новая рукопись');
+        const title = prompt('Новое название книги', 'Новая рукопись');
         if (title === null) return;
-        if (isEditorDirty() && !confirm('当前文件还没保存，确定新建书籍吗？')) return;
+        if (isEditorDirty() && !confirm('Текущий файл не сохранён. Создать новую книгу?')) return;
         observeBackgroundTask(stopReaderTts({ renderAfter: false }), { source: import.meta.url, operation: "createNewBook" });
         state.book = await createBook(title);
         state.selectedPath = DEFAULT_DRAFT_PATH;
@@ -772,15 +772,15 @@ export function createBookController(deps = {}) {
 
     async function renameCurrentBook() {
         if (!state.book || state.isBusy) return;
-        const title = prompt('书名', state.book.title || 'Рукопись без названия');
+        const title = prompt('Название книги', state.book.title || 'Рукопись без названия');
         if (title === null) return;
         try {
             state.book = await renameBook(state.book.id, title);
             await refreshBooksAndFiles();
-            showToast('书名已更新');
+            showToast('Название книги обновлено');
             render();
         } catch (error) {
-            showToast(`改名失败：${error?.message || error}`);
+            showToast(`Не удалось переименовать: ${error?.message || error}`);
         }
     }
 
@@ -804,14 +804,14 @@ export function createBookController(deps = {}) {
             detail: String(detail || '').trim(),
             startedAt: Date.now(),
         };
-        state.status = detail || (mode === 'import' ? '正在导入作品包...' : '正在导出作品包...');
+        state.status = detail || (mode === 'import' ? 'Импортируем пакет произведения...' : 'Экспортируем пакет произведения...');
         render();
         await waitForPaint();
     }
 
     function clearBookTransferProgress() {
         state.bookTransferProgress = null;
-        state.status = '就绪';
+        state.status = 'Готово';
     }
 
     async function exportBookPackage(bookId = '') {
@@ -820,23 +820,23 @@ export function createBookController(deps = {}) {
         if (!id) return;
         const book = state.books.find((item) => item.id === id) || await getBook(id);
         if (!book) {
-            showToast?.('没有找到这本书');
+            showToast?.('Книга не найдена');
             return;
         }
-        if (!confirm(`导出《${book.title || '未命名书稿'}》？`)) return;
-        await showBookTransferProgress('export', book.title || 'Рукопись без названия', '正在读取书稿文件...');
+        if (!confirm(`Экспортировать «${book.title || 'Рукопись без названия'}»?`)) return;
+        await showBookTransferProgress('export', book.title || 'Рукопись без названия', 'Читаем файлы рукописи...');
         try {
             const files = await listBookFiles(id);
             const slotIds = collectEbookImageSlotIds(files);
             await showBookTransferProgress(
                 'export',
                 book.title || 'Рукопись без названия',
-                slotIds.length ? `正在打包 ${slotIds.length} 个阅读器配图...` : '正在生成作品包...',
+                slotIds.length ? `Собираем иллюстрации читалки: ${slotIds.length}...` : 'Формируем пакет произведения...',
             );
             const imageResult = slotIds.length
                 ? await requestHost('xb-ebook:export-images', { slotIds }, { timeoutMs: EBOOK_BOOK_TRANSFER_REQUEST_TIMEOUT_MS })
                 : { images: { slots: [], previews: [], selections: [], skipped: [] } };
-            await showBookTransferProgress('export', book.title || 'Рукопись без названия', '正在生成下载文件...');
+            await showBookTransferProgress('export', book.title || 'Рукопись без названия', 'Готовим файл для скачивания...');
             const pkg = buildEbookPackage({
                 book,
                 files,
@@ -848,9 +848,9 @@ export function createBookController(deps = {}) {
             );
             const skipped = pkg.images?.skipped?.length || 0;
             state.isBookExportOpen = false;
-            showToast?.(skipped ? `已导出，${skipped} 张图片未找到数据` : '作品包已导出');
+            showToast?.(skipped ? `Экспортировано; картинок без данных: ${skipped}` : 'Пакет произведения экспортирован');
         } catch (error) {
-            showToast?.(`导出失败：${error?.message || error}`);
+            showToast?.(`Не удалось экспортировать: ${error?.message || error}`);
         } finally {
             clearBookTransferProgress();
             render();
@@ -859,12 +859,12 @@ export function createBookController(deps = {}) {
 
     async function importBookPackageFile(file) {
         if (state.isShelfLoading || state.shelfLoadError || state.isBusy || state.bookTransferProgress || !file) return;
-        await showBookTransferProgress('import', file.name || '作品包', '正在读取作品包...');
+        await showBookTransferProgress('import', file.name || 'Пакет произведения', 'Читаем пакет произведения...');
         try {
             const text = await readFileAsText(file);
-            await showBookTransferProgress('import', file.name || '作品包', '正在解析作品包...');
+            await showBookTransferProgress('import', file.name || 'Пакет произведения', 'Разбираем пакет произведения...');
             const pkg = parseEbookPackage(JSON.parse(text));
-            await showBookTransferProgress('import', pkg.title || file.name || '作品包', '正在写入书稿文件...');
+            await showBookTransferProgress('import', pkg.title || file.name || 'Пакет произведения', 'Записываем файлы рукописи...');
             const importedBook = await importBookFromFiles(pkg.title, pkg.files);
             let imageImportWarning = '';
             if (pkg.images?.previews?.length || pkg.images?.selections?.length) {
@@ -872,7 +872,7 @@ export function createBookController(deps = {}) {
                     await showBookTransferProgress(
                         'import',
                         importedBook.title || pkg.title,
-                        `正在导入 ${pkg.images.previews?.length || 0} 张阅读器配图...`,
+                        `Импортируем иллюстрации читалки: ${pkg.images.previews?.length || 0}...`,
                     );
                     await requestHost('xb-ebook:import-images', {
                         images: pkg.images,
@@ -888,10 +888,10 @@ export function createBookController(deps = {}) {
             await refreshBooksAndFiles();
             state.isBookExportOpen = false;
             showToast?.(imageImportWarning
-                ? `已导入：${importedBook.title || pkg.title}，但图片导入失败：${imageImportWarning}`
-                : `已导入：${importedBook.title || pkg.title}`);
+                ? `Импортировано: ${importedBook.title || pkg.title}, но не удалось импортировать картинки: ${imageImportWarning}`
+                : `Импортировано: ${importedBook.title || pkg.title}`);
         } catch (error) {
-            showToast?.(`导入失败：${error?.message || error}`);
+            showToast?.(`Не удалось импортировать: ${error?.message || error}`);
         } finally {
             clearBookTransferProgress();
             render();
@@ -900,8 +900,8 @@ export function createBookController(deps = {}) {
 
     async function createNewFile() {
         if (!state.book || state.isBusy) return;
-        if (isEditorDirty() && !confirm('当前文件还没保存，确定新建章节吗？')) return;
-        const path = prompt('新章节路径（必须放在 book/chapters/ 下）', suggestNextChapterPath(state.files));
+        if (isEditorDirty() && !confirm('Текущий файл не сохранён. Создать новую главу?')) return;
+        const path = prompt('Путь новой главы (должен быть в book/chapters/)', suggestNextChapterPath(state.files));
         if (path === null) return;
         try {
             const normalizedPath = normalizeBookFilePath(path);
@@ -918,14 +918,14 @@ export function createBookController(deps = {}) {
             await refreshBooksAndFiles();
             render();
         } catch (error) {
-            showToast(`新建失败：${error?.message || error}`);
+            showToast(`Не удалось создать: ${error?.message || error}`);
         }
     }
 
     async function importMaterial(kind = '') {
         if (!state.book || state.isBusy) return;
-        if (isEditorDirty() && !confirm('当前文件还没保存，导入资料会切换到资料文件并放弃未保存修改，确定继续吗？')) return;
-        state.status = '正在导入资料...';
+        if (isEditorDirty() && !confirm('Текущий файл не сохранён. Импорт материалов переключит на файл материалов и отменит несохранённые правки. Продолжить?')) return;
+        state.status = 'Импортируем материалы...';
         render();
         try {
             const result = await requestHost('xb-ebook:import-material', {
@@ -938,11 +938,11 @@ export function createBookController(deps = {}) {
             state.selectedPath = result.path;
             state.viewMode = 'studio';
             await refreshBooksAndFiles();
-            showToast(`已导入：${result.label || result.path}`);
+            showToast(`Импортировано: ${result.label || result.path}`);
         } catch (error) {
-            showToast(`导入失败：${error?.message || error}`);
+            showToast(`Не удалось импортировать: ${error?.message || error}`);
         } finally {
-            state.status = '就绪';
+            state.status = 'Готово';
             render();
         }
     }
@@ -956,7 +956,7 @@ export function createBookController(deps = {}) {
         if (state.isBusy) return;
         const id = String(bookId || '').trim();
         if (!id) return;
-        if (!confirm('确定要删除这本书吗？所有书稿内容和写作记录都将被清除，无法恢复。')) return;
+        if (!confirm('Удалить эту книгу? Всё содержимое рукописи и история письма будут стёрты без возможности восстановления.')) return;
         const activeBookId = state.book?.id || '';
         const deletingActiveBook = activeBookId === id;
         try {
@@ -976,10 +976,10 @@ export function createBookController(deps = {}) {
             if (deletingActiveBook || !activeBookId || nextActiveBookId !== activeBookId) {
                 await conversationStore?.restoreConversation?.(nextActiveBookId);
             }
-            showToast('书籍已删除');
+            showToast('Книга удалена');
             render();
         } catch (error) {
-            showToast(`删除失败：${error?.message || error}`);
+            showToast(`Не удалось удалить: ${error?.message || error}`);
         }
     }
 

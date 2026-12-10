@@ -113,9 +113,9 @@ function buildToolTraceEntry(toolCall = {}, args = {}, result = {}) {
 
 function buildDelegateTracePayload(args = {}) {
     return [
-        ['任务', args.task],
+        ['Задача', args.task],
         ['Фон', args.context],
-        ['交付', args.deliverable],
+        ['Результат', args.deliverable],
     ]
         .map(([label, value]) => ({
             label,
@@ -136,10 +136,10 @@ function buildRunningToolTraceEntry(toolCall = {}, args = {}, round = 0) {
         status: 'running',
         startedAt: Date.now(),
         summary: isDelegate
-            ? '审稿分身工作中，等待返回。'
+            ? 'Делегат проверки текста работает, ждём результата.'
             : isWebSearch
-                ? '联网搜索中，等待返回。'
-                : '工具运行中，等待返回。',
+                ? 'Идёт поиск в интернете, ждём результата.'
+                : 'Инструмент работает, ждём результата.',
         payload: isDelegate
             ? buildDelegateTracePayload(args)
             : isWebSearch
@@ -170,28 +170,28 @@ function buildToolDisplayFromTrace(entry = {}) {
 }
 
 function buildDelegateProgressLabel(event = {}) {
-    if (event.type === 'started') return '启动';
-    if (event.type === 'round_start') return `第 ${Number(event.round) || 1} 轮`;
+    if (event.type === 'started') return 'Запуск';
+    if (event.type === 'round_start') return `Раунд ${Number(event.round) || 1}`;
     if (event.type === 'model_result') return 'Модель';
-    if (event.type === 'tool_start') return '工具';
-    if (event.type === 'tool_result') return event.ok === false ? 'Сбой' : '返回';
+    if (event.type === 'tool_start') return 'Инструмент';
+    if (event.type === 'tool_result') return event.ok === false ? 'Сбой' : 'Готово';
     if (event.type === 'completed') return 'Готово';
-    return '进度';
+    return 'Прогресс';
 }
 
 function buildDelegateProgressText(event = {}) {
     const summary = String(event.summary || '').trim();
     if (event.type === 'tool_start') {
-        const toolName = String(event.toolName || '工具');
-        return summary || `${toolName} 已发起。`;
+        const toolName = String(event.toolName || 'Инструмент');
+        return summary || `${toolName} запущен.`;
     }
     if (event.type === 'tool_result') {
-        const toolName = String(event.toolName || '工具');
+        const toolName = String(event.toolName || 'Инструмент');
         const args = String(event.argsSummary || '').trim();
-        const result = summary || (event.ok === false ? String(event.error || '工具失败') : '已返回');
+        const result = summary || (event.ok === false ? String(event.error || 'Сбой инструмента') : 'Получено');
         return args ? `${toolName} ${args}：${result}` : `${toolName}：${result}`;
     }
-    return summary || '审稿分身工作中。';
+    return summary || 'Делегат проверки текста работает.';
 }
 
 function appendDelegateProgress(entry = {}, event = {}) {
@@ -375,7 +375,7 @@ export function createEbookAgentRunner(deps = {}) {
             currentTokens: 0,
             yieldTokens: 0,
             triggerTokens: 0,
-            status: '正在释放较早对话...',
+            status: 'Освобождаем ранние сообщения...',
             ...previous,
             ...patch,
             id: nextId,
@@ -404,7 +404,7 @@ export function createEbookAgentRunner(deps = {}) {
         }
     }
 
-    function showProtocolNotice(message = '工具协议异常，正在切换兼容模式重试…') {
+    function showProtocolNotice(message = 'Неполадка протокола инструментов, переключаемся на режим совместимости и повторяем…') {
         clearProtocolNoticeHideTimer();
         state.protocolNotice = {
             id: `protocol-notice-${Date.now()}`,
@@ -516,7 +516,7 @@ export function createEbookAgentRunner(deps = {}) {
         state.isBusy = true;
         state.isCancellingRun = false;
         state.activeController = controller;
-        state.status = 'AI 正在阅读作品...';
+        state.status = 'ИИ читает произведение...';
         state.agentAutoScroll = true;
         state.agentForceScrollBottomOnce = true;
         resetMessageWindow(state);
@@ -539,10 +539,10 @@ export function createEbookAgentRunner(deps = {}) {
             state.isBusy = false;
             state.isCancellingRun = false;
             state.activeController = null;
-            state.status = '就绪';
+            state.status = 'Готово';
             state.messages.push({
                 role: 'assistant',
-                content: `AI 操作失败：${error?.message || error}`,
+                content: `Сбой операции ИИ: ${error?.message || error}`,
                 error: true,
             });
             await persistConversation?.(initialBookId);
@@ -553,8 +553,8 @@ export function createEbookAgentRunner(deps = {}) {
             state.isBusy = false;
             state.isCancellingRun = false;
             state.activeController = null;
-            state.status = '就绪';
-            state.messages.push({ role: 'assistant', content: '已取消本次操作。', error: true });
+            state.status = 'Готово';
+            state.messages.push({ role: 'assistant', content: 'Операция отменена.', error: true });
             await persistConversation?.(initialBookId);
             render();
             return;
@@ -563,7 +563,7 @@ export function createEbookAgentRunner(deps = {}) {
             state.isBusy = false;
             state.isCancellingRun = false;
             state.activeController = null;
-            state.status = '就绪';
+            state.status = 'Готово';
             render();
             return;
         }
@@ -683,7 +683,7 @@ export function createEbookAgentRunner(deps = {}) {
             }
 
             for (let round = 1; round <= MAX_TOOL_ROUNDS; round += 1) {
-                state.status = round === 1 ? 'AI 正在思考...' : `AI 正在处理工具结果（${round}/${MAX_TOOL_ROUNDS}）...`;
+                state.status = round === 1 ? 'ИИ думает...' : `ИИ обрабатывает результаты инструментов (${round}/${MAX_TOOL_ROUNDS})...`;
                 renderStreamingSurface();
                 let result;
                 try {
@@ -800,7 +800,7 @@ export function createEbookAgentRunner(deps = {}) {
                             toolResult = {
                                 ok: false,
                                 error: 'ebook_tool_not_available',
-                                message: `${toolCall.name} 不在电纸书工具表中。`,
+                                message: `${toolCall.name} отсутствует в списке инструментов электронной книги.`,
                             };
                         } else if (!parsedArguments.ok) {
                             toolResult = parsedArguments.result;
@@ -872,7 +872,7 @@ export function createEbookAgentRunner(deps = {}) {
                 const text = String(result?.text || streamingAssistantMessage?.content || '').trim();
                 if (!text) {
                     dropStreamingAssistantMessage();
-                    throw new Error('模型没有返回有效结论。');
+                    throw new Error('Модель не вернула корректный результат.');
                 }
                 const finalMessage = {
                     role: 'assistant',
@@ -889,14 +889,14 @@ export function createEbookAgentRunner(deps = {}) {
                 } else {
                     state.messages.push(finalMessage);
                 }
-                state.status = '就绪';
+                state.status = 'Готово';
                 await refreshBooksAndFiles();
                 await persistConversation?.(runBookId);
                 // Changed history invalidates the meter key; rendering uses a local preview
                 // until the next request is counted at the budget boundary.
                 return;
             }
-            throw new Error('工具轮次达到上限，已停止。');
+            throw new Error('Достигнут предел раундов инструментов, остановлено.');
         } catch (error) {
             if (streamingAssistantMessage) {
                 finalizeStreamingAssistantMessage(streamingAssistantMessage);
@@ -905,9 +905,9 @@ export function createEbookAgentRunner(deps = {}) {
                 const staleStreamingMessage = state.messages.find((message) => message?.streaming);
                 if (staleStreamingMessage) finalizeStreamingAssistantMessage(staleStreamingMessage);
             }
-            const message = isAbortError(error) ? '已取消本次操作。' : `AI 操作失败：${error?.message || error}`;
+            const message = isAbortError(error) ? 'Операция отменена.' : `Сбой операции ИИ: ${error?.message || error}`;
             state.messages.push({ role: 'assistant', content: message, error: true });
-            state.status = '就绪';
+            state.status = 'Готово';
             await persistConversation?.(runBookId);
         } finally {
             state.isBusy = false;
@@ -924,7 +924,7 @@ export function createEbookAgentRunner(deps = {}) {
         if (!state.isBusy || !state.activeController) return false;
         if (!state.isCancellingRun) {
             state.isCancellingRun = true;
-            state.status = '正在停止...';
+            state.status = 'Останавливаем...';
             renderStreamingSurface();
         }
         if (!state.activeController.signal?.aborted) {

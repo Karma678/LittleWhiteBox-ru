@@ -485,10 +485,10 @@ function setupScrollHelpers() {
     container.id = 'immersive-scroll-helpers';
     container.className = 'immersive-scroll-helpers';
     container.innerHTML = `
-        <div class="immersive-scroll-btn scroll-to-top" title="回到顶部">
+        <div class="immersive-scroll-btn scroll-to-top" title="Наверх">
             <i class="fa-solid fa-chevron-up"></i>
         </div>
-        <div class="immersive-scroll-btn scroll-to-bottom" title="回到底部">
+        <div class="immersive-scroll-btn scroll-to-bottom" title="Вниз">
             <i class="fa-solid fa-chevron-down"></i>
         </div>
     `;

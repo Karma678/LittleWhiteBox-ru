@@ -4,5 +4,20 @@
 "4360@novel-draw.html": "Отправлять ИИ",
 "4133@modules/draw/shared/scene-planner.js": "=",
 "13567@modules/draw/shared/continuity-memory-panel.js": "(пусто = без одежды)",
-"8961@map-presentation": "Этаж"
+"8961@map-presentation": "Этаж",
+"5665@modules/variables/state3/ui/copy.ts": "Объект",
+"7911@modules/variables/state3/ui/": "Добавлено",
+"7911@modules/variables/updater/": "Добавлено",
+"10543@modules/variables/state3/ui/copy.ts": "Операция ",
+"2777@modules/variables/varevent/copy.js": "Событие",
+"3693@modules/ebook": "Прочее",
+"10241@modules/ebook": "Оглавление",
+"12245@modules/ebook": "Готово",
+"3114@modules/story-summary/vector/retrieval/entity-lexicon.js": "=",
+"3114@modules/tavern/shared/memory-files.ts": "=",
+"3114@modules/tavern/shared/pet/pet-personas.ts": "=",
+"3114@modules/tavern/shared/structured-state.ts": "=",
+"3114@modules/tavern/app-src/components/TavernAtlasPanel.vue": "=",
+"3114@modules/tavern/app-src/components/chat/TavernWorkspacePanel.vue": "=",
+"4136@plugin-entry.js": "="
 }

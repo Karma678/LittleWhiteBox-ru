@@ -543,7 +543,7 @@ function projectManagerLiveToolProgress(
         displayKey: `manager-tool:${round}:${index + 1}:${id || 'missing-id'}`,
         id,
         round,
-        name: normalizeText(item.name || '工具', 120) || '工具',
+        name: normalizeText(item.name || 'Инструмент', 120) || 'Инструмент',
         status: String(item.status || '') === 'resolved' ? 'resolved' : 'running',
         ok: item.ok !== false,
         path: normalizeText(item.path, 240),
@@ -891,7 +891,7 @@ export async function runSharedManagerToolLoop(input: {
                 ok: true,
                 args: summarizeToolArguments(args),
                 path: '',
-                summary: '工具运行中，等待返回。',
+                summary: 'Инструмент работает, ждём результата.',
                 preface: toolIndex === 0 ? normalizedRoundText : '',
                 thoughts: toolIndex === 0 ? resultThoughts : [],
                 startedAt: Date.now(),
@@ -1010,7 +1010,7 @@ export async function runSharedManagerToolLoop(input: {
             }) as unknown as XbTavernMessage;
             toolMessage.toolCallId = String(toolCall.id || '');
             toolMessage.toolDisplay = {
-                title: String(toolCall.name || '工具'),
+                title: String(toolCall.name || 'Инструмент'),
                 status: toolResult.ok === false ? 'error' : 'resolved',
                 path: resultTracePath,
                 elapsedMs: Math.max(0, Number(traceEntry.elapsedMs) || 0),

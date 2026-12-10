@@ -367,7 +367,7 @@ export function createEbookApp(options = {}) {
             state.configSave = {
                 status: 'error',
                 requestId,
-                error: '保存超时，请重试',
+                error: 'Таймаут сохранения, повторите попытку',
             };
             settingsPanel.completePresetSave(requestId, { ok: false });
             if (!renderSettingsSurface()) render();
@@ -508,7 +508,7 @@ export function createEbookApp(options = {}) {
         if (sendButton) {
             sendButton.classList.toggle('is-busy', !!state.isBusy);
             sendButton.textContent = state.isCancellingRun ? '…' : state.isBusy ? '■' : '➤';
-            sendButton.title = state.isCancellingRun ? '正在停止' : state.isBusy ? 'Остановить' : 'Отправить';
+            sendButton.title = state.isCancellingRun ? 'Останавливаем' : state.isBusy ? 'Остановить' : 'Отправить';
             sendButton.setAttribute('aria-label', sendButton.title);
             if (state.isBusy) {
                 sendButton.disabled = !!state.isCancellingRun;
@@ -550,8 +550,8 @@ export function createEbookApp(options = {}) {
         const canUseAgent = !state.isBusy && readiness.canRun;
         input.disabled = !canUseAgent;
         input.placeholder = readiness.canRun
-            ? '写作指令，例如：把当前段落改得更克制一点，或者先列三种开场方案'
-            : '先补好 API 和模型信息';
+            ? 'Команда для письма, например: сделать текущий абзац сдержаннее или сначала предложить три варианта начала'
+            : 'Сначала заполните API и модель';
         sendButton.disabled = !canUseAgent;
         root.querySelectorAll('[data-action]').forEach((button) => {
             button.disabled = !canUseAgent;
@@ -595,16 +595,16 @@ export function createEbookApp(options = {}) {
             && stripEbookImageMarkers(state.editorContent)
         ));
         const drawTitle = state.isDrawingChapter
-            ? '停止当前章节配图'
+            ? 'Остановить иллюстрации текущей главы'
             : !drawIsChapter
-                ? '只有正文章节可以配图'
+                ? 'Иллюстрации можно создавать только для глав'
                 : !drawReady
-                    ? '画图后端未启用'
+                    ? 'Бэкенд рисования не включён'
                     : !stripEbookImageMarkers(state.editorContent)
-                        ? '当前章节没有正文'
-                        : '为当前章节生成配图';
+                        ? 'В текущей главе нет текста'
+                        : 'Создать иллюстрации для текущей главы';
         drawButton.disabled = !canDrawChapter;
-        drawButton.textContent = state.isDrawingChapter ? 'Остановить' : '配图';
+        drawButton.textContent = state.isDrawingChapter ? 'Остановить' : 'Иллюстрация';
         drawButton.title = drawTitle;
         drawButton.setAttribute('aria-label', drawTitle);
     }
@@ -614,7 +614,7 @@ export function createEbookApp(options = {}) {
         if (!editorMeta) return;
         const dirty = bookController.isEditorDirty();
         const drawProgressText = state.drawProgressText ? ` · ${state.drawProgressText}` : '';
-        editorMeta.textContent = `${dirty ? '有未保存修改' : '已保存到书库'} · ${formatDraftMetrics(state.editorContent || '')}${drawProgressText}`;
+        editorMeta.textContent = `${dirty ? 'Есть несохранённые изменения' : 'Сохранено в библиотеке'} · ${formatDraftMetrics(state.editorContent || '')}${drawProgressText}`;
     }
 
     function renderStudioSurface() {
@@ -640,7 +640,7 @@ export function createEbookApp(options = {}) {
         const writeActionAttr = state.isBusy ? 'disabled' : '';
         const model = collectStudioFileSectionModels(state, { writeActionAttr });
         if (model.emptyHtml) {
-            if (filesNode.dataset.fileRenderMode !== 'empty' || filesNode.textContent.trim() !== '还没有书稿文件') {
+            if (filesNode.dataset.fileRenderMode !== 'empty' || filesNode.textContent.trim() !== 'Файлов рукописи пока нет') {
                 filesNode.replaceChildren(buildHtmlElement(model.emptyHtml));
                 filesNode.dataset.fileRenderMode = 'empty';
             }
@@ -912,7 +912,7 @@ export function createEbookApp(options = {}) {
         if (startupHydrationPromise) return startupHydrationPromise;
         state.isShelfLoading = true;
         state.shelfLoadError = '';
-        state.status = '正在打开书架...';
+        state.status = 'Открываем полку...';
         if (options.renderInitial !== false) {
             render();
         }
@@ -920,14 +920,14 @@ export function createEbookApp(options = {}) {
             try {
                 await bookController.initializeBook();
                 state.isShelfLoading = false;
-                state.status = '就绪';
+                state.status = 'Готово';
                 render();
                 void bookController.refreshDrawStatus({ renderAfter: true });
                 void bookController.refreshTtsStatus({ renderAfter: true });
             } catch (error) {
                 state.isShelfLoading = false;
                 state.shelfLoadError = error?.message || String(error || 'shelf_load_failed');
-                state.status = `书架加载失败：${state.shelfLoadError}`;
+                state.status = `Не удалось загрузить полку: ${state.shelfLoadError}`;
                 render();
             } finally {
                 startupHydrationPromise = null;
@@ -940,7 +940,7 @@ export function createEbookApp(options = {}) {
         injectEbookStyles(rootId);
         state.isShelfLoading = true;
         state.shelfLoadError = '';
-        state.status = '正在打开书架...';
+        state.status = 'Открываем полку...';
         render();
         hostBridge.postToHost('xb-ebook:frame-ready');
         observeBackgroundTask(hydrateEbookStartup({ renderInitial: false }), { source: import.meta.url, operation: "start" });

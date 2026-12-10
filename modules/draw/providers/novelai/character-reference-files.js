@@ -5,20 +5,20 @@ export const CHARACTER_REFERENCE_FORMATS = 'image/png,image/jpeg,image/webp';
 export const CHARACTER_REFERENCE_SAVE_ACK_MS = 30000;
 
 export const CHARACTER_REFERENCE_COPY = Object.freeze({
-    label: '角色参考图',
-    add: '上传图片',
-    replace: '更换',
-    remove: '移除',
-    cost: '使用时每张成图 +5 Anlas',
-    saving: '保存中…',
-    saveFailed: '参考图保存失败，请重试',
-    priorityFailed: '优先项保存失败，请重试',
-    prepareFailed: '参考图准备失败，请重试',
-    invalid: '请选择可打开的 PNG、JPEG 或 WebP 图片',
-    tooLarge: '图片过大，请缩小后重试',
-    priority: '两种图都有时，优先用',
-    vibe: '氛围图',
-    character: '角色图',
+    label: 'Референс персонажа',
+    add: 'Загрузить картинку',
+    replace: 'Заменить',
+    remove: 'Убрать',
+    cost: '+5 Anlas за каждую готовую картинку',
+    saving: 'Сохранение…',
+    saveFailed: 'Не удалось сохранить референс, повторите попытку',
+    priorityFailed: 'Не удалось сохранить приоритет, повторите попытку',
+    prepareFailed: 'Не удалось подготовить референс, повторите попытку',
+    invalid: 'Выберите картинку PNG, JPEG или WebP, которую удалось бы открыть',
+    tooLarge: 'Картинка слишком большая, уменьшите её и повторите попытку',
+    priority: 'Если есть обе картинки, предпочитать',
+    vibe: 'Картинку Vibe',
+    character: 'Картинку персонажа',
 });
 
 const CANVASES = [[1024, 1536], [1472, 1472], [1536, 1024]];

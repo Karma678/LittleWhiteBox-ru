@@ -107,20 +107,20 @@ const DEFAULTS = {
 };
 
 const CHARACTER_CARD_COPY = Object.freeze({
-    more: '更多操作',
-    duplicate: '复制人设',
-    remove: '删除',
-    removeGroup: '删除分组',
+    more: 'Другие действия',
+    duplicate: 'Дублировать описание',
+    remove: 'Удалить',
+    removeGroup: 'Удалить группу',
 });
 
 const CHARACTER_TYPES = [
-    { value: 'girl', label: 'girl (少女)' },
-    { value: 'woman', label: 'woman (成年女性)' },
-    { value: 'boy', label: 'boy (少年)' },
-    { value: 'man', label: 'man (成年男性)' },
-    { value: 'other', label: 'other (其他)' },
-    { value: 'no_humans', label: 'no_humans (非人主体)' },
-    { value: 'custom', label: '自定义...' }
+    { value: 'girl', label: 'girl (девушка)' },
+    { value: 'woman', label: 'woman (взрослая женщина)' },
+    { value: 'boy', label: 'boy (мальчик)' },
+    { value: 'man', label: 'man (взрослый мужчина)' },
+    { value: 'other', label: 'other (другое)' },
+    { value: 'no_humans', label: 'no_humans (без людей)' },
+    { value: 'custom', label: 'Свой...' }
 ];
 
 // 类型的短标签（摘要栏 / 形态头部的小徽标）：预设类型取下拉框文案的第一个词（girl），自定义类型取它自己的第一个词。
@@ -177,11 +177,11 @@ let loadedCharPreviews = {};
 const GALLERY_PAGE_SIZE = 24;
 const GALLERY_REQUEST_TIMEOUT_MS = 15000;
 const GALLERY_LOAD_COPY = Object.freeze({
-    versionsLoading: '正在加载其他版本…',
-    versionsFailed: '其他版本加载失败',
-    pageFailed: '图组加载失败',
-    refreshHint: '建议先尝试刷新页面',
-    retry: '重试',
+    versionsLoading: 'Загрузка других версий…',
+    versionsFailed: 'Не удалось загрузить другие версии',
+    pageFailed: 'Не удалось загрузить группу картинок',
+    refreshHint: 'Попробуйте сначала обновить страницу',
+    retry: 'Повторить',
 });
 const galleryPageRequests = new Map(); // charName -> { requestId, offset, limit, reload, timer }
 let galleryRequestSeq = 0;
@@ -418,7 +418,7 @@ function getModelCapability(model) {
 function updateBadge(enabled) {
     const b = $('nd_badge');
     b.className = 'header-badge' + (enabled ? ' on' : '');
-    b.querySelector('span').textContent = enabled ? '已启用' : '未启用';
+    b.querySelector('span').textContent = enabled ? 'Включено' : 'Выключено';
 }
 
 function updateStatus(el, st, text) {
@@ -468,11 +468,11 @@ function handleSaveResult(success, targetBtn) {
 function renderFilterRuleRow(rule, container) {
     const row = document.createElement('div');
     row.className = 'filter-rule-row';
-    row.innerHTML = DOMPurify.sanitize(`<input type="text" class="fr-start" placeholder="起始（可空）" value="${escapeHtml(rule.start || '')}">` +
+    row.innerHTML = DOMPurify.sanitize(`<input type="text" class="fr-start" placeholder="Начало (можно оставить пустым)" value="${escapeHtml(rule.start || '')}">` +
         `<span class="rule-arrow">→</span>` +
-        `<input type="text" class="fr-end" placeholder="结束（可空）" value="${escapeHtml(rule.end || '')}">` +
-        `<input type="checkbox" class="fr-keep" title="发给 AI" aria-label="发给 AI"${rule.keep === true ? ' checked' : ''}>` +
-        `<button class="btn-del-rule" title="删除">✕</button>`);
+        `<input type="text" class="fr-end" placeholder="Конец (можно оставить пустым)" value="${escapeHtml(rule.end || '')}">` +
+        `<input type="checkbox" class="fr-keep" title="Отправить ИИ" aria-label="Отправить ИИ"${rule.keep === true ? ' checked' : ''}>` +
+        `<button class="btn-del-rule" title="Удалить">✕</button>`);
     row.prepend(createFilterRuleHandle(document));
     row.querySelector('.btn-del-rule').onclick = () => row.remove();
     container.appendChild(row);
@@ -609,8 +609,8 @@ function updateCharacterPanelMeta(allChars, filteredChars) {
     $('nd_char_limit_hint')?.classList.toggle('hidden', enabledCount <= (CL?.BACKEND_ENABLED_CHARACTER_LIMIT ?? 500));
     $('nd_char_result_count').textContent = `${filteredChars.length} / ${allChars.length}`;
     $('nd_char_filter_summary').textContent = filtersActive
-        ? `筛选结果：显示 ${filteredChars.length} / ${allChars.length} 个角色`
-        : `当前显示全部 ${allChars.length} 个角色`;
+        ? `Фильтр: показано персонажей ${filteredChars.length} / ${allChars.length}`
+        : `Показаны все персонажи (${allChars.length})`;
 }
 
 function resetCharacterFilters(render = true) {
@@ -766,11 +766,11 @@ function applyGroupPresetViaHost(presetId) {
     return new Promise((resolve) => {
         const timer = setTimeout(() => {
             groupPresetApplyWaiters.delete(requestId);
-            resolve({ status: 'error', message: '宿主没有响应' });
+            resolve({ status: 'error', message: 'Окно SillyTavern не ответило' });
         }, GROUP_PRESET_APPLY_TIMEOUT_MS);
         groupPresetApplyWaiters.set(requestId, (result) => {
             clearTimeout(timer);
-            resolve(result || { status: 'error', message: '宿主没有返回结果' });
+            resolve(result || { status: 'error', message: 'Окно SillyTavern не вернуло результат' });
         });
         postToParent({ type: 'APPLY_GROUP_PRESET', presetId, requestId });
     });
@@ -799,7 +799,7 @@ function handleGroupPresetStatus(data) {
         state.characterGroupPresets = data.presets;
         renderGroupPresetPanel();
     }
-    if (data.state === 'error') groupPresetToast(data.text || '分组预设操作失败', 'error');
+    if (data.state === 'error') groupPresetToast(data.text || 'Не удалось выполнить действие с пресетом групп', 'error');
 }
 
 // 分组预设模块折叠时不画：数据照常更新，等展开时再画一次（折叠的模块不占任何渲染开销）。
@@ -826,7 +826,7 @@ function renderGroupPresetPanel() {
         getActiveAvatars: () => state.activeAvatars || [],
         listHostCharacters: () => {
             // 宿主角色列表还没到时抛错：组件据此不把已绑定的角色卡标成“不存在”。
-            if (!Array.isArray(state.hostCharacters)) throw new Error('宿主角色列表未就绪');
+            if (!Array.isArray(state.hostCharacters)) throw new Error('Список персонажей в SillyTavern ещё не готов');
             return state.hostCharacters;
         },
         onPresetsChange: presets => saveGroupPresetsToHost(presets),
@@ -836,11 +836,11 @@ function renderGroupPresetPanel() {
 }
 
 function runLibraryAction(action) {
-    if (!CL) { alert('角色库模块未加载，分组功能不可用'); return; }
+    if (!CL) { alert('Модуль библиотеки персонажей не загружен, работа с группами недоступна'); return; }
     try {
         action();
     } catch (error) {
-        alert(error?.message || '操作失败');
+        alert(error?.message || 'Действие не выполнено');
     }
 }
 
@@ -848,7 +848,7 @@ function renderAutoLearnGroupOptions() {
     const select = $('nd_auto_learn_group');
     if (!select) return;
     const groups = state.characterGroups || [];
-    select.innerHTML = DOMPurify.sanitize(`<option value="">未分组</option>${groups.map(group =>
+    select.innerHTML = DOMPurify.sanitize(`<option value="">Без группы</option>${groups.map(group =>
         `<option value="${escapeHtml(group.id)}">${escapeHtml(group.name)}${group.enabled === false ? '（已关闭）' : ''}</option>`).join('')}`);
     // 分组被删除后回落到未分组（宿主在学习时也会做同样的回落）。
     select.value = groups.some(group => group.id === state.autoLearnGroupId) ? state.autoLearnGroupId : '';
@@ -856,9 +856,9 @@ function renderAutoLearnGroupOptions() {
 
 // 分组头的“自己开着数 / 总数”与分组开关（两态）外观；整体渲染与轻量刷新共用，保证两处一致。
 // 分组开关是分组自己的状态，与组内各角色自己的 enabled 互相独立：有效启用 = 分组开 且 角色开。
-const GROUP_SWITCH_TITLE_ON = '已开启。点击关闭分组：组内角色不再参与出图，各角色自己的开关保持不变';
-const GROUP_SWITCH_TITLE_OFF = '已关闭。点击开启分组：组内角色按各自的开关参与出图';
-const GROUP_SWITCH_STATE_TEXT = Object.freeze({ on: '已开启', off: '已关闭' });
+const GROUP_SWITCH_TITLE_ON = 'Включена. Нажмите, чтобы отключить группу: персонажи в ней перестанут участвовать в генерации, индивидуальные переключатели не изменятся';
+const GROUP_SWITCH_TITLE_OFF = 'Отключена. Нажмите, чтобы включить группу: персонажи участвуют в генерации согласно своим переключателям';
+const GROUP_SWITCH_STATE_TEXT = Object.freeze({ on: 'Включено', off: 'Выключено' });
 
 function describeGroupHeader(library, group) {
     const { own, total, enabled, locked } = CL.getGroupSummary(library, group.id);
@@ -869,7 +869,7 @@ function describeGroupHeader(library, group) {
         lockIcon: locked ? 'fa-lock' : 'fa-lock-open',
         // 窄栏里分组名优先：计数只写“自己开着数/总数”，完整含义放在 title / aria-label 里。
         countText: `${own}/${total}`,
-        countTitle: `组内自己开着的角色 ${own} 个，共 ${total} 个${enabled ? '' : '；分组已关闭，组内角色当前都不参与出图'}`,
+        countTitle: `Включённых персонажей в группе: ${own}, всего: ${total}${enabled ? '' : '; группа отключена, персонажи в ней сейчас не участвуют в генерации'}`,
         switchTitle: enabled ? GROUP_SWITCH_TITLE_ON : GROUP_SWITCH_TITLE_OFF,
         switchIcon: enabled ? 'fa-toggle-on' : 'fa-toggle-off',
         switchText: enabled ? GROUP_SWITCH_STATE_TEXT.on : GROUP_SWITCH_STATE_TEXT.off,
@@ -919,24 +919,24 @@ function renderGroupedCharacterSections(filteredChars, renderCard) {
                     <span class="char-menu-wrap" data-card-menu>
                         <button type="button" class="char-action-button char-menu-button" data-group-action="menu" data-group-id="${gid}" title="${CHARACTER_CARD_COPY.more}" aria-label="${CHARACTER_CARD_COPY.more} ${gname}" aria-haspopup="menu" aria-expanded="false"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button>
                         <div class="char-menu" role="menu" aria-label="${CHARACTER_CARD_COPY.more} ${gname}" hidden>
-                            <button type="button" role="menuitem" class="char-menu-item char-group-lock${header.locked ? ' active' : ''}" data-group-action="toggle-lock" data-group-id="${gid}" title="${header.lockTitle}" aria-label="${lockActionLabel}分组 ${gname}" aria-pressed="${header.locked}"><i class="fa-solid ${header.lockIcon}" aria-hidden="true"></i><span class="char-menu-label">${lockActionLabel}</span></button>
+                            <button type="button" role="menuitem" class="char-menu-item char-group-lock${header.locked ? ' active' : ''}" data-group-action="toggle-lock" data-group-id="${gid}" title="${header.lockTitle}" aria-label="${lockActionLabel} группу ${gname}" aria-pressed="${header.locked}"><i class="fa-solid ${header.lockIcon}" aria-hidden="true"></i><span class="char-menu-label">${lockActionLabel}</span></button>
                             <button type="button" role="menuitem" class="char-menu-item danger" data-group-action="delete" data-group-id="${gid}" title="${CHARACTER_CARD_COPY.removeGroup}" aria-label="${CHARACTER_CARD_COPY.removeGroup} ${gname}"><i class="fa-solid fa-trash" aria-hidden="true"></i><span class="char-menu-label">${CHARACTER_CARD_COPY.removeGroup}</span></button>
                         </div>
                     </span>`;
         const body = group.characters.length
             ? group.characters.map(renderCard).join('')
-            : '<div class="char-group-empty">本组暂无角色</div>';
+            : '<div class="char-group-empty">В этой группе пока нет персонажей</div>';
         return `
         <section class="char-group${collapsed ? ' collapsed' : ''}${header.enabled ? '' : ' group-disabled'}" data-group-id="${gid}">
             <div class="char-group-header">
-                <button type="button" class="char-group-collapse" data-group-action="collapse" data-group-id="${gid}" title="${collapsed ? '展开' : '折叠'}" aria-expanded="${!collapsed}" aria-label="${collapsed ? '展开' : '折叠'}分组 ${gname}"><i class="fa-solid ${collapsed ? 'fa-chevron-right' : 'fa-chevron-down'}"></i></button>
+                <button type="button" class="char-group-collapse" data-group-action="collapse" data-group-id="${gid}" title="${collapsed ? 'Развернуть' : 'Свернуть'}" aria-expanded="${!collapsed}" aria-label="${collapsed ? 'Развернуть' : 'Свернуть'} группу ${gname}"><i class="fa-solid ${collapsed ? 'fa-chevron-right' : 'fa-chevron-down'}"></i></button>
                 ${charSelectMode ? `<input type="checkbox" class="char-group-select" aria-label="选择分组 ${gname} 的全部角色">` : ''}
                 ${!group.virtual && !filtering ? `<span class="char-drag-handle" role="button" tabindex="0" data-drag-group="${gid}" title="拖动调整分组顺序，也可聚焦后按 ↑ / ↓" aria-label="拖动调整分组 ${gname} 的顺序">⋮⋮</span>` : ''}
                 ${group.virtual ? `<span class="char-group-name" title="${gname}">${gname}</span>` : `<input type="text" class="char-group-name inline-name" data-group-id="${gid}" value="${gname}" placeholder="分组名称" title="点一下改名（Enter 确认，Esc 还原）" aria-label="分组名称 ${gname}" autocomplete="off">`}
                 <span class="char-group-count" title="${header.countTitle}">${header.countText}</span>
                 <div class="char-group-actions">
 ${groupSwitch}
-                    <button type="button" class="char-action-button" data-group-action="add" data-group-id="${gid}" title="在本组添加角色" aria-label="在 ${gname} 添加角色"><i class="fa-solid fa-plus"></i></button>${manage}
+                    <button type="button" class="char-action-button" data-group-action="add" data-group-id="${gid}" title="Добавить персонажа в эту группу" aria-label="Добавить персонажа в ${gname}"><i class="fa-solid fa-plus"></i></button>${manage}
                 </div>
             </div>
             <div class="char-group-body"${collapsed ? ' hidden' : ''}>${body}</div>
@@ -997,15 +997,15 @@ function handleGroupAction(action, groupId, trigger) {
             runEditorTask(openCharacterEditor(id, { fresh: true }));
         } else if (action === 'delete') {
             const group = library.groups.find(item => item.id === groupId);
-            if (!confirm(`确定删除分组“${group?.name || ''}”？`)) return;
+            if (!confirm(`Удалить группу «${group?.name || ''}»?`)) return;
             let deleteCharacters = false;
             if (savedMembers.length) {
-                deleteCharacters = confirm(`该分组有 ${savedMembers.length} 个角色。\n\n确定：连同角色一起删除（删除后 ${UNDO_WINDOW_MS / 1000} 秒内可点“撤销”恢复）\n取消：保留角色，移到“未分组”`);
+                deleteCharacters = confirm(`В этой группе ${savedMembers.length} персонажей.\n\nОК: удалить вместе с персонажами (в течение ${UNDO_WINDOW_MS / 1000} сек. после удаления можно нажать «Отменить»)\nОтмена: сохранить персонажей и перенести в «Без группы»`);
             }
             const snapshot = cloneLibrary(library);
             snapshot.restorePresetReferences = GPM.captureGroupPresetReferences(state.characterGroupPresets || [], groupId);
             applyCharacterLibrary(CL.deleteGroup(library, groupId, { deleteCharacters }));
-            showUndo(`已删除分组“${group?.name || ''}”${deleteCharacters ? `及其 ${savedMembers.length} 个角色` : ''}`, snapshot);
+            showUndo(`Группа «${group?.name || ''}» удалена${deleteCharacters ? ` вместе с ${savedMembers.length} персонажами` : ''}`, snapshot);
         }
     });
 }
@@ -1045,11 +1045,11 @@ function renderBatchBar() {
     if (!bar) return;
     bar.classList.toggle('hidden', !charSelectMode);
     $('nd_char_select_toggle')?.classList.toggle('active', charSelectMode);
-    $('nd_char_batch_count').textContent = `已选 ${selectedCharIds.size} 个`;
+    $('nd_char_batch_count').textContent = `Выбрано: ${selectedCharIds.size}`;
     const target = $('nd_batch_target');
     const previous = target.value;
     const groups = state.characterGroups || [];
-    target.innerHTML = DOMPurify.sanitize(`<option value="">未分组</option>${groups.map(group =>
+    target.innerHTML = DOMPurify.sanitize(`<option value="">Без группы</option>${groups.map(group =>
         `<option value="${escapeHtml(group.id)}">${escapeHtml(group.name)}</option>`).join('')}`);
     target.value = groups.some(group => group.id === previous) ? previous : '';
     const none = selectedCharIds.size === 0;
@@ -1124,7 +1124,7 @@ function expireUndo() {
     hideUndo();
     const bar = $('nd_char_undo');
     if (!bar) return;
-    $('nd_char_undo_text').textContent = '数据已发生变化，无法撤销';
+    $('nd_char_undo_text').textContent = 'Данные изменились, отменить невозможно';
     $('nd_char_undo_btn')?.classList.add('hidden');
     bar.classList.remove('hidden');
     undoNoticeTimer = setTimeout(hideUndo, UNDO_NOTICE_MS);
@@ -1179,7 +1179,7 @@ function downloadJsonFile(fileName, data) {
 
 function exportCharacterFile(request, groupName = '') {
     runLibraryAction(() => {
-        if (!CD) throw new Error('角色库模块未加载，无法导出');
+        if (!CD) throw new Error('Модуль библиотеки персонажей не загружен, экспорт невозможен');
         const data = CL.exportCharacters(getPersistedLibrary(), request);
         downloadJsonFile(CD.buildCharacterExportFileName({ scope: request.scope, groupName }), data);
     });
@@ -1191,7 +1191,7 @@ let characterExportDialog = null;
 // 库与已选都只取已保存的角色，空白草稿不会出现在计数里，也不会被导出。
 function openCharacterExportChooser() {
     runLibraryAction(() => {
-        if (!CD) throw new Error('角色库模块未加载，无法导出');
+        if (!CD) throw new Error('Модуль библиотеки персонажей не загружен, экспорт невозможен');
         if (!persistedCharacters().length) { alert('没有可导出的角色'); return; }
         characterExportDialog?.close();
         characterExportDialog = CD.openCharacterExportDialog({
@@ -1208,25 +1208,25 @@ let characterImportDialog = null;
 
 // 读取并校验文件，通过后打开导入对话框；真正写入库发生在对话框点“导入”之后。
 async function handleCharacterImportFile(file) {
-    if (!CL || !CD) { alert('角色库模块未加载，无法导入'); return; }
+    if (!CL || !CD) { alert('Модуль библиотеки персонажей не загружен, импорт невозможен'); return; }
     if (file.size > CL.MAX_IMPORT_FILE_BYTES) {
         const limitMb = CL.MAX_IMPORT_FILE_BYTES / 1024 / 1024;
         const sizeMb = Math.ceil(file.size / 1024 / 1024 * 10) / 10; // 向上取整，避免略超上限时显示成“5.0 MB”
-        alert(`导入失败：文件过大（${sizeMb.toFixed(1)} MB），不能超过 ${limitMb} MB`);
+        alert(`Не удалось импортировать: файл слишком большой (${sizeMb.toFixed(1)} MB), максимум ${limitMb} MB`);
         return;
     }
     let payload;
     try {
         payload = JSON.parse(await file.text());
     } catch {
-        alert('导入失败：不是有效的 JSON 文件');
+        alert('Не удалось импортировать: файл не является корректным JSON');
         return;
     }
     let parsed;
     try {
         parsed = CL.parseCharacterImport(payload);
     } catch (error) {
-        alert(`导入失败：${error instanceof TypeError ? error.message : '无法识别的文件'}`);
+        alert(`Не удалось импортировать: ${error instanceof TypeError ? error.message : 'неизвестная ошибка файла'}`);
         return;
     }
     characterImportDialog?.close();
@@ -1240,10 +1240,10 @@ async function handleCharacterImportFile(file) {
             const { added, replaced, keptBoth, groupsCreated } = plan.summary;
             applyCharacterLibrary(plan.library, { restoreDrafts: true });
             if (added + replaced + keptBoth + groupsCreated > 0) {
-                const parts = [`新增 ${added}`, `替换 ${replaced}`];
-                if (keptBoth) parts.push(`保留两者 ${keptBoth}`);
-                if (groupsCreated) parts.push(`新建分组 ${groupsCreated}`);
-                showUndo(`已导入：${parts.join('、')}`, snapshot);
+                const parts = [`Добавлено: ${added}`, `Заменено: ${replaced}`];
+                if (keptBoth) parts.push(`Оставлены оба: ${keptBoth}`);
+                if (groupsCreated) parts.push(`Создано групп: ${groupsCreated}`);
+                showUndo(`Импортировано: ${parts.join(', ')}`, snapshot);
             }
         },
         onClose: () => { characterImportDialog = null; },
@@ -1276,8 +1276,8 @@ function runBatchAction(action) {
         } else if (action === 'export') {
             exportCharacterFile({ scope: 'selection', ids });
         } else if (action === 'delete') {
-            if (!confirm(`确定删除选中的 ${ids.length} 个角色？`)) return;
-            deleteCharactersWithUndo(ids, `已删除 ${ids.length} 个角色`);
+            if (!confirm(`Удалить выбранных персонажей (${ids.length})?`)) return;
+            deleteCharactersWithUndo(ids, `Удалено персонажей: ${ids.length}`);
         }
         renderBatchBar();
     });
@@ -1539,14 +1539,14 @@ function renderCharacterReference(char) {
         <img ${file ? `src="${escapeHtml(characterReferenceUrl(file))}"` : 'hidden'} alt="${REF_COPY.label}">
         <button type="button" class="btn btn-sm" data-action="pick-reference"${disabled}>${file ? REF_COPY.replace : REF_COPY.add}</button>
         <button type="button" class="btn btn-sm" data-action="remove-reference"${disabled}${file ? '' : ' hidden'}>${REF_COPY.remove}</button>
-        <input type="file" class="nd-character-reference-input" accept="${CHARACTER_REFERENCE_FORMATS}" hidden>
-        <small class="form-hint">${REF_COPY.cost}</small>
+        <input  (отключено)лючено)"file" class="nd-character-reference-input" accept="${CHARACTER_REFERENCE_FORMATS}" hidden>
+        <small class (отключено)m-hint">${REF_COPY.cost}</small>
         <span class="status-text ${save?.pending ? '' : 'error'}" role="status">${escapeHtml(save?.text || '')}</span>`;
 }
 
 function refreshCharacterReference(id) {
     const char = state.characterTags.find(item => item.id === id);
-    const row = editingCardOf(id)?.querySelector('.nd-character-reference');
+    cons (отключено) = editingCardOf(id)?.querySelector('.nd-character-reference');
     if (!char || !row) return;
     const file = char.novelReferenceFile;
     const save = referenceSaves.get(id);
@@ -1578,7 +1578,7 @@ async function saveCharacterReference(id, file) {
         // First save includes the draft in its payload before its receipt arrives.
         if (draftCharacters.has(id) || charSavePending?.newCharacterId === id) {
             const result = await charAutoSave?.saver.flush();
-            if (draftCharacters.has(id)) throw new Error(result?.error || '请先填写角色名称');
+            if (draftCharacters.has(id)) throw new Error(result?.error || 'Сначала укажите имя персонажа');
         }
         const bytes = file ? await prepareCharacterReferenceFile(file) : null;
         referenceSaves.get(id).timer = setTimeout(() =>
@@ -1633,7 +1633,7 @@ function handleCharSaveStatus(data) {
 function refreshCharSummary(card, char) {
     if (!card) return;
     const name = card.querySelector('.char-name');
-    if (name) name.textContent = char.name || '新角色';
+    if (name) name.textContent = char.name || 'Новый персонаж';
     const identity = card.querySelector('.char-identity');
     let badge = identity?.querySelector('.char-type-badge');
     const typeShort = formatFormTypeSummary(char, shortCharType);
@@ -1654,13 +1654,13 @@ function refreshCharSummary(card, char) {
 // 把读出的表单写回角色并存盘；点过“保存”才算真正的角色，所以第一次保存时把它从未保存草稿里移出（失败再放回去）。
 async function saveEditedCharacter(id, value) {
     const char = state.characterTags.find(item => item.id === id);
-    if (!char) return { ok: false, error: '角色已不存在' };
+    if (!char) return { ok: false, error: 'Персонажа больше не существует' };
     applyCharacterEdit(char, value);
     const wasDraft = draftCharacters.delete(id);
     const ok = await saveCharacterLibraryAcked(wasDraft ? id : null);
     if (!ok) {
         if (wasDraft) registerDraftCharacter(char);
-        return { ok: false, error: '保存失败' };
+        return { ok: false, error: 'Не удалось сохранить' };
     }
     refreshCharSummary(editingCardOf(id), char);
     return { ok: true };
@@ -1833,9 +1833,9 @@ function renderCharTypeFields(model) {
     ).join('');
     return `
                         <div class="form-group">
-                            <label class="form-label">类型</label>
+                            <label class="form-label">Тип</label>
                             <select class="input char-edit-type">${typeOptions}</select>
-                            <input type="text" class="input char-edit-type-custom${model.type === 'custom' ? '' : ' hidden'}" value="${escapeHtml(model.typeCustom || '')}" placeholder="如: mature female" style="margin-top:4px;">
+                            <input type="text" class="input char-edit-type-custom${model.type === 'custom' ? '' : ' hidden'}" value="${escapeHtml(model.typeCustom || '')}" placeholder="Например: mature female" style="margin-top:4px;">
                         </div>`;
 }
 
@@ -1908,9 +1908,9 @@ function revealCharCard(id) {
 }
 
 const CHARACTER_STATUS_COPY = Object.freeze({
-    groupDisabled: '分组已关闭', disabled: '停用', appearance: '固定外貌', negative: '负向',
-    danbooru: 'DB', outfits: '服装', dynamicStates: EXTRA_TAGS_COPY.title,
-    forms: (total, enabled = total) => (enabled === total ? `${total} 个形态` : `${enabled}/${total} 个形态`),
+    groupDisabled: 'Группа отключена', disabled: 'Отключён', appearance: 'Фиксированная внешность', negative: 'Негатив',
+    danbooru: 'DB', outfits: 'Одежда', dynamicStates: EXTRA_TAGS_COPY.title,
+    forms: (total, enabled = total) => (enabled === total ? `Форм: ${total}` : `Форм: ${enabled}/${total}`),
 });
 
 function characterStatusParts(char, library = getCharacterLibrary()) {
@@ -1973,8 +1973,8 @@ function renderCharList({ keepDraft = false } = {}) {
         empty.classList.remove('filtered');
         empty.innerHTML = `
             <i class="fa-solid fa-user-plus"></i>
-            <strong>暂无角色配置</strong>
-            <p>点击左侧“添加角色”，开始建立你的角色标签库</p>
+            <strong>Персонажей пока нет</strong>
+            <p>Нажмите «Добавить персонажа» слева, чтобы начать свою библиотеку персонажей</p>
         `;
         empty.style.display = 'block';
         return;
@@ -1986,8 +1986,8 @@ function renderCharList({ keepDraft = false } = {}) {
         empty.classList.add('filtered');
         empty.innerHTML = `
             <i class="fa-solid fa-filter-circle-xmark"></i>
-            <strong>没有匹配的角色</strong>
-            <p>试试调整搜索关键词或重置筛选条件</p>
+            <strong>Подходящих персонажей нет</strong>
+            <p>Попробуйте изменить запрос поиска или сбросить фильтры</p>
         `;
         empty.style.display = 'block';
         return;
@@ -2003,14 +2003,14 @@ function renderCharList({ keepDraft = false } = {}) {
         const isEnabled = c.enabled !== false;
         const groupClosed = isCharacterGroupClosed(c, renderLibrary);
         const charId = escapeHtml(c.id);
-        const charName = escapeHtml(c.name || '新角色');
+        const charName = escapeHtml(c.name || 'Новый персонаж');
         // 多形态角色列出每个形态的类型（按形态顺序，逗号连接）；单形态就是它自己的类型。
         const typeShort = formatFormTypeSummary(c, shortCharType);
         const appearance = c.appearance || '';
         const outfits = normalizeNamedTagList(c.outfits);
         const dynamicStates = normalizeNamedTagList(c.dynamicStates);
         const statusParts = characterStatusParts(c, renderLibrary);
-        const toggleTitle = isEnabled ? '停用角色' : '启用角色';
+        const toggleTitle = isEnabled ? 'Отключить персонажа' : 'Включить персонажа';
         const lockInfo = describeCharacterLock(c, renderLibrary);
         // 上锁项需要角色库模块（锁的读写都在 character-library.js），模块未加载时不渲染。
         const lockActionLabel = lockInfo.own ? CHARACTER_LOCK_COPY.unlockAction : CHARACTER_LOCK_COPY.lockAction;
@@ -2029,12 +2029,12 @@ function renderCharList({ keepDraft = false } = {}) {
             <div class="char-card-summary">
                 ${canDrag ? `<span class="char-drag-handle" role="button" tabindex="0" data-drag-char="${charId}" title="拖动排序，也可聚焦后按 ↑ / ↓" aria-label="拖动排序 ${charName}">⋮⋮</span>` : ''}
                 ${charSelectMode && !draftCharacters.has(c.id) ? `<input type="checkbox" class="char-select" data-select-char="${charId}" aria-label="选择 ${charName}">` : ''}
-                <div class="char-identity" role="button" tabindex="0" aria-expanded="${isEditing}" aria-label="${isEditing ? '收起' : '展开'}编辑 ${charName}" data-char-toggle>
+                <div class="char-identity" role="button" tabindex="0" aria-expanded="${isEditing}" aria-label="${isEditing ? 'Свернуть' : 'Развернуть'} редактирование ${charName}" data-char-toggle>
                     <span class="char-name">${charName}</span>
                     ${typeShort ? `<span class="char-type-badge">${escapeHtml(typeShort)}</span>` : ''}
                 </div>
                 <span class="char-status">${renderCharStatusHtml(statusParts)}</span>
-                <div class="char-actions" aria-label="角色操作">
+                <div class="char-actions" aria-label="Действия с персонажем">
                     ${editButtons}
                     <button type="button" class="char-action-button char-enabled-control${isEnabled ? ' active' : ''}" data-action="toggle-enabled" data-id="${charId}" title="${toggleTitle}" aria-label="${toggleTitle} ${charName}" aria-pressed="${isEnabled}">${renderCharacterActionIcon(isEnabled ? 'enabled' : 'disabled')}</button>
                     <span class="char-menu-wrap" data-card-menu>
@@ -2056,13 +2056,13 @@ function renderCharList({ keepDraft = false } = {}) {
             const sectionCtx = { charId: c.id, escapeHtml, danbooruEnabled: !!state.danbooruLocalDB };
             const nameHtml = `
                         <div class="form-group">
-                            <label class="form-label">角色名称</label>
-                            <input type="text" class="input char-edit-name" value="${escapeHtml(formName)}" placeholder="角色名称">
+                            <label class="form-label">Имя персонажа</label>
+                            <input type="text" class="input char-edit-name" value="${escapeHtml(formName)}" placeholder="Имя персонажа">
                         </div>`;
             const aliasesHtml = `
                     <div class="form-group">
-                        <label class="form-label">别名（逗号分隔）</label>
-                        <input type="text" class="input char-edit-aliases" value="${escapeHtml(formAliases)}" placeholder="小名, 昵称, ...">
+                        <label class="form-label">Псевдонимы (через запятую)</label>
+                        <input type="text" class="input char-edit-aliases" value="${escapeHtml(formAliases)}" placeholder="Прозвище, псевдоним, ...">
                     </div>`;
             let formsHtml;
             let nameRowHtml;
@@ -2183,7 +2183,7 @@ function removeCharacterForm(formKey) {
     const target = draft.forms.find(form => form.key === formKey);
     if (!target) return;
     const hasContent = target.name || target.appearance || target.negativeTags || target.outfits?.length || target.dynamicStates?.length;
-    if (hasContent && !confirm(`确定删除形态“${target.name || '未命名形态'}”？`)) return;
+    if (hasContent && !confirm(`Удалить форму «${target.name || 'Без названия'}»?`)) return;
     const next = { ...draft, forms: draft.forms.filter(form => form.key !== formKey) };
     // 只剩一个形态：回到普通布局（剩下的形态成为角色自己的字段）。
     editingDraft = next.forms.length < 2 ? draftToSingleForm(next) : next;
@@ -2217,10 +2217,10 @@ function handleCharAction(action, id, card, trigger, event) {
         const status = card?.querySelector('.char-status');
         if (status) setCharStatus(status, char);
         if (trigger) {
-            const toggleTitle = char.enabled ? '停用角色' : '启用角色';
+            const toggleTitle = char.enabled ? 'Отключить персонажа' : 'Включить персонажа';
             trigger.classList.toggle('active', char.enabled);
             trigger.title = toggleTitle;
-            trigger.setAttribute('aria-label', `${toggleTitle} ${char.name || '新角色'}`);
+            trigger.setAttribute('aria-label', `${toggleTitle}: ${char.name || 'Новый персонаж'}`);
             trigger.setAttribute('aria-pressed', String(char.enabled));
             trigger.innerHTML = DOMPurify.sanitize(renderCharacterActionIcon(char.enabled ? 'enabled' : 'disabled'));
         }
@@ -2243,7 +2243,7 @@ function handleCharAction(action, id, card, trigger, event) {
                 trigger.classList.toggle('active', info.own);
                 const actionLabel = info.own ? CHARACTER_LOCK_COPY.unlockAction : CHARACTER_LOCK_COPY.lockAction;
                 trigger.title = info.title;
-                trigger.setAttribute('aria-label', `${actionLabel} ${char.name || '新角色'}`);
+                trigger.setAttribute('aria-label', `${actionLabel}: ${char.name || 'Новый персонаж'}`);
                 trigger.setAttribute('aria-pressed', String(info.own));
                 const icon = trigger.querySelector('i');
                 if (icon) icon.className = `fa-solid ${info.icon}`;
@@ -2288,7 +2288,7 @@ function handleCharAction(action, id, card, trigger, event) {
         const meta = NAMED_TAG_EDITOR_KINDS[kind];
         removeNamedTagEditorItem(trigger?.closest(`.${meta.classPrefix}-editor-item`), kind);
     } else if (action === 'search-danbooru') {
-        if (!state.danbooruLocalDB) { alert('请先启用 Danbooru 本地资源库'); return; }
+        if (!state.danbooruLocalDB) { alert('Сначала включите локальную базу Danbooru'); return; }
         // 搜索面板在“固定外貌”分区正文里。
         const formCard = trigger?.closest('.char-form');
         revealEditorSection((formCard || card)?.querySelector('.char-edit-section[data-section="appearance"]'), id, trigger);
@@ -2306,7 +2306,7 @@ function handleCharAction(action, id, card, trigger, event) {
     } else if (action === 'remove-form') {
         removeCharacterForm(trigger?.dataset.formKey);
     } else if (action === 'duplicate') {
-        if (draftCharacters.has(id)) { alert('请先保存这个新角色，再复制'); return; }
+        if (draftCharacters.has(id)) { alert('Сначала сохраните нового персонажа, затем дублируйте'); return; }
         runLibraryAction(() => {
             const { library } = CL.duplicateCharacters(getCharacterLibrary(), [id]);
             applyCharacterLibrary(library);
@@ -2320,9 +2320,9 @@ function handleCharAction(action, id, card, trigger, event) {
             return;
         }
         const char = state.characterTags.find(c => c.id === id);
-        if (!confirm(`确定删除角色“${char?.name || '未命名角色'}”？`)) return;
+        if (!confirm(`Удалить персонажа «${char?.name || 'Без имени'}»?`)) return;
         if (CL) {
-            runLibraryAction(() => deleteCharactersWithUndo([id], `已删除角色“${char?.name || '未命名角色'}”`));
+            runLibraryAction(() => deleteCharactersWithUndo([id], `Персонаж «${char?.name || 'Без имени'}» удалён`));
             return;
         }
         state.characterTags = state.characterTags.filter(c => c.id !== id);
@@ -2346,8 +2346,8 @@ function showLocalDanbooruFix(ref) {
     panel.classList.remove('hidden');
     panel.innerHTML = DOMPurify.sanitize(`
         <div class="danbooru-search-row">
-            <input type="text" class="input danbooru-query" value="${escapeHtml(defaultQuery)}" placeholder="角色名搜索（本地库）">
-            <button class="btn btn-primary danbooru-search-btn"><i class="fa-solid fa-magnifying-glass"></i> 本地搜索</button>
+            <input type="text" class="input danbooru-query" value="${escapeHtml(defaultQuery)}" placeholder="Поиск по имени персонажа (локальная база)">
+            <button class="btn btn-primary danbooru-search-btn"><i class="fa-solid fa-magnifying-glass"></i> Локальный поиск</button>
             <button class="btn danbooru-close-btn"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="danbooru-results"></div>
@@ -2361,7 +2361,7 @@ function showLocalDanbooruFix(ref) {
         const q = input.value.trim();
         if (!q) return;
         panel.querySelector('.danbooru-results').innerHTML =
-            '<div class="danbooru-status"><i class="fa-solid fa-spinner fa-spin"></i> 本地搜索中...</div>';
+            '<div class="danbooru-status"><i class="fa-solid fa-spinner fa-spin"></i> Локальный поиск...</div>';
         postToParent({ type: 'DANBOORU_LOCAL_SEARCH', query: q, charId });
     };
 
@@ -2385,7 +2385,7 @@ function renderLocalDanbooruResults(query, results, ref) {
     if (!container) return;
 
     if (!results?.length) {
-        container.innerHTML = '<div class="danbooru-status">本地库未找到匹配角色</div>';
+        container.innerHTML = '<div class="danbooru-status">В локальной базе ничего не найдено</div>';
         return;
     }
 
@@ -2537,7 +2537,7 @@ function applyGallerySummary(next) {
 function galleryStatsText(charData) {
     const slotCount = Object.keys(charData.slots || {}).length;
     const sizeMB = ((charData.totalSize || 0) / 1024 / 1024).toFixed(2);
-    return `${charData.count || 0} 张 · ${slotCount} 组 · ${sizeMB} MB`;
+    return `${charData.count || 0} шт. · групп: ${slotCount} · ${sizeMB} MB`;
 }
 
 function createGallerySection(charName) {
@@ -2552,7 +2552,7 @@ function createGallerySection(charName) {
             <i class="fa-solid fa-chevron-down gallery-char-toggle"></i>
         </div>
         <div class="gallery-slots" data-char="${escapeHtml(charName)}">
-            <div class="gallery-loading"><i class="fa-solid fa-spinner fa-spin"></i> 点击展开加载...</div>
+            <div class="gallery-loading"><i class="fa-solid fa-spinner fa-spin"></i> Нажмите, чтобы загрузить...</div>
         </div>`);
     section.querySelector('.gallery-char-header').addEventListener('click', () => {
         const wasCollapsed = section.classList.contains('collapsed');
@@ -2562,7 +2562,7 @@ function createGallerySection(charName) {
 
         if (wasCollapsed) {
             if (!loadedCharPreviews[charName]) {
-                section.querySelector('.gallery-slots').innerHTML = '<div class="gallery-loading"><i class="fa-solid fa-spinner fa-spin"></i> 加载中...</div>';
+                section.querySelector('.gallery-slots').innerHTML = '<div class="gallery-loading"><i class="fa-solid fa-spinner fa-spin"></i> Загрузка...</div>';
             }
             ensureCharacterPreviews(charName); // 只要第一批（或过期时重新加载）；已加载且没变就什么都不发
         }
@@ -2615,7 +2615,7 @@ function renderGalleryView() {
         const entry = loadedCharPreviews[charName];
         if (entry && isNew) renderCharacterSlots(charName);
         if (expanded) {
-            if (!entry && isNew) section.querySelector('.gallery-slots').innerHTML = '<div class="gallery-loading"><i class="fa-solid fa-spinner fa-spin"></i> 加载中...</div>';
+            if (!entry && isNew) section.querySelector('.gallery-slots').innerHTML = '<div class="gallery-loading"><i class="fa-solid fa-spinner fa-spin"></i> Загрузка...</div>';
             ensureCharacterPreviews(charName);
         }
     });
@@ -2780,13 +2780,13 @@ function batchDownloadSelected() {
 }
 
 function slotBadgesHtml(info) {
-    return `${info.count > 1 ? `<span class="gallery-slot-badge count">${info.count} 版</span>` : ''}${info.hasSaved || info.images.some(img => img.savedUrl) ? '<span class="gallery-slot-badge saved" title="已保存到服务器" aria-label="已保存到服务器">✓</span>' : ''}`;
+    return `${info.count > 1 ? `<span class="gallery-slot-badge count">${info.count} 版</span>` : ''}${info.hasSaved || info.images.some(img => img.savedUrl) ? '<span class="gallery-slot-badge saved" title="Сохранено на сервер" aria-label="Сохранено на сервер">✓</span>' : ''}`;
 }
 
 function slotCardHtml(charName, slotId, info) {
     const latest = info.images[0];
     const checkboxHtml = batchMode
-        ? `<input type="checkbox" class="batch-cb" aria-label="选择最新版本" ${latest?.imgId && batchSelectedIds.has(latest.imgId) ? 'checked' : ''}>`
+        ? `<input type="checkbox" class="batch-cb" aria-label="Выбрать последнюю версию" ${latest?.imgId && batchSelectedIds.has(latest.imgId) ? 'checked' : ''}>`
         : '';
     const checkedCls = batchMode && latest?.imgId && batchSelectedIds.has(latest.imgId) ? ' batch-checked' : '';
     return `
@@ -2797,7 +2797,7 @@ function slotCardHtml(charName, slotId, info) {
                 <div class="gallery-slot-overlay">
                     <div class="gallery-slot-actions">
                         <button class="btn btn-sm" type="button" data-action="view" data-slot="${escapeHtml(slotId)}" data-char="${escapeHtml(charName)}">
-                            <i class="fa-solid fa-expand"></i> 查看
+                            <i class="fa-solid fa-expand"></i> Просмотр
                         </button>
                     </div>
                 </div>
@@ -2836,7 +2836,7 @@ function renderCharacterSlots(charName) {
 
     const slotEntries = sortedSlotEntries(entry);
     if (!slotEntries.length) {
-        slotsContainer.innerHTML = '<div class="gallery-empty-hint">暂无图片</div>';
+        slotsContainer.innerHTML = '<div class="gallery-empty-hint">Картинок пока нет</div>';
         return;
     }
     slotsContainer.innerHTML = DOMPurify.sanitize(slotEntries.map(([slotId]) => slotCardHtml(charName, slotId, entry.slots[slotId])).join(''), GALLERY_HTML_SANITIZE_OPTIONS);
@@ -2901,15 +2901,15 @@ function updateGallerySentinel(charName) {
     const entry = loadedCharPreviews[charName];
     const sentinel = container?.querySelector('.gallery-more');
     if (!sentinel || !entry) return;
-    const progress = `已加载 ${entry.order.length} / ${Math.max(entry.total, entry.order.length)} 组`;
+    const progress = `Загружено групп: ${entry.order.length} / ${Math.max(entry.total, entry.order.length)}`;
     if (galleryPageRequests.has(charName)) {
-        sentinel.innerHTML = DOMPurify.sanitize(`<i class="fa-solid fa-spinner fa-spin"></i> 加载中…（${progress}）`);
+        sentinel.innerHTML = DOMPurify.sanitize(`<i class="fa-solid fa-spinner fa-spin"></i> Загрузка… (${progress})`);
     } else if (entry.loadError) {
         sentinel.innerHTML = DOMPurify.sanitize(galleryLoadFailureHtml(GALLERY_LOAD_COPY.pageFailed));
     } else if (!galleryHasIntersectionObserver()) {
-        sentinel.innerHTML = DOMPurify.sanitize(`<button class="btn btn-sm" type="button" data-action="more">加载更多</button> ${progress}`);
+        sentinel.innerHTML = DOMPurify.sanitize(`<button class="btn btn-sm" type="button" data-action="more">Загрузить ещё</button> ${progress}`);
     } else {
-        sentinel.textContent = `${progress}，向下滚动加载更多`;
+        sentinel.textContent = `${progress}; прокрутите вниз, чтобы загрузить ещё`;
     }
 }
 
@@ -2952,7 +2952,7 @@ function syncGallerySentinel(charName) {
                 endHint = document.createElement('div');
                 endHint.className = 'gallery-end-hint';
             }
-            endHint.textContent = `共 ${entry.total} 组`;
+            endHint.textContent = `Всего групп: ${entry.total}`;
             container.appendChild(endHint);
         } else {
             endHint?.remove();
@@ -3014,7 +3014,7 @@ function failCharacterRequest(charName, requestId) {
     if (!container) return;
     container.innerHTML = DOMPurify.sanitize(`<div class="gallery-loading">${galleryLoadFailureHtml(GALLERY_LOAD_COPY.pageFailed)}</div>`);
     container.querySelector('[data-action="more"]').addEventListener('click', () => {
-        container.innerHTML = '<div class="gallery-loading"><i class="fa-solid fa-spinner fa-spin"></i> 加载中...</div>';
+        container.innerHTML = '<div class="gallery-loading"><i class="fa-solid fa-spinner fa-spin"></i> Загрузка...</div>';
         ensureCharacterPreviews(charName);
     });
 }
@@ -3247,10 +3247,10 @@ function renderModalThumbs() {
         const cls = ['gallery-modal-thumb'];
         if (i === currentIndex) cls.push('active');
         if (img.savedUrl) cls.push('saved');
-        const thumb = `<button type="button" class="${cls.join(' ')}" data-index="${i}" aria-label="版本 ${i + 1} / ${total}${img.savedUrl ? '，已保存' : ''}"${i === currentIndex ? ' aria-current="true"' : ''}><img data-gallery-id="${escapeHtml(img.imgId)}" alt=""></button>`;
+        const thumb = `<button type="button" class="${cls.join(' ')}" data-index="${i}" aria-label="Версия ${i + 1} / ${total}${img.savedUrl ? ', сохранено' : ''}"${i === currentIndex ? ' aria-current="true"' : ''}><img data-gallery-id="${escapeHtml(img.imgId)}" alt=""></button>`;
         if (!batchMode) return thumb;
         const checked = batchSelectedIds.has(img.imgId);
-        return `<div class="gallery-modal-thumb-wrap${checked ? ' batch-checked' : ''}" data-imgid="${escapeHtml(img.imgId)}"><input type="checkbox" class="batch-cb" aria-label="选择版本 ${i + 1}" ${checked ? 'checked' : ''}>${thumb}</div>`;
+        return `<div class="gallery-modal-thumb-wrap${checked ? ' batch-checked' : ''}" data-imgid="${escapeHtml(img.imgId)}"><input type="checkbox" class="batch-cb" aria-label="Выбрать версию ${i + 1}" ${checked ? 'checked' : ''}>${thumb}</div>`;
     }).join(''), GALLERY_HTML_SANITIZE_OPTIONS);
 
     $('nd_modal_thumbs').querySelectorAll('.gallery-modal-thumb-wrap .batch-cb').forEach(cb => {
@@ -3333,21 +3333,21 @@ function renderModalContent() {
 
     const saveBtn = $('nd_modal_save');
     if (current.savedUrl) {
-        saveBtn.innerHTML = '<i class="fa-solid fa-check"></i> 已保存';
-        saveBtn.title = '这个版本已经保存在服务器上';
+        saveBtn.innerHTML = '<i class="fa-solid fa-check"></i> Сохранено';
+        saveBtn.title = 'Эта версия уже сохранена на сервере';
         saveBtn.disabled = true;
     } else {
-        saveBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> 保存到服务器';
-        saveBtn.title = '把这个版本保存成服务器上的图片文件';
+        saveBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Сохранить на сервер';
+        saveBtn.title = 'Сохранить эту версию как файл картинки на сервере';
         saveBtn.disabled = false;
     }
     saveBtn.classList.toggle('is-saved', !!current.savedUrl);
 
     const loadingMore = position && position.index >= position.loaded - 1 && galleryPageRequests.has(modalData.charName);
-    const slotText = position && position.total > 1 ? `图组 ${position.index + 1} / ${position.total}${loadingMore ? '（加载更多中…）' : ''} · ` : '';
+    const slotText = position && position.total > 1 ? `Группа картинок ${position.index + 1} / ${position.total}${loadingMore ? ' (загрузка ещё…)' : ''} · ` : '';
     // 版本总数以图组统计为准：版本列表还没回来时，缩略图条只有最新一张，但总数已知。
     const versionTotal = Math.max(images.length, loadedCharPreviews[modalData.charName]?.slots[modalData.slotId]?.count || 0);
-    $('nd_modal_counter').textContent = `${slotText}版本 ${currentIndex + 1} / ${versionTotal}`;
+    $('nd_modal_counter').textContent = `${slotText}версия ${currentIndex + 1} / ${versionTotal}`;
     const when = new Date(current.timestamp);
     $('nd_modal_date').textContent = when.toLocaleString();
     if (Number.isFinite(when.getTime())) $('nd_modal_date').dateTime = when.toISOString();
@@ -3422,7 +3422,7 @@ function applyAdvancedMode() {
 function parseWorldbookJson(jsonText, fileName) {
     const data = JSON.parse(jsonText);
     if (!data.entries || typeof data.entries !== 'object') {
-        throw new Error('不是有效的世界书文件（缺少 entries 字段）');
+        throw new Error('Файл не является лорбуком (нет поля entries)');
     }
     const rawEntries = data.entries;
     const entries = [];
@@ -3441,7 +3441,7 @@ function parseWorldbookJson(jsonText, fileName) {
             order: e.order ?? 100,
         });
     }
-    if (!entries.length) throw new Error('世界书中无有效条目（所有条目缺少 content）');
+    if (!entries.length) throw new Error('В лорбуке нет допустимых записей (у всех записей отсутствует content)');
     return { name: fileName, uploadedAt: Date.now(), entries };
 }
 
@@ -3453,7 +3453,7 @@ async function handleWorldbookFiles(files) {
 
     for (const file of files) {
         if (!file.name.endsWith('.json')) {
-            errors.push(`${file.name}: 不是 .json 文件`);
+            errors.push(`${file.name}: не файл .json`);
             continue;
         }
         try {
@@ -3477,28 +3477,28 @@ async function handleWorldbookFiles(files) {
     if (added > 0) {
         state.worldbooks = { ...state.worldbooks, uploadedBooks: uploaded };
         renderUploadedBooks(uploaded);
-        updateStatus($('nd_wb_status'), 'success', `已读取 ${added} 个世界书，请点击保存配置`);
+        updateStatus($('nd_wb_status'), 'success', `Прочитано лорбуков: ${added}. Нажмите «Сохранить настройки»`);
     }
 
     if (errors.length) {
         const container = $('nd_wb_entries');
         container.innerHTML = DOMPurify.sanitize(`<p class="form-hint" style="color:var(--danger);">${errors.map(escapeHtml).join('<br>')}</p>`);
-        updateStatus($('nd_wb_status'), 'error', `有 ${errors.length} 个文件读取失败`);
+        updateStatus($('nd_wb_status'), 'error', `Не удалось прочитать файлов: ${errors.length}`);
     }
 }
 
 function renderUploadedBooks(books) {
     const container = $('nd_wb_uploaded_list');
     if (!books.length) {
-        container.innerHTML = '<p class="form-hint">尚未上传世界书</p>';
+        container.innerHTML = '<p class="form-hint">Лорбуки пока не загружены</p>';
         return;
     }
     container.innerHTML = DOMPurify.sanitize(books.map((b, i) => {
         const activeCount = b.entries.filter(e => !e.disable).length;
         return `<div class="wb-book-item" data-index="${i}">
             <span class="wb-book-name">${escapeHtml(b.name)}</span>
-            <span class="wb-book-count">${activeCount}/${b.entries.length} 条目</span>
-            <button class="wb-book-delete" data-index="${i}" title="移除"><i class="fa-solid fa-xmark"></i></button>
+            <span class="wb-book-count">Записей: ${activeCount}/${b.entries.length}</span>
+            <button class="wb-book-delete" data-index="${i}" title="Убрать"><i class="fa-solid fa-xmark"></i></button>
         </div>`;
     }).join(''));
 
@@ -3521,8 +3521,8 @@ function renderUploadedBooks(books) {
             uploaded.splice(idx, 1);
             state.worldbooks = { ...state.worldbooks, uploadedBooks: uploaded };
             renderUploadedBooks(uploaded);
-            $('nd_wb_entries').innerHTML = '<p class="form-hint">请先上传世界书</p>';
-            updateStatus($('nd_wb_status'), '', '已移除，请点击保存配置');
+            $('nd_wb_entries').innerHTML = '<p class="form-hint">Сначала загрузите лорбук</p>';
+            updateStatus($('nd_wb_status'), '', 'Удалено. Нажмите «Сохранить настройки»');
         });
     });
 }
@@ -3546,12 +3546,12 @@ function renderWorldbookEntriesLocal(book) {
     const container = $('nd_wb_entries');
     const entries = book.entries || [];
     if (!entries.length) {
-        container.innerHTML = DOMPurify.sanitize(`<p class="form-hint">${escapeHtml(book.name)}: 无条目</p>`);
+        container.innerHTML = DOMPurify.sanitize(`<p class="form-hint">${escapeHtml(book.name)}: нет записей</p>`);
         return;
     }
     const lampIcon = { constant: 'constant', normal: 'normal', disabled: 'disabled' };
-    const lampLabel = { constant: '常驻', normal: '关键词触发', disabled: '已禁用' };
-    container.innerHTML = DOMPurify.sanitize(`<p class="form-hint" style="margin-bottom:8px;">${escapeHtml(book.name)} (${entries.length} 条)</p>` +
+    const lampLabel = { constant: 'Постоянная', normal: 'По ключевым словам', disabled: 'Отключена' };
+    container.innerHTML = DOMPurify.sanitize(`<p class="form-hint" style="margin-bottom:8px;">${escapeHtml(book.name)} (записей: ${entries.length})</p>` +
         entries.map(e => {
             let ls = 'normal';
             if (e.disable) ls = 'disabled';
@@ -3560,7 +3560,7 @@ function renderWorldbookEntriesLocal(book) {
             return `<div class="wb-entry-item">
                 <div class="wb-lamp ${lampIcon[ls]}" title="${lampLabel[ls]}"></div>
                 <div class="wb-entry-info">
-                    <div class="wb-entry-title">${escapeHtml(e.comment || '(未命名)')}</div>
+                    <div class="wb-entry-title">${escapeHtml(e.comment || '(без названия)')}</div>
                     ${keys ? `<div class="wb-entry-keys">关键词: ${escapeHtml(keys)}</div>` : ''}
                     <div class="wb-entry-preview">${escapeHtml((e.content || '').slice(0, 200))}</div>
                 </div>
@@ -3716,7 +3716,7 @@ function applyStateToUI() {
         }
         $('nd_danbooru_local').checked = !!state.danbooruLocalDB;
         $('nd_danbooru_local_sub').classList.toggle('hidden', !state.danbooruLocalDB);
-        $('nd_danbooru_local_status').textContent = state.danbooruLocalDB ? '已加载' : '未加载';
+        $('nd_danbooru_local_status').textContent = state.danbooruLocalDB ? 'Загружено' : 'Не загружено';
         $('nd_continuity_enabled').checked = state.continuityEnabled !== false;
         continuityMemoryPanel?.setScanLimits({ maxFloors: state.continuityMaxFloors, maxEntries: state.continuityMaxEntries });
         $('nd_auto_generate_images').checked = state.autoGenerateImages !== false;
@@ -3758,13 +3758,13 @@ function getParamsListView() {
             getList: () => $('nd_params_list'),
             getPresets: () => state.paramsPresets || [],
             getCurrentId: currentParamsPresetId,
-            noun: '参数预设',
+            noun: 'Пресет параметров',
             variant: 'grid',
             menuItems: [
-                { action: 'thumbnail', label: '更换缩略图', icon: 'fa-images' },
-                { action: 'duplicate', label: '复制', icon: 'fa-clone' },
-                { action: 'export', label: '导出', icon: 'fa-download' },
-                { action: 'delete', label: '删除', icon: 'fa-trash', danger: true },
+                { action: 'thumbnail', label: 'Изменить миниатюру', icon: 'fa-images' },
+                { action: 'duplicate', label: 'Создать копию', icon: 'fa-clone' },
+                { action: 'export', label: 'Экспортировать', icon: 'fa-download' },
+                { action: 'delete', label: 'Удалить', icon: 'fa-trash', danger: true },
             ],
             onSelect: id => selectParamsPreset(id),
             onAction: handleParamsPresetAction,
@@ -3814,11 +3814,11 @@ function handleParamsPresetAction(action, id, preset) {
     if (action === 'thumbnail') {
         openThumbnailPicker(id);
     } else if (action === 'duplicate') {
-        postToParent({ type: 'ADD_PARAMS_PRESET', baseId: id, name: `${preset.name || preset.id} 副本` });
+        postToParent({ type: 'ADD_PARAMS_PRESET', baseId: id, name: `${preset.name || preset.id} (копия)` });
     } else if (action === 'export') {
         postToParent({ type: 'EXPORT_CURRENT_PRESET', presetId: id });
     } else if (action === 'delete') {
-        if (confirm(`确定删除参数预设“${preset.name || preset.id}”？`)) postToParent({ type: 'DEL_PARAMS_PRESET', presetId: id });
+        if (confirm(`Удалить пресет параметров «${preset.name || preset.id}»?`)) postToParent({ type: 'DEL_PARAMS_PRESET', presetId: id });
     }
 }
 
@@ -3853,11 +3853,11 @@ function ensureThumbPickOverlay() {
     overlay.innerHTML = `
         <div class="nd-thumbpick-dialog">
             <div class="nd-thumbpick-head">
-                <span class="nd-thumbpick-title">从画廊选择缩略图</span>
-                <button type="button" id="nd_thumb_pick_remove" class="nd-thumbpick-toggle">移除缩略图</button>
-                <button type="button" id="nd_thumb_pick_upload" class="nd-thumbpick-toggle">上传本地图片</button>
-                <button type="button" id="nd_thumb_pick_toggle" class="nd-thumbpick-toggle">显示全部图片</button>
-                <button type="button" id="nd_thumb_pick_close" class="nd-thumbpick-close" title="关闭"><i class="fa-solid fa-xmark"></i></button>
+                <span class="nd-thumbpick-title">Выбрать миниатюру из галереи</span>
+                <button type="button" id="nd_thumb_pick_remove" class="nd-thumbpick-toggle">Убрать миниатюру</button>
+                <button type="button" id="nd_thumb_pick_upload" class="nd-thumbpick-toggle">Загрузить картинку с устройства</button>
+                <button type="button" id="nd_thumb_pick_toggle" class="nd-thumbpick-toggle">Показать все картинки</button>
+                <button type="button" id="nd_thumb_pick_close" class="nd-thumbpick-close" title="Закрыть"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div id="nd_thumb_pick_grid" class="nd-thumbpick-grid"></div>
             <input type="file" id="nd_thumb_pick_file" accept="image/*" class="hidden">
@@ -3884,7 +3884,7 @@ function ensureThumbPickOverlay() {
             if (thumbPickState.presetId === presetId) overlay.classList.remove('visible');
         } catch (err) {
             console.error('[ND-UI] 缩略图本地图片处理失败:', err);
-            alert('图片处理失败，请换一张试试');
+            alert('Не удалось обработать картинку, попробуйте другую');
         }
     }, { source: import.meta.url, operation: 'presetThumbnail' }));
     $('nd_thumb_pick_toggle').addEventListener('click', () => {
@@ -3903,9 +3903,9 @@ function ensureThumbPickOverlay() {
 
 function requestThumbCandidates(all) {
     const grid = $('nd_thumb_pick_grid');
-    grid.replaceChildren(makeThumbPickHint('加载中…'));
+    grid.replaceChildren(makeThumbPickHint('Загрузка…'));
     const toggle = $('nd_thumb_pick_toggle');
-    if (toggle) toggle.textContent = all ? '只看本预设' : '显示全部图片';
+    if (toggle) toggle.textContent = all ? 'Только этот пресет' : 'Показать все картинки';
     thumbPickState.requestId = ++thumbPickSeq;
     postToParent({
         type: 'PRESET_THUMB_CANDIDATES',
@@ -3939,7 +3939,7 @@ function renderThumbCandidates(data) {
     }
     if (!images.length) {
         grid.replaceChildren(makeThumbPickHint(
-            thumbPickState.all ? '画廊中暂无成功图片' : '本预设还没有生成记录，可切换「显示全部图片」手动挑选',
+            thumbPickState.all ? 'В галерее пока нет успешных картинок' : 'Для этого пресета пока нет сгенерированных картинок. Переключитесь на «Показать все картинки», чтобы выбрать вручную',
         ));
         return;
     }
@@ -3949,7 +3949,7 @@ function renderThumbCandidates(data) {
         card.dataset.thumb = image.thumb;
         card.tabIndex = 0;
         card.setAttribute('role', 'button');
-        card.setAttribute('aria-label', image.title || image.tags || '选作封面');
+        card.setAttribute('aria-label', image.title || image.tags || 'Выбрать как обложку');
         card.addEventListener('keydown', event => {
             if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
@@ -3971,7 +3971,7 @@ function renderThumbCandidates(data) {
         if (!image.matched) {
             const badge = document.createElement('span');
             badge.className = 'nd-thumbpick-badge';
-            badge.textContent = '其他预设';
+            badge.textContent = 'Из другого пресета';
             card.appendChild(badge);
         }
         const label = document.createElement('span');
@@ -4070,7 +4070,7 @@ function downscaleFileToDataUrl(file, maxDim, mime, quality) {
         };
         img.onerror = () => {
             URL.revokeObjectURL(url);
-            reject(new Error('图片读取失败'));
+            reject(new Error('Не удалось прочитать картинку'));
         };
         img.src = url;
     });
@@ -4082,7 +4082,7 @@ function requestVibeEncode({ id, image, model, informationExtracted, force }) {
         const timer = setTimeout(() => {
             if (!vibePendingEncodes.has(requestId)) return;
             vibePendingEncodes.delete(requestId);
-            reject(new Error('编码超时（60 秒）'));
+            reject(new Error('Время кодирования истекло (60 сек.)'));
         }, 60000);
         vibePendingEncodes.set(requestId, {
             resolve: (value) => { clearTimeout(timer); resolve(value); },
@@ -4119,7 +4119,7 @@ async function encodeLibItemById(id, force = false) {
             saveVibeLibrary();
         }
     } catch (error) {
-        setVibeStatus(error?.message || 'Vibe 编码失败', 'error');
+        setVibeStatus(error?.message || 'Не удалось закодировать Vibe', 'error');
     } finally {
         vibeEncodingItems.delete(id);
         renderVibeAll();
@@ -4149,7 +4149,7 @@ function renderVibeList(modelKey) {
     const tile = document.createElement('button');
     tile.type = 'button';
     tile.className = 'nd-vibe-upload-tile';
-    tile.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i><span>上传参考图（入库后需手动点「点击编码」，编码花点数，仅 NAI V4 / V4.5 支持）</span>';
+    tile.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i><span>Загрузить референс (после добавления в библиотеку нажмите «Закодировать»; кодирование стоит Anlas; поддерживается только NAI V4 / V4.5)</span>';
     tile.addEventListener('click', () => $('nd_vibe_file')?.click());
     list.appendChild(tile);
 
@@ -4167,7 +4167,7 @@ function renderVibeList(modelKey) {
         enable.type = 'checkbox';
         enable.className = 'nd-vibe-enable';
         enable.checked = checked;
-        enable.title = '勾选后此参考图才参与本预设生成';
+        enable.title = 'Референс участвует в генерации этого пресета, только если он отмечен';
         enable.addEventListener('change', () => {
             let draft = vibeDraftSelections.find(s => s.id === item.id);
             if (!draft) {
@@ -4192,10 +4192,10 @@ function renderVibeList(modelKey) {
         main.className = 'nd-vibe-main';
         const name = document.createElement('div');
         name.className = 'nd-vibe-name nd-vibe-name-editable';
-        name.textContent = item.name || '未命名 Vibe';
-        name.title = `${name.textContent}（点击重命名）`;
+        name.textContent = item.name || 'Vibe без названия';
+        name.title = `${name.textContent} (нажмите, чтобы переименовать)`;
         name.addEventListener('click', () => {
-            const next = prompt('Vibe 名称（留空恢复「未命名 Vibe」）', item.name || '');
+            const next = prompt('Название Vibe (пустое поле вернёт «Vibe без названия»)', item.name || '');
             if (next === null) return;
             const trimmed = next.trim().slice(0, 60);
             if (trimmed === (item.name || '').trim()) return;
@@ -4263,7 +4263,7 @@ function renderVibeList(modelKey) {
             }
             return draft;
         };
-        const strengthRow = buildSliderRow('强度', sel ? clampVibeStrength(sel.strength) : 0.6, {
+        const strengthRow = buildSliderRow('Сила', sel ? clampVibeStrength(sel.strength) : 0.6, {
             onInput: (v) => { ensureDraft().strength = v; },
             onCommit: () => {
                 hintGroupEdited();
@@ -4271,13 +4271,13 @@ function renderVibeList(modelKey) {
                 renderVibeList(modelKey);
             },
         });
-        strengthRow.title = '强度在生成时生效，随时调整都不需要重新编码';
+        strengthRow.title = 'Сила применяется при генерации; её можно менять в любой момент без повторного кодирования';
         main.appendChild(strengthRow);
 
         // 信息提取（对齐官方：0~1 连续值）烘焙进编码：每个数值各存一份编码，
         // 改值只切换缓存键（已有该数值编码则直接用），改回原值即复用，绝不自动花钱重编
         const infoValue = clampVibeInfoLocal(item.infoExtracted);
-        const infoRow = buildSliderRow('信息提取', infoValue, {
+        const infoRow = buildSliderRow('Извлечение информации', infoValue, {
             onInput: () => {},
             onCommit: (v) => {
                 const next = clampVibeInfoLocal(v);
@@ -4286,15 +4286,15 @@ function renderVibeList(modelKey) {
                 saveVibeLibrary();
                 renderVibeAll();
                 if (!modelKey) {
-                    setVibeStatus('信息提取已变更；当前模型不支持编码，切到 V4 / V4.5 后点「点击编码」生效', 'error');
+                    setVibeStatus('Извлечение информации изменено; текущая модель не поддерживает кодирование. Переключитесь на V4 / V4.5 и нажмите «Закодировать»', 'error');
                 } else if (getLibItem(item.id)?.encodings?.[vibeEncodingKeyLocal(modelKey, next)]) {
-                    setVibeStatus('信息提取已变更：该数值已有编码，生成时直接使用', 'success');
+                    setVibeStatus('Извлечение информации изменено: для этого значения уже есть кодировка, она будет использоваться при генерации', 'success');
                 } else {
-                    setVibeStatus('信息提取已变更：新数值尚未编码，点「点击编码」编码（消耗点数）；改回原数值可复用旧编码', 'error');
+                    setVibeStatus('Извлечение информации изменено: новое значение ещё не закодировано. Нажмите «Закодировать» (стоимость в Anlas); вернув старое значение, вы снова сможете использовать прежнюю кодировку', 'error');
                 }
             },
         });
-        infoRow.title = '信息提取度烘焙在编码中：每个数值各存一份，切换到已编码过的数值直接复用，新数值需手动编码（消耗点数）';
+        infoRow.title = 'Уровень извлечения информации закреплён в кодировке: для каждого значения хранится своя копия. Значения, которые уже кодировались, используются сразу; новые нужно кодировать вручную (стоимость в Anlas)';
         infoRow.querySelector('.nd-vibe-num').disabled = isBusy;
         infoRow.querySelector('input[type="range"]').disabled = isBusy;
         main.appendChild(infoRow);
@@ -4304,34 +4304,34 @@ function renderVibeList(modelKey) {
         encBtn.type = 'button';
         if (!modelKey) {
             encBtn.className = 'nd-vibe-badge off';
-            encBtn.textContent = '模型不支持';
+            encBtn.textContent = 'Модель не поддерживает';
             encBtn.disabled = true;
         } else if (isBusy) {
             encBtn.className = 'nd-vibe-badge pending';
-            encBtn.textContent = '编码中…';
+            encBtn.textContent = 'Кодирование…';
             encBtn.disabled = true;
         } else if (item.encodings && item.encodings[vibeEncodingKeyLocal(modelKey, item.infoExtracted)]) {
             encBtn.className = 'nd-vibe-badge ok';
-            encBtn.textContent = '✓ 已编码';
+            encBtn.textContent = '✓ Закодировано';
             encBtn.disabled = !item.image;
-            encBtn.title = '当前模型+当前信息提取值已有编码，生成不会重复扣费；点击可重新编码（会再次消耗点数）';
+            encBtn.title = 'Для текущей модели и текущего значения извлечения информации кодировка уже есть, при генерации плата не списывается повторно. Нажмите, чтобы закодировать заново (Anlas будут списаны ещё раз)';
             encBtn.addEventListener('click', () => {
-                if (!confirm('重新编码会再次消耗 Anlas 点数，确认继续？')) return;
+                if (!confirm('Повторное кодирование снова спишет Anlas. Продолжить?')) return;
                 observeBackgroundTask(encodeLibItemById(item.id, true), { source: import.meta.url, operation: 'encodeVibe' });
             });
         } else {
             encBtn.className = 'nd-vibe-badge encode';
-            encBtn.textContent = item.image ? '点击编码' : '缺少参考图';
+            encBtn.textContent = item.image ? 'Закодировать' : 'Нет референса';
             encBtn.disabled = !item.image;
-            encBtn.title = '编码会消耗 Anlas 点数；未编码的 Vibe 生成时会被跳过，不扣编码费';
+            encBtn.title = 'Кодирование списывает Anlas; некодированные Vibe пропускаются при генерации, и плата за кодирование не берётся';
             encBtn.addEventListener('click', observeAsyncCallback(() => encodeLibItemById(item.id), { source: import.meta.url, operation: 'encodeVibe' }));
         }
 
         const actionRow = document.createElement('div');
         actionRow.className = 'nd-vibe-info-row';
         actionRow.appendChild(encBtn);
-        actionRow.appendChild(makeIconBtn('fa-solid fa-file-export', '导出此 Vibe（含原图与各模型编码）', () => exportVibeSingle(item.id)));
-        actionRow.appendChild(makeIconBtn('fa-solid fa-xmark', '从库删除（所有预设 / 组里的引用都会失效）', () => removeLibItem(item.id), true));
+        actionRow.appendChild(makeIconBtn('fa-solid fa-file-export', 'Экспортировать этот Vibe (с исходной картинкой и кодировками для всех моделей)', () => exportVibeSingle(item.id)));
+        actionRow.appendChild(makeIconBtn('fa-solid fa-xmark', 'Удалить из библиотеки (ссылки во всех пресетах и группах перестанут работать)', () => removeLibItem(item.id), true));
         main.appendChild(actionRow);
         row.appendChild(main);
 
@@ -4374,10 +4374,10 @@ function renderGroupBar() {
     const sel = $('nd_vibe_group_sel');
     if (sel) {
         sel.replaceChildren();
-        for (const group of [{ id: '', name: '— Vibe 组 —' }, ...lib.groups]) {
+        for (const group of [{ id: '', name: '— Группа Vibe —' }, ...lib.groups]) {
             const option = document.createElement('option');
             option.value = group.id;
-            option.textContent = group.id ? `${group.name || '未命名组'}（${group.members.length} 张）` : group.name;
+            option.textContent = group.id ? `${group.name || 'Без названия'} (${group.members.length} шт.)` : group.name;
             sel.append(option);
         }
         vibeSelectedGroupId = lib.groups.some(g => g.id === vibeSelectedGroupId) ? vibeSelectedGroupId : '';
@@ -4393,7 +4393,7 @@ function renderGroupBar() {
 function renderVibeAll() {
     const modelKey = getVibeModelKeyLocal(currentFormModel());
     const hint = $('nd_vibe_model_hint');
-    if (hint) hint.textContent = modelKey ? '' : '（当前模型不支持 Vibe）';
+    if (hint) hint.textContent = modelKey ? '' : ' (текущая модель не поддерживает Vibe)';
     renderVibeList(modelKey);
     renderGroupBar();
 }
@@ -4422,7 +4422,7 @@ function applyGroupToDraft(groupId) {
         }));
     persistVibeBinding();
     renderVibeList(getVibeModelKeyLocal(currentFormModel()));
-    setVibeStatus(`已套用组「${group.name}」，并已同步到当前参数预设，生成即生效`, 'success');
+    setVibeStatus(`Группа «${group.name}» применена и синхронизирована с текущим пресетом параметров; действует при следующей генерации`, 'success');
 }
 
 // 组选中状态下改勾选/强度会即时写回当前参数预设并即时生效；
@@ -4431,7 +4431,7 @@ function hintGroupEdited() {
     if (!vibeSelectedGroupId) return;
     const group = getSelectedGroup();
     if (!group) return;
-    setVibeStatus(`勾选已即时生效于本预设；组「${group.name}」的快照未变，按 💾 才会把当前勾选覆盖进组`, 'info');
+    setVibeStatus(`Отметки сразу применены к этому пресету; снимок группы «${group.name}» не изменён. Нажмите 💾, чтобы перезаписать группу текущими отметками`, 'info');
 }
 
 // 当前勾选+强度的快照（只保留库里仍存在的项）
@@ -4448,14 +4448,14 @@ function snapshotDraftMembers() {
 function saveDraftAsNewGroup() {
     const members = snapshotDraftMembers().filter(m => m.enabled);
     if (!members.length) {
-        setVibeStatus('当前没有勾选任何 Vibe，无法存组', 'error');
+        setVibeStatus('Не отмечен ни один Vibe, сохранить группу невозможно', 'error');
         return;
     }
-    const name = prompt('新 Vibe 组名称（保存当前勾选与强度）：', '');
+    const name = prompt('Название новой группы Vibe (сохранит текущие отметки и силу):', '');
     if (name == null) return;
     const group = {
         id: makeVibeId().replace('vibe-', 'vibegroup-'),
-        name: name.trim().slice(0, 60) || `Vibe组 ${getVibeLibrary().groups.length + 1}`,
+        name: name.trim().slice(0, 60) || `Группа Vibe ${getVibeLibrary().groups.length + 1}`,
         members,
     };
     getVibeLibrary().groups.push(group);
@@ -4463,7 +4463,7 @@ function saveDraftAsNewGroup() {
     saveVibeLibrary();
     persistVibeBinding();
     renderVibeAll();
-    setVibeStatus(`已另存为新组「${group.name}」，并已绑定到当前参数预设`, 'success');
+    setVibeStatus(`Сохранено как новая группа «${group.name}» и привязана к текущему пресету параметров`, 'success');
 }
 
 // 💾：有选中组→用当前勾选覆盖；未选组→走另存新组
@@ -4475,20 +4475,20 @@ function overwriteOrSaveGroup() {
     }
     const members = snapshotDraftMembers().filter(m => m.enabled);
     if (!members.length) {
-        setVibeStatus('当前没有勾选任何 Vibe，无法覆盖保存', 'error');
+        setVibeStatus('Не отмечен ни один Vibe, перезаписать группу невозможно', 'error');
         return;
     }
     group.members = members;
     saveVibeLibrary();
     persistVibeBinding();
     renderGroupBar();
-    setVibeStatus(`组「${group.name}」已更新为当前勾选与强度`, 'success');
+    setVibeStatus(`Группа «${group.name}» обновлена текущими отметками и силой`, 'success');
 }
 
 function renameSelectedGroup() {
     const group = getSelectedGroup();
     if (!group) return;
-    const name = prompt('组名称：', group.name || '');
+    const name = prompt('Название группы:', group.name || '');
     if (name == null) return;
     group.name = name.trim().slice(0, 60) || group.name;
     saveVibeLibrary();
@@ -4498,19 +4498,19 @@ function renameSelectedGroup() {
 function deleteSelectedGroup() {
     const group = getSelectedGroup();
     if (!group) return;
-    if (!confirm(`删除组「${group.name}」？组内的单个 Vibe 仍保留在库里，本预设的勾选也不受影响。`)) return;
+    if (!confirm(`Удалить группу «${group.name}»? Отдельные Vibe из группы останутся в библиотеке, а отметки в этом пресете не изменятся.`)) return;
     const lib = getVibeLibrary();
     lib.groups = lib.groups.filter(g => g.id !== group.id);
     vibeSelectedGroupId = '';
     saveVibeLibrary();
     persistVibeBinding();
     renderVibeAll();
-    setVibeStatus('组已删除', 'success');
+    setVibeStatus('Группа удалена', 'success');
 }
 
 // ✕ 行内按钮：从库删除单个 Vibe，同步修剪所有组与当前工作副本
 function removeLibItem(id) {
-    if (!confirm('从库删除此 Vibe？所有画师串预设 / Vibe 组里对它的引用都会失效（编码不会自动找回，需要重新花点数）。')) return;
+    if (!confirm('Удалить этот Vibe из библиотеки? Ссылки на него во всех пресетах художников и группах Vibe перестанут работать (кодировка автоматически не восстановится, Anlas придётся потратить заново).')) return;
     const lib = getVibeLibrary();
     lib.singles = lib.singles.filter(item => item.id !== id);
     lib.groups.forEach(group => {
@@ -4535,14 +4535,14 @@ async function handleVibeFiles(fileList) {
     const presetId = state.selectedParamsPresetId;
     for (let i = 0; i < files.length; i++) {
         const file = files[i];
-        setVibeStatus(`正在处理图片 ${i + 1}/${files.length}…`);
+        setVibeStatus(`Обработка картинки ${i + 1}/${files.length}…`);
         let image;
         let thumbnail;
         try {
             image = await downscaleFileToDataUrl(file, 1024, 'image/jpeg', 0.9);
             thumbnail = await downscaleFileToDataUrl(file, 256, 'image/jpeg', 0.8);
         } catch (e) {
-            setVibeStatus(`图片处理失败：${e.message}`, 'error');
+            setVibeStatus(`Не удалось обработать картинку: ${e.message}`, 'error');
             continue;
         }
         const baseName = (file.name || '').replace(/\.[^.]+$/, '').slice(0, 50);
@@ -4564,7 +4564,7 @@ async function handleVibeFiles(fileList) {
         }
         saveVibeLibrary();
         renderVibeAll();
-        setVibeStatus(`图片 ${i + 1}/${files.length} 已入库，未编码（不会自动扣点）`);
+        setVibeStatus(`Картинка ${i + 1}/${files.length} добавлена в библиотеку без кодирования (Anlas не списываются)`);
     }
     const fileInput = $('nd_vibe_file');
     if (fileInput) fileInput.value = '';
@@ -4572,9 +4572,9 @@ async function handleVibeFiles(fileList) {
     if (vibeSelectedGroupId) {
         hintGroupEdited();
     } else if (modelKey) {
-        setVibeStatus('处理完成：已入库并勾选；点「点击编码」完成编码后才会在生成时生效（编码消耗点数）', 'success');
+        setVibeStatus('Готово: картинка добавлена в библиотеку и отмечена. Она начнёт действовать после кодирования — нажмите «Закодировать» (стоимость в Anlas)', 'success');
     } else {
-        setVibeStatus('图片已入库；当前模型不支持 Vibe，切到 V4 / V4.5 后点「点击编码」生效', 'error');
+        setVibeStatus('Картинка добавлена в библиотеку; текущая модель не поддерживает Vibe. Переключитесь на V4 / V4.5 и нажмите «Закодировать»', 'error');
     }
 }
 
@@ -4665,12 +4665,12 @@ async function handleVibeImportFiles(fileList) {
             const text = await file.text();
             const data = JSON.parse(text);
             if (!data || data.type !== 'lwb-novel-vibe' || data.version !== 1) {
-                failures.push(`${file.name}: 不是小白X Vibe 文件`);
+                failures.push(`${file.name}: это не файл Vibe 小白X`);
                 continue;
             }
             if (data.kind === 'single') {
                 if (!isImportableVibe(data.item)) {
-                    failures.push(`${file.name}: 内容不完整`);
+                    failures.push(`${file.name}: содержимое неполное`);
                     continue;
                 }
                 additions.singles.push({
@@ -4703,20 +4703,20 @@ async function handleVibeImportFiles(fileList) {
                     });
                 });
                 if (!members.length) {
-                    failures.push(`${file.name}: 组内没有有效图片`);
+                    failures.push(`${file.name}: в группе нет допустимых картинок`);
                     continue;
                 }
                 additions.groups.push({
                     id: makeVibeId().replace('vibe-', 'vibegroup-'),
-                    name: String(data.name || '').slice(0, 60) || `导入组 ${additions.groups.length + 1}`,
+                    name: String(data.name || '').slice(0, 60) || `Импортированная группа ${additions.groups.length + 1}`,
                     members,
                 });
                 importedGroups++;
             } else {
-                failures.push(`${file.name}: 未知类型`);
+                failures.push(`${file.name}: неизвестный тип`);
             }
         } catch (e) {
-            failures.push(`${file.name}: ${e?.message || '解析失败'}`);
+            failures.push(`${file.name}: ${e?.message || 'не удалось разобрать'}`);
         }
     }
 
@@ -4728,10 +4728,10 @@ async function handleVibeImportFiles(fileList) {
         lib.groups.push(...additions.groups);
         saveVibeLibrary();
         renderVibeAll();
-        setVibeStatus(`已导入 ${importedSingles} 个单个 / ${importedGroups} 个组（编码随文件带入，无需重花点数）`, 'success');
+        setVibeStatus(`Импортировано отдельных Vibe: ${importedSingles}, групп: ${importedGroups} (кодировки взяты из файлов, Anlas заново не тратятся)`, 'success');
     }
     if (failures.length) {
-        setVibeStatus(`部分文件未导入：${failures.join('；')}`, 'error');
+        setVibeStatus(`Часть файлов не импортирована: ${failures.join('; ')}`, 'error');
     }
 }
 
@@ -4810,10 +4810,10 @@ function currentPromptPresetId() {
 
 // 预设行的“…”菜单：通用的复制 / 导出 / 删除，外加“全部恢复默认”（原先在页面底部的独立按钮）。
 const PROMPT_PRESET_MENU_ITEMS = Object.freeze([
-    { action: 'duplicate', label: '复制', icon: 'fa-clone' },
-    { action: 'export', label: '导出', icon: 'fa-share-from-square' },
-    { action: 'reset-defaults', label: '全部恢复默认', icon: 'fa-rotate-left' },
-    { action: 'delete', label: '删除', icon: 'fa-trash', danger: true },
+    { action: 'duplicate', label: 'Создать копию', icon: 'fa-clone' },
+    { action: 'export', label: 'Экспортировать', icon: 'fa-share-from-square' },
+    { action: 'reset-defaults', label: 'Вернуть всё по умолчанию', icon: 'fa-rotate-left' },
+    { action: 'delete', label: 'Удалить', icon: 'fa-trash', danger: true },
 ]);
 
 /**
@@ -4824,7 +4824,7 @@ function resetActivePromptPresetToDefaults() {
     const defaults = state._defaultPrompts || {};
     const activePreset = getActivePromptPresetForForm();
     if (!activePreset) {
-        alert('没有可恢复的提示词预设');
+        alert('Нет пресетов промптов для восстановления');
         return;
     }
     const isPov = ['默认-第一人称完整规则', '新版-第一人称完整规则'].includes(activePreset.name);
@@ -4857,7 +4857,7 @@ function getPromptListView() {
             getList: () => $('nd_prompt_list'),
             getPresets: () => state.promptPresets || [],
             getCurrentId: currentPromptPresetId,
-            noun: '提示词预设',
+            noun: 'Пресет промптов',
             onSelect: id => selectPromptPreset(id),
             onAction: handlePromptPresetAction,
             onRename: (id, name, preset) => {
@@ -4894,16 +4894,16 @@ function reorderPromptPresets(orderedIds) {
 function handlePromptPresetAction(action, id, preset) {
     const label = preset.name || preset.id;
     if (action === 'duplicate') {
-        postToParent({ type: 'ADD_PROMPT_PRESET', sourcePresetId: id, name: `${label} 副本` });
+        postToParent({ type: 'ADD_PROMPT_PRESET', sourcePresetId: id, name: `${label} (копия)` });
     } else if (action === 'export') {
         exportPromptPreset(preset);
     } else if (action === 'reset-defaults') {
-        if (!confirm(`确认将提示词预设“${label}”的全部提示词（含请求结构）恢复为默认值？（需点击保存才会生效）`)) return;
+        if (!confirm(`Вернуть все промпты пресета «${label}» (включая структуру запроса) к значениям по умолчанию? Изменения вступят в силу после сохранения.`)) return;
         // 恢复的是正在编辑的表单：不是当前预设时先切过去（与点选这一行一样）。
         if (id !== currentPromptPresetId()) selectPromptPreset(id);
         resetActivePromptPresetToDefaults();
     } else if (action === 'delete') {
-        if (confirm(`确定删除提示词预设“${label}”？`)) postToParent({ type: 'DEL_PROMPT_PRESET', id });
+        if (confirm(`Удалить пресет промптов «${label}»?`)) postToParent({ type: 'DEL_PROMPT_PRESET', id });
     }
 }
 
@@ -4929,7 +4929,7 @@ function exportPromptPreset(preset) {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `${preset.name || '提示词预设'}.json`;
+    a.download = `${preset.name || 'Пресет промптов'}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
 }
@@ -4950,7 +4950,7 @@ function getActivePromptPresetForForm() {
 // 生效布局 = 草稿 ?? 已保存 ?? 默认。编辑器只改草稿；保存按钮把生效布局随 promptDraft.layout 交给宿主。
 // 页面是普通脚本，布局契约的纯函数（指纹 / 默认判断 / 规范化）经 PLE 转出。
 
-const LAYOUT_UNSUPPORTED_REASON = '当前酒馆端的 LittleWhiteBox 版本还不支持请求结构，请刷新酒馆页面后再试。';
+const LAYOUT_UNSUPPORTED_REASON = 'Версия LittleWhiteBox на стороне SillyTavern ещё не поддерживает структуру запроса. Обновите страницу SillyTavern и повторите попытку.';
 const LAYOUT_TEXT_TARGETS = { opening: 'nd_prompt_system', guide: 'nd_prompt_guide', rules: 'nd_prompt_format' };
 
 /** 宿主认识 layout 字段、且编辑器模块已加载：此时才允许读写 / 保存布局。 */
@@ -5028,41 +5028,41 @@ function summarizeLayoutText(value, emptyText) {
     const flat = text.replace(/\s+/g, ' ').trim();
     const chars = Array.from(flat);
     const head = chars.length > 60 ? `${chars.slice(0, 60).join('')}…` : flat;
-    return `${head}（共 ${text.length} 字）`;
+    return `${head} (всего символов: ${text.length})`;
 }
 
 function previewTextOf(key) {
-    return promptPreviewTexts[key] || '（运行时按本次请求生成）';
+    return promptPreviewTexts[key] || ' (формируется во время запроса)';
 }
 
 function describeBuiltinBlock(id) {
     switch (id) {
         case 'opening':
-            return { summary: summarizeLayoutText($('nd_prompt_system')?.value, '（当前为空，不注入）'), action: 'edit' };
+            return { summary: summarizeLayoutText($('nd_prompt_system')?.value, ' (сейчас пусто, не вставляется)'), action: 'edit' };
         case 'guide':
-            return { label: '模型TAG指南', summary: summarizeLayoutText($('nd_prompt_guide')?.value, '（当前为空，不注入）'), action: 'edit' };
+            return { label: 'Руководство по тегам модели', summary: summarizeLayoutText($('nd_prompt_guide')?.value, ' (сейчас пусто, не вставляется)'), action: 'edit' };
         case 'rules':
-            return { summary: summarizeLayoutText($('nd_prompt_format')?.value, '（当前为空，不注入）'), action: 'edit' };
+            return { summary: summarizeLayoutText($('nd_prompt_format')?.value, ' (сейчас пусто, не вставляется)'), action: 'edit' };
         case 'frame':
-            return { summary: '固定文本：说明下面提供了哪些材料，以及结果要通过工具交回（程序生成，不可编辑）', action: null, preview: previewTextOf('frame') };
+            return { summary: 'Постоянный текст: описывает, какие материалы приведены ниже, и что результат нужно вернуть через инструмент (создаётся программой, не редактируется)', action: null, preview: previewTextOf('frame') };
         case 'tools': {
             const hasCustomTools = collectToolBlocks(getEffectivePromptLayout(getActivePromptPresetForForm())).length > 0;
-            const summary = [...promptPreviewToolNames, ...(hasCustomTools ? ['已启用的附带工具'] : [])].join('、');
+            const summary = [...promptPreviewToolNames, ...(hasCustomTools ? ['Включённые дополнительные инструменты'] : [])].join('、');
             return { summary, action: null, preview: previewTextOf('tools') };
         }
         case 'worldInfo':
-            return { summary: state.useWorldInfo === true ? '世界书注入已开启：命中的条目放在这里' : '世界书注入未开启（在世界书页面开启）', action: 'edit', preview: previewTextOf('worldInfo') };
+            return { summary: state.useWorldInfo === true ? 'Вставка лорбука включена: найденные записи будут здесь' : 'Вставка лорбука выключена (включается на странице лорбука)', action: 'edit', preview: previewTextOf('worldInfo') };
         case 'content': {
             const chars = Array.isArray(state.characterTags) ? state.characterTags : [];
             const enabled = chars.filter(char => char.enabled !== false).length;
-            return { summary: `最近的聊天正文与角色标签（共 ${chars.length} 个角色，启用 ${enabled} 个）`, action: 'edit', preview: previewTextOf('content') };
+            return { summary: `Недавние сообщения чата и теги персонажей (всего персонажей: ${chars.length}, включено: ${enabled})`, action: 'edit', preview: previewTextOf('content') };
         }
         case 'limits': {
             const presets = state.paramsPresets || [];
             const params = presets.find(item => item.id === state.selectedParamsPresetId) || presets[0] || {};
             const images = Number(params.maxImages) || 0;
             const perImage = Number(params.maxCharactersPerImage) || 0;
-            return { summary: `每次最多 ${images || '不限'} 张图，每张图最多 ${perImage || '不限'} 个角色`, action: 'edit', preview: previewTextOf('limits') };
+            return { summary: `Не более ${images || 'неограниченно'} картинок за раз, не более ${perImage || 'неограниченно'} персонажей на картинку`, action: 'edit', preview: previewTextOf('limits') };
         }
         default:
             return { summary: '', action: null };
@@ -5095,10 +5095,10 @@ async function testBlockTool(block) {
         const names = Object.keys(definition.parameters.properties || {});
         return {
             ok: true,
-            message: `可用：工具名 ${definition.name}；参数 ${names.length ? names.join('、') : '无'}${definition.stealth ? '；调用不记入工具记录' : ''}`,
+            message: `Доступно: инструмент ${definition.name}; параметры: ${names.length ? names.join(', ') : 'нет'}${definition.stealth ? '; вызовы не записываются в журнал инструментов' : ''}`,
         };
     } catch (error) {
-        return { ok: false, message: String(error?.message || '读取工具定义失败') };
+        return { ok: false, message: String(error?.message || 'Не удалось прочитать определение инструмента') };
     } finally {
         host.dispose();
     }
@@ -5264,7 +5264,7 @@ function updateModelOptions() {
 
     // V5 Full Medium Effort 锁参：14 步 / Euler Ancestral / CFG 重缩放 0 / Heavy 负面预设
     const isMedium = model === 'nai-diffusion-5-full-medium';
-    const mediumHint = 'Medium Effort 固定参数：14 步、Euler Ancestral、重缩放 0、Heavy 负面';
+    const mediumHint = 'Фиксированные параметры Medium Effort: 14 шагов, Euler Ancestral, rescale 0, негатив Heavy';
     const lockControl = (el, locked, lockedValue) => {
         el.disabled = locked;
         el.title = locked ? mediumHint : '';
@@ -5400,7 +5400,7 @@ window.addEventListener('message', event => {
             if (item && item.image === data.image) item.encodings[data.key] = data.encoding;
             vibeEncodingItems.delete(data.id);
             renderVibeAll();
-            if (!data.saved) setVibeStatus('编码保存失败，请导出备份或重试保存', 'error');
+            if (!data.saved) setVibeStatus('Не удалось сохранить кодировку. Экспортируйте резервную копию или повторите сохранение', 'error');
             break;
         }
         case 'ENCODE_VIBE_RESULT': {
@@ -5408,7 +5408,7 @@ window.addEventListener('message', event => {
             if (!pending) break;
             vibePendingEncodes.delete(data.requestId);
             if (data.ok) pending.resolve(data.encoding);
-            else pending.reject(new Error(data.message || 'Vibe 编码失败'));
+            else pending.reject(new Error(data.message || 'Не удалось закодировать Vibe'));
             break;
         }
 
@@ -5607,7 +5607,7 @@ window.addEventListener('message', event => {
 
         case 'SYNC_SUMMARY_FILTER_RESULT': {
             const incoming = Array.isArray(data.rules) ? data.rules : [];
-            if (!incoming.length) { alert('总结模块没有找到过滤规则'); break; }
+            if (!incoming.length) { alert('В модуле сводки не найдено правил фильтрации'); break; }
             const current = collectFilterRules();
             const exists = new Set(current.map(r => `${r.start}\x00${r.end}`));
             let added = 0;
@@ -5620,7 +5620,7 @@ window.addEventListener('message', event => {
                     added++;
                 }
             }
-            alert(added ? `已同步 ${added} 条新规则（需点保存生效）` : '没有新规则需要同步');
+            alert(added ? `Синхронизировано новых правил: ${added} (нажмите «Сохранить», чтобы применить)` : 'Новых правил для синхронизации нет');
             break;
         }
     }
@@ -5880,7 +5880,7 @@ function initializePage() {
     });
     $('nd_group_add').addEventListener('click', () => {
         runLibraryAction(() => {
-            const name = prompt('新分组名称');
+            const name = prompt('Название новой группы');
             if (name === null) return;
             applyCharacterLibrary(CL.createGroup(getCharacterLibrary(), name).library);
         });
@@ -5890,7 +5890,7 @@ function initializePage() {
         const enabled = $('nd_danbooru_local').checked;
         state.danbooruLocalDB = enabled; // 乐观更新，避免 toggle → 点击修正 之间的窗口期
         $('nd_danbooru_local_sub').classList.toggle('hidden', !enabled);
-        if (enabled) $('nd_danbooru_local_status').textContent = '加载中...';
+        if (enabled) $('nd_danbooru_local_status').textContent = 'Загрузка...';
         renderCharList(); // 立即刷新修正按钮状态
         postToParent({ type: 'SAVE_DANBOORU_LOCAL_DB', enabled });
     });
@@ -5937,13 +5937,13 @@ function initializePage() {
     // clear all characters
     $('nd_char_clear').addEventListener('click', () => {
         const savedCount = persistedCharacters().length;
-        if (!savedCount) { alert('没有角色可清除'); return; }
-        if (!confirm(`确定清除全部 ${savedCount} 个角色？清除后 ${UNDO_WINDOW_MS / 1000} 秒内可点“撤销”恢复。`)) return;
+        if (!savedCount) { alert('Нет персонажей для очистки'); return; }
+        if (!confirm(`Удалить всех персонажей (${savedCount})? В течение ${UNDO_WINDOW_MS / 1000} сек. после удаления можно нажать «Отменить».`)) return;
         const snapshot = cloneLibrary(getCharacterLibrary());
         state.characterTags = [];
         saveCharacterLibrary();
         renderCharList();
-        showUndo(`已清除 ${snapshot.characters.length} 个角色`, snapshot);
+        showUndo(`Удалено персонажей: ${snapshot.characters.length}`, snapshot);
     });
     
     $('nd_char_export').addEventListener('click', () => openCharacterExportChooser());
@@ -5979,7 +5979,7 @@ function initializePage() {
         postToParent({ type: 'SYNC_SUMMARY_FILTER_RULES' });
     });
     $('nd_filter_reset').addEventListener('click', () => {
-        if (!confirm('确定恢复为默认过滤规则？当前未保存的修改将丢失。')) return;
+        if (!confirm('Вернуть правила фильтрации по умолчанию? Несохранённые изменения будут потеряны.')) return;
         renderFilterRules(DEFAULT_MESSAGE_FILTER_RULES);
     });
 
@@ -6079,7 +6079,7 @@ function initializePage() {
     });
 
     $('nd_clear_all').addEventListener('click', () => {
-        if (confirm('确定清空全部图片记录？已保存到服务器的文件不会被删除。')) postToParent({ type: 'CLEAR_ALL_CACHE' });
+        if (confirm('Очистить все записи о картинках? Файлы, сохранённые на сервере, не будут удалены.')) postToParent({ type: 'CLEAR_ALL_CACHE' });
     });
     
     
@@ -6136,7 +6136,7 @@ function initializePage() {
     $('nd_modal_delete').addEventListener('click', () => {
         if (!modalData.images.length) return;
         const c = modalData.images[modalData.currentIndex];
-        const msg = c.savedUrl ? '确定删除这条记录吗？服务器上的图片文件不会被删除。' : '确定删除这张图片吗？';
+        const msg = c.savedUrl ? 'Удалить эту запись? Файл картинки на сервере не будет удалён.' : 'Удалить эту картинку?';
         if (confirm(msg)) postToParent({ type: 'DELETE_GALLERY_IMAGE', imgId: c.imgId });
     });
     
@@ -6182,17 +6182,17 @@ function initializePage() {
             const data = JSON.parse(text);
             const hasEnabledToolCode = collectToolBlocks(data?.layout).length > 0;
             const keepToolBlocks = hasEnabledToolCode
-                ? confirm('这份模板含自定义工具代码，可在浏览器中执行并联网。是否启用？取消则导入但先关闭带工具的消息。只启用你信任的模板。')
+                ? confirm('Этот шаблон содержит код пользовательских инструментов, который может выполняться в браузере и выходить в сеть. Включить его? При отмене шаблон будет импортирован, но сообщения с инструментами останутся выключенными. Включайте только те шаблоны, которым доверяете.')
                 : false;
             postToParent({
                 type: 'IMPORT_PROMPT_PRESET',
                 payload: data,
                 fallbackName: file.name.replace(/\.json$/i, '').trim()
-                    || `导入的预设-${(state.promptPresets || []).length + 1}`,
+                    || `Импортированный пресет ${(state.promptPresets || []).length + 1}`,
                 ...(hasEnabledToolCode ? { keepToolBlocks } : {}),
             });
         } catch (err) {
-            alert('导入失败: ' + err.message);
+            alert('Не удалось импортировать: ' + err.message);
         }
         input.value = '';
     }, { source: import.meta.url, operation: "callback" }));

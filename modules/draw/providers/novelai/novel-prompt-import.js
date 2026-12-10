@@ -88,7 +88,7 @@ export function parseNovelPromptPresetImport(payload, { fallbackName = '', keepT
 
     const importedName = typeof payload.name === 'string' ? payload.name.trim() : '';
     const result = {
-        name: importedName || String(fallbackName || '').trim() || '导入的提示词预设',
+        name: importedName || String(fallbackName || '').trim() || 'Импортированный пресет промптов',
         topSystem: payload.topSystem,
         sceneRules: payload.sceneRules,
         modelGuideOverrides,

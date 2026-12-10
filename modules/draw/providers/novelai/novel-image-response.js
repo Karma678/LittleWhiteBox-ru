@@ -9,7 +9,7 @@ export class NovelImageResponseError extends Error {
 }
 
 function createAbortError() {
-    const error = new Error('已取消');
+    const error = new Error('Отменено');
     error.name = 'AbortError';
     return error;
 }
@@ -44,13 +44,13 @@ export async function readImageResponse(response, signal) {
     const declaredLength = Number(response.headers.get('content-length'));
     if (Number.isFinite(declaredLength) && declaredLength > MAX_RESPONSE_BYTES) {
         await response.body?.cancel().catch((caughtError) => { console.debug({ source: import.meta.url, operation: "readImageResponse" }, caughtError); });
-        throw new NovelImageResponseError('图片响应超过 128 MiB 限制');
+        throw new NovelImageResponseError('Ответ с картинкой превышает лимит 128 МиБ');
     }
 
     if (!response.body?.getReader) {
         const buffer = await response.arrayBuffer();
         if (buffer.byteLength > MAX_RESPONSE_BYTES) {
-            throw new NovelImageResponseError('图片响应超过 128 MiB 限制');
+            throw new NovelImageResponseError('Ответ с картинкой превышает лимит 128 МиБ');
         }
         return new Uint8Array(buffer);
     }
@@ -76,7 +76,7 @@ export async function readImageResponse(response, signal) {
             total += value.byteLength;
             if (total > MAX_RESPONSE_BYTES) {
                 await reader.cancel();
-                throw new NovelImageResponseError('图片响应超过 128 MiB 限制');
+                throw new NovelImageResponseError('Ответ с картинкой превышает лимит 128 МиБ');
             }
             chunks.push(value);
         }
@@ -116,14 +116,14 @@ function readZipImageEntry(file, signal) {
             if (settled) return;
             total += chunk.byteLength;
             if (total > MAX_DECOMPRESSED_BYTES) {
-                fail(new NovelImageResponseError('图片解压结果超过 128 MiB 限制'));
+                fail(new NovelImageResponseError('Распакованная картинка превышает лимит 128 МиБ'));
                 return;
             }
             chunks.push(chunk);
         });
         stream.on('error', error => {
             if (error?.name === 'AbortError') fail(error);
-            else fail(new NovelImageResponseError('ZIP 图片解压失败'));
+            else fail(new NovelImageResponseError('Не удалось распаковать ZIP с картинкой'));
         });
         stream.on('end', () => {
             if (settled) return;
@@ -156,13 +156,13 @@ export async function extractImageFromResponse(responseData, loadJSZip, signal) 
     try {
         zip = await JSZip.loadAsync(responseData);
     } catch {
-        throw new NovelImageResponseError('NovelAI 返回的 ZIP 格式无效');
+        throw new NovelImageResponseError('NovelAI вернула ZIP в недопустимом формате');
     }
     if (signal?.aborted) throw createAbortError();
     const file = Object.values(zip.files).find(item => /\.(png|jpe?g|webp)$/i.test(item.name));
-    if (!file) throw new NovelImageResponseError('ZIP 无图片');
+    if (!file) throw new NovelImageResponseError('В ZIP нет картинки');
     const image = await readZipImageEntry(file, signal);
     const mime = detectImageMime(image);
-    if (!mime) throw new NovelImageResponseError('ZIP 内图片格式无效');
+    if (!mime) throw new NovelImageResponseError('Недопустимый формат картинки внутри ZIP');
     return formatImageBase64(bytesToBase64(image), mime);
 }

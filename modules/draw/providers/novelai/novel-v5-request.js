@@ -37,7 +37,7 @@ function normalizeNumber(value, name, fallback, {
 } = {}) {
     if (value === undefined) return fallback;
     if (value === null || (typeof value === 'string' && !value.trim())) {
-        throw new NovelV5RequestError(`NovelAI V5 ${name} 不能为空`);
+        throw new NovelV5RequestError(`NovelAI V5: ${name} не может быть пустым`);
     }
     const normalized = Number(value);
     if (!Number.isFinite(normalized)
@@ -45,10 +45,10 @@ function normalizeNumber(value, name, fallback, {
         || normalized < min
         || normalized > max) {
         const range = Number.isFinite(min) || Number.isFinite(max)
-            ? `，范围 ${Number.isFinite(min) ? min : '-∞'}～${Number.isFinite(max) ? max : '+∞'}`
+            ? `, диапазон ${Number.isFinite(min) ? min : '-∞'}–${Number.isFinite(max) ? max : '+∞'}`
             : '';
         throw new NovelV5RequestError(
-            `NovelAI V5 ${name} 必须是${integer ? '整数' : '有限数字'}${range}`,
+            `NovelAI V5: ${name} должно быть ${integer ? 'целым числом' : 'конечным числом'}${range}`,
         );
     }
     return normalized;
@@ -56,24 +56,24 @@ function normalizeNumber(value, name, fallback, {
 
 function normalizeRequiredText(value, name, fallback) {
     const normalized = value === undefined ? fallback : String(value).trim();
-    if (!normalized) throw new NovelV5RequestError(`NovelAI V5 ${name} 不能为空`);
+    if (!normalized) throw new NovelV5RequestError(`NovelAI V5: ${name} не может быть пустым`);
     return normalized;
 }
 
 function normalizeCharacterCenter(center, index) {
     if (center === undefined || center === null) return { x: 0.5, y: 0.5 };
     if (typeof center !== 'object' || Array.isArray(center)) {
-        throw new NovelV5RequestError(`NovelAI V5 第 ${index + 1} 个角色的 center 必须是坐标对象`);
+        throw new NovelV5RequestError(`NovelAI V5: center персонажа ${index + 1} должен быть объектом координат`);
     }
     if (center.x === null || center.y === null
         || (typeof center.x === 'string' && !center.x.trim())
         || (typeof center.y === 'string' && !center.y.trim())) {
-        throw new NovelV5RequestError(`NovelAI V5 第 ${index + 1} 个角色的 center.x/y 不能为空`);
+        throw new NovelV5RequestError(`NovelAI V5: center.x/y персонажа ${index + 1} не могут быть пустыми`);
     }
     const x = Number(center.x);
     const y = Number(center.y);
     if (!Number.isFinite(x) || x < 0 || x > 1 || !Number.isFinite(y) || y < 0 || y > 1) {
-        throw new NovelV5RequestError(`NovelAI V5 第 ${index + 1} 个角色的 center.x/y 必须在 0～1`);
+        throw new NovelV5RequestError(`NovelAI V5: center.x/y персонажа ${index + 1} должны быть в пределах от 0 до 1`);
     }
     return { x, y };
 }
@@ -111,25 +111,25 @@ export function appendV5AutomaticPrompt(scene, suffixes = []) {
 
 export function buildNovelV5RequestBody({ scene, characterPrompts = [], negativePrompt, params = {}, seed }) {
     if (!params || typeof params !== 'object' || Array.isArray(params)) {
-        throw new NovelV5RequestError('NovelAI V5 params 必须是对象');
+        throw new NovelV5RequestError('NovelAI V5: params должен быть объектом');
     }
     const model = normalizeRequiredText(params.model, 'model', NOVEL_MODEL_IDS.V5_FULL);
     const capability = getNovelModelCapability(model);
     if (capability.family !== 'v5') {
-        throw new NovelV5RequestError(`NovelAI V5 请求不支持模型：${model}`, 'V5_MODEL_UNSUPPORTED');
+        throw new NovelV5RequestError(`NovelAI V5: модель не поддерживается в запросе: ${model}`, 'V5_MODEL_UNSUPPORTED');
     }
     if (!Array.isArray(characterPrompts)) {
-        throw new NovelV5RequestError('NovelAI V5 characterPrompts 必须是数组');
+        throw new NovelV5RequestError('NovelAI V5: characterPrompts должен быть массивом');
     }
     if (characterPrompts.length > capability.maxCharactersPerImage) {
         throw new NovelV5RequestError(
-            `NovelAI V5 每张图最多支持 ${capability.maxCharactersPerImage} 个角色提示词`,
+            `NovelAI V5: не более ${capability.maxCharactersPerImage} промптов персонажей на картинку`,
             'V5_CHARACTER_LIMIT_EXCEEDED',
         );
     }
     characterPrompts.forEach((character, index) => {
         if (!character || typeof character !== 'object' || Array.isArray(character)) {
-            throw new NovelV5RequestError(`NovelAI V5 第 ${index + 1} 个角色提示词必须是对象`);
+            throw new NovelV5RequestError(`NovelAI V5: промпт персонажа ${index + 1} должен быть объектом`);
         }
     });
     const width = normalizeNumber(params.width, 'width', 832, { integer: true, min: 1 });
@@ -143,7 +143,7 @@ export function buildNovelV5RequestBody({ scene, characterPrompts = [], negative
         max: MAX_SEED,
     });
     if (normalizedSeed === undefined) {
-        throw new NovelV5RequestError('NovelAI V5 seed 不能为空');
+        throw new NovelV5RequestError('NovelAI V5: seed не может быть пустым');
     }
     const sampler = normalizeRequiredText(params.sampler, 'sampler', 'k_euler_ancestral');
     const scheduler = normalizeRequiredText(params.scheduler, 'scheduler', 'karras');

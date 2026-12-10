@@ -2,7 +2,7 @@
 
 const FILE_PATTERN = /^lwb-novel-character-ref-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\.png$/;
 const MAX_BYTES = 10 * 1024 * 1024;
-const READ_ERROR = '角色参考图读取失败，请更换图片';
+const READ_ERROR = 'Не удалось прочитать референс персонажа, замените картинку';
 const PNG_SIGNATURE = [137, 80, 78, 71, 13, 10, 26, 10];
 const PNG_END = [0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130];
 

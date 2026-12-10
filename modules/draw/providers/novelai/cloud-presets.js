@@ -67,14 +67,14 @@ export async function fetchCloudPresets() {
         cache: 'no-store'
     });
     
-    if (!response.ok) throw new Error(`HTTP错误: ${response.status}`);
+    if (!response.ok) throw new Error(`Ошибка HTTP: ${response.status}`);
     const data = await response.json();
     return data.items || [];
 }
 
 export async function downloadPreset(url) {
     const response = await fetch(url);
-    if (!response.ok) throw new Error(`下载失败: ${response.status}`);
+    if (!response.ok) throw new Error(`Ошибка скачивания: ${response.status}`);
     
     const data = await response.json();
     
@@ -89,11 +89,11 @@ function requirePresetEnvelope(data) {
     if (!data || typeof data !== 'object' || Array.isArray(data)
         || data.type !== PRESET_TYPE
         || !data.preset || typeof data.preset !== 'object' || Array.isArray(data.preset)) {
-        throw new Error('无效的预设文件格式');
+        throw new Error('Неверный формат файла пресета');
     }
     const version = Number(data.version);
     if (version !== 1 && version !== CURRENT_PRESET_VERSION) {
-        throw new Error(`不支持的参数预设版本：${data.version ?? '缺失'}`);
+        throw new Error(`Неподдерживаемая версия пресета параметров: ${data.version ?? 'отсутствует'}`);
     }
     return version;
 }
@@ -116,12 +116,12 @@ function normalizeImportedParams(rawParams, version, warnings) {
 
     if (importedParams.v5QualityPresetId != null
         && !V5_QUALITY_IDS.includes(importedParams.v5QualityPresetId)) {
-        warnings.push('无法识别 V5 Quality，已使用 Standard');
+        warnings.push('V5 Quality не распознан, использован Standard');
         importedParams.v5QualityPresetId = 'standard';
     }
     if (importedParams.v5UcPresetId != null
         && !V5_UC_IDS.includes(importedParams.v5UcPresetId)) {
-        warnings.push('无法识别 V5 UC，已使用 Heavy');
+        warnings.push('V5 UC не распознан, использован Heavy');
         importedParams.v5UcPresetId = 'heavy';
     }
     return { ...DEFAULT_PARAMS, ...importedParams };
@@ -209,7 +209,7 @@ function normalizeVibeGroup(rawGroup, generateVibeId) {
     return {
         vibeGroup: {
             id: String(generateVibeId()).replace(/^vibe-/, 'vibegroup-'),
-            name: String(src.name || '').slice(0, 60) || '导入的 Vibe 组',
+            name: String(src.name || '').slice(0, 60) || 'Импортированная группа Vibe',
             members,
         },
         vibeImports,
@@ -294,7 +294,7 @@ export function parsePresetData(data, generateId, generateVibeId = generateId) {
     return {
         preset: {
             id: generateId(),
-            name: String(data.name || data.preset.name || '云端预设'),
+            name: String(data.name || data.preset.name || 'Облачный пресет'),
             positivePrefix: String(data.preset.positivePrefix || ''),
             negativePrefix: String(data.preset.negativePrefix || ''),
             // 还原分享时附带的缩略图（旧版本/无图时为空字符串）
@@ -316,8 +316,8 @@ export function parsePresetData(data, generateId, generateVibeId = generateId) {
 
 export function exportPreset(preset, vibeLibrary = null, { interactive = true } = {}) {
     // 云端分享才需要询问作者名/简介；本地完整备份直接跳过 prompt
-    const author = interactive ? (prompt("请输入你的作者名:", "") || "") : "";
-    const description = interactive ? (prompt("简介 (画风介绍):", "") || "") : "";
+    const author = interactive ? (prompt("Введите ваше имя как автора:", "") || "") : "";
+    const description = interactive ? (prompt("Описание (о стиле рисунка):", "") || "") : "";
     // 导出预设当前选择及所需编码，不把来源组的旧配置覆盖回来。
     const vibe = collectPresetVibeExport(preset, vibeLibrary);
     
@@ -750,37 +750,37 @@ function createModal() {
             <div class="cp-header">
                 <div class="cp-title">
                     <i class="fa-solid fa-cloud-arrow-down"></i>
-                    云端绘图预设
+                    Облачные пресеты рисования
                 </div>
                 <button class="cp-close" type="button">✕</button>
             </div>
 
             <div class="cp-search">
-                <input type="text" class="cp-search-input" placeholder="🔍 搜索预设名称、作者或简介...">
+                <input type="text" class="cp-search-input" placeholder="🔍 Поиск по названию пресета, автору или описанию...">
             </div>
 
             <div class="cp-body">
                 <div class="cp-loading">
                     <i class="fa-solid fa-spinner fa-spin"></i>
-                    <div>正在获取云端数据...</div>
+                    <div>Загрузка данных из облака...</div>
                 </div>
                 <div class="cp-load-error" style="display:none"></div>
                 <div class="cp-import-error" style="display:none"></div>
                 <div class="cp-empty" style="display:none">
                     <i class="fa-solid fa-box-open"></i>
-                    <div>没有找到相关预设</div>
-                    <p>试试其他关键词？</p>
+                    <div>Пресеты не найдены</div>
+                    <p>Попробовать другой запрос?</p>
                 </div>
                 <div class="cp-grid" style="display:none"></div>
             </div>
 
             <div class="cp-pagination" style="display:none">
                 <button class="cp-page-btn" id="cp-prev">
-                    <i class="fa-solid fa-chevron-left"></i> 上一页
+                    <i class="fa-solid fa-chevron-left"></i> Назад
                 </button>
                 <span class="cp-page-info" id="cp-info">1 / 1</span>
                 <button class="cp-page-btn" id="cp-next">
-                    下一页 <i class="fa-solid fa-chevron-right"></i>
+                    Далее <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>
         </div>
@@ -849,13 +849,13 @@ function renderPage() {
             <div class="cp-card-head">
                 <div class="cp-icon">🎨</div>
                 <div class="cp-meta">
-                    <div class="cp-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name || '未命名')}</div>
-                    <div class="cp-author"><i class="fa-solid fa-user"></i> ${escapeHtml(p.author || '匿名')}</div>
+                    <div class="cp-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name || 'Без названия')}</div>
+                    <div class="cp-author"><i class="fa-solid fa-user"></i> ${escapeHtml(p.author || 'Аноним')}</div>
                 </div>
             </div>
-            <div class="cp-desc">${escapeHtml(p.简介 || p.description || '暂无简介')}</div>
+            <div class="cp-desc">${escapeHtml(p.简介 || p.description || 'Нет описания')}</div>
             <button class="cp-btn" type="button" data-url="${escapeHtml(p.url)}">
-                <i class="fa-solid fa-download"></i> 导入预设
+                <i class="fa-solid fa-download"></i> Импортировать пресет
             </button>
         </div>
     `).join('');
@@ -873,14 +873,14 @@ function renderPage() {
             errorElement.textContent = '';
             const origHtml = btn.innerHTML;
             // Template-only UI markup.
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 导入中';
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Импорт…';
             
             try {
                 const data = await downloadPreset(url);
                 if (onImportCallback) await onImportCallback(data);
                 btn.classList.add('success');
                 // Template-only UI markup.
-                btn.innerHTML = '<i class="fa-solid fa-check"></i> 成功';
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Готово';
                 setTimeout(() => {
                     btn.classList.remove('success');
                     // eslint-disable-next-line no-unsanitized/property -- Template-only UI markup.
@@ -889,13 +889,13 @@ function renderPage() {
                 }, 2000);
             } catch (err) {
                 console.error('[CloudPresets]', err);
-                const message = String(err?.message || '未知错误');
-                errorElement.textContent = `导入失败：${message}`;
+                const message = String(err?.message || 'Неизвестная ошибка');
+                errorElement.textContent = `Не удалось импортировать: ${message}`;
                 errorElement.style.display = 'block';
                 btn.title = message;
                 btn.classList.add('error');
                 // Template-only UI markup.
-                btn.innerHTML = '<i class="fa-solid fa-xmark"></i> 失败';
+                btn.innerHTML = '<i class="fa-solid fa-xmark"></i> Ошибка';
                 setTimeout(() => {
                     btn.classList.remove('error');
                     // eslint-disable-next-line no-unsanitized/property -- Template-only UI markup.
@@ -950,7 +950,7 @@ export async function openCloudPresetsModal(importCallback) {
         modalElement.querySelector('.cp-loading').style.display = 'none';
         const errEl = modalElement.querySelector('.cp-load-error');
         errEl.style.display = 'block';
-        errEl.textContent = '加载失败: ' + e.message;
+        errEl.textContent = 'Ошибка загрузки: ' + e.message;
     }
 }
 

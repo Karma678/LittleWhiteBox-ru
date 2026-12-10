@@ -1,8 +1,8 @@
 // NovelAI quick-menu presentation only; preset selection and persistence stay in the panel.
 const COPY = {
-    empty: '暂无画师串预设',
-    unnamed: '未命名',
-    thumbnailFailed: '画师串预设预览加载失败',
+    empty: 'Пресетов художников пока нет',
+    unnamed: 'Без названия',
+    thumbnailFailed: 'Не удалось загрузить предпросмотр пресета художников',
 };
 const TARGET_HEIGHT = 64;
 

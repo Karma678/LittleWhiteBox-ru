@@ -362,18 +362,18 @@ async function assertDrawingRuntimeHost(signal) {
     const status = await checkBackendPluginStatus({ signal });
     if (!status.ready) {
         const reason = status.reason === 'not_installed'
-            ? '未安装'
+            ? 'не установлен'
             : status.reason === 'outdated'
-                ? `版本过旧（当前 v${status.version || '未知'}）`
-                : '未就绪';
+                ? `устаревшая версия (сейчас v${status.version || 'неизвестна'})`
+                : 'не готов';
         throw new NovelDrawError(
-            `绘图后端插件${reason}。${SERVER_PLUGIN_COPY.install}`,
+            `Серверный плагин рисования: ${reason}. ${SERVER_PLUGIN_COPY.install}`,
             ErrorType.NETWORK,
         );
     }
     if (status.runtimeHostAbi !== DRAWING_RUNTIME_ABI) {
         throw new NovelDrawError(
-            `请完成这一次后台升级，以后绘图功能随扩展更新。${SERVER_PLUGIN_COPY.update}`,
+            `Завершите это одно обновление серверного плагина, дальше функции рисования будут обновляться вместе с расширением. ${SERVER_PLUGIN_COPY.update}`,
             ErrorType.NETWORK,
         );
     }
@@ -388,28 +388,28 @@ const events = createModuleEvents(MODULE_KEY);
 const ImageState = { PREVIEW: 'preview', SAVING: 'saving', SAVED: 'saved', REFRESHING: 'refreshing', FAILED: 'failed' };
 
 const ErrorType = {
-    INPUT: { code: 'input', label: '正文输入', desc: '正文没有可用的配图内容' },
-    NETWORK: { code: 'network', label: '网络', desc: '连接超时或网络不稳定' },
-    AUTH: { code: 'auth', label: '认证', desc: 'API Key 无效或过期' },
-    QUOTA: { code: 'quota', label: '额度', desc: 'Anlas 点数不足' },
-    BUSY: { code: 'busy', label: '繁忙', desc: '当前并发繁忙，请稍后重试' },
-    PARSE: { code: 'parse', label: '解析失败', desc: 'LLM 输出未解析为图片任务' },
-    LLM: { code: 'llm', label: 'LLM失败', desc: '场景分析失败' },
-    LLM_EMPTY: { code: 'llm_empty', label: '空回', desc: 'LLM 未返回内容' },
-    TIMEOUT: { code: 'timeout', label: '超时', desc: '请求超时' },
-    AGENT_CONFIG: { code: 'agent_config', label: 'Agent 配置', desc: '共享 Agent 主预设不可用' },
-    PROMPT_EXPANSION: { code: 'prompt_expansion', label: 'Prompt 展开', desc: 'Prompt 宏展开失败，请检查提示词中的变量宏' },
-    TOOL_PROTOCOL: { code: 'tool_protocol', label: 'Tool 协议', desc: '模型没有按要求调用场景规划 Tool' },
-    SCENE_SCHEMA: { code: 'scene_schema', label: '计划校验', desc: '模型提交的场景计划不符合契约' },
-    PROVIDER: { code: 'provider', label: 'Provider', desc: '模型 Provider 请求失败' },
-    REQUEST_CONFIG: { code: 'request_config', label: '生图参数', desc: 'NovelAI 请求参数无效' },
-    SCENE_PLACEMENT: { code: 'scene_placement', label: '插图位置', desc: '正文位置已变化，未写入图片' },
-    ABORTED: { code: 'aborted', label: '已取消', desc: '请求已取消' },
-    UNKNOWN: { code: 'unknown', label: '错误', desc: '未知错误' },
+    INPUT: { code: 'input', label: 'Исходный текст', desc: 'В тексте нет содержимого для иллюстрации' },
+    NETWORK: { code: 'network', label: 'Сеть', desc: 'Время соединения истекло или сеть нестабильна' },
+    AUTH: { code: 'auth', label: 'Авторизация', desc: 'API-ключ недействителен или истёк' },
+    QUOTA: { code: 'quota', label: 'Лимит', desc: 'Недостаточно Anlas' },
+    BUSY: { code: 'busy', label: 'Занято', desc: 'Сервер занят, повторите попытку позже' },
+    PARSE: { code: 'parse', label: 'Ошибка разбора', desc: 'Ответ LLM не удалось разобрать как задания для картинок' },
+    LLM: { code: 'llm', label: 'Сбой LLM', desc: 'Не удалось проанализировать сцену' },
+    LLM_EMPTY: { code: 'llm_empty', label: 'Пустой ответ', desc: 'LLM не вернула содержимое' },
+    TIMEOUT: { code: 'timeout', label: 'Таймаут', desc: 'Время запроса истекло' },
+    AGENT_CONFIG: { code: 'agent_config', label: 'Настройки агента', desc: 'Основной пресет общего агента недоступен' },
+    PROMPT_EXPANSION: { code: 'prompt_expansion', label: 'Подстановка промпта', desc: 'Не удалось подставить макросы в промпте. Проверьте макросы переменных в промпте' },
+    TOOL_PROTOCOL: { code: 'tool_protocol', label: 'Протокол инструментов', desc: 'Модель не вызвала инструмент планирования сцены, как требовалось' },
+    SCENE_SCHEMA: { code: 'scene_schema', label: 'Проверка плана', desc: 'План сцены, отправленный моделью, не соответствует контракту' },
+    PROVIDER: { code: 'provider', label: 'Provider', desc: 'Запрос к провайдеру модели не удался' },
+    REQUEST_CONFIG: { code: 'request_config', label: 'Параметры генерации', desc: 'Недопустимые параметры запроса NovelAI' },
+    SCENE_PLACEMENT: { code: 'scene_placement', label: 'Позиция иллюстрации', desc: 'Позиция в тексте изменилась, картинка не вставлена' },
+    ABORTED: { code: 'aborted', label: 'Отменено', desc: 'Запрос отменён' },
+    UNKNOWN: { code: 'unknown', label: 'Ошибка', desc: 'Неизвестная ошибка' },
 };
 
 const DEFAULT_PARAMS_PRESET = {
-    id: '', name: '默认 (V4.5 Full)',
+    id: '', name: 'По умолчанию (V4.5 Full)',
     positivePrefix: 'best quality, amazing quality, very aesthetic, absurdres,',
     negativePrefix: 'lowres, bad anatomy, bad hands, missing fingers, extra digits, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry',
     maxImages: 2,
@@ -423,7 +423,7 @@ const DEFAULT_PARAMS_PRESET = {
 };
 
 const DEFAULT_PARAMS_PRESET_2 = {
-    id: '', name: '3D 风格 (V4.5 Full)',
+    id: '', name: 'Стиль 3D (V4.5 Full)',
     positivePrefix: '3::3D::artist :ningen_mame,:meion, artist:nixeu, year 2025, artist:cc_lin, artist:kuroida, artist:mame_(hyeon5117), artist:nihnfinite8, artist:laevan, 4k, 10::best quality, absurdres, very aesthetic, detailed, masterpiece::,',
     negativePrefix: 'easynegative, bad, bad anatomy, bad composition, bad feet, bad hands, blurry, cropped, deformed, digit, error, extra digit, extra limb, extra missing fingers, fewer digits, imperfect eyes, inaccurate eyes, inaccurate limb, jpeg artifacts, low quality, lowres, negative_hand, missing limbs, normal quality, painting by bad-artist, signature, skewed eyes, text, ugly, ugly body, unnatural body, unnatural face, username, watermark, worst quality, missing fingers',
     maxImages: 2,
@@ -485,7 +485,7 @@ let generationJobs = new Map();
 const generationJobSignals = new WeakMap();
 const backendJobMonitors = createImageBackendJobMonitorRegistry({ active: false });
 const novelImageRequestQueue = createSerialImageRequestQueue({
-    createAbortError: () => new NovelDrawError('已取消', ErrorType.ABORTED),
+    createAbortError: () => new NovelDrawError('Отменено', ErrorType.ABORTED),
     getCooldownMs: () => getNovelImageRequestDelay(),
 });
 const imageBackendJobsClient = createImageBackendJobsClient({ getHeaders: getRequestHeaders, getOwner: getCurrentUserHandle });
@@ -721,14 +721,14 @@ function classifyError(e) {
     const msg = (e?.message || '').toLowerCase();
     if (msg.includes('network') || msg.includes('fetch') || msg.includes('failed to fetch')) return ErrorType.NETWORK;
     if (msg.includes('401') || msg.includes('key') || msg.includes('auth')) return ErrorType.AUTH;
-    if (msg.includes('429') || msg.includes('too many requests') || msg.includes('rate limit') || msg.includes('请求频繁') || msg.includes('busy')) return ErrorType.BUSY;
+    if (msg.includes('429') || msg.includes('too many requests') || msg.includes('rate limit') || msg.includes('Слишком много запросов') || msg.includes('busy')) return ErrorType.BUSY;
     if (msg.includes('402') || msg.includes('anlas') || msg.includes('quota')) return ErrorType.QUOTA;
     if (msg.includes('timeout') || msg.includes('abort')) return ErrorType.TIMEOUT;
-    if (msg.includes('输出为空') || msg.includes('empty_output') || msg.includes('未返回内容')) return ErrorType.LLM_EMPTY;
+    if (msg.includes('Пустой вывод') || msg.includes('empty_output') || msg.includes('Нет содержимого в ответе')) return ErrorType.LLM_EMPTY;
     if (msg.includes('parse') || msg.includes('json')) return ErrorType.PARSE;
-    if (msg.includes('无法解析') || msg.includes('未解析到图片任务')) return ErrorType.PARSE;
+    if (msg.includes('Не удалось разобрать') || msg.includes('Не найдено заданий для картинок')) return ErrorType.PARSE;
     if (msg.includes('llm') || msg.includes('xbgenraw')) return ErrorType.LLM;
-    return { ...ErrorType.UNKNOWN, desc: e?.message || '未知错误' };
+    return { ...ErrorType.UNKNOWN, desc: e?.message || 'Неизвестная ошибка' };
 }
 
 function parseApiError(status, text, fallbackType = ErrorType.UNKNOWN) {
@@ -742,15 +742,15 @@ function backendTransportError(status, text, fallbackType) {
 
 function describeApiError(status, text, fallbackType) {
     switch (status) {
-        case 401: return new NovelDrawError('API Key 无效', ErrorType.AUTH);
-        case 402: return new NovelDrawError('Anlas 不足', ErrorType.QUOTA);
+        case 401: return new NovelDrawError('Недействительный API-ключ', ErrorType.AUTH);
+        case 402: return new NovelDrawError('Недостаточно Anlas', ErrorType.QUOTA);
         case 408:
-        case 504: return new NovelDrawError('请求超时', ErrorType.TIMEOUT);
-        case 429: return new NovelDrawError('当前并发繁忙，请稍后重试', ErrorType.BUSY);
-        case 500: return new NovelDrawError('图片请求失败（HTTP 500）：服务器处理请求时发生内部错误。', ErrorType.UNKNOWN);
-        case 502: return new NovelDrawError('图片请求失败（HTTP 502）：负责转发请求的网关或代理，从上游服务器收到无效响应。', ErrorType.UNKNOWN);
-        case 503: return new NovelDrawError('图片请求失败（HTTP 503）：服务器暂时无法处理请求，可能正在维护或负载过高。', ErrorType.UNKNOWN);
-        default: return new NovelDrawError(`失败: ${text || status}`, fallbackType);
+        case 504: return new NovelDrawError('Время запроса истекло', ErrorType.TIMEOUT);
+        case 429: return new NovelDrawError('Сервер занят, повторите попытку позже', ErrorType.BUSY);
+        case 500: return new NovelDrawError('Запрос картинки не удался (HTTP 500): на сервере произошла внутренняя ошибка при обработке запроса.', ErrorType.UNKNOWN);
+        case 502: return new NovelDrawError('Запрос картинки не удался (HTTP 502): шлюз или прокси, пересылающий запрос, получил недопустимый ответ от сервера.', ErrorType.UNKNOWN);
+        case 503: return new NovelDrawError('Запрос картинки не удался (HTTP 503): сервер временно не может обработать запрос — возможно, идёт обслуживание или слишком высокая нагрузка.', ErrorType.UNKNOWN);
+        default: return new NovelDrawError(`Сбой: ${text || status}`, fallbackType);
     }
 }
 
@@ -761,7 +761,7 @@ function handleFetchError(e) {
 }
 
 function normalizeFetchError(e) {
-    if (e.name === 'AbortError') return new NovelDrawError('超时', ErrorType.TIMEOUT);
+    if (e.name === 'AbortError') return new NovelDrawError('Таймаут', ErrorType.TIMEOUT);
     if (e instanceof NovelV5RequestError) return new NovelDrawError(e.message, ErrorType.REQUEST_CONFIG);
     if (e instanceof NovelImageResponseError) return new NovelDrawError(e.message, ErrorType.PARSE);
     if (e instanceof NovelV5StreamError) {
@@ -773,9 +773,9 @@ function normalizeFetchError(e) {
         const error = new NovelDrawError(e.message, type);
         return e.code === 'V5_PROVIDER_ERROR' ? withImageRequestOutcome(error, ImageRequestOutcome.REJECTED) : error;
     }
-    if (e.message?.includes('Failed to fetch')) return new NovelDrawError('网络错误', ErrorType.NETWORK);
+    if (e.message?.includes('Failed to fetch')) return new NovelDrawError('Сетевая ошибка', ErrorType.NETWORK);
     if (e instanceof NovelDrawError) return e;
-    return new NovelDrawError(e.message || '未知错误', ErrorType.UNKNOWN);
+    return new NovelDrawError(e.message || 'Неизвестная ошибка', ErrorType.UNKNOWN);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -884,7 +884,7 @@ function uint8ToBase64(bytes) {
 
 // 编码沿用图片 API 端点、Key 与发送模式；只有用户手动操作才调用。
 async function encodeVibeReference({ apiKey, apiBaseUrl, imageBase64, model, informationExtracted, sendMode, insecureTLS, signal = undefined }) {
-    if (!apiKey) throw new NovelDrawError('请先配置 API Key', ErrorType.AUTH);
+    if (!apiKey) throw new NovelDrawError('Сначала настройте API-ключ', ErrorType.AUTH);
     const url = resolveNovelAIEncodeVibeApi(apiBaseUrl);
     const payload = {
         image: stripDataUrlPrefix(imageBase64),
@@ -902,7 +902,7 @@ async function encodeVibeReference({ apiKey, apiBaseUrl, imageBase64, model, inf
             signal,
         });
         const result = await response.json();
-        if (!response.ok || !result.ok || !result.encoding) throw new NovelDrawError(result.error || 'Vibe 编码失败', ErrorType.PROVIDER);
+        if (!response.ok || !result.ok || !result.encoding) throw new NovelDrawError(result.error || 'Не удалось закодировать Vibe', ErrorType.PROVIDER);
         return result.encoding;
     }
     const response = await fetch(url, {
@@ -922,7 +922,7 @@ async function encodeVibeReference({ apiKey, apiBaseUrl, imageBase64, model, inf
     const bytes = new Uint8Array(buffer);
     if (!bytes.length || /(?:json|text|html)/i.test(response.headers.get('content-type') || '')) {
         throw new NovelDrawError(
-            'Vibe 编码返回数据异常，该端点未返回二进制编码',
+            'Кодирование Vibe вернуло неожиданные данные: сервер не вернул двоичную кодировку',
             ErrorType.PROVIDER,
         );
     }
@@ -948,7 +948,7 @@ const vibeEncoder = createVibeEncodingService({
             // Retain the paid result for explicit retry/export in this session.
             const item = getSettings().vibeLibrary.singles.find(item => item.id === input.id && item.image === input.image);
             if (item) item.encodings[key] = encoding;
-            drawNotify.error('Vibe 编码已返回但保存失败，请导出备份或重试保存；不要重复编码', undefined, { timeOut: 8000 });
+            drawNotify.error('Кодировка Vibe получена, но не сохранилась. Экспортируйте резервную копию или повторите сохранение; не кодируйте заново', undefined, { timeOut: 8000 });
         }
         return saved;
     },
@@ -959,10 +959,10 @@ const vibeEncoder = createVibeEncodingService({
 // 缺当前模型编码的项直接跳过并提示，保证不会在生成时偷偷扣编码费。
 // 返回本次实际注入用的 [{ encoding, strength }]（库中已删除 / 未启用 / 未编码的项自动跳过）。
 async function ensurePresetVibeReady(settings, preset, { signal } = {}) {
-    if (signal?.aborted) throw new NovelDrawError('已取消', ErrorType.ABORTED);
+    if (signal?.aborted) throw new NovelDrawError('Отменено', ErrorType.ABORTED);
     const { references, unencoded } = resolvePresetVibes(preset, settings.vibeLibrary);
     if (unencoded.length) {
-        drawNotify.warning(`以下 Vibe 尚未编码，本次未应用（不扣编码费）：${unencoded.join('、')}。请在画图设置中点「点击编码」后再生成`, undefined, { timeOut: 6000 });
+        drawNotify.warning(`Эти Vibe ещё не закодированы и не были применены (плата за кодирование не списывается): ${unencoded.join(', ')}. Нажмите «Закодировать» в настройках рисования и повторите генерацию`, undefined, { timeOut: 6000 });
     }
     return references;
 }
@@ -978,7 +978,7 @@ function normalizeParamsPreset(preset, index) {
     const seed = rawSeed == null || String(rawSeed).trim() === '' ? -1 : Number(rawSeed);
     return {
         id: String(source.id || `params-${Date.now()}-${index}`),
-        name: String(source.name || `配置-${index + 1}`),
+        name: String(source.name || `Пресет-${index + 1}`),
         positivePrefix: String(source.positivePrefix || ''),
         negativePrefix: String(source.negativePrefix || ''),
         thumbnail: String(source.thumbnail || ''),
@@ -1109,7 +1109,7 @@ function normalizeSettings(saved = {}) {
         const isPov = isPovPromptPreset(preset.name);
         const normalized = {
             id: String(preset.id || `prompt-${Date.now()}-${index}`),
-            name: String(preset.name || `提示词预设 ${index + 1}`),
+            name: String(preset.name || `Пресет промптов ${index + 1}`),
             topSystem: typeof preset.topSystem === 'string'
                 ? preset.topSystem
                 : (isPov ? DEFAULT_PROMPT_CONFIG.topSystemPov : DEFAULT_PROMPT_CONFIG.topSystem),
@@ -1160,16 +1160,16 @@ async function loadSettings() {
         }
         if (promptUpgrade.upstreamPresetCount > 0) {
             const customNotice = promptUpgrade.customPresetCount > 0
-                ? `；其中 ${promptUpgrade.customPresetCount} 个自定义预设的旧规则已保留，请在提示词设置中检查`
+                ? `; старые правила в ${promptUpgrade.customPresetCount} пользовательских пресетах сохранены — проверьте их в настройках промптов`
                 : '';
-            drawNotify.info(`已升级 ${promptUpgrade.upstreamPresetCount} 个旧版 NovelAI 提示词预设${customNotice}`, undefined, { timeOut: 7000 });
+            drawNotify.info(`Обновлено старых пресетов промптов NovelAI: ${promptUpgrade.upstreamPresetCount}${customNotice}`, undefined, { timeOut: 7000 });
         }
         return settingsCache;
     } catch (e) {
         console.error('[NovelDraw] 加载设置失败:', e);
         settingsCache = null;
         settingsLoaded = false;
-        drawNotify.error('无法读取 NovelAI 配置，已禁止保存，请稍后重试', undefined, { timeOut: 5000 });
+        drawNotify.error('Не удалось прочитать настройки NovelAI, сохранение заблокировано. Повторите попытку позже', undefined, { timeOut: 5000 });
         throw e;
     }
 }
@@ -1240,10 +1240,10 @@ function saveSettings(s) {
 
 let settingsUpdateQueue = Promise.resolve();
 
-async function persistSettingsNow(s, okText = '已保存', { notify = true, silent = false, target = '' } = {}) {
+async function persistSettingsNow(s, okText = 'Сохранено', { notify = true, silent = false, target = '' } = {}) {
     if (!settingsLoaded) {
         console.error('[NovelDraw] 设置尚未成功加载，拒绝保存');
-        if (notify) postStatus('error', '配置尚未成功加载，已禁止保存', target);
+        if (notify) postStatus('error', 'Настройки ещё не загрузились, сохранение заблокировано', target);
         return false;
     }
     const next = normalizeSettings(s);
@@ -1278,7 +1278,7 @@ async function persistSettingsNow(s, okText = '已保存', { notify = true, sile
         }
 
         if (notify) {
-            postStatus('error', '保存失败', target);
+            postStatus('error', 'Не удалось сохранить', target);
         }
         settingsCache = previous;
         console.warn('[NovelDraw] persistSettings: FAILED without throw');
@@ -1287,13 +1287,13 @@ async function persistSettingsNow(s, okText = '已保存', { notify = true, sile
         console.error('[NovelDraw] persistSettings: FAILED', e);
         settingsCache = previous;
         if (notify) {
-            postStatus('error', `保存失败：${e?.message || '网络异常'}`, target);
+            postStatus('error', `Не удалось сохранить: ${e?.message || 'сетевая ошибка'}`, target);
         }
         return false;
     }
 }
 
-function persistSettings(s, okText = '已保存', options = {}) {
+function persistSettings(s, okText = 'Сохранено', options = {}) {
     const update = () => persistSettingsNow(s, okText, options);
     const result = settingsUpdateQueue.then(update, update);
     settingsUpdateQueue = result.catch((caughtError) => { console.warn({ source: import.meta.url, operation: "persistSettings" }, caughtError); });
@@ -1303,7 +1303,7 @@ function persistSettings(s, okText = '已保存', options = {}) {
 async function runSettingsPersistentUpdate(mutator, okText, options) {
     if (!settingsLoaded) {
         console.error('[NovelDraw] 设置尚未成功加载，拒绝保存');
-        if (options.notify !== false) postStatus('error', '配置尚未成功加载，已禁止保存', options.target || '');
+        if (options.notify !== false) postStatus('error', 'Настройки ещё не загрузились, сохранение заблокировано', options.target || '');
         return false;
     }
     const { notify = true, silent = false, target = '' } = options;
@@ -1327,17 +1327,17 @@ async function runSettingsPersistentUpdate(mutator, okText, options) {
             return true;
         }
         settingsCache = previous;
-        if (notify) postStatus('error', '保存失败', target);
+        if (notify) postStatus('error', 'Не удалось сохранить', target);
         return false;
     } catch (error) {
         settingsCache = previous;
         console.error('[NovelDraw] 更新设置失败:', error);
-        if (notify) postStatus('error', `保存失败：${error?.message || '配置写入失败'}`, target);
+        if (notify) postStatus('error', `Не удалось сохранить: ${error?.message || 'не удалось записать настройки'}`, target);
         return false;
     }
 }
 
-function updateSettingsPersistent(mutator, okText = '已保存', options = {}) {
+function updateSettingsPersistent(mutator, okText = 'Сохранено', options = {}) {
     const update = () => runSettingsPersistentUpdate(mutator, okText, options);
     const result = settingsUpdateQueue.then(update, update);
     settingsUpdateQueue = result.catch((caughtError) => { console.warn({ source: import.meta.url, operation: "updateSettingsPersistent" }, caughtError); });
@@ -1376,7 +1376,7 @@ function updateApiSettingsPersistent({ config, presetState, syncApiPreset = fals
     return result;
 }
 
-async function updateSharedSettingsPersistent(mutator, okText = '已保存', options = {}) {
+async function updateSharedSettingsPersistent(mutator, okText = 'Сохранено', options = {}) {
     const { notify = true, silent = false, target = '', editNovelReference = false } = options;
     const ok = await updateSharedDrawSettingsPersistent(mutator, okText, {
         notify: false,
@@ -1384,12 +1384,12 @@ async function updateSharedSettingsPersistent(mutator, okText = '已保存', opt
         editNovelReference,
     });
     if (notify) {
-        postStatus(ok ? 'success' : 'error', ok ? okText : '保存失败', target);
+        postStatus(ok ? 'success' : 'error', ok ? okText : 'Не удалось сохранить', target);
     }
     return ok;
 }
 
-async function saveSettingsAndToast(s, okText = '已保存') {
+async function saveSettingsAndToast(s, okText = 'Сохранено') {
     return persistSettings(s, okText);
 }
 
@@ -1411,20 +1411,20 @@ function compactPromptGuideOverrides(value) {
 }
 
 const NOVEL_QUICK_SIZE_OPTIONS = [
-    { value: 'default', label: '跟随预设' },
-    { value: 'auto', label: 'AI 自动（按构图）' },
-    { value: '832x1216', label: '832 x 1216 竖图' },
-    { value: '1216x832', label: '1216 x 832 横图' },
-    { value: '1024x1024', label: '1024 x 1024 方图' },
-    { value: '768x1280', label: '768 x 1280 大竖' },
-    { value: '1280x768', label: '1280 x 768 大横' },
+    { value: 'default', label: 'Как в пресете' },
+    { value: 'auto', label: 'Автоматически (ИИ, по композиции)' },
+    { value: '832x1216', label: '832 x 1216 вертикальная' },
+    { value: '1216x832', label: '1216 x 832 горизонтальная' },
+    { value: '1024x1024', label: '1024 x 1024 квадратная' },
+    { value: '768x1280', label: '768 x 1280 большая вертикальная' },
+    { value: '1280x768', label: '1280 x 768 большая горизонтальная' },
 ];
 
 function getQuickSettings() {
     const settings = getSettings();
     const presets = (settings.paramsPresets || []).map((preset) => ({
         value: String(preset.id || ''),
-        label: String(preset.name || '未命名'),
+        label: String(preset.name || 'Без названия'),
     })).filter((preset) => preset.value);
     return {
         provider: 'novelai',
@@ -1449,7 +1449,7 @@ async function updateQuickSettings(patch = {}) {
         if (Object.prototype.hasOwnProperty.call(patch, 'auto')) {
             settings.mode = patch.auto === true ? 'auto' : 'manual';
         }
-    }, '快捷设置已保存', { notify: false, silent: false });
+    }, 'Быстрые настройки сохранены', { notify: false, silent: false });
     if (!ok) {
         throw new Error('quick_settings_save_failed');
     }
@@ -1510,7 +1510,7 @@ async function ensureJSZip() {
             const c = setInterval(() => {
                 if (window.JSZip) { clearInterval(c); resolve(); return; }
                 waited += 50;
-                if (waited > 15000) { clearInterval(c); reject(new NovelDrawError('JSZip 加载超时', ErrorType.NETWORK)); }
+                if (waited > 15000) { clearInterval(c); reject(new NovelDrawError('Время загрузки JSZip истекло', ErrorType.NETWORK)); }
             }, 50);
         });
         return window.JSZip;
@@ -1520,7 +1520,7 @@ async function ensureJSZip() {
         const s = document.createElement('script');
         s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
         s.onload = () => resolve(window.JSZip);
-        s.onerror = () => { jsZipLoaded = false; reject(new NovelDrawError('JSZip 加载失败', ErrorType.NETWORK)); };
+        s.onerror = () => { jsZipLoaded = false; reject(new NovelDrawError('Не удалось загрузить JSZip', ErrorType.NETWORK)); };
         document.head.appendChild(s);
     });
 }
@@ -1667,10 +1667,10 @@ async function generateViaBackend({ url, legacyBaseUrl, apiKey, insecure, payloa
         }
     } catch (e) {
         if (e?.name === 'AbortError') throw e;
-        throw new NovelDrawError(`后端代发失败。${SERVER_PLUGIN_COPY.install}`, ErrorType.NETWORK);
+        throw new NovelDrawError(`Не удалось отправить запрос через сервер. ${SERVER_PLUGIN_COPY.install}`, ErrorType.NETWORK);
     }
     if (res.status === 404) {
-        throw imageHttpFailure(new NovelDrawError(`后端端点不存在。${SERVER_PLUGIN_COPY.install}`, ErrorType.NETWORK), 404);
+        throw imageHttpFailure(new NovelDrawError(`Конечная точка серверного плагина не существует. ${SERVER_PLUGIN_COPY.install}`, ErrorType.NETWORK), 404);
     }
     if (!res.ok) {
         throw backendTransportError(res.status, await res.text().catch(() => ''));
@@ -1678,20 +1678,20 @@ async function generateViaBackend({ url, legacyBaseUrl, apiKey, insecure, payloa
     const data = await res.json().catch(() => null);
     if (!data || typeof data !== 'object' || data.ok !== true) {
         const status = data?.status;
-        const msg = data?.error || '后端生图失败';
+        const msg = data?.error || 'Серверный плагин не смог сгенерировать картинку';
         if (data?.ok === false && Number.isInteger(status)) {
             const error = parseApiError(status, msg);
             error.upstreamResponse = true;
             throw error;
         }
-        if (data?.code === 'timeout') throw new NovelDrawError('请求超时', ErrorType.TIMEOUT);
+        if (data?.code === 'timeout') throw new NovelDrawError('Время запроса истекло', ErrorType.TIMEOUT);
         throw new NovelDrawError(msg, ErrorType.UNKNOWN);
     }
     if (typeof data.base64 !== 'string' || data.base64.length === 0) {
-        throw new NovelDrawError('后端返回的图片格式无效', ErrorType.PARSE);
+        throw new NovelDrawError('Серверный плагин вернул недопустимый формат картинки', ErrorType.PARSE);
     }
     if (!['image/png', 'image/jpeg', 'image/webp'].includes(data.mime)) {
-        throw new NovelDrawError('后端返回的图片类型无效', ErrorType.PARSE);
+        throw new NovelDrawError('Серверный плагин вернул недопустимый тип картинки', ErrorType.PARSE);
     }
     return formatImageBase64(data.base64, data.mime);
 }
@@ -1709,11 +1709,11 @@ async function generateV5ViaBackend({ url, apiKey, insecure, payload, signal, ti
         });
     } catch (error) {
         if (error?.name === 'AbortError') throw error;
-        throw new NovelDrawError(`V5 后端代发失败。${SERVER_PLUGIN_COPY.install}`, ErrorType.NETWORK);
+        throw new NovelDrawError(`Не удалось отправить запрос V5 через сервер. ${SERVER_PLUGIN_COPY.install}`, ErrorType.NETWORK);
     }
     if (response.status === 404) {
         throw imageHttpFailure(new NovelDrawError(
-            `V5 后端端点不存在。${SERVER_PLUGIN_COPY.install}`,
+            `Конечная точка V5 серверного плагина не существует. ${SERVER_PLUGIN_COPY.install}`,
             ErrorType.NETWORK,
         ), 404);
     }
@@ -1733,7 +1733,7 @@ function imageBytesToBase64(bytes) {
 }
 
 async function testApiConnection(apiKey, baseUrl, opts = {}) {
-    if (!apiKey) throw new NovelDrawError('请填写 API Key', ErrorType.AUTH);
+    if (!apiKey) throw new NovelDrawError('Укажите API-ключ', ErrorType.AUTH);
     const settings = getRuntimeSettings();
     const sendMode = opts.sendMode || settings.sendMode || 'frontend';
     const insecure = opts.insecure ?? settings.insecureTLS === true;
@@ -1783,12 +1783,12 @@ async function testApiConnection(apiKey, baseUrl, opts = {}) {
                 await res.body?.cancel?.().catch((caughtError) => { console.debug({ source: import.meta.url, operation: "testApiConnection" }, caughtError); });
                 res = await request(NAI_BACKEND_TEST);
             }
-            if (res.status === 404) throw new NovelDrawError(`后端端点不存在。${SERVER_PLUGIN_COPY.install}`, ErrorType.NETWORK);
+            if (res.status === 404) throw new NovelDrawError(`Конечная точка серверного плагина не существует. ${SERVER_PLUGIN_COPY.install}`, ErrorType.NETWORK);
             const data = await res.json().catch(() => null);
             if (data?.ok === true) return { success: true };
-            if (data?.status === 401) throw new NovelDrawError('API Key 无效', ErrorType.AUTH);
-            if (data?.code === 'timeout') throw new NovelDrawError('请求超时', ErrorType.TIMEOUT);
-            throw new NovelDrawError(data?.error || `返回: ${res.status}`, ErrorType.NETWORK);
+            if (data?.status === 401) throw new NovelDrawError('Недействительный API-ключ', ErrorType.AUTH);
+            if (data?.code === 'timeout') throw new NovelDrawError('Время запроса истекло', ErrorType.TIMEOUT);
+            throw new NovelDrawError(data?.error || `Ответ: ${res.status}`, ErrorType.NETWORK);
         }
 
         // 前端直连模式。
@@ -1805,12 +1805,12 @@ async function testApiConnection(apiKey, baseUrl, opts = {}) {
             body,
             signal: controller.signal,
         });
-        if (res.status === 401) throw new NovelDrawError('API Key 无效', ErrorType.AUTH);
+        if (res.status === 401) throw new NovelDrawError('Недействительный API-ключ', ErrorType.AUTH);
         if (res.status === 400 || res.status === 402 || res.ok) {
             await res.body?.cancel?.().catch((caughtError) => { console.debug({ source: import.meta.url, operation: "testApiConnection" }, caughtError); });
             return { success: true };
         }
-        throw new NovelDrawError(`返回: ${res.status}`, ErrorType.NETWORK);
+        throw new NovelDrawError(`Ответ: ${res.status}`, ErrorType.NETWORK);
     } catch (error) {
         throw handleFetchError(error);
     } finally {
@@ -1905,7 +1905,7 @@ async function executePreparedNovelRequest(prepared, requestConfig, signal) {
     const startedAt = Date.now();
 
     try {
-        if (signal?.aborted) throw new NovelDrawError('已取消', ErrorType.ABORTED);
+        if (signal?.aborted) throw new NovelDrawError('Отменено', ErrorType.ABORTED);
         const payload = prepared.characterReferenceFile
             ? characterReferenceContract.withCharacterReference(prepared.payload,
                 await loadCharacterReference(prepared.characterReferenceFile, controller.signal), createIdentifier())
@@ -1995,12 +1995,12 @@ export { decodeNovelBackendJobResult };
 function backendItemError(item) {
     // alreadyDelivered 的项是成功事实（早先已交付并 ACK 过），必须从画廊恢复而不是报错。
     if (item.alreadyDelivered === true) return null;
-    if (item.state === 'cancelled') return new NovelDrawError('已取消', ErrorType.ABORTED);
-    if (item.error?.code === 'timeout') return new NovelDrawError('请求超时', ErrorType.TIMEOUT);
+    if (item.state === 'cancelled') return new NovelDrawError('Отменено', ErrorType.ABORTED);
+    if (item.error?.code === 'timeout') return new NovelDrawError('Время запроса истекло', ErrorType.TIMEOUT);
     if (Number.isInteger(item.error?.status)) {
         return parseApiError(item.error.status, item.error.message || '');
     }
-    return new NovelDrawError(item.error?.message || '后端生图失败', ErrorType.UNKNOWN);
+    return new NovelDrawError(item.error?.message || 'Серверный плагин не смог сгенерировать картинку', ErrorType.UNKNOWN);
 }
 
 async function runNovelImageBatch({
@@ -2021,8 +2021,8 @@ async function runNovelImageBatch({
     const settings = getRuntimeSettings();
     const requestConfig = snapshotNovelRequestConfig(settings, generationConfig, DEFAULT_SETTINGS.timeout);
     const transportMode = recoverable ? resolveNovelImageTransport(requestConfig) : requestConfig.sendMode;
-    if (!requestConfig.apiKey) throw new NovelDrawError('请先配置 API Key', ErrorType.AUTH);
-    if (signal?.aborted) throw new NovelDrawError('已取消', ErrorType.ABORTED);
+    if (!requestConfig.apiKey) throw new NovelDrawError('Сначала настройте API-ключ', ErrorType.AUTH);
+    if (signal?.aborted) throw new NovelDrawError('Отменено', ErrorType.ABORTED);
     const prepared = compiledBatch
         ? compiledBatch.items.map(item => ({
             apiUrl: item.request.url,
@@ -2057,13 +2057,13 @@ async function runNovelImageBatch({
         } catch (error) {
             detachScope?.dispose();
             if (signal?.aborted || error?.name === 'AbortError') {
-                throw new NovelDrawError('已取消', ErrorType.ABORTED);
+                throw new NovelDrawError('Отменено', ErrorType.ABORTED);
             }
             throw handleFetchError(error);
         }
         if (!backendStatus.ready) {
             detachScope?.dispose();
-            throw new NovelDrawError('NovelAI 后端插件状态探测失败，请检查插件安装和网络连接', ErrorType.NETWORK);
+            throw new NovelDrawError('Не удалось получить состояние серверного плагина NovelAI. Проверьте установку плагина и подключение к сети', ErrorType.NETWORK);
         }
         if (transportMode === 'backend-job') {
             if (prepared.some(item => item.characterReferenceFile)) {
@@ -2143,7 +2143,7 @@ async function runNovelImageBatch({
                 });
             } catch (error) {
                 if (error?.detached === true || error?.code === 'PENDING_JOB_LEASE_LOST') throw error;
-                if (signal?.aborted) throw new NovelDrawError('已取消', ErrorType.ABORTED);
+                if (signal?.aborted) throw new NovelDrawError('Отменено', ErrorType.ABORTED);
                 if (error instanceof ImageBackendJobsError) {
                     const normalized = new NovelDrawError(
                         error.message,
@@ -2162,7 +2162,7 @@ async function runNovelImageBatch({
             return { mode: 'backend-job', outcomes, job: runResult.job, aborted: runResult.abortRequested };
         }
 
-        const message = '当前使用逐张后端发送（后台批量任务未开启）';
+        const message = 'Сейчас запросы отправляются через сервер по одной картинке (фоновые пакетные задачи выключены)';
         onStateChange?.('backend_legacy', { message });
     }
 
@@ -2216,7 +2216,7 @@ async function generateNovelImage({ scene, characterPrompts, negativePrompt, par
         onItemSettled: ({ error }) => { failure = error; },
     });
     if (image) return image;
-    throw failure || new NovelDrawError('NovelAI 未返回图片', ErrorType.UNKNOWN);
+    throw failure || new NovelDrawError('NovelAI не вернула картинку', ErrorType.UNKNOWN);
 }
 
 export const novelPublicGeneration = {
@@ -2371,7 +2371,7 @@ function setImageState(container, state) {
     container.querySelector('.xb-nd-indicator')?.remove();
     // eslint-disable-next-line no-unsanitized/method -- Static draw-owned markup, without user input.
     if (state === ImageState.SAVING) container.insertAdjacentHTML('afterbegin', IMAGE_SAVING_INDICATOR_HTML);
-    else if (state === ImageState.REFRESHING) container.insertAdjacentHTML('afterbegin', '<div class="xb-nd-indicator"><i class="fa-solid fa-rotate" aria-hidden="true"></i> 生成中...</div>');
+    else if (state === ImageState.REFRESHING) container.insertAdjacentHTML('afterbegin', '<div class="xb-nd-indicator"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Генерация...</div>');
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -2443,7 +2443,7 @@ function updateNavControls(container, currentIndex, total) {
         if (prevBtn) prevBtn.disabled = currentIndex >= total - 1;
         if (nextBtn) {
             nextBtn.disabled = false;
-            nextBtn.title = currentIndex === 0 ? '重新生成' : '下一版本';
+            nextBtn.title = currentIndex === 0 ? 'Сгенерировать заново' : 'Следующая версия';
         }
     }
     const wrap = container.querySelector('.xb-nd-img-wrap');
@@ -2676,7 +2676,7 @@ async function toggleEditPanel(container, show) {
         }
 
         scrollWrap.replaceChildren();
-        appendTagEditGroup(scrollWrap, { label: '场景', value: currentTags, type: 'scene' });
+        appendTagEditGroup(scrollWrap, { label: 'Сцена', value: currentTags, type: 'scene' });
         for (const group of getCharacterTagEditGroups(preview?.characterPrompts)) appendTagEditGroup(scrollWrap, group);
         if (btnsPanel) {
             btnsPanel.style.opacity = '0.3';
@@ -2732,7 +2732,7 @@ async function saveSingleImage(container) {
     if (currentState !== ImageState.PREVIEW) return;
     const messageId = parseInt(container.dataset.mesid);
     const preview = await getPreview(imgId);
-    if (!preview?.base64) { alert('图片数据丢失，请刷新'); return; }
+    if (!preview?.base64) { alert('Данные картинки потеряны, обновите страницу'); return; }
     setImageState(container, ImageState.SAVING);
     try {
         const charName = preview.characterName || getChatCharacterName();
@@ -2745,10 +2745,10 @@ async function saveSingleImage(container) {
         container.querySelector('img').src = getPreviewDisplayUrl(preview);
         setImageState(container, ImageState.SAVED);
         container.dataset.imgId = preview.imgId;
-        drawNotify.success(`已保存到: ${url}`, undefined, { timeOut: 5000 });
+        drawNotify.success(`Сохранено: ${url}`, undefined, { timeOut: 5000 });
     } catch (e) {
         console.error('[NovelDraw] 保存失败:', e);
-        alert('保存失败: ' + e.message);
+        alert('Не удалось сохранить: ' + e.message);
         setImageState(container, ImageState.PREVIEW);
     }
 }
@@ -2799,9 +2799,9 @@ function buildTextSourceGalleryMeta(options = {}) {
     const source = String(options.source || '').trim();
     if (source === 'ebook') {
         const bookId = String(options.bookId || '').trim();
-        const bookTitle = String(options.bookTitle || options.title || '未命名书稿').trim() || '未命名书稿';
+        const bookTitle = String(options.bookTitle || options.title || 'Рукопись без названия').trim() || 'Рукопись без названия';
         const chapterPath = String(options.chapterPath || '').trim();
-        const chapterTitle = String(options.chapterTitle || options.title || chapterPath || '章节').trim() || '章节';
+        const chapterTitle = String(options.chapterTitle || options.title || chapterPath || 'Глава').trim() || 'Глава';
         return {
             source,
             bookId,
@@ -2809,7 +2809,7 @@ function buildTextSourceGalleryMeta(options = {}) {
             chapterPath,
             chapterTitle,
             chatId: bookId ? `ebook:${bookId}` : 'ebook',
-            characterName: `电纸书 / ${bookTitle}`,
+            characterName: `Электронная книга / ${bookTitle}`,
             messageId: `ebook:${bookId || 'unknown'}:${chapterPath || chapterTitle}`,
         };
     }
@@ -2822,7 +2822,7 @@ function buildTextSourceGalleryMeta(options = {}) {
         return {
             source,
             chatId: sessionId || 'tavern',
-            characterName: String(options.characterName || '小白酒馆').trim() || '小白酒馆',
+            characterName: String(options.characterName || 'Таверна 小白X').trim() || 'Таверна 小白X',
             messageId: sessionId
                 ? `tavern:${sessionId}:${messageOrder ?? role}`
                 : `tavern:${messageOrder ?? role}`,
@@ -2856,9 +2856,9 @@ async function maybeAutoLearnFromTasks(tasks = [], settings = {}) {
         );
         if (!probe.changed) return;
         const parts = [];
-        if (probe.created.length) parts.push(`新角色: ${probe.created.join(', ')}`);
-        if (probe.updated.length) parts.push(`更新: ${probe.updated.join(', ')}`);
-        const msg = `已学习 ${parts.join(' | ')}`;
+        if (probe.created.length) parts.push(`Новые персонажи: ${probe.created.join(', ')}`);
+        if (probe.updated.length) parts.push(`Обновлены: ${probe.updated.join(', ')}`);
+        const msg = `Запомнено: ${parts.join(' | ')}`;
         const ok = await updateSharedSettingsPersistent((draft) => {
             const merged = mergeAutoLearnOps(characterLibraryFromSettings(draft), learnResult.ops, mergeOptions);
             if (merged.changed) draft.characterTags = merged.characters;
@@ -2971,7 +2971,7 @@ function detectNovelPresentCharacters(text, settings) {
 async function generateImagesFromText(options = {}) {
     const monitorGeneration = backendJobMonitors.captureGeneration();
     const text = String(options.text || '');
-    if (!text.trim()) throw new NovelDrawError('正文内容为空，无法配图', ErrorType.PARSE);
+    if (!text.trim()) throw new NovelDrawError('Текст пуст, иллюстрацию создать нельзя', ErrorType.PARSE);
     const galleryMeta = buildTextSourceGalleryMeta(options);
     const messageId = String(options.messageId || galleryMeta.messageId || `text:${Date.now()}`);
     const job = createGenerationJob(messageId, { scope: 'text' });
@@ -2993,13 +2993,13 @@ async function generateImagesFromText(options = {}) {
         const signal = job.controller.signal;
         const settings = cloneSettingsObject(getRuntimeSettings());
         const preset = cloneSettingsObject(getActiveParamsPreset());
-        if (!preset) throw new NovelDrawError('无可用的 NovelAI 参数预设', ErrorType.PARSE);
+        if (!preset) throw new NovelDrawError('Нет доступного пресета параметров NovelAI', ErrorType.PARSE);
 
         const filterRules = settings.messageFilterRules?.length
             ? settings.messageFilterRules
             : DEFAULT_MESSAGE_FILTER_RULES;
         const sceneSource = createSceneSource(text, { filterRules });
-        if (!sceneSource.content) throw new NovelDrawError('正文内容为空（可能被过滤规则清空）', ErrorType.PARSE);
+        if (!sceneSource.content) throw new NovelDrawError('Текст пуст (возможно, его убрали правила фильтрации)', ErrorType.PARSE);
 
         const presentCharacters = detectNovelPresentCharacters(sceneSource.content, settings);
         releaseReferences = holdNovelPlanningReferences(settings, preset, presentCharacters);
@@ -3007,7 +3007,7 @@ async function generateImagesFromText(options = {}) {
         const continuityText = '';
         job.phase = 'llm';
         options.onStateChange?.('llm', toScenePlannerProgress());
-        if (signal.aborted) throw new NovelDrawError('已取消', ErrorType.ABORTED);
+        if (signal.aborted) throw new NovelDrawError('Отменено', ErrorType.ABORTED);
 
         let tasks = [];
         try {
@@ -3023,11 +3023,11 @@ async function generateImagesFromText(options = {}) {
             });
         } catch (e) {
             console.error('[NovelDraw] 文本配图场景分析失败:', e);
-            if (signal.aborted) throw new NovelDrawError('已取消', ErrorType.ABORTED);
+            if (signal.aborted) throw new NovelDrawError('Отменено', ErrorType.ABORTED);
             throw e;
         }
 
-        if (signal.aborted) throw new NovelDrawError('已取消', ErrorType.ABORTED);
+        if (signal.aborted) throw new NovelDrawError('Отменено', ErrorType.ABORTED);
         await maybeAutoLearnFromTasks(tasks, settings);
 
         const images = new Array(tasks.length);
@@ -3214,7 +3214,7 @@ async function generateAndInsertImages({
         await loadSharedDrawSettings();
         const { ctx, message, messageId: liveId } = resolveFloorImageJobTarget(job, getContext());
         messageId = liveId;
-        if (!message) throw new NovelDrawError('消息不存在', ErrorType.PARSE);
+        if (!message) throw new NovelDrawError('Сообщение не существует', ErrorType.PARSE);
 
         const signal = job.controller.signal;
         const settings = cloneSettingsObject(getRuntimeSettings());
@@ -3227,7 +3227,7 @@ async function generateAndInsertImages({
             normalizeMessageSceneSourceText(message.mes),
             { filterRules },
         );
-        if (!sceneSource.content) throw new NovelDrawError('消息内容为空（可能被过滤规则清空）', ErrorType.PARSE);
+        if (!sceneSource.content) throw new NovelDrawError('Сообщение пусто (возможно, его убрали правила фильтрации)', ErrorType.PARSE);
 
         const presentCharacters = detectNovelPresentCharacters(sceneSource.content, settings);
 
@@ -3305,7 +3305,7 @@ async function generateAndInsertImages({
         job.phase = 'llm';
         onStateChange?.('llm', toScenePlannerProgress());
 
-        if (signal.aborted) throw new NovelDrawError('已取消', ErrorType.ABORTED);
+        if (signal.aborted) throw new NovelDrawError('Отменено', ErrorType.ABORTED);
 
         let tasks = [];
         try {
@@ -3316,7 +3316,7 @@ async function generateAndInsertImages({
                     // 换了楼层/分支就不再重试：这里会抛出原有的“原文或分支已变化”。
                     resolveFloorImageJobTarget(job, getContext());
                     const refreshed = createSceneSource(normalizeMessageSceneSourceText(message.mes), { filterRules });
-                    if (!refreshed.content) throw new NovelDrawError('消息内容为空（可能被过滤规则清空）', ErrorType.PARSE);
+                    if (!refreshed.content) throw new NovelDrawError('Сообщение пусто (возможно, его убрали правила фильтрации)', ErrorType.PARSE);
                     source = {
                         sceneSource: refreshed,
                         presentCharacters: detectNovelPresentCharacters(refreshed.content, settings),
@@ -3333,18 +3333,18 @@ async function generateAndInsertImages({
                     continuityText,
                     continuityRecords,
                 }));
-                if (signal.aborted) throw new NovelDrawError('已取消', ErrorType.ABORTED);
+                if (signal.aborted) throw new NovelDrawError('Отменено', ErrorType.ABORTED);
                 await maybeAutoLearnFromTasks(planned, settings);
                 return bindScenePlanSource(planned, source.sceneSource, normalizeMessageSceneSourceText(message.mes));
             }, { maxRetries: settings.plannerMaxRetries, signal, onStateChange });
         } catch (e) {
             console.error('[NovelDraw] 场景分析原始错误:', e);
             console.error('[NovelDraw] 错误详情:', { message: e?.message, code: e?.code, name: e?.name, stack: e?.stack });
-            if (signal.aborted) throw new NovelDrawError('已取消', ErrorType.ABORTED);
+            if (signal.aborted) throw new NovelDrawError('Отменено', ErrorType.ABORTED);
             throw e;
         }
 
-        if (signal.aborted) throw new NovelDrawError('已取消', ErrorType.ABORTED);
+        if (signal.aborted) throw new NovelDrawError('Отменено', ErrorType.ABORTED);
 
         if (manualSlots) {
             // 只把规划好的槽位和 TAG 落入正文与图库，不提交 NAI；每张由用户点击生成
@@ -3705,7 +3705,7 @@ function enqueueContinuityMemoryEdit(ctx, data) {
             await postContinuityMemory(isCurrentChat() ? scanned : null);
         } catch (error) {
             console.warn('[NovelDraw] 修改沿用角色着装记忆失败:', error);
-            postStatus('error', `修改服装记忆失败：${error.message || error}`);
+            postStatus('error', `Не удалось изменить память одежды: ${error.message || error}`);
         }
     });
     return continuityEditQueue;
@@ -3739,11 +3739,11 @@ function unsubscribeGroupPresetRefresh() {
 
 function describeGroupPresetApply(result) {
     if (result?.status === 'applied') {
-        return result.changed ? `已应用“${result.presetName}”：${result.changedCount} 个分组开关变化` : `“${result.presetName}”的分组开关已是目标状态，无变化`;
+        return result.changed ? `Пресет «${result.presetName}» применён: переключателей групп изменено — ${result.changedCount}` : `Переключатели групп уже соответствуют пресету «${result.presetName}», изменений нет`;
     }
-    if (result?.status === 'preset-missing') return '预设不存在，请刷新后重试';
-    if (result?.status === 'no-presets') return '还没有可应用的预设';
-    return `应用分组预设失败${result?.message ? `：${result.message}` : ''}`;
+    if (result?.status === 'preset-missing') return 'Пресет не существует. Обновите страницу и повторите попытку';
+    if (result?.status === 'no-presets') return 'Нет пресетов для применения';
+    return `Не удалось применить пресет групп${result?.message ? `: ${result.message}` : ''}`;
 }
 
 function getAgentSettingsSurfaceRoot() {
@@ -3840,7 +3840,7 @@ async function handleFrameMessage(event) {
         case 'SAVE_MODE': {
             await updateSettingsPersistent((settings) => {
                 settings.mode = data.mode || settings.mode;
-            }, '已保存');
+            }, 'Сохранено');
             observeBackgroundTask(import('./floating-panel.js').then(m => m.updateAutoModeUI?.()), { source: import.meta.url, operation: "handleFrameMessage" });
             break;
         }
@@ -3849,7 +3849,7 @@ async function handleFrameMessage(event) {
             const ok = await updateSettingsPersistent((settings) => {
                 if (typeof data.showFloorButton === 'boolean') settings.showFloorButton = data.showFloorButton;
                 if (typeof data.showFloatingButton === 'boolean') settings.showFloatingButton = data.showFloatingButton;
-            }, '已保存');
+            }, 'Сохранено');
             if (ok) {
                 const s = getSettings();
                 try {
@@ -3874,7 +3874,7 @@ async function handleFrameMessage(event) {
         case 'SAVE_API_KEY': {
             await updateSettingsPersistent((settings) => {
                 settings.apiKey = typeof data.apiKey === 'string' ? data.apiKey : settings.apiKey;
-            }, '已保存', { target: 'api' });
+            }, 'Сохранено', { target: 'api' });
             break;
         }
 
@@ -3918,11 +3918,11 @@ async function handleFrameMessage(event) {
                 : null;
             const providerOk = await updateSettingsPersistent((settings) => {
                 if (data.requestDelay?.min > 0 && data.requestDelay?.max > 0) settings.requestDelay = data.requestDelay;
-            }, '已保存', { notify: false, silent: false });
+            }, 'Сохранено', { notify: false, silent: false });
             const sharedOk = nextTimeout == null || await updateSharedSettingsPersistent((settings) => {
                 settings.timeout = nextTimeout;
-            }, '已保存', { notify: false, silent: false });
-            postStatus(providerOk && sharedOk ? 'success' : 'error', providerOk && sharedOk ? '已保存' : '保存失败', 'api');
+            }, 'Сохранено', { notify: false, silent: false });
+            postStatus(providerOk && sharedOk ? 'success' : 'error', providerOk && sharedOk ? 'Сохранено' : 'Не удалось сохранить', 'api');
             break;
         }
 
@@ -3930,8 +3930,8 @@ async function handleFrameMessage(event) {
             const nextDays = normalizeSharedCacheDays(data.cacheDays, getSharedDrawSettings().cacheDays);
             const ok = await updateSharedDrawSettingsPersistent((settings) => {
                 settings.cacheDays = nextDays;
-            }, '已保存', { notify: false, silent: false });
-            postStatus(ok ? 'success' : 'error', ok ? '已保存' : '保存失败', 'gallery');
+            }, 'Сохранено', { notify: false, silent: false });
+            postStatus(ok ? 'success' : 'error', ok ? 'Сохранено' : 'Не удалось сохранить', 'gallery');
             if (ok) observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
             break;
         }
@@ -3939,8 +3939,8 @@ async function handleFrameMessage(event) {
         case 'SAVE_IMAGE_TITLE_MODE': {
             const ok = await updateSharedDrawSettingsPersistent((settings) => {
                 settings.imageTitleMode = normalizeImageTitleMode(data.imageTitleMode);
-            }, '已保存', { notify: false, silent: false });
-            postStatus(ok ? 'success' : 'error', ok ? '已保存' : '保存失败', 'params');
+            }, 'Сохранено', { notify: false, silent: false });
+            postStatus(ok ? 'success' : 'error', ok ? 'Сохранено' : 'Не удалось сохранить', 'params');
             if (ok) invalidateDrawPreviews();
             break;
         }
@@ -3949,7 +3949,7 @@ async function handleFrameMessage(event) {
             const nextJpeg = data.saveAsJpeg === true;
             const ok = await updateSharedDrawSettingsPersistent((settings) => {
                 settings.saveAsJpeg = nextJpeg;
-            }, '已保存', { notify: false, silent: false });
+            }, 'Сохранено', { notify: false, silent: false });
             if (iframe.isConnected) postToIframe(iframe, {
                 type: 'STATUS', state: ok ? 'success' : 'error', target: 'jpeg',
                 text: ok ? GALLERY_JPEG_COPY.saved : GALLERY_JPEG_COPY.saveFailed,
@@ -3965,7 +3965,7 @@ async function handleFrameMessage(event) {
             const ok = await updateSharedDrawSettingsPersistent((settings) => {
                 setAutoSaveImages(settings, autoSaveImages);
                 settings.saveImagesByFolder = saveImagesByFolder;
-            }, '已保存', { notify: false, silent: false });
+            }, 'Сохранено', { notify: false, silent: false });
             if (iframe.isConnected) postToIframe(iframe, {
                 type: 'STATUS', state: ok ? 'success' : 'error', target: 'image-save',
                 text: ok ? IMAGE_SAVE_COPY.saved : IMAGE_SAVE_COPY.saveFailed,
@@ -4016,14 +4016,14 @@ async function handleFrameMessage(event) {
 
         case 'TEST_API': {
             try {
-                postStatus('loading', '测试中...', 'api');
+                postStatus('loading', 'Тестирование...', 'api');
                 await testApiConnection(data.apiKey, data.apiBaseUrl, {
                     sendMode: data.sendMode,
                     insecure: data.insecureTLS,
                     timeout: data.timeout,
                     model: data.model,
                 });
-                postStatus('success', '连接成功', 'api');
+                postStatus('success', 'Соединение установлено', 'api');
             } catch (e) {
                 postStatus('error', e?.message, 'api');
             }
@@ -4057,12 +4057,12 @@ async function handleFrameMessage(event) {
                 }, 'LittleWhiteBox-NovelDraw');
             } catch (error) {
                 console.error('[NovelDraw] ENCODE_VIBE 失败:', error);
-                postStatus('error', error?.message || 'Vibe 编码失败', 'vibe');
+                postStatus('error', error?.message || 'Не удалось закодировать Vibe', 'vibe');
                 if (iframe) postToIframe(iframe, {
                     type: 'ENCODE_VIBE_RESULT',
                     requestId: data.requestId,
                     ok: false,
-                    message: error?.message || 'Vibe 编码失败',
+                    message: error?.message || 'Не удалось закодировать Vibe',
                 }, 'LittleWhiteBox-NovelDraw');
             } finally {
                 const currentFrame = document.getElementById('xiaobaix-novel-draw-iframe');
@@ -4080,7 +4080,7 @@ async function handleFrameMessage(event) {
                     ...data.vibe, preferCharacterReference: preset.vibe?.preferCharacterReference,
                 });
             }, '', { notify: false, silent: true });
-            if (!ok) postStatus('error', 'Vibe 选择保存失败，请重试', 'vibe');
+            if (!ok) postStatus('error', 'Не удалось сохранить выбор Vibe, повторите попытку', 'vibe');
             break;
         }
 
@@ -4109,8 +4109,8 @@ async function handleFrameMessage(event) {
                         }),
                     } : preset);
                 }
-            }, '已保存', { target: 'params', notify: data.silent !== true });
-            if (!ok && data.silent) postStatus('error', '参数预设保存失败，请重试', 'params');
+            }, 'Сохранено', { target: 'params', notify: data.silent !== true });
+            if (!ok && data.silent) postStatus('error', 'Не удалось сохранить пресет параметров, повторите попытку', 'params');
             if (ok) {
                 if (!data.silent) observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
                 try {
@@ -4139,7 +4139,7 @@ async function handleFrameMessage(event) {
                     }
                 }
             }, '', { notify: false, silent: true });
-            if (!ok) postStatus('error', 'Vibe 库保存失败，请重试或导出备份', 'vibe');
+            if (!ok) postStatus('error', 'Не удалось сохранить библиотеку Vibe. Повторите попытку или экспортируйте резервную копию', 'vibe');
             break;
         }
 
@@ -4150,10 +4150,10 @@ async function handleFrameMessage(event) {
             const ok = await updateSettingsPersistent((settings) => {
                 const copy = cloneSettingsObject(base);
                 copy.id = id;
-                copy.name = (typeof data.name === 'string' && data.name.trim()) ? data.name.trim() : `配置-${settings.paramsPresets.length + 1}`;
+                copy.name = (typeof data.name === 'string' && data.name.trim()) ? data.name.trim() : `Пресет-${settings.paramsPresets.length + 1}`;
                 settings.paramsPresets.push(copy);
                 settings.selectedParamsPresetId = id;
-            }, '已创建', { target: 'params' });
+            }, 'Создано', { target: 'params' });
             if (ok) {
                 observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
                 try {
@@ -4180,15 +4180,15 @@ async function handleFrameMessage(event) {
                     settings.selectedParamsPresetId = pickNeighborAfterRemoval(ids, presetId);
                 }
                 deleteResult = 'deleted';
-            }, '已删除', { target: 'params', notify: false });
+            }, 'Удалено', { target: 'params', notify: false });
             if (!ok) {
-                postStatus('error', '保存失败', 'params');
+                postStatus('error', 'Не удалось сохранить', 'params');
             } else if (deleteResult === 'last') {
-                postStatus('error', '至少保留一个预设', 'params');
+                postStatus('error', 'Нужно оставить хотя бы один пресет', 'params');
             } else if (deleteResult === 'missing') {
-                postStatus('error', '要删除的预设已不存在', 'params');
+                postStatus('error', 'Пресет, который нужно удалить, больше не существует', 'params');
             } else {
-                postStatus('success', '已删除', 'params');
+                postStatus('success', 'Удалено', 'params');
             }
             if (ok) {
                 observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
@@ -4205,7 +4205,7 @@ async function handleFrameMessage(event) {
             const order = Array.isArray(data.order) ? data.order.map(String) : [];
             const ok = await updateSettingsPersistent((settings) => {
                 settings.paramsPresets = reorderPresetsByIds(settings.paramsPresets, order);
-            }, '已调整顺序', { target: 'params' });
+            }, 'Порядок изменён', { target: 'params' });
             if (ok) {
                 try {
                     const { refreshPresetSelect } = await import('./floating-panel.js');
@@ -4274,7 +4274,7 @@ async function handleFrameMessage(event) {
 
                     settings.paramsPresets.push(newPreset);
                     settings.selectedParamsPresetId = newPreset.id;
-                }, `已导入: ${newPreset.name}`, { target: 'params' });
+                }, `Импортировано: ${newPreset.name}`, { target: 'params' });
                 if (ok) {
                     await notifySettingsUpdated();
                     observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
@@ -4288,11 +4288,11 @@ async function handleFrameMessage(event) {
             const presetId = data.presetId || s.selectedParamsPresetId;
             const preset = s.paramsPresets.find(p => p.id === presetId);
             if (!preset) {
-                postStatus('error', '没有可导出的预设', 'params');
+                postStatus('error', 'Нет пресетов для экспорта', 'params');
                 break;
             }
             downloadPresetAsFile(preset);
-            postStatus('success', '已导出', 'params');
+            postStatus('success', 'Экспортировано', 'params');
             break;
         }
         case 'PRESET_THUMB_CANDIDATES': {
@@ -4310,7 +4310,7 @@ async function handleFrameMessage(event) {
                     requestId: data.requestId,
                     presetId: String(data.presetId || ''),
                     images: [],
-                    error: e?.message || '读取画廊失败',
+                    error: e?.message || 'Не удалось прочитать галерею',
                 }, 'LittleWhiteBox-NovelDraw');
             }
             break;
@@ -4329,11 +4329,11 @@ async function handleFrameMessage(event) {
                     if (!settings.promptPresets.some(p => p.id === data.id)) return;
                     presetFound = true;
                     settings.selectedPromptPresetId = data.id;
-                }, '已切换预设', { target: 'prompt-preset', notify: false });
+                }, 'Пресет переключён', { target: 'prompt-preset', notify: false });
                 const selected = ok && presetFound;
                 postStatus(
                     selected ? 'success' : 'error',
-                    selected ? '已切换预设' : ok ? '目标提示词预设已不存在' : '保存失败',
+                    selected ? 'Пресет переключён' : ok ? 'Целевой пресет промптов больше не существует' : 'Не удалось сохранить',
                     'prompt-preset',
                 );
                 if (!selected) {
@@ -4353,7 +4353,7 @@ async function handleFrameMessage(event) {
                 sourceFound = true;
                 const newPreset = {
                     id,
-                    name: (typeof data.name === 'string' && data.name.trim()) ? data.name.trim() : `提示词-${settings.promptPresets.length + 1}`,
+                    name: (typeof data.name === 'string' && data.name.trim()) ? data.name.trim() : `Промпты-${settings.promptPresets.length + 1}`,
                     topSystem: current?.topSystem ?? DEFAULT_PROMPT_CONFIG.topSystem,
                     sceneRules: current?.sceneRules ?? DEFAULT_PROMPT_CONFIG.sceneRules,
                     modelGuideOverrides: normalizeNovelPromptGuideOverrides(current?.modelGuideOverrides),
@@ -4363,10 +4363,10 @@ async function handleFrameMessage(event) {
                 if (layout) newPreset.layout = layout;
                 settings.promptPresets.push(newPreset);
                 settings.selectedPromptPresetId = id;
-            }, '已创建', { target: 'prompt-preset', notify: false });
+            }, 'Создано', { target: 'prompt-preset', notify: false });
             postStatus(
                 ok && sourceFound ? 'success' : 'error',
-                ok && sourceFound ? '已创建' : ok ? '源提示词预设已不存在' : '保存失败',
+                ok && sourceFound ? 'Создано' : ok ? 'Исходный пресет промптов больше не существует' : 'Не удалось сохранить',
                 'prompt-preset',
             );
             if (ok && sourceFound) observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
@@ -4382,16 +4382,16 @@ async function handleFrameMessage(event) {
                     keepToolBlocks: data.keepToolBlocks === true,
                 });
             } catch (error) {
-                postStatus('error', `导入失败：${error?.message || '模板格式无效'}`, 'prompt-preset');
+                postStatus('error', `Не удалось импортировать: ${error?.message || 'неверный формат шаблона'}`, 'prompt-preset');
                 break;
             }
             const id = generateSlotId();
             // layoutNotes 只是导入时的修复说明，不属于预设数据，不能随展开写进存储。
             const { layoutNotes = [], disabledToolBlocks = 0, ...presetFields } = imported;
             const importedText = [
-                layoutNotes.length ? `布局已自动修复：${layoutNotes.join('；')}` : '',
-                disabledToolBlocks ? `含 ${disabledToolBlocks} 条带自定义工具（代码）的消息，已先关闭：看过代码、确认可信再在“请求结构”里启用` : '',
-            ].filter(Boolean).reduce((text, note) => `${text}（${note}）`, '已导入为新预设');
+                layoutNotes.length ? `Структура автоматически исправлена: ${layoutNotes.join('; ')}` : '',
+                disabledToolBlocks ? `Сообщений с пользовательскими инструментами (кодом): ${disabledToolBlocks}; они пока выключены. Прочитайте код и, если он заслуживает доверия, включите их в «Структуре запроса»` : '',
+            ].filter(Boolean).reduce((text, note) => `${text}（${note}）`, 'Импортировано как новый пресет');
             const ok = await updateSettingsPersistent((settings) => {
                 settings.promptPresets.push({
                     id,
@@ -4423,15 +4423,15 @@ async function handleFrameMessage(event) {
                     settings.selectedPromptPresetId = pickNeighborAfterRemoval(ids, presetId);
                 }
                 deleteResult = 'deleted';
-            }, '已删除', { target: 'prompt-preset', notify: false });
+            }, 'Удалено', { target: 'prompt-preset', notify: false });
             if (!ok) {
-                postStatus('error', '保存失败', 'prompt-preset');
+                postStatus('error', 'Не удалось сохранить', 'prompt-preset');
             } else if (deleteResult === 'last') {
-                postStatus('error', '至少保留一个预设', 'prompt-preset');
+                postStatus('error', 'Нужно оставить хотя бы один пресет', 'prompt-preset');
             } else if (deleteResult === 'missing') {
-                postStatus('error', '要删除的预设已不存在', 'prompt-preset');
+                postStatus('error', 'Пресет, который нужно удалить, больше не существует', 'prompt-preset');
             } else {
-                postStatus('success', '已删除', 'prompt-preset');
+                postStatus('success', 'Удалено', 'prompt-preset');
             }
             if (ok) observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
             break;
@@ -4442,7 +4442,7 @@ async function handleFrameMessage(event) {
             const order = Array.isArray(data.order) ? data.order.map(String) : [];
             await updateSettingsPersistent((settings) => {
                 settings.promptPresets = reorderPresetsByIds(settings.promptPresets, order);
-            }, '已调整顺序', { target: 'prompt-preset' });
+            }, 'Порядок изменён', { target: 'prompt-preset' });
             break;
         }
 
@@ -4456,10 +4456,10 @@ async function handleFrameMessage(event) {
                     if (!preset) return;
                     presetFound = true;
                     preset.name = data.name.trim();
-                }, '已重命名', { target: 'prompt-preset', notify: false });
+                }, 'Переименовано', { target: 'prompt-preset', notify: false });
                 postStatus(
                     ok && presetFound ? 'success' : 'error',
-                    ok && presetFound ? '已重命名' : ok ? '目标提示词预设已不存在' : '保存失败',
+                    ok && presetFound ? 'Переименовано' : ok ? 'Целевой пресет промптов больше не существует' : 'Не удалось сохранить',
                     'prompt-preset',
                 );
                 observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
@@ -4492,11 +4492,11 @@ async function handleFrameMessage(event) {
                             if (layout) current.layout = layout; else delete current.layout;
                         }
                     }
-                }, '提示词预设已保存', { target: statusTarget, notify: false });
+                }, 'Пресет промптов сохранён', { target: statusTarget, notify: false });
                 const saved = ok && presetFound;
                 postStatus(
                     saved ? 'success' : 'error',
-                    saved ? '提示词预设已保存' : ok ? '目标提示词预设已不存在' : '保存失败',
+                    saved ? 'Пресет промптов сохранён' : ok ? 'Целевой пресет промптов больше не существует' : 'Не удалось сохранить',
                     statusTarget,
                 );
             }
@@ -4515,8 +4515,8 @@ async function handleFrameMessage(event) {
                     settings.worldbooks = { ...settings.worldbooks, ...clean };
                     if (!Array.isArray(settings.worldbooks.uploadedBooks)) settings.worldbooks.uploadedBooks = [];
                 }
-            }, '世界书配置已保存', { notify: false });
-            postStatus(ok ? 'success' : 'error', ok ? '世界书配置已保存' : '世界书配置保存失败', 'worldbook');
+            }, 'Настройки лорбука сохранены', { notify: false });
+            postStatus(ok ? 'success' : 'error', ok ? 'Настройки лорбука сохранены' : 'Не удалось сохранить настройки лорбука', 'worldbook');
             observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
             break;
         }
@@ -4543,11 +4543,11 @@ async function handleFrameMessage(event) {
                     }
                     settings.characterGroups = data.characterGroups;
                 }
-            }, '角色标签已保存', data.requestId ? { notify: false } : undefined);
+            }, 'Библиотека персонажей сохранена', data.requestId ? { notify: false } : undefined);
             // 页面持有预设的本地副本，之后保存会整份写回：先让它对齐，免得旧副本把新分组的“关”冲掉。
             if (ok && newGroupPresets) postStatus('success', '', 'group-presets', { presets: newGroupPresets });
             // 带 requestId 的是编辑区的自动保存：只回一条带 requestId 的回执（页面据此串行保存、更新状态栏），不占用全局状态栏。
-            if (data.requestId) postStatus(ok ? 'success' : 'error', ok ? '已保存' : '保存失败', 'char-tags', { requestId: data.requestId });
+            if (data.requestId) postStatus(ok ? 'success' : 'error', ok ? 'Сохранено' : 'Не удалось сохранить', 'char-tags', { requestId: data.requestId });
             // 页面已按同一规则恢复预设引用。成功只发保存状态，不用旧快照覆盖后续编辑。
             if (!ok && !data.requestId) await sendInitData();
             break;
@@ -4599,10 +4599,10 @@ async function handleFrameMessage(event) {
             const result = await saveGroupPresets(data.presets);
             if (result.saved) {
                 // 带上规范化后的预设：页面据此对齐本地显示（回执之前页面一直保留自己乐观更新的版本）。
-                postStatus('success', '分组预设已保存', 'group-presets', { seq, presets: result.presets });
+                postStatus('success', 'Пресеты групп сохранены', 'group-presets', { seq, presets: result.presets });
             } else {
-                const reason = result.message || (result.status === 'invalid' ? '预设数据格式不正确' : '保存失败');
-                postStatus('error', `分组预设保存失败：${reason}`, 'group-presets', { seq });
+                const reason = result.message || (result.status === 'invalid' ? 'Неверный формат данных пресета' : 'Не удалось сохранить');
+                postStatus('error', `Не удалось сохранить пресеты групп: ${reason}`, 'group-presets', { seq });
                 // 页面已乐观更新：失败时回推以回滚显示（同 SAVE_CHARACTER_TAGS）。
                 await sendInitData();
             }
@@ -4626,7 +4626,7 @@ async function handleFrameMessage(event) {
         case 'SAVE_PLANNER_RETRY': {
             const ok = await updateSharedSettingsPersistent((settings) => {
                 settings.plannerMaxRetries = data.plannerMaxRetries;
-            }, '重试次数已保存');
+            }, 'Число повторов сохранено');
             // 页面已在本地更新：成功时不回推，避免用可能过期的角色表覆盖页面状态、丢掉卡片里未保存的编辑；
             // 仅保存失败时回推以回滚页面显示（同 SAVE_CHARACTER_TAGS）。
             if (!ok) await sendInitData();
@@ -4641,7 +4641,7 @@ async function handleFrameMessage(event) {
                 settings.autoLearnMode = ['new_only', 'auto_update'].includes(data.autoLearnMode)
                     ? data.autoLearnMode : 'new_only';
                 if (typeof data.autoLearnGroupId === 'string') settings.autoLearnGroupId = data.autoLearnGroupId;
-            }, nextAutoLearnCharacters ? '自动学习已开启' : '自动学习已关闭');
+            }, nextAutoLearnCharacters ? 'Автозапоминание включено' : 'Автозапоминание выключено');
             observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
             break;
         }
@@ -4655,7 +4655,7 @@ async function handleFrameMessage(event) {
                     if (!db) break; // 被并发 OFF toggle 取消
                     const ok = await updateSharedSettingsPersistent((settings) => {
                         settings.danbooruLocalDB = true;
-                    }, `Danbooru 本地库已加载 (${db.length} 条)`);
+                    }, `Локальная база Danbooru загружена (${db.length} записей)`);
                     if (!ok) {
                         unloadLocalDanbooruDB();
                     }
@@ -4663,14 +4663,14 @@ async function handleFrameMessage(event) {
                     unloadLocalDanbooruDB();
                     await updateSharedSettingsPersistent((settings) => {
                         settings.danbooruLocalDB = false;
-                    }, 'Danbooru 本地库加载失败');
+                    }, 'Не удалось загрузить локальную базу Danbooru');
                     console.warn('[NovelDraw] Failed to load local Danbooru DB:', e);
                 }
             } else {
                 unloadLocalDanbooruDB();
                 await updateSharedSettingsPersistent((settings) => {
                     settings.danbooruLocalDB = false;
-                }, 'Danbooru 本地库已关闭');
+                }, 'Локальная база Danbooru выключена');
             }
             observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
             break;
@@ -4680,7 +4680,7 @@ async function handleFrameMessage(event) {
             const nextAuto = data.autoGenerateImages === true;
             await updateSharedSettingsPersistent((settings) => {
                 settings.autoGenerateImages = nextAuto;
-            }, nextAuto ? '已开启自动排队' : '已关闭自动排队，需逐张手动生成');
+            }, nextAuto ? 'Автоматическая очередь включена' : 'Автоматическая очередь выключена: каждую картинку нужно генерировать вручную');
             observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
             break;
         }
@@ -4689,7 +4689,7 @@ async function handleFrameMessage(event) {
             const enabled = !!data.enabled;
             await updateSettingsPersistent((settings) => {
                 settings.continuityEnabled = enabled;
-            }, enabled ? '沿用角色着装已开启' : '沿用角色着装已关闭');
+            }, enabled ? 'Сохранение одежды персонажа включено' : 'Сохранение одежды персонажа выключено');
             observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
             break;
         }
@@ -4698,7 +4698,7 @@ async function handleFrameMessage(event) {
             const limits = normalizeContinuityLimits({ continuityMaxFloors: data.maxFloors, continuityMaxEntries: data.maxEntries });
             await updateSettingsPersistent((settings) => {
                 Object.assign(settings, limits);
-            }, '服装记忆的读取范围已保存');
+            }, 'Область чтения памяти одежды сохранена');
             observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
             observeBackgroundTask(postContinuityMemory(), { source: import.meta.url, operation: 'handleFrameMessage' });
             break;
@@ -4707,7 +4707,7 @@ async function handleFrameMessage(event) {
         case 'CONTINUITY_MEMORY_REQUEST': {
             try { await postContinuityMemory(); } catch (error) {
                 console.warn('[NovelDraw] 读取沿用角色着装记忆失败:', error);
-                postStatus('error', `读取服装记忆失败：${error.message || error}`);
+                postStatus('error', `Не удалось прочитать память одежды: ${error.message || error}`);
             }
             break;
         }
@@ -4737,7 +4737,7 @@ async function handleFrameMessage(event) {
         case 'SAVE_MESSAGE_FILTER_RULES': {
             await updateSharedSettingsPersistent((settings) => {
                 settings.messageFilterRules = Array.isArray(data.rules) ? data.rules : [];
-            }, '过滤规则已保存', { target: 'filter' });
+            }, 'Правила фильтрации сохранены', { target: 'filter' });
             break;
         }
 
@@ -4762,14 +4762,14 @@ async function handleFrameMessage(event) {
         case 'CLEAR_EXPIRED_CACHE': {
             const n = await clearExpiredCache(getSharedDrawSettings().cacheDays);
             observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
-            postStatus('success', `已清理/瘦身 ${n} 条`, 'gallery');
+            postStatus('success', `Очищено или уменьшено записей: ${n}`, 'gallery');
             break;
         }
 
         case 'CLEAR_ALL_CACHE':
             await clearAllCache();
             observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
-            postStatus('success', '已清空', 'gallery');
+            postStatus('success', 'Очищено', 'gallery');
             break;
 
         case 'CONVERT_LEGACY_JPEG': {
@@ -4778,18 +4778,18 @@ async function handleFrameMessage(event) {
                 const stats = await convertLegacyPreviewsToJpeg({
                     onProgress: (done, total) => {
                         if (total > 10 && (done % 10 === 0 || done === total)) {
-                            postStatus('info', `舊圖轉換中… ${done}/${total}`, 'gallery');
+                            postStatus('info', `Преобразование старых картинок… ${done}/${total}`, 'gallery');
                         }
                     },
                 });
                 const savedMB = (stats.savedBytes / 1024 / 1024).toFixed(1);
                 postStatus('success',
-                    `已轉換 ${stats.converted} 張，節省 ${savedMB} MB${stats.failed ? `，失敗 ${stats.failed} 張` : ''}`,
+                    `Преобразовано картинок: ${stats.converted}, сэкономлено ${savedMB} MB${stats.failed ? `, не удалось: ${stats.failed}` : ''}`,
                     'gallery');
                 observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
             } catch (e) {
                 console.error('[NovelDraw] legacy JPEG conversion failed:', e);
-                postStatus('error', `轉換失敗：${e?.message || e}`, 'gallery');
+                postStatus('error', `Не удалось преобразовать: ${e?.message || e}`, 'gallery');
             } finally {
                 const iframe = document.getElementById('xiaobaix-novel-draw-iframe');
                 if (iframe) postToIframe(iframe, { type: 'CONVERT_LEGACY_DONE' }, 'LittleWhiteBox-NovelDraw');
@@ -4833,14 +4833,14 @@ async function handleFrameMessage(event) {
         case 'USE_GALLERY_IMAGE':
             // 这里没有任何设置变化，只回一个状态提示；不需要整页刷新。
             observeBackgroundTask(sendCacheData(), { source: import.meta.url, operation: "handleFrameMessage" });
-            postStatus('success', '已选择', 'gallery');
+            postStatus('success', 'Выбрано', 'gallery');
             break;
 
         case 'SAVE_GALLERY_IMAGE': {
             try {
                 const preview = await getPreview(data.imgId);
                 if (!preview?.base64) {
-                    postStatus('error', '图片数据不存在');
+                    postStatus('error', 'Данных картинки нет');
                     break;
                 }
                 const charName = preview.characterName || getChatCharacterName();
@@ -4861,10 +4861,10 @@ async function handleFrameMessage(event) {
                     if (iframe) postToIframe(iframe, { type: 'GALLERY_IMAGE_SAVED', imgId: data.imgId, savedUrl: url }, 'LittleWhiteBox-NovelDraw');
                 }
                 observeBackgroundTask(sendCacheData(), { source: import.meta.url, operation: "handleFrameMessage" });
-                drawNotify.success(`已保存: ${url}`, undefined, { timeOut: 5000 });
+                drawNotify.success(`Сохранено: ${url}`, undefined, { timeOut: 5000 });
             } catch (e) {
                 console.error('[NovelDraw] 保存失败:', e);
-                postStatus('error', '保存失败: ' + e.message);
+                postStatus('error', 'Не удалось сохранить: ' + e.message);
             }
             break;
         }
@@ -4926,7 +4926,7 @@ async function handleFrameMessage(event) {
                     if (iframe) postToIframe(iframe, { type: 'GALLERY_IMAGE_DELETED', imgId: data.imgId }, 'LittleWhiteBox-NovelDraw');
                 }
                 observeBackgroundTask(sendCacheData(), { source: import.meta.url, operation: "handleFrameMessage" });
-                drawNotify.success('已删除', undefined, { timeOut: 2500 });
+                drawNotify.success('Удалено', undefined, { timeOut: 2500 });
             } catch (e) {
                 console.error('[NovelDraw] 删除失败:', e);
                 postStatus('error', e.message, 'gallery-delete');
@@ -4938,31 +4938,31 @@ async function handleFrameMessage(event) {
             try {
                 const messageId = typeof data.messageId === 'number' ? data.messageId : findLastAIMessageId();
                 if (messageId < 0) {
-                    postStatus('error', '无AI消息');
+                    postStatus('error', 'Нет сообщений ИИ');
                     break;
                 }
                 const result = await generateAndInsertImages({
                     messageId,
                     onStateChange: (state, d) => {
-                        if (state === 'submitting') postStatus('loading', '提交后台...');
-                        if (state === 'accepted') postStatus('loading', '提交后台完成，可关闭页面');
-                        if (state === 'uncertain') postStatus('loading', '后台任务确认中...');
+                        if (state === 'submitting') postStatus('loading', 'Отправка в фоновые задачи...');
+                        if (state === 'accepted') postStatus('loading', 'Задача отправлена в фон, страницу можно закрыть');
+                        if (state === 'uncertain') postStatus('loading', 'Ожидание подтверждения фоновой задачи...');
                         if (state === 'progress') postStatus('loading', `${d.current}/${d.total}`);
-                        if (state === 'queued') postStatus('loading', d.ahead > 0 ? `排队中·前方 ${d.ahead}` : '排队中');
-                        if (state === 'cooldown') postStatus('loading', `冷却中 ${Math.max(0, (Number(d.cooldownUntil) - Date.now()) / 1000).toFixed(1)}s`);
-                        if (state === 'reconnecting') postStatus('loading', '后端重连中...');
-                        if (state === 'cancelling') postStatus('loading', '取消中...');
-                        if (state === 'backend_legacy') postStatus('loading', '后端兼容模式');
+                        if (state === 'queued') postStatus('loading', d.ahead > 0 ? `В очереди · впереди: ${d.ahead}` : 'В очереди');
+                        if (state === 'cooldown') postStatus('loading', `Пауза ${Math.max(0, (Number(d.cooldownUntil) - Date.now()) / 1000).toFixed(1)} с`);
+                        if (state === 'reconnecting') postStatus('loading', 'Переподключение к серверу...');
+                        if (state === 'cancelling') postStatus('loading', 'Отмена...');
+                        if (state === 'backend_legacy') postStatus('loading', 'Режим совместимости с серверным плагином');
                     }
                 });
                 if (result?.status === 'accepted') {
-                    postStatus('success', '提交后台完成，可关闭页面');
+                    postStatus('success', 'Задача отправлена в фон, страницу можно закрыть');
                 } else if (result?.status === 'uncertain') {
-                    postStatus('loading', '后台任务确认中，请勿重复提交');
+                    postStatus('loading', 'Фоновая задача ожидает подтверждения, не отправляйте её повторно');
                 } else if (result?.manual) {
-                    postStatus('success', `已规划 ${result.total} 张，逐张点击「生成」出图`);
+                    postStatus('success', `Запланировано картинок: ${result.total}. Нажимайте «Сгенерировать» для каждой`);
                 } else {
-                    postStatus('success', `完成! ${result.success} 张`);
+                    postStatus('success', `Готово! Картинок: ${result.success}`);
                 }
             } catch (e) {
                 postStatus('error', e?.message);
@@ -5047,7 +5047,7 @@ export async function initNovelDraw() {
     ]);
     if (initGeneration !== moduleLifecycleGeneration || window?.isXiaobaixEnabled === false) return false;
     if (!templatesOk || !guidesOk) {
-        drawNotify.error('NovelAI 提示词资源加载失败，已停止初始化', undefined, { timeOut: 5000 });
+        drawNotify.error('Не удалось загрузить ресурсы промптов NovelAI, инициализация остановлена', undefined, { timeOut: 5000 });
         return false;
     }
     let sharedDrawSettings;

@@ -31,7 +31,7 @@ function formatByteLimit(bytes) {
     for (const [unit, size] of units) {
         if (bytes >= size && bytes % size === 0) return `${bytes / size} ${unit}`;
     }
-    return `${bytes} 字节`;
+    return `${bytes} байт`;
 }
 
 function createAbortError() {
@@ -47,7 +47,7 @@ async function readStreamChunk(reader, signal) {
     } catch (error) {
         if (signal?.aborted) throw createAbortError();
         throw new NovelV5StreamError(
-            `NovelAI V5 响应流读取失败：${error?.message || '连接已中断'}`,
+            `Не удалось прочитать поток ответа NovelAI V5: ${error?.message || 'соединение прервано'}`,
             'V5_STREAM_READ_FAILED',
         );
     }
@@ -58,7 +58,7 @@ export async function readNovelV5ErrorText(response, maxBytes = DEFAULT_MAX_ERRO
     const declared = Number(response?.headers?.get?.('content-length'));
     if (Number.isSafeInteger(declared) && declared > limit) {
         await response?.body?.cancel?.().catch((caughtError) => { console.debug({ source: ERROR_SOURCE, operation: "readNovelV5ErrorText" }, caughtError); });
-        return `HTTP ${Number(response?.status) || 0}（错误响应超过 ${limit} 字节）`;
+        return `HTTP ${Number(response?.status) || 0} (ответ с ошибкой превышает ${limit} байт)`;
     }
     if (!response?.body?.getReader) {
         const text = await response?.text?.().catch(() => '');
@@ -95,7 +95,7 @@ export async function readNovelV5ErrorText(response, maxBytes = DEFAULT_MAX_ERRO
         offset += chunk.length;
     }
     const text = new TextDecoder().decode(merged);
-    return truncated ? `${text}\n…（错误响应已截断）` : text;
+    return truncated ? `${text}\n… (ответ с ошибкой обрезан)` : text;
 }
 
 export async function readNovelV5FinalImage(response, {
@@ -105,7 +105,7 @@ export async function readNovelV5FinalImage(response, {
     maxTotalBytes = DEFAULT_MAX_TOTAL_BYTES,
 } = {}) {
     if (typeof decode !== 'function') throw new TypeError('MessagePack decode function is required');
-    if (!response?.body?.getReader) throw new NovelV5StreamError('NovelAI V5 响应没有可读取的数据流');
+    if (!response?.body?.getReader) throw new NovelV5StreamError('В ответе NovelAI V5 нет потока данных для чтения');
     const reader = response.body.getReader();
     const abortReader = () => {
         void reader.cancel(createAbortError()).catch((caughtError) => { console.debug({ source: ERROR_SOURCE, operation: "abortReader" }, caughtError); });
@@ -126,7 +126,7 @@ export async function readNovelV5FinalImage(response, {
             const chunk = value instanceof Uint8Array ? value : new Uint8Array(value || 0);
             total += chunk.length;
             if (total > maxTotalBytes) {
-                throw new NovelV5StreamError(`NovelAI V5 响应超过 ${formatByteLimit(maxTotalBytes)} 限制`);
+                throw new NovelV5StreamError(`Ответ NovelAI V5 превышает лимит ${formatByteLimit(maxTotalBytes)}`);
             }
 
             let chunkOffset = 0;
@@ -141,7 +141,7 @@ export async function readNovelV5FinalImage(response, {
                     const frameLength = new DataView(header.buffer).getUint32(0, false);
                     headerOffset = 0;
                     if (!frameLength || frameLength > maxFrameBytes) {
-                        throw new NovelV5StreamError('NovelAI V5 返回了无效的 MessagePack 帧长度');
+                        throw new NovelV5StreamError('NovelAI V5 вернула недопустимую длину кадра MessagePack');
                     }
                     frame = new Uint8Array(frameLength);
                     frameOffset = 0;
@@ -157,38 +157,38 @@ export async function readNovelV5FinalImage(response, {
                 try {
                     event = decode(frame, { useBigInt64: true });
                 } catch (error) {
-                    throw new NovelV5StreamError(`NovelAI V5 MessagePack 解析失败：${error?.message || '未知错误'}`);
+                    throw new NovelV5StreamError(`Не удалось разобрать MessagePack NovelAI V5: ${error?.message || 'неизвестная ошибка'}`);
                 }
                 frame = null;
                 frameOffset = 0;
                 const eventType = String(eventField(event, 'event_type') || '');
                 if (eventType === 'error') {
                     throw new NovelV5StreamError(
-                        String(eventField(event, 'message') || 'NovelAI V5 生成失败'),
+                        String(eventField(event, 'message') || 'NovelAI V5 не смогла сгенерировать картинку'),
                         'V5_PROVIDER_ERROR',
                     );
                 }
                 const sampleIndex = Number(eventField(event, 'samp_ix'));
                 if (sampleIndex !== 0) {
-                    throw new NovelV5StreamError(`NovelAI V5 返回了意外的样本编号：${sampleIndex}`);
+                    throw new NovelV5StreamError(`NovelAI V5 вернула неожиданный номер образца: ${sampleIndex}`);
                 }
                 if (eventType === 'intermediate') continue;
                 if (eventType !== 'final') {
-                    throw new NovelV5StreamError(`NovelAI V5 返回了未知事件：${eventType || '(empty)'}`);
+                    throw new NovelV5StreamError(`NovelAI V5 вернула неизвестное событие: ${eventType || '(empty)'}`);
                 }
                 const image = eventField(event, 'image');
                 const bytes = image instanceof Uint8Array ? image : null;
                 if (!bytes?.length || !isPng(bytes)) {
-                    throw new NovelV5StreamError('NovelAI V5 final 事件没有有效的 PNG 图片');
+                    throw new NovelV5StreamError('В событии final NovelAI V5 нет допустимой картинки PNG');
                 }
                 await reader.cancel().catch((caughtError) => { console.debug({ source: ERROR_SOURCE, operation: "readNovelV5FinalImage" }, caughtError); });
                 return bytes;
             }
         }
         if (headerOffset || frame !== null) {
-            throw new NovelV5StreamError('NovelAI V5 响应在帧结束前被截断');
+            throw new NovelV5StreamError('Ответ NovelAI V5 обрезан до конца кадра');
         }
-        throw new NovelV5StreamError('NovelAI V5 响应结束，但没有 final 图片');
+        throw new NovelV5StreamError('Ответ NovelAI V5 завершён, но картинки в событии final нет');
     } finally {
         signal?.removeEventListener('abort', abortReader);
         reader.releaseLock?.();

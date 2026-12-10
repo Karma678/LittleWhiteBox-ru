@@ -42,7 +42,7 @@ export function resolvePresetVibes(preset, library) {
         const item = byId.get(selection.id);
         if (!item) continue;
         const encoding = item.encodings?.[vibeEncodingKey(modelKey, item.infoExtracted)];
-        if (!encoding) { unencoded.push(item.name || '未命名'); continue; }
+        if (!encoding) { unencoded.push(item.name || 'Без названия'); continue; }
         const strength = Number(selection.strength);
         references.push({
             encoding,

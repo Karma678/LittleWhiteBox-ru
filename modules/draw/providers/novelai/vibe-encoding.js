@@ -9,12 +9,12 @@ export function createVibeEncodingService({ readItem, encode, save }) {
         async run(input) {
             const item = readItem(input.id);
             const modelKey = getVibeModelKey(input.model);
-            if (!item || item.image !== input.image || !modelKey) throw new Error('参考图或模型已变更，请刷新后重试');
+            if (!item || item.image !== input.image || !modelKey) throw new Error('Референс или модель изменились, обновите страницу и повторите попытку');
             const informationExtracted = clampVibeInfoExtracted(input.informationExtracted);
             const key = vibeEncodingKey(modelKey, informationExtracted);
             const active = pending.get(item.id);
             if (active) {
-                if (active.key !== key) throw new Error('此参考图正在编码，请等待完成');
+                if (active.key !== key) throw new Error('Этот референс сейчас кодируется, дождитесь завершения');
                 return active.promise;
             }
             if (!input.force && item.encodings?.[key]) return { id: item.id, key, encoding: item.encodings[key], saved: true };

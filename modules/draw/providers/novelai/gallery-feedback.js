@@ -1,11 +1,11 @@
 export const GALLERY_FEEDBACK_COPY = Object.freeze({
-    savePolicy: '保存自动清理天数',
-    dismiss: '关闭提示',
-    refresh: '刷新',
-    refreshing: '刷新中',
-    refreshed: '图库已刷新',
-    refreshFailed: '图库刷新失败，请重试',
-    refreshTimedOut: '图库刷新超时，请重试',
+    savePolicy: 'Сохранить срок автоочистки',
+    dismiss: 'Скрыть подсказку',
+    refresh: 'Обновить',
+    refreshing: 'Обновление…',
+    refreshed: 'Галерея обновлена',
+    refreshFailed: 'Не удалось обновить галерею, повторите попытку',
+    refreshTimedOut: 'Время ожидания обновления галереи истекло, повторите попытку',
 });
 
 // Page-owned transient feedback: never occupies toolbar space or persists.

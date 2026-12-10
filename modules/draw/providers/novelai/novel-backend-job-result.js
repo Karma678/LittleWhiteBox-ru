@@ -33,14 +33,14 @@ export async function decodeNovelBackendJobResult({ response, kind }) {
     if (kind === 'msgpack-stream' && mime !== 'image/png') {
         return await rejectBackendResult(
             response,
-            `NovelAI V5 后台结果格式不兼容。${SERVER_PLUGIN_COPY.update}`,
+            `Формат фонового результата NovelAI V5 несовместим. ${SERVER_PLUGIN_COPY.update}`,
             'novelai_backend_result_contract_outdated',
         );
     }
     if (!IMAGE_MIME_TYPES.has(mime)) {
         return await rejectBackendResult(
             response,
-            `NovelAI 后台返回了不支持的图片格式：${mime || '(empty)'}`,
+            `Фоновая задача NovelAI вернула неподдерживаемый формат картинки: ${mime || '(empty)'}`,
             'novelai_backend_result_invalid',
         );
     }

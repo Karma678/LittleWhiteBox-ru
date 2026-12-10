@@ -982,24 +982,24 @@ button.nd-vibe-badge:disabled { cursor: default; }
          ═══════════════════════════════════════════════════════════════════════ -->
     <header class="app-header">
         <div class="header-logo"><i class="fa-solid fa-palette"></i><span>Novel Draw</span></div>
-        <div id="nd_badge" class="header-badge"><i class="fa-solid fa-circle"></i><span>未启用</span></div>
+        <div id="nd_badge" class="header-badge"><i class="fa-solid fa-circle"></i><span>Выключено</span></div>
         <span class="header-credit" id="nd_credits"></span>
         <div class="header-spacer"></div>
         <div class="header-toggles">
             <label class="header-toggle">
                 <input type="checkbox" id="nd_show_floor">
-                <span>楼层</span>
+                <span>У сообщений</span>
             </label>
             <label class="header-toggle">
                 <input type="checkbox" id="nd_show_floating">
-                <span>悬浮</span>
+                <span>Плавающая кнопка</span>
             </label>
         </div>
         <div class="header-mode">
-            <button data-mode="manual" class="active">手动</button>
-            <button data-mode="auto">自动</button>
+            <button data-mode="manual" class="active">Вручную</button>
+            <button data-mode="auto">Автоматически</button>
         </div>
-        <button aria-label="关闭绘图设置" id="nd_close" class="header-close">✕</button>
+        <button aria-label="Закрыть настройки рисования" id="nd_close" class="header-close">✕</button>
     </header>
 
     <div class="app-body">
@@ -1007,17 +1007,17 @@ button.nd-vibe-badge:disabled { cursor: default; }
              侧边栏
              ═══════════════════════════════════════════════════════════════════ -->
         <nav class="app-sidebar">
-            <div tabindex="0" role="button" class="nav-item active" data-view="test"><i class="fa-solid fa-flask"></i>快速测试</div>
-            <div tabindex="0" role="button" class="nav-item" data-view="api"><i class="fa-solid fa-key"></i>API 配置</div>
+            <div tabindex="0" role="button" class="nav-item active" data-view="test"><i class="fa-solid fa-flask"></i>Быстрый тест</div>
+            <div tabindex="0" role="button" class="nav-item" data-view="api"><i class="fa-solid fa-key"></i>Настройки API</div>
             <div class="nav-divider"></div>
-            <div tabindex="0" role="button" class="nav-item" data-view="params"><i class="fa-solid fa-sliders"></i>绘图参数</div>
-            <div tabindex="0" role="button" class="nav-item" data-view="llm"><i class="fa-solid fa-robot"></i>场景 Agent</div>
+            <div tabindex="0" role="button" class="nav-item" data-view="params"><i class="fa-solid fa-sliders"></i>Параметры рисования</div>
+            <div tabindex="0" role="button" class="nav-item" data-view="llm"><i class="fa-solid fa-robot"></i>Агент сцены</div>
             <div class="nav-divider"></div>
-            <div tabindex="0" role="button" class="nav-item" data-view="characters"><i class="fa-solid fa-user-group"></i>角色标签</div>
-            <div tabindex="0" role="button" class="nav-item" data-view="gallery"><i class="fa-solid fa-images"></i>图片管理</div>
+            <div tabindex="0" role="button" class="nav-item" data-view="characters"><i class="fa-solid fa-user-group"></i>Библиотека персонажей</div>
+            <div tabindex="0" role="button" class="nav-item" data-view="gallery"><i class="fa-solid fa-images"></i>Управление картинками</div>
             <div class="nav-divider"></div>
-            <div tabindex="0" role="button" class="nav-item nd-advanced-only" data-view="prompts"><i class="fa-solid fa-file-code"></i>提示词模板</div>
-            <div tabindex="0" role="button" class="nav-item" data-view="worldbook"><i class="fa-solid fa-book-atlas"></i>世界书</div>
+            <div tabindex="0" role="button" class="nav-item nd-advanced-only" data-view="prompts"><i class="fa-solid fa-file-code"></i>Шаблоны промптов</div>
+            <div tabindex="0" role="button" class="nav-item" data-view="worldbook"><i class="fa-solid fa-book-atlas"></i>Лорбук</div>
         </nav>
 
         <!-- ═══════════════════════════════════════════════════════════════════
@@ -1030,15 +1030,15 @@ button.nd-vibe-badge:disabled { cursor: default; }
                  ═══════════════════════════════════════════════════════════════ -->
             <div id="view-test" class="view active">
                 <div class="view-header">
-                    <h2 class="view-title">快速测试</h2>
+                    <h2 class="view-title">Быстрый тест</h2>
 
                 </div>
                 <div class="card">
                     <div class="form-group">
-                        <label class="form-label">测试 TAG</label>
+                        <label class="form-label">Промпт для теста</label>
                         <div class="input-row">
                             <input id="nd_test_tags" type="text" class="input" value="1girl, smile, upper body, simple background">
-                            <button id="nd_test_single" class="btn btn-primary"><i class="fa-solid fa-play"></i> 生成</button>
+                            <button id="nd_test_single" class="btn btn-primary"><i class="fa-solid fa-play"></i> Сгенерировать</button>
                         </div>
                     </div>
                     <div id="nd_preview" class="preview-box"><img id="nd_preview_img" alt=""><div id="nd_test_strip" class="nd-test-strip"></div></div>
@@ -1047,15 +1047,15 @@ button.nd-vibe-badge:disabled { cursor: default; }
                     <div id="nd_test_pages" hidden><button id="nd_test_previous" class="btn"></button> <button id="nd_test_next" class="btn"></button></div>
                     <p id="nd_test_history_error" role="status" hidden></p>
                     <button id="nd_test_reload" class="btn" hidden></button>
-                    <button id="nd_open_gallery" class="btn nd-gallery-link"><i class="fa-solid fa-images"></i> 打开画廊</button>
+                    <button id="nd_open_gallery" class="btn nd-gallery-link"><i class="fa-solid fa-images"></i> Открыть галерею</button>
                     <div id="nd_status" class="status-text"></div>
                 </div>
                 <div class="tip-box">
                     <i class="fa-solid fa-lightbulb"></i>
                     <div class="tip-text">
                         <div data-draw-usage=""></div>
-                        <div>悬浮菜单中的“绘图” 仅作用于最后一条AI消息。</div>
-                        <div>开启自动模式后，AI回复时会自动配图。</div>
+                        <div>Кнопка «Рисовать» в плавающем меню действует только на последнее сообщение ИИ.</div>
+                        <div>В автоматическом режиме иллюстрации к ответам ИИ создаются сами.</div>
                     </div>
                 </div>
             </div>
@@ -1065,7 +1065,7 @@ button.nd-vibe-badge:disabled { cursor: default; }
                  ═══════════════════════════════════════════════════════════════ -->
             <div id="view-api" class="view">
                 <div class="view-header">
-                    <h2 class="view-title">API 配置</h2>
+                    <h2 class="view-title">Настройки API</h2>
 
                 </div>
                 <fieldset id="nd_api_form" class="card" style="min-width:0;margin:0;" disabled>
@@ -1076,25 +1076,25 @@ button.nd-vibe-badge:disabled { cursor: default; }
                             <input id="nd_api_key" type="password" class="input" placeholder="pst-xxxxxxxx...">
                             <button id="nd_toggle_key" class="btn btn-icon"><i class="fa-solid fa-eye"></i></button>
                         </div>
-                        <p class="form-hint">仅存储在本地浏览器</p>
+                        <p class="form-hint">Хранится только в этом браузере</p>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">第三方端点 URL（可选）</label>
+                        <label class="form-label">URL стороннего сервера (необязательно)</label>
                         <div class="input-row">
                             <input id="nd_api_base_url" type="text" class="input" placeholder="https://image.novelai.net">
-                            <button id="nd_reset_base_url" class="btn btn-icon" title="重置为官方地址"><i class="fa-solid fa-rotate-left"></i></button>
+                            <button id="nd_reset_base_url" class="btn btn-icon" title="Вернуть официальный адрес"><i class="fa-solid fa-rotate-left"></i></button>
                         </div>
-                        <p class="form-hint">留空使用官方端点。推荐只填根地址（如 https://xxx.com）；插件会按当前模型选择 /ai/generate-image 或 /ai/generate-image-stream。</p>
+                        <p class="form-hint">Оставьте пустым, чтобы использовать официальный сервер. Рекомендуется указать только корневой адрес (например, https://xxx.com); плагин сам выберет /ai/generate-image или /ai/generate-image-stream под текущую модель.</p>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">发送方式</label>
+                        <label class="form-label">Способ отправки</label>
                         <div class="btn-group" id="nd_send_mode_group">
-                            <button type="button" class="btn nd-mode-btn" data-send-mode="frontend"><i class="fa-solid fa-globe"></i> 前端直连</button>
-                            <button type="button" class="btn nd-mode-btn" data-send-mode="backend"><i class="fa-solid fa-server"></i> 后端发送</button>
+                            <button type="button" class="btn nd-mode-btn" data-send-mode="frontend"><i class="fa-solid fa-globe"></i> Напрямую из браузера</button>
+                            <button type="button" class="btn nd-mode-btn" data-send-mode="backend"><i class="fa-solid fa-server"></i> Через сервер</button>
                         </div>
                         <div id="nd_backend_options" class="nd-backend-options hidden">
-                            <label class="nd-backend-option"><input type="checkbox" id="nd_insecure_tls"><span>忽略证书验证<small>仅在连接自签证书端点时勾选</small></span></label>
-                            <label class="nd-backend-option"><input type="checkbox" id="nd_use_backend_jobs"><span>使用小白X后台任务<small>场景分析与批量出图</small></span></label>
+                            <label class="nd-backend-option"><input type="checkbox" id="nd_insecure_tls"><span>Игнорировать проверку сертификата<small>Отмечайте только при подключении к серверу с самоподписанным сертификатом</small></span></label>
+                            <label class="nd-backend-option"><input type="checkbox" id="nd_use_backend_jobs"><span>Использовать фоновые задачи 小白X<small>Анализ сцены и пакетная генерация</small></span></label>
 
                             <!-- 后端插件状态栏（仅后端发送模式显示） -->
                             <div id="nd_backend_panel" class="nd-backend-panel hidden">
@@ -1102,11 +1102,11 @@ button.nd-vibe-badge:disabled { cursor: default; }
                                     <span id="nd_backend_dot" class="nd-status-dot"></span>
                                     <span id="nd_backend_status_text" class="nd-status-txt"></span>
                                     <span id="nd_backend_guide"></span>
-                                    <button id="nd_backend_recheck" class="btn btn-sm" type="button"><i class="fa-solid fa-rotate"></i> 重新检测</button>
+                                    <button id="nd_backend_recheck" class="btn btn-sm" type="button"><i class="fa-solid fa-rotate"></i> Проверить снова</button>
                                 </div>
                             </div>
                         </div>
-                        <p class="form-hint">前端直连：浏览器直接请求（需对方支持 CORS + 有效证书）。后端发送：由酒馆后端代发，可绕过 CORS 与自签证书。</p>
+                        <p class="form-hint">Напрямую из браузера: запросы отправляет браузер (на стороне сервера нужны CORS и действующий сертификат). Через сервер: запросы отправляет сервер SillyTavern, что позволяет обойти CORS и проблему самоподписанных сертификатов.</p>
                     </div>
                     <div class="form-group">
                         <div class="auto-learn-toggle-row">
@@ -1114,23 +1114,23 @@ button.nd-vibe-badge:disabled { cursor: default; }
                                 <input type="checkbox" id="nd_auto_generate_images">
                                 <span class="toggle-slider"></span>
                             </label>
-                            <span>自动排队生图</span>
+                            <span>Автоматическая очередь генерации</span>
                         </div>
-                        <p class="form-hint" style="margin-left:44px;margin-top:4px;">关闭后 TAG 仍照常生成，每张图需手动点「生成」才扣点数，不合适的画面可跳过；与「后台任务」互斥，关闭时后台任务自动让路</p>
+                        <p class="form-hint" style="margin-left:44px;margin-top:4px;">Если выключено, теги всё равно создаются, но каждая картинка генерируется только по нажатию «Сгенерировать» (Anlas списываются тогда же), и неподходящие сцены можно пропустить. Несовместимо с фоновыми задачами: при выключении они отключаются</p>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">超时时间 (秒)</label>
+                            <label class="form-label">Таймаут (сек.)</label>
                             <input id="nd_timeout" type="number" class="input" value="60">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">请求间隔 (毫秒)</label>
+                            <label class="form-label">Интервал запросов (мс)</label>
                             <input id="nd_delay" type="text" class="input" value="15000-30000">
                         </div>
                     </div>
                     <div class="btn-group" style="margin-top: 16px;">
-                        <button id="nd_save_api" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> 保存</button>
-                        <button id="nd_test_api" class="btn"><i class="fa-solid fa-plug"></i> 测试连接</button>
+                        <button id="nd_save_api" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Сохранить</button>
+                        <button id="nd_test_api" class="btn"><i class="fa-solid fa-plug"></i> Проверить соединение</button>
                     </div>
                     <div id="nd_api_status" class="status-text"></div>
                 </fieldset>
@@ -1141,20 +1141,20 @@ button.nd-vibe-badge:disabled { cursor: default; }
                  ═══════════════════════════════════════════════════════════════ -->
             <div id="view-params" class="view">
                 <div class="view-header">
-                    <h2 class="view-title">绘图参数</h2>
+                    <h2 class="view-title">Параметры рисования</h2>
 
                 </div>
 
                 <div class="card preset-list-card">
                     <div class="preset-list-header">
                         <div class="preset-list-title">
-                            <button id="nd_params_collapse" class="preset-list-toggle" type="button" title="折叠 / 展开" aria-label="折叠参数预设列表" aria-expanded="true"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
-                            <div class="card-title">参数预设</div>
+                            <button id="nd_params_collapse" class="preset-list-toggle" type="button" title="Свернуть / развернуть" aria-label="Свернуть список пресетов параметров" aria-expanded="true"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                            <div class="card-title">Пресет параметров</div>
                         </div>
                         <div class="btn-group">
-                            <button id="nd_params_add" class="btn" title="以当前选中的预设为底新建一个"><i class="fa-solid fa-plus"></i> 新建</button>
-                            <button id="nd_params_cloud" class="btn" title="云端预设" style="color:var(--warning);"><i class="fa-solid fa-cloud-arrow-down"></i> 云端预设</button>
-                            <button id="nd_params_save" class="btn btn-primary" title="保存当前预设"><i class="fa-solid fa-floppy-disk"></i> 保存</button>
+                            <button id="nd_params_add" class="btn" title="Создать новый на основе выбранного пресета"><i class="fa-solid fa-plus"></i> Создать</button>
+                            <button id="nd_params_cloud" class="btn" title="Облачный пресет" style="color:var(--warning);"><i class="fa-solid fa-cloud-arrow-down"></i> Облачный пресет</button>
+                            <button id="nd_params_save" class="btn btn-primary" title="Сохранить текущий пресет"><i class="fa-solid fa-floppy-disk"></i> Сохранить</button>
                         </div>
                     </div>
                     <div id="nd_params_list" class="preset-list" role="list"></div>
@@ -1162,57 +1162,57 @@ button.nd-vibe-badge:disabled { cursor: default; }
                 </div>
 
                 <div class="card">
-                    <div class="card-title">全局标签</div>
+                    <div class="card-title">Общие теги</div>
                     <div class="form-group">
-                        <label class="form-label">正向固定 / 画风固定</label>
+                        <label class="form-label">Фиксированный позитив / фиксированный стиль</label>
                         <textarea id="nd_positive" class="input" rows="3" placeholder="masterpiece, best quality..."></textarea>
-                        <p class="form-hint">想稳定画风，请把固定风格、画师、年代、渲染方式等写在这里；LLM 只负责补当前剧情场景。</p>
+                        <p class="form-hint">Чтобы стиль был стабильным, укажите здесь фиксированный стиль, художников, эпоху, способ отрисовки и т. п.; LLM будет добавлять только сцену текущего сюжета.</p>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">负向固定</label>
+                        <label class="form-label">Фиксированный негатив</label>
                         <textarea id="nd_negative" class="input" rows="3" placeholder="lowres, bad anatomy..."></textarea>
-                        <p class="form-hint">鬼图、畸形、风格污染相关的排除词也建议固定在这里。</p>
+                        <p class="form-hint">Слова исключения, связанные с уродствами, деформациями и смешением стилей, тоже рекомендуется зафиксировать здесь.</p>
                     </div>
                     <!-- 缩略图不再走表单：在上方预设网格卡片右上角「…」菜单里「更换缩略图」（画廊选图 / 本地上传）。 -->
                 </div>
 
                 <div class="card">
-                    <div class="card-title">模型与采样</div>
+                    <div class="card-title">Модель и сэмплинг</div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">模型</label>
+                            <label class="form-label">Модель</label>
                             <select id="nd_model_sel" class="input">
                                 <option value="nai-diffusion-5-full">NAI V5 Full</option>
-                                <option value="nai-diffusion-5-full-medium">NAI V5 Full Medium（省点·14步）</option>
+                                <option value="nai-diffusion-5-full-medium">NAI V5 Full Medium (экономит Anlas, 14 шагов)</option>
                                 <option value="nai-diffusion-5-curated">NAI V5 Curated</option>
                                 <option value="nai-diffusion-4-5-full">NAI V4.5 Full</option>
                                 <option value="nai-diffusion-4-5-curated">NAI V4.5 Curated</option>
                                 <option value="nai-diffusion-4-full">NAI V4 Full</option>
                                 <option value="nai-diffusion-3">NAI V3</option>
                                 <option value="nai-diffusion-furry-3">Furry V3</option>
-                                <option value="custom">自定义...</option>
+                                <option value="custom">Свой...</option>
                             </select>
-                            <input id="nd_model" type="text" class="input hidden" placeholder="模型ID" style="margin-top:6px;">
+                            <input id="nd_model" type="text" class="input hidden" placeholder="ID модели" style="margin-top:6px;">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">采样器</label>
+                            <label class="form-label">Сэмплер</label>
                             <select id="nd_sampler_sel" class="input">
                                 <option value="k_euler_ancestral">Euler Ancestral</option>
                                 <option value="k_euler">Euler</option>
                                 <option value="k_dpmpp_2m">DPM++ 2M</option>
                                 <option value="k_dpmpp_sde">DPM++ SDE</option>
                                 <option value="ddim">DDIM</option>
-                                <option value="custom">自定义...</option>
+                                <option value="custom">Свой...</option>
                             </select>
                             <input id="nd_sampler" type="text" class="input hidden" style="margin-top:6px;">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">调度器</label>
+                            <label class="form-label">Планировщик</label>
                             <select id="nd_scheduler_sel" class="input">
                                 <option value="native">Native</option>
                                 <option value="karras">Karras</option>
                                 <option value="exponential">Exponential</option>
-                                <option value="custom">自定义...</option>
+                                <option value="custom">Свой...</option>
                             </select>
                             <input id="nd_scheduler" type="text" class="input hidden" style="margin-top:6px;">
                         </div>
@@ -1220,17 +1220,17 @@ button.nd-vibe-badge:disabled { cursor: default; }
                 </div>
 
                 <div class="card">
-                    <div class="card-title nd-vibe-title">✨ Vibe 氛围转移<span class="nd-info-tip" tabindex="0"><i class="fa-solid fa-circle-info"></i><span class="nd-info-tip-body"><span class="nd-info-tip-lead">勾选参考图和调整强度会即时保存到当前预设。</span><span class="nd-info-tip-item">Vibe 组用于一次套用多张参考图。修改组不会改变其他预设已经套用的选择。</span><span class="nd-info-tip-item">编码消耗 Anlas 点数，只在手动点击时发起。</span></span></span><span id="nd_vibe_model_hint" class="form-hint" style="display:inline;margin-left:8px;"></span></div>
+                    <div class="card-title nd-vibe-title">✨ Vibe Transfer<span class="nd-info-tip" tabindex="0"><i class="fa-solid fa-circle-info"></i><span class="nd-info-tip-body"><span class="nd-info-tip-lead">Отметки референсов и изменение силы сразу сохраняются в текущем пресете.</span><span class="nd-info-tip-item">Группа Vibe позволяет применить сразу несколько референсов. Изменение группы не меняет выбор, уже применённый в других пресетах.</span><span class="nd-info-tip-item">Кодирование списывает Anlas и запускается только вручную.</span></span></span><span id="nd_vibe_model_hint" class="form-hint" style="display:inline;margin-left:8px;"></span></div>
 
                     <!-- Vibe 组保存栏：下拉选组即套用勾选/强度；＋另存新组，✏重命名，💾覆盖保存当前组，🗑删组 -->
                     <div class="nd-vibe-group-bar">
                         <select id="nd_vibe_group_sel" class="input"></select>
-                        <button type="button" class="nd-vibe-group-btn" id="nd_vibe_group_saveas" title="把当前勾选与强度另存为新 Vibe 组"><i class="fa-solid fa-plus"></i></button>
-                        <button type="button" class="nd-vibe-group-btn" id="nd_vibe_group_rename" title="重命名当前组" disabled><i class="fa-solid fa-pen"></i></button>
-                        <button type="button" class="nd-vibe-group-btn primary" id="nd_vibe_group_save" title="无选中组时＝另存新组；有选中组时＝覆盖保存当前组"><i class="fa-solid fa-floppy-disk"></i></button>
-                        <button type="button" class="nd-vibe-group-btn danger" id="nd_vibe_group_del" title="删除当前组（组内参考图仍保留）" disabled><i class="fa-solid fa-trash-can"></i></button>
-                        <button type="button" class="nd-vibe-group-btn" id="nd_vibe_group_export" title="导出当前组（含组内原图与编码，换机免重花点数）" disabled><i class="fa-solid fa-file-export"></i></button>
-                        <label class="nd-vibe-group-btn" title="导入 Vibe / 组文件（.json，含编码）" style="cursor:pointer;">
+                        <button type="button" class="nd-vibe-group-btn" id="nd_vibe_group_saveas" title="Сохранить текущие отметки и силу как новую группу Vibe"><i class="fa-solid fa-plus"></i></button>
+                        <button type="button" class="nd-vibe-group-btn" id="nd_vibe_group_rename" title="Переименовать текущую группу" disabled><i class="fa-solid fa-pen"></i></button>
+                        <button type="button" class="nd-vibe-group-btn primary" id="nd_vibe_group_save" title="Если группа не выбрана — сохранить как новую группу; если выбрана — перезаписать текущую группу"><i class="fa-solid fa-floppy-disk"></i></button>
+                        <button type="button" class="nd-vibe-group-btn danger" id="nd_vibe_group_del" title="Удалить текущую группу (референсы в ней сохраняются)" disabled><i class="fa-solid fa-trash-can"></i></button>
+                        <button type="button" class="nd-vibe-group-btn" id="nd_vibe_group_export" title="Экспортировать текущую группу (с исходными картинками и кодировками; на другом устройстве Anlas заново тратить не придётся)" disabled><i class="fa-solid fa-file-export"></i></button>
+                        <label class="nd-vibe-group-btn" title="Импортировать файл Vibe или группы (.json, с кодировками)" style="cursor:pointer;">
                             <i class="fa-solid fa-file-import"></i>
                             <input type="file" id="nd_vibe_import_file" accept="application/json,.json" multiple hidden>
                         </label>
@@ -1248,22 +1248,22 @@ button.nd-vibe-badge:disabled { cursor: default; }
                 </div>
 
                 <div class="card">
-                    <div class="card-title">尺寸与参数</div>
+                    <div class="card-title">Размер и параметры</div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">尺寸预设</label>
+                            <label class="form-label">Пресет размера</label>
                             <select id="nd_size_preset" class="input">
-                                <option value="auto">AI 自动（按构图）</option>
-                                <option value="832x1216">832×1216 竖图</option>
-                                <option value="1216x832">1216×832 横图</option>
-                                <option value="1024x1024">1024×1024 方图</option>
-                                <option value="768x1280">768×1280 竖图</option>
-                                <option value="1280x768">1280×768 横图</option>
-                                <option value="custom">自定义...</option>
+                                <option value="auto">Автоматически (ИИ, по композиции)</option>
+                                <option value="832x1216">832×1216 вертикальная</option>
+                                <option value="1216x832">1216×832 горизонтальная</option>
+                                <option value="1024x1024">1024×1024 квадратная</option>
+                                <option value="768x1280">768×1280 вертикальная</option>
+                                <option value="1280x768">1280×768 горизонтальная</option>
+                                <option value="custom">Свой...</option>
                             </select>
                             <div id="nd_custom_size" class="input-row hidden" style="margin-top:6px;">
-                                <input id="nd_width" type="number" class="input" placeholder="宽度">
-                                <input id="nd_height" type="number" class="input" placeholder="高度">
+                                <input id="nd_width" type="number" class="input" placeholder="Ширина">
+                                <input id="nd_height" type="number" class="input" placeholder="Высота">
                             </div>
                         </div>
                         <div class="form-group">
@@ -1278,45 +1278,45 @@ button.nd-vibe-badge:disabled { cursor: default; }
                 </div>
 
                 <div class="card">
-                    <div class="card-title">图片显示</div>
+                    <div class="card-title">Отображение картинок</div>
                     <div class="form-group">
-                        <label class="form-label" for="nd_image_title_mode">图片标题</label>
+                        <label class="form-label" for="nd_image_title_mode">Заголовок картинки</label>
                         <select id="nd_image_title_mode" class="input">
-                            <option value="none">不显示</option>
-                            <option value="overlay">图上标题</option>
-                            <option value="collapse">可折叠标题</option>
+                            <option value="none">Не показывать</option>
+                            <option value="overlay">Заголовок на картинке</option>
+                            <option value="collapse">Сворачиваемый заголовок</option>
                         </select>
-                        <p class="form-hint">切换即保存，适用于所有绘图方式。</p>
+                        <p class="form-hint">Переключение сохраняется сразу и действует для всех способов рисования.</p>
                     </div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">数量限制</div>
-                    <p class="form-hint">指定 LLM 应规划的图片数量和每张图角色数 (0 = 不指定)</p>
+                    <div class="card-title">Ограничения количества</div>
+                    <p class="form-hint">Укажите, сколько картинок LLM должна спланировать и сколько персонажей может быть на каждой (0 = не ограничивать)</p>
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">要求出图数</label>
-                            <input id="nd_max_images" type="number" class="input" min="0" max="20" value="2" title="0=不指定">
+                            <label class="form-label">Количество картинок</label>
+                            <input id="nd_max_images" type="number" class="input" min="0" max="20" value="2" title="0 = не ограничивать">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">每张图最大角色数</label>
-                            <input id="nd_max_chars" type="number" class="input" min="0" max="10" value="0" title="0=不指定">
+                            <label class="form-label">Максимум персонажей на картинку</label>
+                            <input id="nd_max_chars" type="number" class="input" min="0" max="10" value="0" title="0 = не ограничивать">
                         </div>
                     </div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">增强选项</div>
+                    <div class="card-title">Улучшения</div>
                     <div id="nd_legacy_enhancement" class="form-row">
                         <div class="form-group">
-                            <label class="form-label">质量增强</label>
+                            <label class="form-label">Улучшение качества</label>
                             <select id="nd_quality_toggle" class="input">
-                                <option value="true">开启</option>
-                                <option value="false">关闭</option>
+                                <option value="true">Включено</option>
+                                <option value="false">Выключено</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">负面预设</label>
+                            <label class="form-label">Пресет негатива</label>
                             <select id="nd_uc_preset" class="input">
                                 <option value="0">Heavy</option>
                                 <option value="1">Light</option>
@@ -1350,30 +1350,30 @@ button.nd-vibe-badge:disabled { cursor: default; }
                             <label class="check-row" style="margin-top:10px;">
                                 <input type="checkbox" id="nd_transparent_background"> Transparent BG
                             </label>
-                            <p class="form-hint">请求 V5 透明背景输出</p>
+                            <p class="form-hint">Запросить прозрачный фон (V5)</p>
                         </div>
                     </div>
                     <div class="form-row">
                         <div id="nd_auto_smea_group" class="form-group">
-                            <label class="form-label">自动 SMEA</label>
+                            <label class="form-label">Автоматический SMEA</label>
                             <select id="nd_auto_smea" class="input">
-                                <option value="false">关闭</option>
-                                <option value="true">开启</option>
+                                <option value="false">Выключено</option>
+                                <option value="true">Включено</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">CFG 重缩放</label>
+                            <label class="form-label">CFG rescale</label>
                             <input id="nd_cfg_rescale" type="number" class="input" value="0" min="0" max="1" step="0.05">
                         </div>
                     </div>
                     <div id="nd_variety_boost_group" class="form-group" style="margin-top:12px;">
                         <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
-                            <input type="checkbox" id="nd_variety_boost"> 多样性增强 (V4.5)
+                            <input type="checkbox" id="nd_variety_boost"> Усиление разнообразия (V4.5)
                         </label>
                     </div>
                     <div id="nd_v3_opts" class="form-group hidden" style="margin-top:12px;">
                         <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;"><input type="checkbox" id="nd_sm"> SMEA</label>
-                        <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin-top:8px;"><input type="checkbox" id="nd_sm_dyn"> SMEA 动态</label>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin-top:8px;"><input type="checkbox" id="nd_sm_dyn"> SMEA Dyn</label>
                         <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin-top:8px;"><input type="checkbox" id="nd_decrisper"> Decrisper</label>
                     </div>
                 </div>
@@ -1384,20 +1384,20 @@ button.nd-vibe-badge:disabled { cursor: default; }
                  ═══════════════════════════════════════════════════════════════ -->
             <div id="view-llm" class="view">
                 <div class="view-header">
-                    <h2 class="view-title">Agent API 配置</h2>
+                    <h2 class="view-title">Настройки API агента</h2>
 
                 </div>
 
                 <div id="nd-agent-settings-surface" class="draw-agent-settings-surface xb-agent-settings-surface">
-                    <div class="draw-agent-settings-state"><i class="fa-solid fa-spinner fa-spin"></i><span>正在读取共享 Agent 主预设…</span></div>
+                    <div class="draw-agent-settings-state"><i class="fa-solid fa-spinner fa-spin"></i><span>Чтение основного пресета общего агента…</span></div>
                 </div>
 
                 <div class="card" style="margin-top:12px;">
-                    <div class="card-title">失败自动重试</div>
+                    <div class="card-title">Автоповтор при сбое</div>
                     <div class="planner-retry-row">
-                        <label for="nd_planner_retries">失败重试次数：</label>
+                        <label for="nd_planner_retries">Число повторов при сбое:</label>
                         <input id="nd_planner_retries" type="number" class="input" min="0" max="10" step="1" value="3" inputmode="numeric">
-                        <span>次</span>
+                        <span>раз</span>
                     </div>
                     <p class="form-hint" data-planner-retry-hint></p>
                 </div>
@@ -1408,90 +1408,90 @@ button.nd-vibe-badge:disabled { cursor: default; }
                  ═══════════════════════════════════════════════════════════════ -->
             <div id="view-characters" class="view">
                 <div class="view-header">
-                    <h2 class="view-title">角色标签</h2>
+                    <h2 class="view-title">Библиотека персонажей</h2>
 
                 </div>
 
-                <div class="char-management-layout"><div class="char-quick-tools"><input aria-label="搜索角色" id="nd_char_search" type="text" class="input" placeholder="搜索角色、别名或标签"><button id="nd_char_add" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> 添加角色</button></div>
-                    <details class="draw-disclosure char-library-options"><summary>筛选与管理</summary><aside class="char-management-sidebar mgmt-modules" id="nd_mgmt_modules"><section class="mgmt-module char-edit-section" data-mgmt-module="filters">
+                <div class="char-management-layout"><div class="char-quick-tools"><input aria-label="Поиск персонажей" id="nd_char_search" type="text" class="input" placeholder="Поиск по имени, псевдониму или тегам персонажа"><button id="nd_char_add" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Добавить персонажа</button></div>
+                    <details class="draw-disclosure char-library-options"><summary>Фильтры и управление</summary><aside class="char-management-sidebar mgmt-modules" id="nd_mgmt_modules"><section class="mgmt-module char-edit-section" data-mgmt-module="filters">
                         <div class="char-section-head">
-                            <button type="button" class="char-section-toggle" data-mgmt-toggle="filters" aria-expanded="true" title="展开 / 折叠"><i class="fa-solid fa-chevron-down char-section-chevron" aria-hidden="true"></i><span class="char-section-title">筛选与概览</span></button>
+                            <button type="button" class="char-section-toggle" data-mgmt-toggle="filters" aria-expanded="true" title="Развернуть / свернуть"><i class="fa-solid fa-chevron-down char-section-chevron" aria-hidden="true"></i><span class="char-section-title">Фильтры и обзор</span></button>
                         </div>
-                        <div class="char-section-body mgmt-module-body"><div class="mgmt-grid"><section class="card"><div class="card-title">筛选角色</div>
+                        <div class="char-section-body mgmt-module-body"><div class="mgmt-grid"><section class="card"><div class="card-title">Фильтр персонажей</div>
 
 
                             <div class="char-filter-row">
                                 <div class="form-group">
-                                    <label class="form-label">角色类型</label>
+                                    <label class="form-label">Тип персонажа</label>
                                     <select id="nd_char_filter_type" class="input">
-                                        <option value="all">全部类型</option>
+                                        <option value="all">Все типы</option>
                                         <option value="girl">girl</option>
                                         <option value="woman">woman</option>
                                         <option value="boy">boy</option>
                                         <option value="man">man</option>
                                         <option value="other">other</option>
                                         <option value="no_humans">no_humans</option>
-                                        <option value="custom">自定义类型</option>
+                                        <option value="custom">Свой тип</option>
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label">状态筛选</label>
+                                    <label class="form-label">Фильтр по состоянию</label>
                                     <select id="nd_char_filter_status" class="input">
-                                        <option value="all">全部状态</option>
-                                        <option value="enabled">已启用（参与出图）</option>
-                                        <option value="disabled">已停用（自己关闭或所在分组关闭）</option>
-                                        <option value="complete">已配置外貌</option>
-                                        <option value="incomplete">待完善外貌</option>
-                                        <option value="danbooru">已绑定 Danbooru</option>
-                                        <option value="negative">含负向标签</option>
+                                        <option value="all">Все состояния</option>
+                                        <option value="enabled">Включён (участвует в генерации)</option>
+                                        <option value="disabled">Выключен (отключён сам или вместе с группой)</option>
+                                        <option value="complete">Внешность заполнена</option>
+                                        <option value="incomplete">Внешность не заполнена</option>
+                                        <option value="danbooru">Привязан к Danbooru</option>
+                                        <option value="negative">Есть негативные теги</option>
                                     </select>
                                 </div>
                             </div>
                             <div class="btn-group">
-                                <button id="nd_char_filter_reset" class="btn btn-sm"><i class="fa-solid fa-rotate-left"></i> 重置筛选</button>
+                                <button id="nd_char_filter_reset" class="btn btn-sm"><i class="fa-solid fa-rotate-left"></i> Сбросить фильтры</button>
                             </div>
-                            <div id="nd_char_filter_summary" class="char-filter-summary">当前显示全部角色</div>
+                            <div id="nd_char_filter_summary" class="char-filter-summary">Показаны все персонажи</div>
                         </section>
                         <div class="card">
-                            <div class="card-title">角色概览</div>
+                            <div class="card-title">Обзор персонажей</div>
                             <div class="char-summary-grid">
                                 <div class="char-summary-item">
-                                    <div class="char-summary-label">总角色数</div>
+                                    <div class="char-summary-label">Всего персонажей</div>
                                     <div class="char-summary-value accent" id="nd_char_stat_total">0</div>
                                 </div>
                                 <div class="char-summary-item">
-                                    <div class="char-summary-label">已配置外貌</div>
+                                    <div class="char-summary-label">Внешность заполнена</div>
                                     <div class="char-summary-value" id="nd_char_stat_ready">0</div>
                                 </div>
                                 <div class="char-summary-item">
-                                    <div class="char-summary-label">待完善</div>
+                                    <div class="char-summary-label">Не заполнено</div>
                                     <div class="char-summary-value" id="nd_char_stat_missing">0</div>
                                 </div>
                                 <div class="char-summary-item">
-                                    <div class="char-summary-label">Danbooru 已绑定</div>
+                                    <div class="char-summary-label">Привязано к Danbooru</div>
                                     <div class="char-summary-value" id="nd_char_stat_danbooru">0</div>
                                 </div>
                                 <div class="char-summary-item">
-                                    <div class="char-summary-label">已启用</div>
+                                    <div class="char-summary-label">Включено</div>
                                     <div class="char-summary-value" id="nd_char_stat_enabled">0</div>
                                 </div>
                                 <div class="char-summary-item">
-                                    <div class="char-summary-label">分组数</div>
+                                    <div class="char-summary-label">Групп</div>
                                     <div class="char-summary-value" id="nd_char_stat_groups">0</div>
                                 </div>
                             </div>
-                            <p id="nd_char_limit_hint" class="form-hint hidden" style="margin-top:8px;color:var(--danger);">已启用角色超过 500 个：使用“后台出图”时请求会被拒绝。请停用暂时不用的角色，或关闭后台出图。</p>
+                            <p id="nd_char_limit_hint" class="form-hint hidden" style="margin-top:8px;color:var(--danger);">Включено больше 500 персонажей: при использовании фоновой генерации запросы будут отклоняться. Отключите персонажей, которые сейчас не нужны, или выключите фоновую генерацию.</p>
                         </div>
 
 
 
                         <div class="card">
-                            <div class="card-title">导入与导出</div>
+                            <div class="card-title">Импорт и экспорт</div>
                             <div class="btn-group">
 
-                                <button id="nd_char_clear" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash-can"></i> 清除全部</button>
-                                <button id="nd_char_export" class="btn btn-sm" title="选择范围后导出：全部 / 某个分组 / 当前已选"><i class="fa-solid fa-upload"></i> 导出</button>
-                                <label class="btn btn-sm" style="cursor:pointer;"><i class="fa-solid fa-download"></i> 导入<input type="file" id="nd_char_import" accept=".json" style="display:none;"></label>
+                                <button id="nd_char_clear" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash-can"></i> Очистить всё</button>
+                                <button id="nd_char_export" class="btn btn-sm" title="Выберите, что экспортировать: всё / одну группу / текущее выделение"><i class="fa-solid fa-upload"></i> Экспортировать</button>
+                                <label class="btn btn-sm" style="cursor:pointer;"><i class="fa-solid fa-download"></i> Импортировать<input type="file" id="nd_char_import" accept=".json" style="display:none;"></label>
                             </div>
                         </div>
 
@@ -1499,7 +1499,7 @@ button.nd-vibe-badge:disabled { cursor: default; }
                         </div></div></section>
                     <section class="mgmt-module char-edit-section" data-mgmt-module="assist">
                         <div class="char-section-head">
-                            <button type="button" class="char-section-toggle" data-mgmt-toggle="assist" aria-expanded="true" title="展开 / 折叠"><i class="fa-solid fa-chevron-down char-section-chevron" aria-hidden="true"></i><span class="char-section-title">智能辅助</span></button>
+                            <button type="button" class="char-section-toggle" data-mgmt-toggle="assist" aria-expanded="true" title="Развернуть / свернуть"><i class="fa-solid fa-chevron-down char-section-chevron" aria-hidden="true"></i><span class="char-section-title">Умные функции</span></button>
                         </div>
                         <div class="char-section-body mgmt-module-body"><div class="card">
                             <div class="auto-learn-section" style="margin-bottom:12px;">
@@ -1508,18 +1508,18 @@ button.nd-vibe-badge:disabled { cursor: default; }
                                         <input type="checkbox" id="nd_auto_learn">
                                         <span class="toggle-slider"></span>
                                     </label>
-                                    <span>自动学习角色</span>
+                                    <span>Автоматически запоминать персонажей</span>
                                 </div>
                                 <div id="nd_auto_learn_sub" class="auto-learn-sub hidden">
                                     <label>
-                                        <input type="checkbox" id="nd_auto_learn_update"> 同时补全已有角色空白外貌
+                                        <input type="checkbox" id="nd_auto_learn_update"> Заодно заполнять пустую внешность у существующих персонажей
                                     </label>
                                     <label class="auto-learn-group-row">
-                                        <span>新角色保存到</span>
+                                        <span>Сохранять новых персонажей в</span>
                                         <select id="nd_auto_learn_group" class="input"></select>
                                     </label>
                                 </div>
-                                <p class="form-hint" style="margin-left:44px;margin-top:4px;">生成图片时自动记住 LLM 识别的新角色</p>
+                                <p class="form-hint" style="margin-left:44px;margin-top:4px;">При генерации картинок автоматически запоминать новых персонажей, которых распознал LLM</p>
                             </div>
                             <div class="auto-learn-section" style="margin-bottom:12px;">
                                 <div class="auto-learn-toggle-row">
@@ -1527,9 +1527,9 @@ button.nd-vibe-badge:disabled { cursor: default; }
                                         <input type="checkbox" id="nd_continuity_enabled">
                                         <span class="toggle-slider"></span>
                                     </label>
-                                    <span>沿用角色着装</span>
+                                    <span>Сохранять одежду персонажа</span>
                                 </div>
-                                <p class="form-hint" style="margin-left:44px;margin-top:4px;">画新图时，沿用角色上一次出图时的外貌和着装；正文写明换装或其他变化时才改</p>
+                                <p class="form-hint" style="margin-left:44px;margin-top:4px;">При рисовании новой картинки использовать внешность и одежду персонажа из предыдущей картинки; менять их, только если в тексте описана смена одежды или другие изменения</p>
                                 <div id="nd_continuity_memory_mount"></div>
                             </div>
                             <div class="auto-learn-section">
@@ -1538,18 +1538,18 @@ button.nd-vibe-badge:disabled { cursor: default; }
                                         <input type="checkbox" id="nd_danbooru_local">
                                         <span class="toggle-slider"></span>
                                     </label>
-                                    <span>（测试）Danbooru 角色资源库</span>
+                                    <span>(тест) База персонажей Danbooru</span>
                                 </div>
                                 <div id="nd_danbooru_local_sub" class="auto-learn-sub hidden">
-                                    <span id="nd_danbooru_local_status" style="font-size:11px;color:var(--text-muted);">未加载</span>
+                                    <span id="nd_danbooru_local_status" style="font-size:11px;color:var(--text-muted);">Не загружено</span>
                                 </div>
-                                <p class="form-hint" style="margin-left:44px;margin-top:4px;">启用后加载本地 Danbooru top 7000 角色库，支持离线搜索和自动修正 danbooruTag</p>
+                                <p class="form-hint" style="margin-left:44px;margin-top:4px;">После включения загружается локальная база из 7000 популярных персонажей Danbooru с офлайн-поиском и автоматическим исправлением danbooruTag</p>
                             </div>
                         </div>
                         </div></section>
                     <section class="mgmt-module char-edit-section" data-mgmt-module="presets">
                         <div class="char-section-head">
-                            <button type="button" class="char-section-toggle" data-mgmt-toggle="presets" aria-expanded="true" title="展开 / 折叠"><i class="fa-solid fa-chevron-down char-section-chevron" aria-hidden="true"></i><span class="char-section-title">分组预设</span></button>
+                            <button type="button" class="char-section-toggle" data-mgmt-toggle="presets" aria-expanded="true" title="Развернуть / свернуть"><i class="fa-solid fa-chevron-down char-section-chevron" aria-hidden="true"></i><span class="char-section-title">Пресеты групп</span></button>
                         </div>
                         <div class="char-section-body mgmt-module-body">
                         <div class="card">
@@ -1563,39 +1563,39 @@ button.nd-vibe-badge:disabled { cursor: default; }
                         <div class="card char-list-card" id="nd_char_card">
                             <div class="char-list-card-header">
                                 <div>
-                                    <div class="card-title">角色列表</div>
+                                    <div class="card-title">Список персонажей</div>
 
                                 </div>
                                 <div class="char-list-count" id="nd_char_result_count">0 / 0</div>
                             </div>
                             <div class="char-group-toolbar">
-                                <button id="nd_group_add" class="btn btn-sm"><i class="fa-solid fa-folder-plus"></i> 新建分组</button>
-                                <button id="nd_char_select_toggle" class="btn btn-sm" type="button"><i class="fa-regular fa-square-check"></i> 多选</button>
+                                <button id="nd_group_add" class="btn btn-sm"><i class="fa-solid fa-folder-plus"></i> Новая группа</button>
+                                <button id="nd_char_select_toggle" class="btn btn-sm" type="button"><i class="fa-regular fa-square-check"></i> Множественный выбор</button>
 
                             </div>
                             <div id="nd_char_batch_bar" class="char-batch-bar hidden">
-                                <span id="nd_char_batch_count">已选 0 个</span>
-                                <button class="btn btn-sm" type="button" data-batch="select-all">全选可见</button>
-                                <button class="btn btn-sm" type="button" data-batch="enable" data-needs-selection="">启用</button>
-                                <button class="btn btn-sm" type="button" data-batch="disable" data-needs-selection="">停用</button>
-                                <select id="nd_batch_target" class="input" aria-label="目标分组"></select>
-                                <button class="btn btn-sm" type="button" data-batch="move" data-needs-selection="">移到</button>
-                                <button class="btn btn-sm" type="button" data-batch="copy-to" data-needs-selection="">复制到</button>
-                                <button class="btn btn-sm" type="button" data-batch="copy" data-needs-selection="">就地复制</button>
-                                <button class="btn btn-sm" type="button" data-batch="export" data-needs-selection="" title="把所选角色（可跨组）导出为文件"><i class="fa-solid fa-file-export"></i> 导出所选</button>
-                                <button class="btn btn-danger btn-sm" type="button" data-batch="delete" data-needs-selection="">删除</button>
-                                <button class="btn btn-sm" type="button" data-batch="exit">完成</button>
+                                <span id="nd_char_batch_count">Выбрано: 0</span>
+                                <button class="btn btn-sm" type="button" data-batch="select-all">Выбрать все видимые</button>
+                                <button class="btn btn-sm" type="button" data-batch="enable" data-needs-selection="">Включить</button>
+                                <button class="btn btn-sm" type="button" data-batch="disable" data-needs-selection="">Отключить</button>
+                                <select id="nd_batch_target" class="input" aria-label="Целевая группа"></select>
+                                <button class="btn btn-sm" type="button" data-batch="move" data-needs-selection="">Переместить в</button>
+                                <button class="btn btn-sm" type="button" data-batch="copy-to" data-needs-selection="">Копировать в</button>
+                                <button class="btn btn-sm" type="button" data-batch="copy" data-needs-selection="">Дублировать на месте</button>
+                                <button class="btn btn-sm" type="button" data-batch="export" data-needs-selection="" title="Экспортировать выбранных персонажей (в том числе из разных групп) в файл"><i class="fa-solid fa-file-export"></i> Экспортировать выбранное</button>
+                                <button class="btn btn-danger btn-sm" type="button" data-batch="delete" data-needs-selection="">Удалить</button>
+                                <button class="btn btn-sm" type="button" data-batch="exit">Готово</button>
                             </div>
                             <div id="nd_char_undo" class="char-undo hidden">
                                 <span id="nd_char_undo_text"></span>
-                                <button id="nd_char_undo_btn" class="btn btn-sm" type="button">撤销</button>
+                                <button id="nd_char_undo_btn" class="btn btn-sm" type="button">Отменить</button>
                             </div>
                             <div class="char-list-body">
                                 <div id="nd_char_list" class="char-grid"></div>
                                 <div id="nd_char_empty" class="char-empty">
                                     <i class="fa-solid fa-user-plus"></i>
-                                    <strong>暂无角色配置</strong>
-                                    <p>添加角色，保存外貌与服装标签。</p>
+                                    <strong>Персонажей пока нет</strong>
+                                    <p>Добавьте персонажа и сохраните теги внешности и одежды.</p>
                                 </div>
                             </div>
                         </div>
@@ -1609,27 +1609,27 @@ button.nd-vibe-badge:disabled { cursor: default; }
             <div id="view-gallery" class="view wide">
                 <div class="view-header gallery-header">
                     <div>
-                        <h2 class="view-title">图库</h2>
+                        <h2 class="view-title">Галерея</h2>
                         <div class="gallery-stats">
-                            <span><span id="nd_cache_count">0</span> 张图片</span>
-                            <span id="nd_cache_size" aria-label="占用空间">0 MB</span>
+                            <span><span id="nd_cache_count">0</span> картинок</span>
+                            <span id="nd_cache_size" aria-label="Занято места">0 MB</span>
                         </div>
                     </div>
                     <div class="gallery-header-actions">
-                        <button id="nd_batch" class="btn btn-sm" type="button"><i class="fa-solid fa-check"></i> 批量管理</button>
+                        <button id="nd_batch" class="btn btn-sm" type="button"><i class="fa-solid fa-check"></i> Пакетное управление</button>
                         <button id="nd_refresh_stats" class="btn btn-sm" type="button"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> <span></span></button>
                     </div>
                 </div>
 
                 <details class="gallery-settings draw-disclosure">
-                    <summary>存储与清理</summary>
+                    <summary>Хранение и очистка</summary>
                     <div class="gallery-settings-body">
                         <div class="gallery-setting-row">
-                            <label for="nd_cache_days">自动清理</label>
+                            <label for="nd_cache_days">Автоочистка</label>
                             <div class="gallery-days-control">
-                                <input id="nd_cache_days" type="number" class="input" value="3" min="1" max="30" aria-label="自动清理天数">
-                                <span>天</span>
-                                <button id="nd_save_cache_days" class="btn btn-sm" type="button"><i class="fa-solid fa-check" aria-hidden="true"></i> 保存</button>
+                                <input id="nd_cache_days" type="number" class="input" value="3" min="1" max="30" aria-label="Дней до автоочистки">
+                                <span>дн.</span>
+                                <button id="nd_save_cache_days" class="btn btn-sm" type="button"><i class="fa-solid fa-check" aria-hidden="true"></i> Сохранить</button>
                             </div>
                         </div>
                         <div>
@@ -1653,14 +1653,14 @@ button.nd-vibe-badge:disabled { cursor: default; }
                             </label>
                             <small id="nd_save_by_folder_hint" class="gallery-jpeg-hint" data-image-save-folder-hint></small>
                         </div>
-                        <div><button id="nd_open_image_folder" class="btn btn-sm" type="button">打开文件夹</button></div>
+                        <div><button id="nd_open_image_folder" class="btn btn-sm" type="button">Открыть папку</button></div>
                         <div class="gallery-settings-danger">
-                            <button id="nd_clear_expired" class="btn btn-sm"><i class="fa-solid fa-broom"></i> 清理过期</button>
-                            <button id="nd_convert_legacy_jpeg" class="btn btn-sm" title="把缓存里仍是 PNG 的旧图批量转成 JPEG 以节省空间">
-                                <span class="convert-idle"><i class="fa-solid fa-images"></i> 旧图转 JPEG</span>
-                                <span class="convert-busy"><i class="fa-solid fa-spinner fa-spin"></i> 转换中…</span>
+                            <button id="nd_clear_expired" class="btn btn-sm"><i class="fa-solid fa-broom"></i> Удалить старые</button>
+                            <button id="nd_convert_legacy_jpeg" class="btn btn-sm" title="Массово преобразовать старые картинки, которые в кэше ещё в PNG, в JPEG для экономии места">
+                                <span class="convert-idle"><i class="fa-solid fa-images"></i> Старые картинки в JPEG</span>
+                                <span class="convert-busy"><i class="fa-solid fa-spinner fa-spin"></i> Преобразование…</span>
                             </button>
-                            <button id="nd_clear_all" class="btn btn-sm btn-danger"><i class="fa-solid fa-trash"></i> 清空全部</button>
+                            <button id="nd_clear_all" class="btn btn-sm btn-danger"><i class="fa-solid fa-trash"></i> Очистить всё</button>
                         </div>
                     </div>
                 </details>
@@ -1668,20 +1668,20 @@ button.nd-vibe-badge:disabled { cursor: default; }
                 <div id="nd_gallery_container"></div>
                 <div id="nd_gallery_empty" class="gallery-empty" style="display:none;">
                     <i class="fa-solid fa-images"></i>
-                    <div>暂无图片</div>
-                    <p>生成的配图会显示在这里</p>
+                    <div>Картинок пока нет</div>
+                    <p>Созданные иллюстрации появятся здесь</p>
                 </div>
                 <div id="nd_zip_output" class="btn-group" hidden></div>
                 <div id="nd_batch_bar" class="gallery-batch-bar" style="display:none;">
                     <div class="gallery-batch-selection">
                         <span id="nd_batch_count" role="status"></span>
-                        <button class="btn btn-sm" id="nd_batch_select_all">选中已加载</button>
-                        <button class="btn btn-sm" id="nd_batch_select_none">取消选择</button>
+                        <button class="btn btn-sm" id="nd_batch_select_all">Выбрать загруженные</button>
+                        <button class="btn btn-sm" id="nd_batch_select_none">Снять выбор</button>
                     </div>
                     <div class="gallery-batch-actions">
-                        <button class="btn btn-sm btn-primary" id="nd_batch_download"><i class="fa-solid fa-download"></i> 导出 ZIP</button>
-                        <button class="btn btn-sm btn-danger" id="nd_batch_delete"><i class="fa-solid fa-trash"></i> 删除记录</button>
-                        <button class="btn btn-sm" id="nd_batch_done">完成</button>
+                        <button class="btn btn-sm btn-primary" id="nd_batch_download"><i class="fa-solid fa-download"></i> Экспортировать ZIP</button>
+                        <button class="btn btn-sm btn-danger" id="nd_batch_delete"><i class="fa-solid fa-trash"></i> Удалить записи</button>
+                        <button class="btn btn-sm" id="nd_batch_done">Готово</button>
                     </div>
                 </div>
             </div>
@@ -1691,20 +1691,20 @@ button.nd-vibe-badge:disabled { cursor: default; }
                  ═══════════════════════════════════════════════════════════════ -->
             <div id="view-prompts" class="view">
                 <div class="view-header">
-                    <h2 class="view-title">提示词模板</h2>
+                    <h2 class="view-title">Шаблоны промптов</h2>
 
                 </div>
 
                 <div class="card preset-list-card">
                     <div class="preset-list-header">
                         <div class="preset-list-title">
-                            <button id="nd_prompt_collapse" class="preset-list-toggle" type="button" title="折叠 / 展开" aria-label="折叠提示词预设列表" aria-expanded="true"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
-                            <div class="card-title">提示词预设</div>
+                            <button id="nd_prompt_collapse" class="preset-list-toggle" type="button" title="Свернуть / развернуть" aria-label="Свернуть список пресетов промптов" aria-expanded="true"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                            <div class="card-title">Пресет промптов</div>
                         </div>
                         <div class="btn-group">
-                            <button id="nd_prompt_add" class="btn" title="以当前选中的预设为底新建一个"><i class="fa-solid fa-plus"></i> 新建</button>
-                            <label class="btn" title="导入为新预设" style="cursor:pointer;"><i class="fa-solid fa-download"></i> 导入<input type="file" id="nd_prompt_preset_import" accept=".json" style="display:none;"></label>
-                            <button id="nd_prompt_preset_save" class="btn btn-primary" title="保存当前预设"><i class="fa-solid fa-floppy-disk"></i> 保存</button>
+                            <button id="nd_prompt_add" class="btn" title="Создать новый на основе выбранного пресета"><i class="fa-solid fa-plus"></i> Создать</button>
+                            <label class="btn" title="Импортировать как новый пресет" style="cursor:pointer;"><i class="fa-solid fa-download"></i> Импортировать<input type="file" id="nd_prompt_preset_import" accept=".json" style="display:none;"></label>
+                            <button id="nd_prompt_preset_save" class="btn btn-primary" title="Сохранить текущий пресет"><i class="fa-solid fa-floppy-disk"></i> Сохранить</button>
                         </div>
                     </div>
                     <div id="nd_prompt_list" class="preset-list" role="list"></div>
@@ -1716,25 +1716,25 @@ button.nd-vibe-badge:disabled { cursor: default; }
 
                 <div hidden id="nd_prompt_editors"><div data-prompt-editor="opening" class="prompt-inline-editor">
                     <div class="prompt-card-header">
-                        <div class="card-title">开场与视角</div>
-                        <button class="btn btn-sm" id="nd_prompt_reset_system"><i class="fa-solid fa-rotate-left"></i> 恢复默认</button>
+                        <div class="card-title">Вступление и точка зрения</div>
+                        <button class="btn btn-sm" id="nd_prompt_reset_system"><i class="fa-solid fa-rotate-left"></i> Вернуть по умолчанию</button>
                     </div>
-                    <p class="form-hint">规划器是谁、要做什么、正文用什么视角写成。第一人称预设在这里说明 &lt;user&gt; 是相机、默认不出镜。</p>
-                    <textarea aria-label="开场与视角" id="nd_prompt_system" class="prompt-textarea" rows="8"></textarea>
+                    <p class="form-hint">Кто такой планировщик и что он должен делать, а также от какого лица написан текст. В пресете от первого лица здесь объясняется, что &lt;user&gt; — это камера и по умолчанию он не появляется в кадре.</p>
+                    <textarea aria-label="Вступление и точка зрения" id="nd_prompt_system" class="prompt-textarea" rows="8"></textarea>
                 </div><div data-prompt-editor="guide" class="prompt-inline-editor">
                     <div class="prompt-card-header">
-                        <div class="card-title">模型 Tag 指南</div>
-                        <button class="btn btn-sm" id="nd_prompt_reset_guide"><i class="fa-solid fa-rotate-left"></i> 恢复当前模型默认</button>
+                        <div class="card-title">Руководство по тегам модели</div>
+                        <button class="btn btn-sm" id="nd_prompt_reset_guide"><i class="fa-solid fa-rotate-left"></i> Вернуть по умолчанию для текущей модели</button>
                     </div>
-                    <p class="form-hint">当前模型认哪些 tag、权重和语法怎么写。随参数预设中的模型自动切换 V4.5 / V5；修改保存到当前提示词预设。</p>
-                    <textarea aria-label="模型 Tag 指南" id="nd_prompt_guide" class="prompt-textarea" rows="8"></textarea>
+                    <p class="form-hint">Какие теги понимает текущая модель и как записывать веса и синтаксис. Автоматически переключается между V4.5 и V5 вместе с моделью из пресета параметров; изменения сохраняются в текущий пресет промптов.</p>
+                    <textarea aria-label="Руководство по тегам модели" id="nd_prompt_guide" class="prompt-textarea" rows="8"></textarea>
                 </div><div data-prompt-editor="rules" class="prompt-inline-editor">
                     <div class="prompt-card-header">
-                        <div class="card-title">场景规则</div>
-                        <button class="btn btn-sm" id="nd_prompt_reset_format"><i class="fa-solid fa-rotate-left"></i> 恢复默认</button>
+                        <div class="card-title">Правила сцены</div>
+                        <button class="btn btn-sm" id="nd_prompt_reset_format"><i class="fa-solid fa-rotate-left"></i> Вернуть по умолчанию</button>
                     </div>
-                    <p class="form-hint">画什么、怎么画：分级、构图、角色外貌与服装、动作、光影、物理约束与内容偏好。</p>
-                    <textarea aria-label="场景规则" id="nd_prompt_format" class="prompt-textarea" rows="8"></textarea>
+                    <p class="form-hint">Что и как рисовать: рейтинг, композиция, внешность и одежда персонажей, действия, освещение, физические ограничения и предпочтения по содержанию.</p>
+                    <textarea aria-label="Правила сцены" id="nd_prompt_format" class="prompt-textarea" rows="8"></textarea>
                 </div></div>
 </div>
 
@@ -1746,20 +1746,20 @@ button.nd-vibe-badge:disabled { cursor: default; }
 
                 <details class="card prompt-advanced-card">
                     <summary class="prompt-card-header">
-                        <div class="card-title"><i class="fa-solid fa-filter"></i> 消息过滤规则</div>
+                        <div class="card-title"><i class="fa-solid fa-filter"></i> Правила фильтрации сообщений</div>
                         <span class="chain-toggle-icon" aria-hidden="true"></span>
                     </summary>
-                    <p class="form-hint" style="margin-bottom:8px;">发送前过滤 RP 消息中匹配的思考块等干扰内容；起始留空表示从消息开头过滤；结束留空表示过滤到消息末尾。<br>默认匹配内容既不供 AI 读取，也不插入图片；勾选「发给 AI」后供 AI 读取，但不允许插入图片。常用于对话美化等。</p>
-                    <div class="filter-rule-head" aria-hidden="true"><span>发给 AI</span></div>
+                    <p class="form-hint" style="margin-bottom:8px;">Перед отправкой убирать из сообщений RP найденные помехи, например блоки размышлений. Пустое начало — фильтровать с начала сообщения; пустой конец — фильтровать до конца сообщения.<br>По умолчанию совпавший текст не читается ИИ и в него не вставляются картинки; после отметки «Отправлять ИИ» текст читается ИИ, но вставка картинок по-прежнему запрещена. Часто нужно для оформления диалогов и т. п.</p>
+                    <div class="filter-rule-head" aria-hidden="true"><span>Отправлять ИИ</span></div>
                     <div id="nd_filter_rules_list"></div>
                     <div class="btn-group" style="margin-top:8px; gap:8px; flex-wrap:wrap;">
-                        <button id="nd_filter_add" class="btn btn-sm">+ 添加规则</button>
-                        <button id="nd_filter_sync" class="btn btn-sm">同步总结的过滤规则</button>
-                        <button id="nd_filter_reset" class="btn btn-sm">恢复默认</button>
+                        <button id="nd_filter_add" class="btn btn-sm">+ Добавить правило</button>
+                        <button id="nd_filter_sync" class="btn btn-sm">Синхронизировать правила фильтрации из сводки</button>
+                        <button id="nd_filter_reset" class="btn btn-sm">Вернуть по умолчанию</button>
                     </div>
                     <div class="action-status-row">
                         <div class="btn-group">
-                            <button id="nd_filter_save" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> 保存规则</button>
+                            <button id="nd_filter_save" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Сохранить правила</button>
                         </div>
                         <div id="nd_filter_status" class="status-text"></div>
                     </div>
@@ -1767,12 +1767,12 @@ button.nd-vibe-badge:disabled { cursor: default; }
 
                 <details class="card prompt-advanced-card">
                     <summary class="prompt-card-header">
-                        <div class="card-title"><i class="fa-solid fa-code"></i> 最近请求记录</div>
+                        <div class="card-title"><i class="fa-solid fa-code"></i> Последние запросы</div>
                         <span class="chain-toggle-icon" aria-hidden="true"></span>
                     </summary>
-                    <p class="form-hint">最近几次场景分析的请求与模型返回，默认成功和失败都列出；勾选“只看失败”只列失败的。</p>
+                    <p class="form-hint">Запросы и ответы модели за последние анализы сцены. По умолчанию показаны и успешные, и неудачные; отметьте «Только неудачные», чтобы видеть лишь неудачные.</p>
                     <div class="btn-group" style="margin-top:8px;">
-                        <button id="nd_llm_request_refresh" class="btn btn-sm" type="button">刷新最近请求</button>
+                        <button id="nd_llm_request_refresh" class="btn btn-sm" type="button">Обновить список запросов</button>
                     </div>
                     <div id="nd_llm_request_preview"></div>
                 </details>
@@ -1783,52 +1783,52 @@ button.nd-vibe-badge:disabled { cursor: default; }
                  ═══════════════════════════════════════════════════════════════ -->
             <div id="view-worldbook" class="view">
                 <div class="view-header">
-                    <h2 class="view-title">世界书</h2>
+                    <h2 class="view-title">Лорбук</h2>
 
                 </div>
 
                 <div class="card">
-                    <div class="card-title">酒馆当前世界书</div>
-                    <label class="check-row"><input type="checkbox" id="nd_use_worldinfo"> 使用酒馆当前世界书</label>
-                    <p class="form-hint" style="margin-left:12px;">使用 SillyTavern 当前已启用的世界书，按酒馆原生规则扫描蓝灯、绿灯条目后注入。</p>
+                    <div class="card-title">Текущий лорбук SillyTavern</div>
+                    <label class="check-row"><input type="checkbox" id="nd_use_worldinfo"> Использовать текущий лорбук SillyTavern</label>
+                    <p class="form-hint" style="margin-left:12px;">Использовать лорбуки, включённые в SillyTavern сейчас: записи с синим и зелёным индикатором сканируются по штатным правилам SillyTavern и затем вставляются.</p>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">画图上传世界书</div>
-                    <label class="check-row"><input type="checkbox" id="nd_wb_enabled"> 启用画图上传世界书</label>
-                    <p class="form-hint" style="margin-left:12px;">支持常驻、关键词、禁用的简化过滤；可与酒馆当前世界书同时开启。</p>
-                    <p class="form-hint" style="margin-top:12px;">支持酒馆导出的 .json 世界书文件，可多选。</p>
+                    <div class="card-title">Лорбуки, загруженные для рисования</div>
+                    <label class="check-row"><input type="checkbox" id="nd_wb_enabled"> Включить лорбуки, загруженные для рисования</label>
+                    <p class="form-hint" style="margin-left:12px;">Поддерживается упрощённая фильтрация постоянных записей, записей по ключевым словам и отключённых; можно включать одновременно с текущим лорбуком SillyTavern.</p>
+                    <p class="form-hint" style="margin-top:12px;">Поддерживаются файлы лорбуков .json, экспортированные из SillyTavern; можно выбрать несколько.</p>
                     <input type="file" id="nd_wb_file_input" multiple accept=".json" style="display:none;">
                     <div id="nd_wb_dropzone" class="wb-dropzone">
                         <i class="fa-solid fa-cloud-arrow-up" style="font-size:24px;opacity:0.5;"></i>
-                        <p>点击或拖拽 .json 文件到此处</p>
+                        <p>Нажмите или перетащите сюда файлы .json</p>
                     </div>
                     <div id="nd_wb_uploaded_list" class="wb-book-list" style="margin-top:12px;"></div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">过滤设置</div>
+                    <div class="card-title">Настройки фильтрации</div>
                     <div class="form-group">
-                        <label class="form-label">过滤模式</label>
+                        <label class="form-label">Режим фильтрации</label>
                         <select id="nd_wb_filter_mode" class="input">
-                            <option value="auto">自动 (简化关键词过滤)</option>
-                            <option value="all_active">全部激活条目</option>
+                            <option value="auto">Автоматический (упрощённая фильтрация по ключевым словам)</option>
+                            <option value="all_active">Все активные записи</option>
                         </select>
-                        <p class="form-hint">自动模式：常驻条目始终注入；普通条目按关键词匹配；禁用条目排除。该过滤是画图模块简化规则，不完全等同酒馆原生世界书。</p>
+                        <p class="form-hint">Автоматический режим: постоянные записи вставляются всегда; обычные записи — при совпадении ключевых слов; отключённые записи пропускаются. Это упрощённые правила модуля рисования, они не полностью совпадают со штатной работой лорбуков SillyTavern.</p>
                     </div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">条目预览</div>
-                    <p class="form-hint">点击已上传的世界书可预览其条目</p>
+                    <div class="card-title">Просмотр записей</div>
+                    <p class="form-hint">Нажмите на загруженный лорбук, чтобы просмотреть его записи</p>
                     <div id="nd_wb_entries" class="wb-entry-list">
-                        <p class="form-hint">请先上传世界书</p>
+                        <p class="form-hint">Сначала загрузите лорбук</p>
                     </div>
                 </div>
 
                 <div class="action-status-row">
                     <div class="btn-group">
-                        <button id="nd_wb_save" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> 保存配置</button>
+                        <button id="nd_wb_save" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Сохранить настройки</button>
                     </div>
                     <div id="nd_wb_status" class="status-text"></div>
                 </div>
@@ -1842,38 +1842,38 @@ button.nd-vibe-badge:disabled { cursor: default; }
          ═══════════════════════════════════════════════════════════════════════ -->
     <nav class="mobile-nav">
         <div class="mobile-nav-inner">
-            <div tabindex="0" role="button" class="mobile-nav-item active" data-view="test"><i class="fa-solid fa-flask"></i><span>测试</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item active" data-view="test"><i class="fa-solid fa-flask"></i><span>Тест</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item" data-view="api"><i class="fa-solid fa-key"></i><span>API</span></div>
-            <div tabindex="0" role="button" class="mobile-nav-item" data-view="params"><i class="fa-solid fa-sliders"></i><span>参数</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item" data-view="params"><i class="fa-solid fa-sliders"></i><span>Параметры</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item" data-view="llm"><i class="fa-solid fa-robot"></i><span>Agent</span></div>
-            <div tabindex="0" role="button" class="mobile-nav-item" data-view="characters"><i class="fa-solid fa-user-group"></i><span>角色</span></div>
-            <div tabindex="0" role="button" class="mobile-nav-item" data-view="gallery"><i class="fa-solid fa-images"></i><span>图片</span></div>
-            <div tabindex="0" role="button" class="mobile-nav-item nd-advanced-only" data-view="prompts"><i class="fa-solid fa-file-code"></i><span>提示词</span></div>
-            <div tabindex="0" role="button" class="mobile-nav-item" data-view="worldbook"><i class="fa-solid fa-book-atlas"></i><span>世界书</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item" data-view="characters"><i class="fa-solid fa-user-group"></i><span>Персонаж</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item" data-view="gallery"><i class="fa-solid fa-images"></i><span>Картинка</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item nd-advanced-only" data-view="prompts"><i class="fa-solid fa-file-code"></i><span>Промпт</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item" data-view="worldbook"><i class="fa-solid fa-book-atlas"></i><span>Лорбук</span></div>
         </div>
     </nav>
 
     <!-- ═══════════════════════════════════════════════════════════════════════
          画廊弹窗
          ═══════════════════════════════════════════════════════════════════════ -->
-    <div id="nd_gallery_modal" class="gallery-modal" role="dialog" aria-modal="true" aria-label="画廊大图">
+    <div id="nd_gallery_modal" class="gallery-modal" role="dialog" aria-modal="true" aria-label="Картинка галереи в большом размере">
         <div class="gallery-modal-top">
             <div class="gallery-modal-info" id="nd_modal_info"><span id="nd_modal_counter"></span><time id="nd_modal_date"></time></div>
-            <button class="gallery-modal-close" id="nd_modal_close" type="button" aria-label="关闭" title="关闭（Esc）">✕</button>
+            <button class="gallery-modal-close" id="nd_modal_close" type="button" aria-label="Выключено" title="Закрыть (Esc)">✕</button>
         </div>
         <div class="gallery-modal-stage">
-            <button class="gallery-modal-nav prev" id="nd_modal_prev" type="button" aria-label="上一张" title="上一张（←）" disabled>‹</button>
+            <button class="gallery-modal-nav prev" id="nd_modal_prev" type="button" aria-label="Предыдущая" title="Предыдущая (←)" disabled>‹</button>
             <img class="gallery-modal-img" id="nd_modal_img" src="" alt="">
-            <button class="gallery-modal-nav next" id="nd_modal_next" type="button" aria-label="下一张" title="下一张（→）" disabled>›</button>
+            <button class="gallery-modal-nav next" id="nd_modal_next" type="button" aria-label="Следующая" title="Следующая (→)" disabled>›</button>
         </div>
         <div class="gallery-modal-bottom">
             <div class="gallery-modal-thumbs" id="nd_modal_thumbs" hidden></div>
             <div class="gallery-modal-load-status" id="nd_modal_load_status" role="status" aria-live="polite" hidden></div>
             <div class="gallery-modal-actions">
-                <button class="btn btn-primary" id="nd_modal_use" type="button"><i class="fa-solid fa-check"></i> 使用此图</button>
+                <button class="btn btn-primary" id="nd_modal_use" type="button"><i class="fa-solid fa-check"></i> Использовать эту картинку</button>
                 <button class="btn" id="nd_modal_prompt" type="button"><i class="fa-solid fa-quote-right"></i> <span id="nd_modal_prompt_label"></span></button>
-                <button class="btn" id="nd_modal_save" type="button"><i class="fa-solid fa-floppy-disk"></i> 保存到服务器</button>
-                <button class="btn btn-danger" id="nd_modal_delete" type="button"><i class="fa-solid fa-trash"></i> 删除</button>
+                <button class="btn" id="nd_modal_save" type="button"><i class="fa-solid fa-floppy-disk"></i> Сохранить на сервер</button>
+                <button class="btn btn-danger" id="nd_modal_delete" type="button"><i class="fa-solid fa-trash"></i> Удалить</button>
             </div>
         </div>
     </div>
@@ -1883,10 +1883,10 @@ button.nd-vibe-badge:disabled { cursor: default; }
         <div class="prompt-modal-content" id="nd_prompt_content" tabindex="0">
             <div class="prompt-modal-header">
                 <h3 class="prompt-modal-title" id="nd_prompt_title"></h3>
-                <button class="gallery-modal-close" id="nd_prompt_close" type="button" aria-label="关闭" title="关闭（Esc）">✕</button>
+                <button class="gallery-modal-close" id="nd_prompt_close" type="button" aria-label="Выключено" title="Закрыть (Esc)">✕</button>
             </div>
             <div id="nd_prompt_status" role="status" aria-live="polite" hidden></div>
-            <button class="btn" id="nd_prompt_retry" type="button" hidden>重试</button>
+            <button class="btn" id="nd_prompt_retry" type="button" hidden>Повторить</button>
             <div class="prompt-modal-fields">
                 <div class="prompt-modal-item" data-field="tags">
                     <div class="prompt-modal-label">Tags</div>
@@ -1897,19 +1897,19 @@ button.nd-vibe-badge:disabled { cursor: default; }
                     <pre class="prompt-modal-text" id="nd_modal_vibe"></pre>
                 </div>
                 <div class="prompt-modal-item" data-field="positive">
-                    <div class="prompt-modal-label">正向</div>
+                    <div class="prompt-modal-label">Позитив</div>
                     <pre class="prompt-modal-text" id="nd_modal_positive"></pre>
                 </div>
                 <div class="prompt-modal-item" data-field="character">
-                    <div class="prompt-modal-label">角色</div>
+                    <div class="prompt-modal-label">Персонаж</div>
                     <pre class="prompt-modal-text" id="nd_modal_character"></pre>
                 </div>
                 <div class="prompt-modal-item" data-field="negative">
-                    <div class="prompt-modal-label">负向</div>
+                    <div class="prompt-modal-label">Негатив</div>
                     <pre class="prompt-modal-text" id="nd_modal_negative"></pre>
                 </div>
                 <div class="prompt-modal-item" data-field="post">
-                    <div class="prompt-modal-label">后缀</div>
+                    <div class="prompt-modal-label">Суффикс</div>
                     <pre class="prompt-modal-text" id="nd_modal_post"></pre>
                 </div>
             </div>

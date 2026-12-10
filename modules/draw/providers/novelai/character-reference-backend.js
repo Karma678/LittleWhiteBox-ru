@@ -36,7 +36,7 @@ export async function hasPendingNovelReferenceWork(getHeaders) {
         if (response.status === 404) continue; // Browser-only installation.
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const body = await response.json();
-        if (!Array.isArray(body[field])) throw new Error('无法读取后台画图任务');
+        if (!Array.isArray(body[field])) throw new Error('Не удалось прочитать фоновую задачу рисования');
         if (body[field].some(task => task.provider === 'novelai' && active.includes(task.state))) return true;
     }
     return false;

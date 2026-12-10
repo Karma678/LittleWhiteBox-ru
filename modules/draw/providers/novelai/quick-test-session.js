@@ -1,19 +1,19 @@
 export const QUICK_TEST_SLOT_ID = 'novelai-quick-test';
 export const QUICK_TEST_PAGE_SIZE = 24;
 export const QUICK_TEST_COPY = Object.freeze({
-    generating: '生成中…',
-    generated: '生成完成',
-    saved: '图片已保存',
-    saving: '正在保存图片…',
-    saveFailed: '缓存保存失败，图片已保留',
-    unsaved: '图片已生成，但缓存保存失败。请下载或重试保存，刷新页面会丢失未保存图片。',
-    retry: '重试保存',
-    download: '下载图片',
-    previous: '上一页',
-    next: '下一页',
-    historyFailed: '历史图片读取失败，可重试加载；本次生成的图片仍可下载。',
-    reload: '重新加载历史',
-    image: number => `图片 ${number}`,
+    generating: 'Генерация…',
+    generated: 'Генерация завершена',
+    saved: 'Картинка сохранена',
+    saving: 'Сохранение картинки…',
+    saveFailed: 'Не удалось сохранить в кэш, картинка не потеряна',
+    unsaved: 'Картинка сгенерирована, но сохранить её в кэш не удалось. Скачайте её или повторите сохранение: после обновления страницы несохранённые картинки пропадут.',
+    retry: 'Повторить сохранение',
+    download: 'Скачать картинку',
+    previous: 'Назад',
+    next: 'Далее',
+    historyFailed: 'Не удалось загрузить предыдущие картинки; можно повторить. Картинку из текущей генерации всё ещё можно скачать.',
+    reload: 'Загрузить историю заново',
+    image: number => `Картинка ${number}`,
 });
 
 export class QuickTestSaveError extends Error {

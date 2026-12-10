@@ -683,9 +683,12 @@ def merge():
         if not keep:
             print(f'{name}: nothing new yet, skeleton kept')
             continue
-        save_json(os.path.join(CATALOG_DIR, name), keep)
+        target = os.path.join(CATALOG_DIR, name)
+        merged = load_json(target, {})
+        merged.update({str(uid): value for uid, value in keep.items()})
+        save_json(target, merged)
         os.remove(os.path.join(inbox, name))
-        print(f'{name}: {len(keep)} new translations')
+        print(f'{name}: {len(keep)} new translations (catalog file now has {len(merged)})')
 
 
 DIST_DIR = os.path.join(ROOT, 'dist')

@@ -152,6 +152,7 @@ let state = {
     autoLearnCharacters: false,
     autoLearnMode: 'new_only',
     autoLearnGroupId: '',
+    referenceNotice: false,
     danbooruLocalDB: false,
     autoGenerateImages: true,
     showFloorButton: true,
@@ -3717,6 +3718,7 @@ function applyStateToUI() {
         $('nd_auto_learn').checked = !!state.autoLearnCharacters;
         $('nd_auto_learn_update').checked = (state.autoLearnMode || 'new_only') === 'auto_update';
         $('nd_auto_learn_sub').classList.toggle('hidden', !state.autoLearnCharacters);
+        $('nd_reference_notice').checked = state.referenceNotice === true;
         renderAutoLearnGroupOptions();
         if ($('nd_planner_retries') && document.activeElement !== $('nd_planner_retries')) {
             $('nd_planner_retries').value = String(state.plannerMaxRetries ?? 3);
@@ -5893,6 +5895,11 @@ function initializePage() {
         state.autoLearnGroupId = $('nd_auto_learn_group').value || '';
         const mode = $('nd_auto_learn_update').checked ? 'auto_update' : 'new_only';
         postToParent({ type: 'SAVE_AUTO_LEARN', autoLearnCharacters: $('nd_auto_learn').checked, autoLearnMode: mode, autoLearnGroupId: state.autoLearnGroupId });
+    });
+    $('nd_reference_notice').addEventListener('change', () => {
+        const enabled = $('nd_reference_notice').checked;
+        state.referenceNotice = enabled;
+        postToParent({ type: 'SAVE_REFERENCE_NOTICE', enabled });
     });
     setupCharacterDragAndSelection();
     setupMgmtModules();

@@ -451,6 +451,7 @@ const DEFAULT_SETTINGS = {
     autoLearnCharacters: false,
     autoLearnMode: 'new_only',
     autoLearnGroupId: '',
+    referenceNotice: false,
     overrideSize: 'default',
     overrideMaxImages: null,
     showFloorButton: true,
@@ -1042,6 +1043,7 @@ function normalizeSettings(saved = {}) {
         autoLearnCharacters: source.autoLearnCharacters === true,
         autoLearnMode: source.autoLearnMode,
         autoLearnGroupId: String(source.autoLearnGroupId || ''),
+        referenceNotice: source.referenceNotice === true,
         overrideSize: String(source.overrideSize || 'default'),
         overrideMaxImages: normalizeMaxImagesOverride(source.overrideMaxImages),
         showFloorButton: source.showFloorButton !== false,
@@ -1096,6 +1098,7 @@ function normalizeSettings(saved = {}) {
     }));
 
     merged.autoLearnCharacters = !!merged.autoLearnCharacters;
+    merged.referenceNotice = !!merged.referenceNotice;
     merged.danbooruLocalDB = !!merged.danbooruLocalDB;
     merged.autoLearnMode = ['new_only', 'auto_update'].includes(merged.autoLearnMode)
         ? merged.autoLearnMode : 'new_only';
@@ -3156,6 +3159,24 @@ async function generateImagesFromText(options = {}) {
 
 let preparedImageDispose = null;
 
+// Необязательное уведомление «референс применён»: по одному сообщению на партию картинок.
+function notifyAppliedReferences(tasks, recipe) {
+    try {
+        const files = [...new Set(getSelectedNovelReferenceFiles(tasks, recipe))];
+        if (!files.length) return;
+        const known = recipe.knownCharacters || [];
+        const parts = files.map(file => {
+            const character = known.find(item => item.novelReferenceFile === file);
+            const strength = Number(character?.novelReferenceStrength);
+            const name = String(character?.name || '').trim() || 'персонаж';
+            return Number.isFinite(strength) ? `${name} (сила ${strength.toFixed(1)})` : name;
+        });
+        drawNotify.info(`Референс применён: ${parts.join(', ')}`);
+    } catch (error) {
+        console.warn({ source: import.meta.url, operation: 'notifyAppliedReferences' }, error);
+    }
+}
+
 async function runPreparedNovelSlots(input) {
     const { ctx, message, messageId, sourceText, onStateChange } = input;
     const job = input.job || createGenerationJob(messageId);
@@ -3175,6 +3196,7 @@ async function runPreparedNovelSlots(input) {
         });
         if (!input.manual) releaseReferences = holdNovelReferenceFiles(getCurrentUserHandle(),
             getSelectedNovelReferenceFiles(input.tasks, recipe));
+        if (settings.referenceNotice === true) notifyAppliedReferences(input.tasks, recipe);
         const tasks = await resolveImageTaskOrientations(input.tasks, recipe.overrideSize, job.controller.signal);
         const prepared = prepareImageInput('novelai', tasks, recipe);
         const compiledBatch = prepared.compiledBatch;
@@ -4657,6 +4679,15 @@ async function handleFrameMessage(event) {
                     ? data.autoLearnMode : 'new_only';
                 if (typeof data.autoLearnGroupId === 'string') settings.autoLearnGroupId = data.autoLearnGroupId;
             }, nextAutoLearnCharacters ? 'Автозапоминание включено' : 'Автозапоминание выключено');
+            observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
+            break;
+        }
+
+        case 'SAVE_REFERENCE_NOTICE': {
+            const enabled = !!data.enabled;
+            await updateSettingsPersistent((settings) => {
+                settings.referenceNotice = enabled;
+            }, enabled ? 'Уведомление о референсе включено' : 'Уведомление о референсе выключено');
             observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
             break;
         }

@@ -664,8 +664,12 @@ def check():
         sys.exit(1)
 
 
-def merge():
-    """Move filled inbox skeletons into ru/: only new, non-empty translations are kept."""
+def merge(filters=()):
+    """Move filled inbox skeletons into ru/: only new, non-empty translations are kept.
+
+    Optional filters (name substrings) merge only the matching skeletons, so batches that
+    are still being filled by another agent are left alone.
+    """
     existing, skip = load_catalog(), load_skip()
     inbox = os.path.join(HERE, 'inbox')
     if not os.path.isdir(inbox):
@@ -674,6 +678,8 @@ def merge():
     os.makedirs(CATALOG_DIR, exist_ok=True)
     for name in sorted(os.listdir(inbox)):
         if not name.endswith('.json'):
+            continue
+        if filters and not any(f in name for f in filters):
             continue
         keep = {}
         for uid, value in load_json(os.path.join(inbox, name), {}).items():
@@ -976,7 +982,7 @@ def main():
     elif args.command == 'apply':
         apply(args.filters, args.node_check)
     elif args.command == 'merge':
-        merge()
+        merge(args.filters)
     elif args.command == 'dist':
         dist_apply()
     elif args.command == 'verify':

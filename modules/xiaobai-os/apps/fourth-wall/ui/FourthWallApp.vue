@@ -321,8 +321,8 @@ onBeforeUnmount(() => { unsubscribe(); clearTimeout(previewTimer); });
             <button
                 type="button"
                 class="fourth-wall-regenerate"
-                title="重答"
-                aria-label="重答"
+                title="Перегенерировать"
+                aria-label="Перегенерировать"
                 :disabled="saving || isGenerating"
                 @click="regenerate"
             >

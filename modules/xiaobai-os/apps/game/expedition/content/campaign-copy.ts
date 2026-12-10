@@ -62,7 +62,7 @@ export const CAMPAIGN_COPY = Object.freeze({
     rewardReceived: (amount: number) => `+${amount} 小白币 · 已到账`, rewardTitle: '阶段奖励', rewardDismiss: '收起奖励',
     journeyReward: (amount: number) => `本次旅程已获 ${amount} 小白币`,
     rewardRule: '各项奖励仅首次完成时领取，重新开始旅程不会重复领取。',
-    talk: '交谈', send: 'Отправить', cancel: '停止等待', input: '你想说什么？', player: 'Вы',
+    talk: '交谈', send: 'Отправить', cancel: 'Остановить ожидание', input: '你想说什么？', player: 'Вы',
     aiUnknown: '这次交谈的结果尚未确认，请先核对并恢复存档。',
     noAi: '请先在小白 OS 设置中配置 AI，再进行自由交谈。',
     aiAuth: 'AI 服务未通过身份验证。',

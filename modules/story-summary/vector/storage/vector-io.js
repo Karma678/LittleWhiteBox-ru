@@ -147,7 +147,7 @@ function buildSafeServerPath(filename, serverPath) {
     if (!serverPath) return expected;
     const normalized = serverPath.replace(/^\/+/, '');
     if (normalized !== expected) {
-        throw new Error(`serverPath 不安全: ${serverPath}`);
+        throw new Error(`Небезопасный путь: ${serverPath}`);
     }
     return normalized;
 }
@@ -177,7 +177,7 @@ async function upsertManifestEntry({ filename, serverPath, size, chatId, backupT
             headers: getRequestHeaders(),
             body: JSON.stringify({ name: BACKUP_MANIFEST, data: base64 }),
         });
-        if (!res.ok) throw new Error(`清单上传失败: ${res.status}`);
+        if (!res.ok) throw new Error(`Не удалось загрузить манифест: ${res.status}`);
 
         // 写后立即重读验证
         const verified = await fetchManifest();
@@ -185,7 +185,7 @@ async function upsertManifestEntry({ filename, serverPath, size, chatId, backupT
 
         // 最后一次仍失败才抛出
         if (attempt === MAX_RETRIES - 1) {
-            throw new Error('清单写入后验证失败，重试已耗尽');
+            throw new Error('Проверка после записи манифеста не удалась, повторы исчерпаны');
         }
     }
 }
@@ -194,7 +194,7 @@ async function upsertManifestEntry({ filename, serverPath, size, chatId, backupT
 async function deleteServerBackup(filename, serverPath) {
     // 安全校验
     if (!/^LWB_VectorBackup_[a-z0-9]+\.zip$/.test(filename)) {
-        throw new Error(`非法文件名: ${filename}`);
+        throw new Error(`Недопустимое имя файла: ${filename}`);
     }
     const safePath = buildSafeServerPath(filename, serverPath || null);
 
@@ -205,7 +205,7 @@ async function deleteServerBackup(filename, serverPath) {
         body: JSON.stringify({ path: safePath }),
     });
     if (!res.ok) {
-        const err = new Error(`删除失败: ${res.status}`);
+        const err = new Error(`Не удалось удалить: ${res.status}`);
         err.status = res.status;
         err.method = 'DELETE';
         throw err;
@@ -223,11 +223,11 @@ async function deleteServerBackup(filename, serverPath) {
             body: JSON.stringify({ name: BACKUP_MANIFEST, data: base64 }),
         });
         if (!upRes.ok) {
-            throw new Error('zip 已删除，但清单更新失败，请手动刷新');
+            throw new Error('ZIP-файл удалён, но манифест обновить не удалось — обновите вручную');
         }
     } catch (e) {
         // zip 删成功但清单更新失败 → 抛"部分成功"错误
-        const partialErr = new Error(e.message || 'zip 已删除，清单同步失败');
+        const partialErr = new Error(e.message || 'ZIP-файл удалён, но манифест синхронизировать не удалось');
         partialErr.partial = true;
         throw partialErr;
     }

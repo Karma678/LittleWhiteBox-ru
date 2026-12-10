@@ -243,13 +243,13 @@ function cloneJson<T>(value: T): T {
 export function buildDefaultTavernMemoryStateContent(characterName = ''): string {
     const name = normalizeInline(characterName, 120) || 'Текущий персонаж';
     return [
-        '# 会话记忆',
+        '# Память сессии',
         '',
-        '## 事件时间线',
-        '- 暂无。',
+        '## Хронология событий',
+        '- Пока нет.',
         '',
-        '## 世界状态',
-        `- ${name}会话｜在场主体｜未明确（初始模板）`,
+        '## Состояние мира',
+        `- ${name}: сессия｜присутствующий субъект｜не определено (начальный шаблон)`,
     ].join('\n');
 }
 
@@ -258,24 +258,24 @@ export function buildDefaultTavernCharacterMemoryContent(characterName = ''): st
     return [
         `# ${name}`,
         '',
-        '## 当前状态',
-        '- 一句话：未明确。',
+        '## Текущее состояние',
+        '- Одной фразой: не определено.',
         '',
-        '## 弧光',
-        '- 阶段：未建立',
-        '- 节点：暂无。',
+        '## Арка',
+        '- Этап: не задан',
+        '- Вехи: пока нет.',
         '',
-        '## 关系趋势',
-        '- 暂无。',
+        '## Динамика связей',
+        '- Пока нет.',
         '',
-        '## 硬事实',
-        '- 身份：未明确',
-        '- 位置：未明确',
-        '- 身体/限制：暂无',
-        '- 持有物：暂无',
+        '## Устойчивые факты',
+        '- Личность: не определена',
+        '- Местоположение: не определено',
+        '- Тело/ограничения: пока нет',
+        '- Имущество: пока нет',
         '',
-        '## 秘密与未了之事',
-        '- 暂无。',
+        '## Секреты и незавершённое',
+        '- Пока нет.',
     ].join('\n');
 }
 
@@ -1390,7 +1390,7 @@ async function readTavernTranscriptFile(
             totalLines,
             truncated: totalLines > selected.length,
             nextOffset: 0,
-            summary: `读取 chat/transcript.md 末尾 ${selected.length} 行（${totalMessages} 条消息）。`,
+            summary: `Прочитан конец chat/transcript.md: ${selected.length} строк (всего сообщений: ${totalMessages}).`,
         };
     }
 
@@ -1424,7 +1424,7 @@ async function readTavernTranscriptFile(
         totalLines,
         truncated: nextOffset > 0,
         nextOffset,
-        summary: `读取 chat/transcript.md 第 ${offset}-${offset + selected.length - 1} 行（${totalMessages} 条消息）。`,
+        summary: `Прочитан chat/transcript.md: строки ${offset}–${offset + selected.length - 1} (всего сообщений: ${totalMessages}).`,
     };
 }
 
@@ -1441,7 +1441,7 @@ async function readTavernSourceFile(
     const chatMessageMatch = filePath.match(/^chat\/messages\/(\d+)\.md$/);
     if (chatMessageMatch) {
         const message = await getTavernMessage(sessionId, Number(chatMessageMatch[1]));
-        if (!message) {return { ok: false, path: filePath, summary: `${filePath} 不存在。`, error: 'source_file_not_found' };}
+        if (!message) {return { ok: false, path: filePath, summary: `${filePath} не существует.`, error: 'source_file_not_found' };}
         const content = [
             `# Message ${message.order}`,
             '',
@@ -1452,7 +1452,7 @@ async function readTavernSourceFile(
             '## Content',
             normalizeBody(message.content || ''),
             ...(Array.isArray(message.thoughts) && message.thoughts.length
-                ? ['', '## Thoughts', ...message.thoughts.map((thought, index) => `### ${normalizeInline(thought?.label || `思考 ${index + 1}`, 120)}\n${normalizeBody(thought?.text || '')}`)]
+                ? ['', '## Thoughts', ...message.thoughts.map((thought, index) => `### ${normalizeInline(thought?.label || `Мысль ${index + 1}`, 120)}\n${normalizeBody(thought?.text || '')}`)]
                 : []),
         ].filter((line) => line !== '').join('\n');
         return readVirtualTextFile(filePath, content, args);
@@ -1464,11 +1464,11 @@ async function readTavernSourceFile(
     if (filePath.startsWith('memory/')) {
         const file = await getTavernMemoryFile(sessionId, filePath);
         if (!file) {
-            return { ok: false, summary: `${filePath} 不存在。`, path: filePath, error: 'memory_file_not_found' };
+            return { ok: false, summary: `${filePath} не существует.`, path: filePath, error: 'memory_file_not_found' };
         }
         return readVirtualTextFile(filePath, file.content, args);
     }
-    return { ok: false, path: filePath, summary: `${filePath} 不存在。`, error: 'source_file_not_found' };
+    return { ok: false, path: filePath, summary: `${filePath} не существует.`, error: 'source_file_not_found' };
 }
 
 function readVirtualTextFile(filePath = '', content = '', args: Record<string, unknown> = {}): TavernMemoryToolResult {
@@ -1504,7 +1504,7 @@ export async function executeTavernSourceFileTool(
     } = {},
 ): Promise<TavernMemoryToolResult> {
     const id = String(sessionId || '').trim();
-    if (!id) {return { ok: false, summary: '缺少 sessionId。', error: 'source_session_required' };}
+    if (!id) {return { ok: false, summary: 'Не указан sessionId.', error: 'source_session_required' };}
     const context = options.contextSnapshot || {};
     try {
         if (toolName === TAVERN_SOURCE_FILE_TOOL_NAMES.LS) {
@@ -1537,7 +1537,7 @@ export async function executeTavernSourceFileTool(
         }
         if (toolName === TAVERN_SOURCE_FILE_TOOL_NAMES.GREP) {
             const pattern = String(args.pattern ?? args.query ?? '').trim();
-            if (!pattern) {return { ok: false, summary: '缺少搜索词。', error: 'grep_pattern_required' };}
+            if (!pattern) {return { ok: false, summary: 'Не указан поисковый запрос.', error: 'grep_pattern_required' };}
             const limit = Math.min(MAX_MEMORY_GREP_LIMIT, Math.max(1, Math.floor(Number(args.limit) || MAX_MEMORY_GREP_LIMIT)));
             const scope = normalizeTavernSourcePath(args.filePath || args.path || args.scope || '');
             const include = String(args.include || '').trim();
@@ -1570,7 +1570,7 @@ export async function executeTavernSourceFileTool(
         if (toolName === TAVERN_SOURCE_FILE_TOOL_NAMES.WRITE) {
             const path = normalizeTavernSourceFilePath(args.filePath || args.path || '');
             if (!isTavernSourceWritablePath(path)) {
-                return { ok: false, path, changed: false, summary: `${path} 是只读资料，不能写入。`, error: 'source_file_read_only' };
+                return { ok: false, path, changed: false, summary: `${path} — источник только для чтения, запись невозможна.`, error: 'source_file_read_only' };
             }
             const result = await executeTavernMemoryTool(id, TAVERN_MEMORY_TOOL_NAMES.WRITE, {
                 filePath: path,
@@ -1584,14 +1584,14 @@ export async function executeTavernSourceFileTool(
         if (toolName === TAVERN_SOURCE_FILE_TOOL_NAMES.EDIT) {
             const path = normalizeTavernSourceFilePath(args.filePath || args.path || '');
             if (!isTavernSourceWritablePath(path)) {
-                return { ok: false, path, changed: false, summary: `${path} 是只读资料，不能编辑。`, error: 'source_file_read_only' };
+                return { ok: false, path, changed: false, summary: `${path} — источник только для чтения, редактирование невозможно.`, error: 'source_file_read_only' };
             }
             return executeTavernMemoryTool(id, TAVERN_MEMORY_TOOL_NAMES.EDIT, {
                 filePath: path,
                 edits: args.edits,
             }, options);
         }
-        return { ok: false, summary: `${toolName} 不可用。`, error: 'source_tool_not_available' };
+        return { ok: false, summary: `${toolName} недоступен.`, error: 'source_tool_not_available' };
     } catch (error) {
         if (isManagerControlError(error)) {throw error;}
         return {
@@ -1662,21 +1662,21 @@ export async function executeTavernMemoryTool(
     } = {},
 ): Promise<TavernMemoryToolResult> {
     const id = String(sessionId || '').trim();
-    if (!id) {return { ok: false, summary: '缺少 sessionId。', error: 'memory_session_required' };}
+    if (!id) {return { ok: false, summary: 'Не указан sessionId.', error: 'memory_session_required' };}
     await ensureTavernMemoryDefaultsInitialized(id);
     try {
         if (toolName === TAVERN_MEMORY_TOOL_NAMES.LIST) {
             const files = await listTavernMemoryFiles(id, { includeStale: true });
             return {
                 ok: true,
-                summary: `找到 ${files.length} 个记忆文件。`,
+                summary: `Найдено файлов памяти: ${files.length}.`,
                 files: files.map((file) => ({ path: file.path, status: file.status, updatedAt: file.updatedAt })),
             };
         }
         if (toolName === TAVERN_MEMORY_TOOL_NAMES.READ) {
             const path = getToolPath(args);
             const file = await getTavernMemoryFile(id, path);
-            if (!file) {return { ok: false, summary: `${path} 不存在。`, path, error: 'memory_file_not_found' };}
+            if (!file) {return { ok: false, summary: `${path} не существует.`, path, error: 'memory_file_not_found' };}
             const result = readTextFile(file.content, {
                 offset: args.offset,
                 limit: args.limit,
@@ -1686,7 +1686,7 @@ export async function executeTavernMemoryTool(
             });
             return {
                 ok: true,
-                summary: `读取 ${path} 第 ${result.lineStart}-${result.lineEnd} 行，共 ${result.totalLines} 行。`,
+                summary: `Прочитан ${path}: строки ${result.lineStart}–${result.lineEnd} из ${result.totalLines}.`,
                 path,
                 ...result,
             };
@@ -1722,7 +1722,7 @@ export async function executeTavernMemoryTool(
             if (!saved || saved.content !== file.content) {
                 return {
                     ok: false,
-                    summary: `已生成 ${file.path} 的写入结果，但保存校验未通过；请重新读取文件确认当前内容。`,
+                    summary: `Результат записи ${file.path} сформирован, но проверка сохранения не пройдена; перечитайте файл, чтобы подтвердить текущее содержимое.`,
                     path: file.path,
                     changed: false,
                     error: 'memory_write_verification_failed',
@@ -1734,7 +1734,7 @@ export async function executeTavernMemoryTool(
             const pathInput = String(args.filePath || args.path || '');
             const path = validateWritableMemoryPath(pathInput, options.contextSnapshot);
             const file = await getTavernMemoryFile(id, path);
-            if (!file) {return { ok: false, summary: `${path} 不存在。`, path, error: 'memory_file_not_found' };}
+            if (!file) {return { ok: false, summary: `${path} не существует.`, path, error: 'memory_file_not_found' };}
             const result = applyTextEdits(file.content, args.edits) as {
                 ok: boolean;
                 partial?: boolean;
@@ -1782,7 +1782,7 @@ export async function executeTavernMemoryTool(
                     return {
                         ok: false,
                         partial: true,
-                        summary: `已生成 ${path} 的修改结果，但保存校验未通过；请重新读取文件确认当前内容。`,
+                        summary: `Результат изменения ${path} сформирован, но проверка сохранения не пройдена; перечитайте файл, чтобы подтвердить текущее содержимое.`,
                         path,
                         changed: false,
                         appliedCount,
@@ -1805,8 +1805,8 @@ export async function executeTavernMemoryTool(
                             : `${path} изменён: применено ${appliedCount}.`
                         : `Проверено: ${satisfiedCount || appliedCount} правок в ${path} уже в целевом состоянии, писать повторно не нужно.`
                     : changed
-                        ? `已部分修改 ${path}：成功 ${successCount} 项，失败 ${failedCount} 项。`
-                        : `未修改 ${path}：${editResults.find((item) => !item.ok)?.message || editResults.find((item) => !item.ok)?.error || 'Edit failed'}。`,
+                        ? `${path} изменён частично: успешно ${successCount}, не удалось ${failedCount}.`
+                        : `${path} не изменён: ${editResults.find((item) => !item.ok)?.message || editResults.find((item) => !item.ok)?.error || 'Edit failed'}.`,
                 path,
                 changed,
                 appliedCount,
@@ -1820,7 +1820,7 @@ export async function executeTavernMemoryTool(
         }
         if (toolName === TAVERN_MEMORY_TOOL_NAMES.GREP) {
             const pattern = String(args.pattern || '').trim();
-            if (!pattern) {return { ok: false, summary: '缺少搜索词。', error: 'memory_grep_pattern_required' };}
+            if (!pattern) {return { ok: false, summary: 'Не указан поисковый запрос.', error: 'memory_grep_pattern_required' };}
             const limit = clampLimit(args.limit, DEFAULT_MEMORY_GREP_LIMIT, MAX_MEMORY_GREP_LIMIT);
             const contextLines = Math.min(5, toNonNegativeInteger(args.contextLines, 0));
             const rawScope = String(args.filePath || args.path || '').trim();
@@ -1861,7 +1861,7 @@ export async function executeTavernMemoryTool(
             }));
             return {
                 ok: true,
-                summary: `搜索到 ${result.count} 项，返回 ${matches.length} 项。`,
+                summary: `Найдено совпадений: ${result.count}, возвращено: ${matches.length}.`,
                 count: result.count,
                 truncated: result.truncated,
                 nextOffset: result.nextOffset,
@@ -1879,7 +1879,7 @@ export async function executeTavernMemoryTool(
                 const truncated = offset + limit < total;
                 return {
                     ok: true,
-                    summary: `共有 ${total} 条原文，读取最近窗口 ${rows.length} 条。`,
+                    summary: `Всего записей: ${total}, прочитано в последнем окне: ${rows.length}.`,
                     count: total,
                     truncated,
                     nextOffset: truncated ? offset + limit : 0,
@@ -1899,7 +1899,7 @@ export async function executeTavernMemoryTool(
                 const truncated = offset + limit < total;
                 return {
                     ok: true,
-                    summary: `order ${startOrder}-${endOrder} 共 ${total} 条原文，返回 ${rows.length} 条。`,
+                    summary: `order ${startOrder}–${endOrder}: всего записей ${total}, возвращено ${rows.length}.`,
                     count: total,
                     truncated,
                     nextOffset: truncated ? offset + limit : 0,
@@ -1909,7 +1909,7 @@ export async function executeTavernMemoryTool(
             if (mode === 'grep') {
                 const messages = await listTavernMessages(id);
                 const pattern = String(args.pattern || '').trim();
-                if (!pattern) {return { ok: false, summary: '缺少搜索词。', error: 'chat_history_pattern_required' };}
+                if (!pattern) {return { ok: false, summary: 'Не указан поисковый запрос.', error: 'chat_history_pattern_required' };}
                 const matcher = args.regex === true || args.useRegex === true ? new RegExp(pattern, 'iu') : null;
                 const lower = pattern.toLowerCase();
                 const matchedRows = messages
@@ -1923,16 +1923,16 @@ export async function executeTavernMemoryTool(
                 const truncated = offset + limit < matchedRows.length;
                 return {
                     ok: true,
-                    summary: `搜索到 ${matchedRows.length} 条原文，返回 ${rows.length} 条。`,
+                    summary: `Найдено записей: ${matchedRows.length}, возвращено: ${rows.length}.`,
                     count: matchedRows.length,
                     truncated,
                     nextOffset: truncated ? offset + limit : 0,
                     messages: rows,
                 };
             }
-            return { ok: false, summary: `不支持的 ChatHistory 模式：${mode || 'empty'}`, error: 'chat_history_mode_invalid' };
+            return { ok: false, summary: `Неподдерживаемый режим ChatHistory: ${mode || 'empty'}`, error: 'chat_history_mode_invalid' };
         }
-        return { ok: false, summary: `${toolName} 不可用。`, error: 'memory_tool_not_available' };
+        return { ok: false, summary: `${toolName} недоступен.`, error: 'memory_tool_not_available' };
     } catch (error) {
         if (isManagerControlError(error)) {
             throw error;

@@ -141,7 +141,7 @@ export function createChatUi(deps) {
             thoughtViews.set(message, view);
         }
         const title = message.thoughts.length > 1
-            ? `${message.streaming ? '正在思考' : '展开思考块'}（${message.thoughts.length} 段）`
+            ? `${message.streaming ? 'Думает' : 'Показать блок мыслей'} (фрагментов: ${message.thoughts.length})`
             : (message.streaming ? 'Думает' : 'Показать блок мыслей');
         if (view.summary.textContent !== title) view.summary.textContent = title;
         if (view.thoughts === message.thoughts) return view.details;
@@ -188,18 +188,18 @@ export function createChatUi(deps) {
         title.id = 'xb-assistant-approval-title';
         title.className = 'xb-assistant-approval-title';
         title.textContent = approvalRequest.kind === 'generate-skill'
-            ? '待确认的技能沉淀'
+            ? 'Навык ждёт подтверждения'
             : approvalRequest.kind === 'jsapi-run'
-                ? '待确认的 JS API 执行'
-                : '待确认的斜杠命令';
+                ? 'Выполнение JS API ждёт подтверждения'
+                : 'Слэш-команда ждёт подтверждения';
 
         const command = document.createElement('pre');
         command.className = 'xb-assistant-content xb-assistant-approval-command';
         if (approvalRequest.kind === 'generate-skill') {
             command.textContent = [
-                approvalRequest.title ? `标题：${approvalRequest.title}` : '',
-                approvalRequest.reason ? `原因：${approvalRequest.reason}` : '',
-                approvalRequest.sourceSummary ? `过程摘要：${approvalRequest.sourceSummary}` : '',
+                approvalRequest.title ? `Заголовок: ${approvalRequest.title}` : '',
+                approvalRequest.reason ? `Причина: ${approvalRequest.reason}` : '',
+                approvalRequest.sourceSummary ? `Сводка процесса: ${approvalRequest.sourceSummary}` : '',
             ].filter(Boolean).join('\n\n');
         } else if (approvalRequest.kind === 'jsapi-run') {
             const semanticEntries = approvalRequest.calledApiSemantics && typeof approvalRequest.calledApiSemantics === 'object'
@@ -208,14 +208,14 @@ export function createChatUi(deps) {
                     .filter(Boolean)
                 : [];
             command.textContent = [
-                `请求性质：${formatJsApiRequestKind(approvalRequest.requestKind)}`,
-                approvalRequest.purpose ? `目的：${approvalRequest.purpose}` : '',
-                Array.isArray(approvalRequest.apiPaths) && approvalRequest.apiPaths.length ? `使用 API：${approvalRequest.apiPaths.join(', ')}` : '',
-                Array.isArray(approvalRequest.calledApis) && approvalRequest.calledApis.length ? `实际调用：${approvalRequest.calledApis.join(', ')}` : '',
+                `Характер запроса: ${formatJsApiRequestKind(approvalRequest.requestKind)}`,
+                approvalRequest.purpose ? `Цель: ${approvalRequest.purpose}` : '',
+                Array.isArray(approvalRequest.apiPaths) && approvalRequest.apiPaths.length ? `Используемые API: ${approvalRequest.apiPaths.join(', ')}` : '',
+                Array.isArray(approvalRequest.calledApis) && approvalRequest.calledApis.length ? `Фактические вызовы: ${approvalRequest.calledApis.join(', ')}` : '',
                 semanticEntries.length ? `Основание: ${semanticEntries.join(', ')}` : '',
-                approvalRequest.safety ? `安全说明：${approvalRequest.safety}` : '',
-                approvalRequest.expectedOutput ? `预期输出：${approvalRequest.expectedOutput}` : '',
-                approvalRequest.code ? `代码：\n${approvalRequest.code}` : '',
+                approvalRequest.safety ? `Безопасность: ${approvalRequest.safety}` : '',
+                approvalRequest.expectedOutput ? `Ожидаемый результат: ${approvalRequest.expectedOutput}` : '',
+                approvalRequest.code ? `Код:\n${approvalRequest.code}` : '',
             ].filter(Boolean).join('\n\n');
         } else {
             command.textContent = approvalRequest.command || '';
@@ -225,29 +225,29 @@ export function createChatUi(deps) {
         note.className = 'xb-assistant-approval-note';
         note.textContent = approvalRequest.kind === 'generate-skill'
             ? (approvalRequest.status === 'approved'
-                ? '已同意，接下来会生成 skill 草稿并继续保存流程。'
+                ? 'Согласовано: сейчас будет создан черновик навыка и продолжится сохранение.'
                 : approvalRequest.status === 'declined'
-                    ? '已拒绝，本次不会生成 skill。'
+                    ? 'Отклонено: навык не будет создан.'
                     : approvalRequest.status === 'cancelled'
-                        ? '本轮请求已终止，这次 skill 沉淀未继续。'
-                        : '这会把刚完成的过程沉淀成可复用 skill；点“是”后才会进入生成。')
+                        ? 'Запрос раунда прерван; сохранение навыка не продолжено.'
+                        : 'Это сохранит завершённый процесс как переиспользуемый навык; создание начнётся после нажатия «Да».')
             : approvalRequest.kind === 'jsapi-run'
                 ? (approvalRequest.status === 'approved'
-                    ? '已同意，JS API 请求已进入执行流程。'
+                    ? 'Согласовано: запрос JS API передан на выполнение.'
                     : approvalRequest.status === 'declined'
-                        ? '已拒绝，本次不会执行这段 JS API 代码。'
+                        ? 'Отклонено: этот код JS API не будет выполнен.'
                         : approvalRequest.status === 'cancelled'
-                            ? '本轮请求已终止，这段 JS API 代码未执行。'
+                            ? 'Запрос раунда прерван; этот код JS API не выполнен.'
                             : approvalRequest.requestKind === 'unknown'
-                                ? '这次请求的性质未能明确判断，按执行操作请求处理；点“是”后才会执行。'
-                                : '这是执行操作 JS API 请求；点“是”后才会真正执行。')
+                                ? 'Характер запроса не удалось определить точно, он будет обработан как запрос на выполнение; выполнение начнётся после нажатия «Да».'
+                                : 'Это запрос JS API на выполнение; он выполнится только после нажатия «Да».')
                 : (approvalRequest.status === 'approved'
-                    ? '已同意，命令已进入执行流程。'
+                    ? 'Согласовано: команда передана на выполнение.'
                     : approvalRequest.status === 'declined'
-                        ? '已拒绝，本次不会执行这条命令。'
+                        ? 'Отклонено: эта команда не будет выполнена.'
                         : approvalRequest.status === 'cancelled'
-                            ? '本轮请求已终止，这条命令未执行。'
-                            : '当前权限模式要求先确认；点“是”后才会真正执行这条斜杠命令。');
+                            ? 'Запрос раунда прерван; эта команда не выполнена.'
+                            : 'Текущий режим разрешений требует подтверждения; слэш-команда выполнится только после нажатия «Да».');
 
         panel.append(title, command, note);
 
@@ -261,15 +261,15 @@ export function createChatUi(deps) {
             approveButton.dataset.approvalId = approvalRequest.id;
             approveButton.dataset.approvalDecision = 'approve';
             approveButton.textContent = approvalRequest.kind === 'generate-skill'
-                ? '是，生成'
-                : '是，执行';
+                ? 'Да, создать'
+                : 'Да, выполнить';
 
             const declineButton = document.createElement('button');
             declineButton.type = 'button';
             declineButton.className = 'xb-assistant-approval-button secondary';
             declineButton.dataset.approvalId = approvalRequest.id;
             declineButton.dataset.approvalDecision = 'decline';
-            declineButton.textContent = '否，跳过';
+            declineButton.textContent = 'Нет, пропустить';
 
             actions.append(approveButton, declineButton);
             panel.appendChild(actions);
@@ -488,7 +488,7 @@ export function createChatUi(deps) {
                 gate.type = 'button';
                 gate.className = 'xb-assistant-history-gate';
                 gate.dataset.renderSignature = signature;
-                gate.textContent = `较早记录 ${hiddenBefore} 轮`;
+                gate.textContent = `Ранних раундов: ${hiddenBefore}`;
                 gate.addEventListener('click', () => {
                     state.autoScroll = false;
                     userScrollDirection = 0;
@@ -533,7 +533,7 @@ export function createChatUi(deps) {
             content.replaceChildren();
             const empty = document.createElement('div');
             empty.className = 'xb-assistant-empty';
-            empty.innerHTML = '<h2>你好！我是小白助手</h2><p>我是 SillyTavern 中 LittleWhiteBox（小白X）插件的内置技术支持助手。</p><p>我可以帮你做很多事情，比如：</p><ul><li><strong>解答问题与排查报错</strong>：解答关于 SillyTavern 或小白X插件的代码、设置、模块行为等问题，帮你排查报错。</li><li><strong>编写与创作辅助</strong>：辅助你写角色卡、写插件、写 STscript 脚本、整理设定或构思剧情。</li><li><strong>查询实例状态</strong>：我可以执行斜杠命令，帮你查询当前酒馆的 API、模型、角色状态等实时信息。</li><li><strong>查阅文档与源码</strong>：我可以读取酒馆和插件的前端源码及参考文档，为你提供准确的技术支持。</li></ul><p>另外，如果你希望我以特定的性格、语气和你交流，或者有特定的工作习惯要求，你可以随时告诉我，我可以将这些设定保存到我的专属身份设定文件中跨会话记住。</p><p>今天有什么我可以帮你的吗？</p>';
+            empty.innerHTML = '<h2>Привет! Я — помощник 小白X</h2><p>Я встроенный помощник технической поддержки расширения LittleWhiteBox (小白X) для SillyTavern.</p><p>Я много чем могу помочь, например:</p><ul><li><strong>Отвечаю на вопросы и разбираю ошибки</strong>: отвечаю на вопросы о коде, настройках и поведении модулей SillyTavern и 小白X, помогаю найти причину ошибок.</li><li><strong>Помогаю писать и создавать</strong>: помогаю писать карточки персонажей, плагины и скрипты STscript, упорядочивать настройки или продумывать сюжет.</li><li><strong>Проверяю состояние экземпляра</strong>: могу выполнять слэш-команды и сообщать актуальные сведения об API, моделях и персонажах текущего SillyTavern.</li><li><strong>Ищу в документации и исходниках</strong>: могу читать исходный код фронтенда SillyTavern и расширения, а также справочную документацию, чтобы дать точную техническую поддержку.</li></ul><p>Кроме того, если вы хотите, чтобы я общался с вами с определённым характером и тоном или придерживался особых рабочих привычек, просто скажите мне — я сохраню эти настройки в своём файле настроек личности и запомню их между сессиями.</p><p>Чем я могу помочь сегодня?</p>';
             content.appendChild(empty);
             renderCache = {
                 kind: 'empty',

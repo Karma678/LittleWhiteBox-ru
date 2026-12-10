@@ -23,8 +23,8 @@ function normalizeText(value: unknown = ''): string {
 export function createDefaultTavernAssistantPreset(): TavernAssistantPreset {
     return {
         id: DEFAULT_TAVERN_ASSISTANT_PRESET_ID,
-        name: '默认助手预设',
-        description: '记忆管理员的默认维护规则。',
+        name: 'Пресет ассистента по умолчанию',
+        description: 'Правила обслуживания, которые менеджер памяти применяет по умолчанию.',
         statePrompt: buildDefaultStateMemoryPrompt(),
         characterPrompt: buildDefaultCharacterMemoryPrompt(),
         statusPrompt: buildDefaultStatusPanelPrompt(),

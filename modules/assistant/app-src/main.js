@@ -257,7 +257,7 @@ function reloadForWorkspaceKernelVersion(expectedVersion = '') {
     const nextAttempt = Number(sessionStorage.getItem(WORKSPACE_KERNEL_RELOAD_KEY) || '0') + 1;
     sessionStorage.setItem(WORKSPACE_KERNEL_RELOAD_KEY, String(nextAttempt));
     if (nextAttempt > 2) {
-        showToast('工作区内核版本缓存不一致，请清除缓存后重试');
+        showToast('Версия ядра рабочей области в кэше не совпадает — очистите кэш и повторите попытку');
         return;
     }
     const nextUrl = new URL(window.location.href);
@@ -383,7 +383,7 @@ const isTrackedFileModified = isLocalSourceFileModified;
 function buildSkillPanelSources(skillFiles = state.skillFiles) {
     return [{
         sourceId: 'assistant-memory',
-        label: '记忆区',
+        label: 'Память',
         rootPath: 'memory/',
         importedAt: Date.now(),
         directories: ['skills', 'notes'],
@@ -591,10 +591,10 @@ async function saveSkillFile(targetPath = '') {
             content: file.content,
         });
         if (!result?.ok) {
-            showToast(result?.message || result?.error || '记忆文件保存失败');
+            showToast(result?.message || result?.error || 'Не удалось сохранить файл памяти');
             return false;
         }
-        showToast(`记忆文件已保存：${result.title || result.id || file.filename}`);
+        showToast(`Файл памяти сохранён: ${result.title || result.id || file.filename}`);
         return true;
     } catch (error) {
         showToast(describeError(error));
@@ -750,7 +750,7 @@ function focusWorkspacePanelTarget(targetPath = '', options = {}) {
     if (normalizedPath.startsWith('memory/') || normalizedPath.startsWith('skills/')) {
         const opened = selectSkillFile(normalizedPath, options);
         if (!opened) {
-            showToast(`没有找到 ${normalizedPath}`);
+            showToast(`Не найдено: ${normalizedPath}`);
             return false;
         }
         render();
@@ -780,7 +780,7 @@ function buildSlashApprovalResult(command, approved) {
                 isError: false,
                 errorMessage: '',
             },
-            note: '用户已同意执行该斜杠命令。',
+            note: 'Пользователь согласился выполнить эту слэш-команду.',
         };
     }
     return {
@@ -797,7 +797,7 @@ function buildSlashApprovalResult(command, approved) {
             errorMessage: '',
         },
         skipped: true,
-        note: '用户未同意执行该斜杠命令，本次已跳过。',
+        note: 'Пользователь не согласился выполнять эту слэш-команду; пропущено.',
     };
 }
 
@@ -823,7 +823,7 @@ function buildJsApiApprovalResult(args = {}, approved, requestKind = 'unknown') 
                 unavailableApis: [],
                 validationErrors: [],
             },
-            note: '用户已同意执行该 JS API 请求。',
+            note: 'Пользователь согласился выполнить этот запрос JS API.',
         };
     }
     return {
@@ -842,7 +842,7 @@ function buildJsApiApprovalResult(args = {}, approved, requestKind = 'unknown') 
             validationErrors: [],
         },
         skipped: true,
-        note: '用户未同意执行该 JS API 请求，本次已跳过。',
+        note: 'Пользователь не согласился выполнять этот запрос JS API; пропущено.',
     };
 }
 
@@ -1029,36 +1029,36 @@ function describeError(error, fallback) {
     const validationErrors = Array.isArray(error?.validation?.errors) ? error.validation.errors : [];
 
     if (error?.rawDisplay) return String(error.rawDisplay);
-    if (isAbortError(error)) return '本轮请求已终止。';
+    if (isAbortError(error)) return 'Запрос этого раунда прерван.';
     if (isModelRefusal(error)) return ACTIVITY_COPY.modelRefused;
-    if (lowered === 'tool_timeout') return '工具调用超时了（180 秒），可以重试，或把问题收窄一点。';
-    if (lowered.startsWith('workspace_write_failed:')) return '工作区写入失败，请检查酒馆文件权限或稍后重试。';
-    if (lowered.startsWith('manifest_load_failed:')) return '助手索引文件清单加载失败，请刷新页面后再试。';
-    if (lowered.startsWith('file_read_failed:')) return '读取工作区文件失败了，请换个文件再试，或刷新页面重试。';
-    if (lowered === 'file_not_indexed') return '这个文件不在当前助手索引范围里。';
-    if (lowered === 'local_path_required') return '这个工具只能操作 `local/` 下的会话内临时工作区文件。';
-    if (lowered === 'workspace_scope_local_required') return '要读取或搜索 `local/` 工作区，请显式传 `scope: "local"`。';
-    if (lowered === 'workspace_scope_local_only') return '当前已切到 `local` 工作区作用域，因此这里只能读取或搜索 `local/` 路径。';
+    if (lowered === 'tool_timeout') return 'Вызов инструмента превысил таймаут (180 с). Повторите попытку или сузьте задачу.';
+    if (lowered.startsWith('workspace_write_failed:')) return 'Не удалось записать в рабочую область — проверьте права на файлы SillyTavern или повторите позже.';
+    if (lowered.startsWith('manifest_load_failed:')) return 'Не удалось загрузить список индексированных файлов помощника — обновите страницу и повторите попытку.';
+    if (lowered.startsWith('file_read_failed:')) return 'Не удалось прочитать файл рабочей области — попробуйте другой файл или обновите страницу.';
+    if (lowered === 'file_not_indexed') return 'Этот файл не входит в текущий индекс помощника.';
+    if (lowered === 'local_path_required') return 'Этот инструмент работает только с временными файлами рабочей области в `local/`.';
+    if (lowered === 'workspace_scope_local_required') return 'Чтобы читать или искать в рабочей области `local/`, явно передайте `scope: "local"`.';
+    if (lowered === 'workspace_scope_local_only') return 'Сейчас включена область рабочей области `local`, поэтому здесь можно читать или искать только пути `local/`.';
     if (lowered === INVALID_LOOKUP_SCOPE) return describeInvalidLookupScope();
     if (Object.hasOwn(IMAGE_ERRORS, lowered)) return IMAGE_ERRORS[lowered];
     if (lowered === 'workspace_image_directory_invalid') return DRAW_COPY.invalidDirectory;
-    if (lowered === 'local_source_not_found') return '源 `local/` 路径不存在，无法完成这次移动。';
-    if (lowered === 'local_file_not_found') return '目标 `local/` 文件不存在；可以先用 Write 新建。';
-    if (lowered === 'directory_not_found') return '目标目录不存在。';
-    if (lowered === 'local_path_not_found') return '目标 `local/` 路径不存在。';
-    if (lowered === 'local_parent_path_blocked') return '目标父路径已是文件，不能在文件下面创建或移动子项。';
-    if (lowered === 'local_source_equals_destination') return '源路径和目标路径相同，这次移动没有实际变化。';
-    if (lowered === 'local_destination_exists') return '目标路径已经存在；请换一个路径，或显式允许覆盖。';
+    if (lowered === 'local_source_not_found') return 'Исходный путь `local/` не существует — перемещение невозможно.';
+    if (lowered === 'local_file_not_found') return 'Целевого файла `local/` нет; его можно сначала создать через Write.';
+    if (lowered === 'directory_not_found') return 'Целевой каталог не существует.';
+    if (lowered === 'local_path_not_found') return 'Целевой путь `local/` не существует.';
+    if (lowered === 'local_parent_path_blocked') return 'Родительский целевой путь уже является файлом — нельзя создавать или перемещать дочерние элементы внутри файла.';
+    if (lowered === 'local_source_equals_destination') return 'Исходный и целевой пути совпадают — перемещение ничего не изменило.';
+    if (lowered === 'local_destination_exists') return 'Целевой путь уже существует; выберите другой путь или явно разрешите перезапись.';
     if (lowered === 'workspace_invariant_failed') {
         const fileDirectoryConflict = validationErrors.find((entry) => String(entry || '').startsWith('file_directory_conflict:'));
         if (fileDirectoryConflict) {
-            return '路径与现有文件/目录结构冲突：某个父路径已经是文件，不能再作为目录使用。';
+            return 'Конфликт пути с существующей структурой файлов и каталогов: родительский путь уже файл и не может использоваться как каталог.';
         }
-        return '工作区路径结构冲突，无法完成这次操作。';
+        return 'Конфликт структуры путей рабочей области — операция невозможна.';
     }
-    if (lowered === 'directory_path_required') return '还没有提供要查看的目录路径。';
-    if (lowered === 'glob_pattern_required') return '还没有提供 glob 路径模式。';
-    if (lowered === 'empty_query') return '搜索词是空的，换一个明确点的关键词就行。';
+    if (lowered === 'directory_path_required') return 'Не указан путь к каталогу для просмотра.';
+    if (lowered === 'glob_pattern_required') return 'Не указан glob-шаблон пути.';
+    if (lowered === 'empty_query') return 'Поисковый запрос пуст — задайте более конкретное ключевое слово.';
     if (lowered === 'tool_result_expired') return ACTIVITY_COPY.resultExpired;
     if (lowered === 'tool_result_range_invalid') return ACTIVITY_COPY.resultRangeInvalid;
     return fallback ?? raw;
@@ -1083,7 +1083,7 @@ const settingsPanel = createSettingsPanel({
         post('xb-assistant:save-config', { ...payload, requestId });
     },
     getRuntimeSummaryText: ({ draft, providerLabel }) => state.runtime
-        ? `预设「${draft.currentPresetName || DEFAULT_PRESET_NAME}」 · ${providerLabel} · 已索引 ${state.runtime.indexedFileCount || 0} 个前端源码文件`
+        ? `Пресет «${draft.currentPresetName || DEFAULT_PRESET_NAME}» · ${providerLabel} · файлов исходников проиндексировано: ${state.runtime.indexedFileCount || 0}`
         : providerLabel,
 });
 
@@ -2048,7 +2048,7 @@ window.addEventListener('message', (event) => {
         if (suppressNextIdentityUpdatedToast) {
             suppressNextIdentityUpdatedToast = false;
         } else {
-            showToast('身份设定已更新');
+            showToast('Настройки личности обновлены');
         }
         return;
     }
@@ -2072,7 +2072,7 @@ window.addEventListener('message', (event) => {
         if (suppressNextMemoryRefreshToast) {
             suppressNextMemoryRefreshToast = false;
         } else {
-            showToast('记忆目录已刷新');
+            showToast('Каталог памяти обновлён');
         }
         return;
     }
@@ -2105,8 +2105,8 @@ window.addEventListener('message', (event) => {
 
     if (data.type === 'xb-assistant:config-save-error') {
         if (data.payload?.requestId !== state.configSave.requestId || state.configSave.status !== 'saving') return;
-        completeConfigSave(data.payload?.requestId || '', { ok: false, error: data.payload?.error || '网络异常' });
-        showToast(`保存失败：${data.payload?.error || '网络异常'}`);
+        completeConfigSave(data.payload?.requestId || '', { ok: false, error: data.payload?.error || 'Сетевая ошибка' });
+        showToast(`Не удалось сохранить: ${data.payload?.error || 'сетевая ошибка'}`);
         return;
     }
 

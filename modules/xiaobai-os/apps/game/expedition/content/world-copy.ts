@@ -6,7 +6,7 @@ import { CITY_SCENE_NAMES } from './inner-city/places.js';
 import { FURNACE_SCENE_NAMES } from './furnace/places.js';
 
 export const WORLD_COPY = Object.freeze({
-    artwork: { unavailable: '部分场景纹理未载入，不影响游玩。', retry: '重新载入', loading: '载入中…' },
+    artwork: { unavailable: '部分场景纹理未载入，不影响游玩。', retry: 'Перезагрузить', loading: '载入中…' },
     transition: (place: string) => `正在前往 · ${place}`,
     rested: '生命值已满',
     households: { anian_parents: '阿念的父母', innkeeper: '客店店家', wen_household: '文守桐与文家人', clerks: '当值书吏', workers: '陈禾与同住的寄工' },

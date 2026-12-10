@@ -308,7 +308,7 @@ export function createAssistantRuntime(deps) {
     function cancelActiveRun() {
         const run = state.activeRun;
         if (!run) return;
-        state.progressLabel = '终止中';
+        state.progressLabel = 'Остановка…';
         run.controller.abort();
         clearPendingToolCalls(run.id, new Error('tool_aborted'));
         clearPendingApprovals(run.id, new Error('tool_aborted'));
@@ -419,7 +419,7 @@ export function createAssistantRuntime(deps) {
         if (!matches.length) return null;
 
         if (matches.length > 1) {
-            showToast(`命令 ${normalizedTrigger} 对应了多条已启用 skill，本轮已跳过自动读取。`);
+            showToast(`Команда ${normalizedTrigger} соответствует нескольким включённым навыкам; авто-чтение в этом раунде пропущено.`);
             return null;
         }
 
@@ -436,7 +436,7 @@ export function createAssistantRuntime(deps) {
         });
         const toolCall = state.messages.at(-1).toolCalls[0];
         setToolActivity(toolCall, run, 'preparing');
-        state.progressLabel = '工具中';
+        state.progressLabel = 'Инструмент…';
         render();
 
         let toolResult;
@@ -460,7 +460,7 @@ export function createAssistantRuntime(deps) {
         render();
 
         if (toolResult?.ok === false) {
-            showToast(`自动读取 skill 失败：${toolResult.message || toolResult.error || matchedSkill.id}`);
+            showToast(`Не удалось автоматически прочитать навык: ${toolResult.message || toolResult.error || matchedSkill.id}`);
             return null;
         }
 
@@ -556,7 +556,7 @@ export function createAssistantRuntime(deps) {
                 ? normalizeSlashCommand(parsedArguments.command) : '';
 
             if (toolCall.name === TOOL_NAMES.RUN_SLASH_COMMAND && shouldRequireSlashCommandApproval(slashCommand)) {
-                state.progressLabel = '确认中';
+                state.progressLabel = 'Подтверждение…';
                 advanceToolActivity(toolCall, run, 'approval');
                 const approved = await requestSlashCommandApproval(slashCommand, {
                     runId: run.id,
@@ -588,7 +588,7 @@ export function createAssistantRuntime(deps) {
                 ) && shouldRequireJsApiApproval(jsApiAnalysis?.requestKind || 'unknown', state.permissionMode);
 
                 if (jsApiNeedsApproval) {
-                    state.progressLabel = '确认中';
+                    state.progressLabel = 'Подтверждение…';
                     advanceToolActivity(toolCall, run, 'approval');
                     const approved = await requestJsApiApproval(parsedArguments, jsApiAnalysis || {}, {
                         runId: run.id,
@@ -606,7 +606,7 @@ export function createAssistantRuntime(deps) {
             }
 
             if (toolCall.name === TOOL_NAMES.GENERATE_SKILL && String(parsedArguments.action || '').trim() === 'propose') {
-                state.progressLabel = '确认中';
+                state.progressLabel = 'Подтверждение…';
                 advanceToolActivity(toolCall, run, 'approval');
                 const approved = await requestSkillGenerationApproval(parsedArguments, {
                     runId: run.id,
@@ -619,20 +619,20 @@ export function createAssistantRuntime(deps) {
                         approved: false,
                         skipped: true,
                         title: String(parsedArguments.title || '').trim(),
-                        note: '用户未同意生成 skill，本次已跳过。',
+                        note: 'Пользователь не согласился создавать навык; пропущено.',
                     };
                 }
             }
 
             if (!toolResult) {
-                state.progressLabel = '工具中';
+                state.progressLabel = 'Инструмент…';
                 advanceToolActivity(toolCall, run, 'preparing');
                 if (toolCall.name === TOOL_NAMES.DELEGATE_RUN) {
                     if (options.allowDelegate === false) {
                         toolResult = {
                             ok: false,
                             error: 'delegate_recursion_disabled',
-                            message: '子任务不能继续调用 DelegateRun。',
+                            message: 'Подзадача не может дальше вызывать DelegateRun.',
                         };
                     } else {
                         advanceToolActivity(toolCall, run, 'running');
@@ -702,7 +702,7 @@ export function createAssistantRuntime(deps) {
             if (isJsApiRun && jsApiAnalysis?.analysisError) {
                 toolResult = {
                     ...toolResult,
-                    preflightWarning: `JS API 请求预分析失败：${jsApiAnalysis.analysisError}`,
+                    preflightWarning: `Не удалось предварительно проанализировать запрос JS API: ${jsApiAnalysis.analysisError}`,
                 };
             }
 
@@ -991,7 +991,7 @@ export function createAssistantRuntime(deps) {
                         throw new Error('assistant_aborted');
                     }
                     const { args: parsedArguments, failure } = parseToolCallArguments(toolCall);
-                    state.progressLabel = '工具中';
+                    state.progressLabel = 'Инструмент…';
                     advanceToolActivity(toolCall, run, 'preparing');
                     // Only the adapter knows how this batch arrived; call arguments and replay payloads cannot prove provenance.
                     const reminder = failure && recordToolErrorForLightBrake(run, toolCall.name, failure.error);

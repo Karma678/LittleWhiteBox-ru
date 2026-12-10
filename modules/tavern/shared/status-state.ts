@@ -164,7 +164,7 @@ function normalizeStatusIcon(value: unknown, owner: string, warnings: string[]):
     if (!normalized) {return undefined;}
     const icon = canonicalMaterialSymbolName(value);
     if (icon) {return icon;}
-    warnings.push(`${owner}: icon非法(${normalizeText(value, 80)})，已忽略`);
+    warnings.push(`${owner}: недопустимая иконка (${normalizeText(value, 80)}), пропущено`);
     return undefined;
 }
 
@@ -173,7 +173,7 @@ function applyStatusItemIconSet(item: TavernStatusItemField, value: unknown, war
     if (!normalized) {return false;}
     const icon = canonicalMaterialSymbolName(value);
     if (!icon) {
-        warnings.push(`${item.id}: icon非法(${normalizeText(value, 80)})，保留原图标`);
+        warnings.push(`${item.id}: недопустимая иконка (${normalizeText(value, 80)}), старый значок сохранён`);
         return false;
     }
     if (item.icon === icon) {return false;}
@@ -235,11 +235,11 @@ function normalizeGaugeField(value: unknown, fallbackId: string, warnings: strin
     const name = normalizeText(source.name, 80);
     const rawValue = Number(source.value);
     if (!name) {
-        warnings.push(`${fallbackId}: gauge缺name`);
+        warnings.push(`${fallbackId}: в gauge нет name`);
         return null;
     }
     if (!Number.isFinite(rawValue)) {
-        warnings.push(`${name}: gauge缺value`);
+        warnings.push(`${name}: в gauge нет value`);
         return null;
     }
     const field: TavernStatusGaugeField = {
@@ -264,7 +264,7 @@ function normalizeTagField(value: unknown, fallbackId: string, warnings: string[
     const source = asRecord(value);
     const label = normalizeText(source.label, 80);
     if (!label) {
-        warnings.push(`${fallbackId}: tag缺label`);
+        warnings.push(`${fallbackId}: в tag нет label`);
         return null;
     }
     const field: TavernStatusTagField = {
@@ -280,7 +280,7 @@ function normalizeItemField(value: unknown, fallbackId: string, warnings: string
     const source = asRecord(value);
     const name = normalizeText(source.name, 100);
     if (!name) {
-        warnings.push(`${fallbackId}: item缺name`);
+        warnings.push(`${fallbackId}: в item нет name`);
         return null;
     }
     const field: TavernStatusItemField = {
@@ -303,7 +303,7 @@ function normalizeItemField(value: unknown, fallbackId: string, warnings: string
 function normalizeTextField(value: unknown, fallbackId: string, warnings: string[]): TavernStatusTextField | null {
     const source = asRecord(value);
     if (!('value' in source)) {
-        warnings.push(`${fallbackId}: text缺value`);
+        warnings.push(`${fallbackId}: в text нет value`);
         return null;
     }
     const field: TavernStatusTextField = {
@@ -339,23 +339,23 @@ export function normalizeStatusDocument(value: unknown): { document: TavernStatu
     const subjects: TavernStatusSubject[] = [];
     (Array.isArray(source.subjects) ? source.subjects : []).forEach((subjectValue, subjectIndex) => {
         const subjectSource = asRecord(subjectValue);
-        const name = normalizeText(subjectSource.name, 80) || `状态栏 ${subjectIndex + 1}`;
+        const name = normalizeText(subjectSource.name, 80) || `Панель состояния ${subjectIndex + 1}`;
         const subjectId = normalizeId(subjectSource.id, normalizeId(name, `subject-${subjectIndex + 1}`));
         const tabs: TavernStatusTab[] = [];
         (Array.isArray(subjectSource.tabs) ? subjectSource.tabs : []).forEach((tabValue, tabIndex) => {
             const tabSource = asRecord(tabValue);
-            const label = normalizeText(tabSource.label, 50) || `页面 ${tabIndex + 1}`;
+            const label = normalizeText(tabSource.label, 50) || `Страница ${tabIndex + 1}`;
             const tabId = normalizeId(tabSource.id, normalizeId(label, `tab-${tabIndex + 1}`));
             const blocks: TavernStatusBlock[] = [];
             (Array.isArray(tabSource.blocks) ? tabSource.blocks : []).forEach((blockValue, blockIndex) => {
                 const blockSource = asRecord(blockValue);
                 const formText = normalizeText(blockSource.form, 20);
                 if (!STATUS_FORMS.has(formText)) {
-                    warnings.push(`${subjectId}/${tabId}/block-${blockIndex + 1}: 未知form`);
+                    warnings.push(`${subjectId}/${tabId}/block-${blockIndex + 1}: неизвестная form`);
                     return;
                 }
                 const form = formText as TavernStatusForm;
-                const title = normalizeText(blockSource.title, 80) || `区块 ${blockIndex + 1}`;
+                const title = normalizeText(blockSource.title, 80) || `Блок ${blockIndex + 1}`;
                 const blockId = normalizeId(blockSource.id, normalizeId(title, `block-${blockIndex + 1}`));
                 const fields: TavernStatusField[] = [];
                 (Array.isArray(blockSource.fields) ? blockSource.fields : []).forEach((fieldValue, fieldIndex) => {
@@ -747,7 +747,7 @@ function applySetToField(field: TavernStatusField, block: TavernStatusBlock, op:
     if (block.form === 'gauge' && 'value' in set) {
         const next = Number(set.value);
         if (!Number.isFinite(next)) {
-            warnings.push(`${field.id}: value需为数字`);
+            warnings.push(`${field.id}: value должен быть числом`);
             return false;
         }
         (field as TavernStatusGaugeField).value = clampGaugeValue(field as TavernStatusGaugeField, next);
@@ -838,7 +838,7 @@ function applyStatusOps(document: TavernStatusDocument, ops: unknown[] = []): {
             const gauge = field as TavernStatusGaugeField;
             const step = Number(gauge.step) || 0;
             const appliedDelta = step > 0 ? Math.max(-step, Math.min(step, delta)) : delta;
-            if (appliedDelta !== delta) {warnings.push(`${gauge.name}已限制到${appliedDelta > 0 ? '+' : ''}${appliedDelta}`);}
+            if (appliedDelta !== delta) {warnings.push(`${gauge.name}: ограничено до ${appliedDelta > 0 ? '+' : ''}${appliedDelta}`);}
             gauge.value = clampGaugeValue(gauge, gauge.value + appliedDelta);
             changedIds.push(gauge.id);
             return;
@@ -949,8 +949,8 @@ export async function executeTavernStatusTool(
 ): Promise<TavernStatusToolResult> {
     const id = String(sessionId || '').trim();
     const name = String(toolName || '').trim();
-    if (!id) {return { ok: false, summary: '缺少 sessionId。', changed: false, error: 'status_session_required' };}
-    if (!isTavernStatusToolName(name)) {return { ok: false, summary: `${name || 'Status tool'} 不可用。`, changed: false, error: 'status_tool_not_available' };}
+    if (!id) {return { ok: false, summary: 'Не указан sessionId.', changed: false, error: 'status_session_required' };}
+    if (!isTavernStatusToolName(name)) {return { ok: false, summary: `${name || 'Status tool'} недоступен.`, changed: false, error: 'status_tool_not_available' };}
 
     if (name === TAVERN_STATUS_TOOL_NAMES.READ) {
         const mode = normalizeText(args.mode, 20) || 'summary';
@@ -968,7 +968,7 @@ export async function executeTavernStatusTool(
             ]);
             return {
                 ok: true,
-                summary: `返回最近 ${page.patches.length} 条状态栏 patch。`,
+                summary: `Последние patch панели состояния, возвращено: ${page.patches.length}.`,
                 changed: false,
                 docType: TAVERN_STATUS_DOC_TYPE,
                 docId: TAVERN_STATUS_DOC_ID,
@@ -989,7 +989,7 @@ export async function executeTavernStatusTool(
         if (mode === 'document') {
             return {
                 ok: true,
-                summary: record ? `状态栏 REV ${record.revision}` : '状态栏尚未初始化。',
+                summary: record ? `Панель состояния REV ${record.revision}` : 'Панель состояния ещё не инициализирована.',
                 changed: false,
                 docType: TAVERN_STATUS_DOC_TYPE,
                 docId: TAVERN_STATUS_DOC_ID,
@@ -999,7 +999,7 @@ export async function executeTavernStatusTool(
         }
         return {
             ok: true,
-            summary: record ? `状态栏含 ${status.subjects.length} 个档案入口。` : '状态栏尚未初始化。',
+            summary: record ? `Панель состояния: профилей — ${status.subjects.length}.` : 'Панель состояния ещё не инициализирована.',
             changed: false,
             docType: TAVERN_STATUS_DOC_TYPE,
             docId: TAVERN_STATUS_DOC_ID,
@@ -1016,7 +1016,7 @@ export async function executeTavernStatusTool(
         if (existing?.digest === fingerprint && createStatusSemanticFingerprint(before) === fingerprint) {
             return {
                 ok: true,
-                summary: '状态栏结构未变化。',
+                summary: 'Структура панели состояния не изменилась.',
                 changed: false,
                 docType: TAVERN_STATUS_DOC_TYPE,
                 docId: TAVERN_STATUS_DOC_ID,
@@ -1027,7 +1027,7 @@ export async function executeTavernStatusTool(
         if (args.dryRun === true) {
             return {
                 ok: true,
-                summary: `状态栏初始化预检通过：${normalized.document.subjects.length} 个档案入口。`,
+                summary: `Предварительная проверка инициализации панели состояния пройдена: профилей — ${normalized.document.subjects.length}.`,
                 changed: false,
                 docType: TAVERN_STATUS_DOC_TYPE,
                 docId: TAVERN_STATUS_DOC_ID,
@@ -1074,7 +1074,7 @@ export async function executeTavernStatusTool(
                 managerRunId: options.managerRunId,
                 sourceUserOrder: options.sourceUserOrder,
                 sourceAssistantOrder: options.sourceAssistantOrder,
-                summary: normalizeText(args.desc, 160) || '初始化状态栏',
+                summary: normalizeText(args.desc, 160) || 'Инициализация панели состояния',
                 source: 'status-init',
                 ops: [{ op: 'init' }],
                 changedIds: normalized.document.subjects.map((subject) => subject.id),
@@ -1094,7 +1094,7 @@ export async function executeTavernStatusTool(
         });
         return {
             ok: true,
-            summary: `状态栏已初始化：${normalized.document.subjects.length} 个档案入口。`,
+            summary: `Панель состояния инициализирована: профилей — ${normalized.document.subjects.length}.`,
             changed: true,
             docType: TAVERN_STATUS_DOC_TYPE,
             docId: TAVERN_STATUS_DOC_ID,
@@ -1108,7 +1108,7 @@ export async function executeTavernStatusTool(
     if (!existing) {
         return {
             ok: false,
-            summary: '状态栏尚未初始化，请先使用 StatusInit。',
+            summary: 'Панель состояния ещё не инициализирована — сначала используйте StatusInit.',
             changed: false,
             docType: TAVERN_STATUS_DOC_TYPE,
             docId: TAVERN_STATUS_DOC_ID,
@@ -1126,7 +1126,7 @@ export async function executeTavernStatusTool(
     if (applied.errors.length) {
         return {
             ok: false,
-            summary: `状态栏 patch 有 ${applied.errors.length} 个错误，未保存。`,
+            summary: `В patch панели состояния ошибок: ${applied.errors.length}; изменения не сохранены.`,
             changed: false,
             docType: TAVERN_STATUS_DOC_TYPE,
             docId: TAVERN_STATUS_DOC_ID,
@@ -1139,7 +1139,7 @@ export async function executeTavernStatusTool(
     if (beforeFingerprint === afterFingerprint) {
         return {
             ok: true,
-            summary: '状态栏 patch 没有改变渲染结果。',
+            summary: 'Patch панели состояния не изменил результат отрисовки.',
             changed: false,
             docType: TAVERN_STATUS_DOC_TYPE,
             docId: TAVERN_STATUS_DOC_ID,
@@ -1150,7 +1150,7 @@ export async function executeTavernStatusTool(
     if (args.dryRun === true) {
         return {
             ok: true,
-            summary: `状态栏 patch 预检通过，将更新 ${applied.changedIds.length} 个字段。`,
+            summary: `Предварительная проверка patch панели состояния пройдена; будет обновлено полей: ${applied.changedIds.length}.`,
             changed: false,
             docType: TAVERN_STATUS_DOC_TYPE,
             docId: TAVERN_STATUS_DOC_ID,
@@ -1194,7 +1194,7 @@ export async function executeTavernStatusTool(
             managerRunId: options.managerRunId,
             sourceUserOrder: options.sourceUserOrder,
             sourceAssistantOrder: options.sourceAssistantOrder,
-            summary: normalizeText(args.desc, 160) || '更新状态栏',
+            summary: normalizeText(args.desc, 160) || 'Обновление панели состояния',
             source: 'status-patch',
             ops,
             changedIds: applied.changedIds,
@@ -1214,7 +1214,7 @@ export async function executeTavernStatusTool(
     });
     return {
         ok: true,
-        summary: `状态栏已更新 ${applied.changedIds.length} 个字段。`,
+        summary: `Панель состояния обновлена: изменено полей — ${applied.changedIds.length}.`,
         changed: true,
         docType: TAVERN_STATUS_DOC_TYPE,
         docId: TAVERN_STATUS_DOC_ID,

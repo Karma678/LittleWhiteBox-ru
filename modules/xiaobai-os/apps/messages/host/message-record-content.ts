@@ -10,7 +10,7 @@ export function messageText(node: Element): string {
 }
 
 export function contactName(node: Element): string {
-    return node.getAttribute(node.getAttribute('方向') === '发出' ? '接收者' : '发送者') || '联系人';
+    return node.getAttribute(node.getAttribute('方向') === '发出' ? '接收者' : '发送者') || 'Контакт';
 }
 
 function renderBubble(node: Element, doc: Document): HTMLElement {

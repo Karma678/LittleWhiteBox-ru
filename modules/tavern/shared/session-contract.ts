@@ -71,8 +71,8 @@ export const TAVERN_SESSION_CONTRACT_KEYS: TavernContractPermissionKey[] = [
 ];
 
 export const TAVERN_CONTRACT_TIER_LABELS: Record<TavernContractTier, string> = {
-    'silent-operations': '暗中行事',
-    'fate-arbitration': '命运仲裁',
+    'silent-operations': 'Скрытые операции',
+    'fate-arbitration': 'Арбитраж судьбы',
 };
 
 export const TAVERN_CONTRACT_MANDATES: TavernContractMandateDefinition[] = [
@@ -80,41 +80,41 @@ export const TAVERN_CONTRACT_MANDATES: TavernContractMandateDefinition[] = [
         key: 'memoryArchiving',
         tier: 'silent-operations',
         icon: '📓',
-        title: '记忆存档',
+        title: 'Архив памяти',
         summary: '',
-        description: '授权代理人管理你的长期记忆。它将默默维护、压缩和召回上下文——确保故事永不遗忘。',
+        description: 'Разрешить агенту управлять вашей долговременной памятью. Он будет незаметно поддерживать, сжимать и извлекать контекст — чтобы история никогда не забывалась.',
     },
     {
         key: 'cartographyEngine',
         tier: 'silent-operations',
         icon: '🗺️',
-        title: '制图引擎',
+        title: 'Движок картографии',
         summary: '',
-        description: '允许代理人在你探索时生成、更新和渲染空间数据。随着叙事展开，区域、地标和兴趣点将在附录面板中逐渐显现。',
+        description: 'Разрешить агенту создавать, обновлять и отрисовывать пространственные данные, пока вы исследуете мир. По мере развития сюжета регионы, ориентиры и точки интереса будут постепенно появляться на панели приложения.',
     },
     {
         key: 'statusPanel',
         tier: 'silent-operations',
         icon: '📋',
-        title: '角色档案',
+        title: 'Профиль персонажа',
         summary: '',
-        description: '授权代理人持续记录状态面板。属性、状态、随身之物与关系亲疏，将被默默记录与更新。',
+        description: 'Разрешить агенту вести панель состояния. Атрибуты, состояния, вещи и близость в отношениях будут незаметно записываться и обновляться.',
     },
     {
         key: 'actionChecks',
         tier: 'fate-arbitration',
         icon: '🎲',
-        title: '行动检定',
+        title: 'Проверка действий',
         summary: '',
-        description: '当你尝试不确定的事——说服陌生人、翻越高墙、破译符文——由骰子裁决，而非AI。一次真随机掷骰仲裁结果，故事顺从命运。',
+        description: 'Когда вы берётесь за неопределённое — убедить незнакомца, перелезть через стену, расшифровать руны — решают кости, а не ИИ. Один по-настоящему случайный бросок определяет исход, и история покоряется судьбе.',
     },
     {
         key: 'randomEncounters',
         tier: 'fate-arbitration',
         icon: '⚔️',
-        title: '随机遭遇',
+        title: 'Случайные встречи',
         summary: '',
-        description: '允许世界给你意外。每隔一段时间，一颗无形的骰子在暗中滚动。当它落定，意料之外的事降临——路上的伏击、天空中的异兆、门缝下塞进的一封信。',
+        description: 'Разрешить миру преподносить сюрпризы. Время от времени в темноте катится невидимая кость. Когда она останавливается, происходит неожиданное — засада на пути, знамение в небе, письмо, подсунутое под дверь.',
     },
 ];
 

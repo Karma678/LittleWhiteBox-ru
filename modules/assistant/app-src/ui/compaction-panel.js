@@ -3,11 +3,11 @@ import { SETTINGS_COPY as S } from './settings-menu.js';
 import { LOGISTICS_API_LABEL } from '../../../agent-core/config.js';
 
 const COPY = Object.freeze({
-    title: '压缩设置',
-    role: '压缩使用的 API',
-    follow: '跟随主助手',
-    setup: `配置${LOGISTICS_API_LABEL}`,
-    missing: '尚未配置',
+    title: 'Настройки сжатия',
+    role: 'API для сжатия',
+    follow: 'Как у основного помощника',
+    setup: `Настроить ${LOGISTICS_API_LABEL}`,
+    missing: 'Не настроено',
 });
 
 export function compactionPanelMarkup() {

@@ -1122,7 +1122,7 @@ export async function hydrateDirectEvidence(context, metrics, options = {}) {
         }
         if (result.status === 'partial-vectors') {
             recordRecallFallback(context?.diagnostics, 'direct-evidence',
-                `部分 L1 向量缺失：${stats.missingVectors || 0}，保留可用通道结果`);
+                `Часть векторов L1 отсутствует: ${stats.missingVectors || 0}; результаты доступных каналов сохранены`);
         }
         return result;
     } catch (error) {
@@ -1243,7 +1243,7 @@ export async function recallMemory(allEvents, vectorConfig, options = {}) {
 
     const segmentTexts = bundle.querySegments.map(s => s.text);
     if (!segmentTexts.length) {
-        if (diagnostics) diagnostics.reason = '没有可用的查询内容';
+        if (diagnostics) diagnostics.reason = 'Нет доступного содержимого запроса';
         metrics.timing.total = Math.round(performance.now() - T0);
         return {
             events: [], l0Selected: [], l1ByFloor: new Map(),
@@ -1287,7 +1287,7 @@ export async function recallMemory(allEvents, vectorConfig, options = {}) {
     }
 
     if (!queryVector_v0?.length) {
-        if (diagnostics) diagnostics.reason = '查询向量无法合成';
+        if (diagnostics) diagnostics.reason = 'Не удалось построить вектор запроса';
         metrics.timing.total = Math.round(performance.now() - T0);
         return {
             events: [], l0Selected: [], l1ByFloor: new Map(),
@@ -1398,7 +1398,7 @@ export async function recallMemory(allEvents, vectorConfig, options = {}) {
                     elapsedMs: metrics.timing.round2Embed,
                 });
                 queryVector_v1 = queryVector_v0;
-                recordRecallFallback(diagnostics, 'round2-embed', '空提示向量，使用第一轮向量');
+                recordRecallFallback(diagnostics, 'round2-embed', 'Пустые векторы подсказок — используем векторы первого раунда');
             }
         } catch (e) {
             metrics.timing.round2Embed = Math.round(performance.now() - T_R2_Embed_Start);
@@ -1609,7 +1609,7 @@ export async function recallMemory(allEvents, vectorConfig, options = {}) {
         stageObserver,
         signal
     );
-    if (metrics.evidence.rerankFailed) recordRecallFallback(diagnostics, 'floor-rerank', '重排失败，使用融合顺序');
+    if (metrics.evidence.rerankFailed) recordRecallFallback(diagnostics, 'floor-rerank', 'Переранжирование не удалось — используем порядок объединения');
 
     // ═══════════════════════════════════════════════════════════════════
     // Stage 7.5: PPR Diffusion Activation
@@ -1754,7 +1754,7 @@ export async function recallMemory(allEvents, vectorConfig, options = {}) {
     if (eventRerank.status === 'applied') {
         eventHits = eventRerank.events;
     } else if (eventRerank.status === 'rerank-failed') {
-        recordRecallFallback(diagnostics, 'event-rerank', '重排失败，保留原事件顺序');
+        recordRecallFallback(diagnostics, 'event-rerank', 'Переранжирование не удалось — сохраняем исходный порядок событий');
         xbLog.warn(MODULE_ID, `Event rerank ${eventRerank.status}; keep original event order`);
     }
 

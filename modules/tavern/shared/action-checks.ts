@@ -318,7 +318,7 @@ export function executeTavernActionCheck(
         return {
             ok: false,
             error: 'action_check_action_and_stat_required',
-            summary: 'ActionCheck 需要同时提供 action 和 stat。',
+            summary: 'ActionCheck требует одновременно action и stat.',
         };
     }
     const difficultyLabel = normalizeActionCheckDifficultyLabel(input.difficulty);
@@ -381,6 +381,6 @@ export function buildDeniedActionCheckToolResult(toolName = ''): TavernActionChe
     return {
         ok: false,
         error: 'action_check_unknown_tool',
-        summary: `主聊天当前只允许调用 ${ACTION_CHECK_TOOL_NAME}；${name} 不会执行。`,
+        summary: `Основной чат сейчас допускает только вызов ${ACTION_CHECK_TOOL_NAME}; вызов ${name} не будет выполнен.`,
     };
 }

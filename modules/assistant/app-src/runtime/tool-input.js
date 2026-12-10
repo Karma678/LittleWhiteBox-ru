@@ -18,5 +18,5 @@ export function assistantToolInputFailure(name, args) {
         path: issue.path.length > 160 ? issue.path.slice(0, 160) + '…' : issue.path }));
     return { ok: false, error: 'invalid_tool_input', executed: false, issues: shown,
         ...(shown.length < issues.length ? { omittedIssues: issues.length - shown.length } : {}),
-        message: `${name} 未执行：${shown.slice(0, 2).map(issue => `${issue.path}: ${issue.message}`).join(' ')}` };
+        message: `${name}: не выполнен — ${shown.slice(0, 2).map(issue => `${issue.path}: ${issue.message}`).join(' ')}` };
 }

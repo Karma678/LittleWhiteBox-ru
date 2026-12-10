@@ -44,7 +44,7 @@ export function getEngineFingerprint(config) {
 
 export async function checkLocalModelStatus() {
     // 不再支持本地模型
-    return { status: 'not_supported', message: '请使用在线服务' };
+    return { status: 'not_supported', message: 'Используйте онлайн-сервис' };
 }
 
 export function isLocalModelLoaded() {
@@ -52,7 +52,7 @@ export function isLocalModelLoaded() {
 }
 
 export async function downloadLocalModel() {
-    throw new Error('本地模型已移除，请使用在线服务');
+    throw new Error('Локальная модель удалена — используйте онлайн-сервис');
 }
 
 export function cancelDownload() { }
@@ -65,14 +65,14 @@ export async function deleteLocalModelCache() { }
 
 export async function testOnlineService(_provider, config = {}, { signal } = {}) {
     if (!config?.key) {
-        throw new Error('请配置 Embedding API Key');
+        throw new Error('Укажите Embedding API Key');
     }
 
     try {
         const [vec] = await sfEmbed(['Проверить соединение'], { apiConfig: config, signal });
         return { success: true, dims: vec?.length || 0 };
     } catch (e) {
-        throw new Error(`连接失败: ${e.message}`, { cause: e });
+        throw new Error(`Не удалось подключиться: ${e.message}`, { cause: e });
     }
 }
 

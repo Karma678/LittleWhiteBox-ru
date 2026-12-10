@@ -102,15 +102,15 @@ export function buildAppMarkup(state) {
                                         <div class="xb-assistant-compose-menu" id="xb-assistant-compose-menu" hidden>
                                             <button id="xb-assistant-add-image" type="button" class="xb-assistant-compose-menu-item">
                                                 ${chromeIcon('image')}
-                                                <span class="xb-assistant-compose-menu-label">发送图片</span>
+                                                <span class="xb-assistant-compose-menu-label">Отправить картинку</span>
                                             </button>
                                             <button id="xb-assistant-add-local-files" type="button" class="xb-assistant-compose-menu-item">
                                                 ${chromeIcon('file')}
-                                                <span class="xb-assistant-compose-menu-label">选择文件</span>
+                                                <span class="xb-assistant-compose-menu-label">Выбрать файлы</span>
                                             </button>
                                             <button id="xb-assistant-add-local-directory" type="button" class="xb-assistant-compose-menu-item">
                                                 ${chromeIcon('folder')}
-                                                <span class="xb-assistant-compose-menu-label">选择文件夹</span>
+                                                <span class="xb-assistant-compose-menu-label">Выбрать папку</span>
                                             </button>
                                         </div>
                                     </div>

@@ -102,7 +102,7 @@ export function buildIncrementalSlice(targetMesId, lastSummarizedMesId, maxPerRu
         return [`#${start + i + 1} 【${speaker}】\n${filteredMessage}`];
     }).join('\n\n');
 
-    return { text, count: slice.length, range: `${start + 1}-${end + 1}楼`, endMesId: end, sourceFloors: floors };
+    return { text, count: slice.length, range: `${start + 1}–${end + 1} сообщ.`, endMesId: end, sourceFloors: floors };
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -115,12 +115,12 @@ function isSummaryRunInactive(signal, targetChatId, targetIdentity) {
 }
 
 function cancelledResult(onStatus, committed = false) {
-    onStatus?.(committed ? "总结已保存，后续处理已停止" : SUMMARY_FEEDBACK_COPY.summaryStopped);
+    onStatus?.(committed ? "Сводка сохранена, дальнейшая обработка остановлена" : SUMMARY_FEEDBACK_COPY.summaryStopped);
     return { success: committed, cancelled: true, committed };
 }
 
 function staleSourceResult(onStatus) {
-    onStatus?.("对话或总结内容已变化，本次结果未保存");
+    onStatus?.("Диалог или содержимое сводки изменились — результат не сохранён");
     return { success: false, stale: true };
 }
 
@@ -148,13 +148,13 @@ export async function runSummaryGeneration(mesId, config, callbacks = {}, runtim
     if (slice.count === 0 || !slice.text) {
         const { chat } = getContext();
         onStatus?.(getSummarySourceEnd(chat, mesId) < Math.min(mesId, chat.length - 1)
-            ? "末尾对话仍在更新，将在后续剧情开始后纳入总结" : "没有新的对话需要总结");
+            ? "Конец диалога ещё обновляется и войдёт в сводку со следующим фрагментом сюжета" : "Нового диалога для сводки нет");
         return { success: true, noContent: true };
     }
 
     onProgress?.({ stage: 'request', range: { from: slice.endMesId - slice.count + 2, to: slice.endMesId + 1 } });
 
-    onStatus?.(`正在总结 ${slice.range}（${slice.count}楼新内容）...`);
+    onStatus?.(`Сводка: ${slice.range} (новых сообщений: ${slice.count})...`);
 
     const existingSummary = formatExistingSummaryForAI(store);
     const existingFacts = getFacts();
@@ -286,7 +286,7 @@ export async function runSummaryGeneration(mesId, config, callbacks = {}, runtim
         newEventIds,
         aliasChanged: !!mergeResult.aliasChanged,
     };
-    onStatus?.(`总结已保存至 ${slice.endMesId + 1} 楼，正在更新检索数据…`);
+    onStatus?.(`Сводка сохранена до сообщения №${slice.endMesId + 1}, обновляем данные поиска…`);
 
     try {
         await onComplete?.({
@@ -312,7 +312,7 @@ export async function runSummaryGeneration(mesId, config, callbacks = {}, runtim
         return cancelledResult(onStatus, true);
     }
 
-    onStatus?.(`总结完成，已保存至 ${slice.endMesId + 1} 楼`);
+    onStatus?.(`Сводка готова и сохранена до сообщения №${slice.endMesId + 1}`);
     if (config.trigger?.notifyOnComplete) {
         window.toastr?.success(SUMMARY_FEEDBACK_COPY.summaryCompleted(slice.endMesId + 1, newEventIds.length));
     }

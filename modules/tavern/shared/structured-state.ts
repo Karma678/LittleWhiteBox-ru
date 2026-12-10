@@ -1174,10 +1174,10 @@ function createMapDigest(document: TavernMapDocument, revision = 0): string {
     const terrain = namesFor(['terrain', 'road', 'water']);
     return [
         `地图：${title}`,
-        actors.length ? `场景人物：${actors.join('、')}` : '',
-        exits.length ? `出入口：${exits.join('、')}` : '',
-        interactives.length ? `可互动：${interactives.join('、')}` : '',
-        terrain.length ? `主表面/地形：${terrain.join('、')}` : '',
+        actors.length ? `Персонажи сцены: ${actors.join('、')}` : '',
+        exits.length ? `Проходы: ${exits.join('、')}` : '',
+        interactives.length ? `Объекты и предметы: ${interactives.join('、')}` : '',
+        terrain.length ? `Основная поверхность/рельеф: ${terrain.join('、')}` : '',
         labels.length ? `标注：${labels.join(', ')}` : '',
     ].filter(Boolean).join('\n');
 }
@@ -1308,7 +1308,7 @@ function normalizeAtlasDocumentFromRecord(document: TavernStructuredStateDocumen
 
 function atlasTitle(document: TavernAtlasDocument): string {
     const active = document.locations.find((location) => location.key === document.activeLocationKey);
-    return active ? `世界图：${active.name}` : 'Карта мира';
+    return active ? `Карта мира: ${active.name}` : 'Карта мира';
 }
 
 function resolveMapIntentTarget(atlas: TavernAtlasDocument, args: Record<string, unknown> = {}): TavernMapIntentTarget {
@@ -1337,11 +1337,11 @@ function createAtlasDigest(document: TavernAtlasDocument): string {
     const active = document.locations.find((location) => location.key === document.activeLocationKey);
     const visitedCount = document.locations.filter((location) => location.status === 'visited').length;
     return [
-        active ? `当前地点：${active.name}` : '',
-        `地点：${document.locations.length}`,
-        `连接：${document.links.length}`,
-        `人物：${document.actors.length}`,
-        visitedCount ? `已探索：${visitedCount}` : '',
+        active ? `Текущее место: ${active.name}` : '',
+        `Места: ${document.locations.length}`,
+        `Переходы: ${document.links.length}`,
+        `Персонажи: ${document.actors.length}`,
+        visitedCount ? `Исследовано: ${visitedCount}` : '',
     ].filter(Boolean).join('\n');
 }
 
@@ -4082,7 +4082,7 @@ function mapDigestSceneLines(digest = ''): string[] {
         .filter(Boolean);
     const title = lines.find((line) => line.startsWith('地图：'))?.replace(/^地图：/, '').trim();
     return [
-        title ? `当前场景：${title}` : '',
+        title ? `Текущая сцена: ${title}` : '',
         ...lines.filter((line) => !line.startsWith('地图：') && !line.startsWith('标注：')),
     ].filter(Boolean);
 }
@@ -4125,14 +4125,14 @@ export async function buildTavernSpatialStateDigest(sessionId = ''): Promise<str
     const sceneLines = mapDigestSceneLines(mapDigest);
 
     return [
-        `当前地点：${atlasLocationLabel(active)}`,
-        parent ? `上级地点：${parent.name}` : '',
-        adjacent.length ? `相邻地点：${adjacent.map((location) => atlasLocationLabel(location)).join('、')}` : '',
-        visited.length ? `已探索地点：${visited.join('、')}` : '',
-        mentioned.length ? `已知但未到达：${mentioned.join('、')}` : '',
-        actorLines.length ? `人物位置：${actorLines.join('，')}` : '',
+        `Текущее место: ${atlasLocationLabel(active)}`,
+        parent ? `Родительское место: ${parent.name}` : '',
+        adjacent.length ? `Соседние места: ${adjacent.map((location) => atlasLocationLabel(location)).join('、')}` : '',
+        visited.length ? `Исследованные места: ${visited.join('、')}` : '',
+        mentioned.length ? `Известны, но не достигнуты: ${mentioned.join('、')}` : '',
+        actorLines.length ? `Позиции персонажей: ${actorLines.join('，')}` : '',
         ...sceneLines,
-        sceneLabels ? `当前场景标注：${sceneLabels}` : active.mapDocId ? '当前场景标注：暂无' : '当前地点暂无详细地图',
+        sceneLabels ? `Метки текущей сцены: ${sceneLabels}` : active.mapDocId ? 'Метки текущей сцены: пока нет' : 'Для текущего места нет подробной карты',
     ].filter(Boolean).join('\n');
 }
 

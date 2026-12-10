@@ -2,8 +2,8 @@ import { AGENT_IMAGE_INPUT_COPY } from '../../agent-core/config.js';
 import { updateChromeIcon } from './ui/chrome-icons.js';
 
 export const ATTACHMENT_COPY = Object.freeze({
-    imageInputDisabled: `当前 API 预设已关闭「${AGENT_IMAGE_INPUT_COPY.label}」。图片仍可预览，接下来的请求只发送文件名；需要模型看图时可在 API 预设中开启。`,
-    removeImage: name => `移除图片：${name}`,
+    imageInputDisabled: `В текущем пресете API выключено «${AGENT_IMAGE_INPUT_COPY.label}». Картинки по-прежнему можно просматривать, но в запросах будут отправляться только имена файлов; чтобы модель видела изображения, включите это в пресете API.`,
+    removeImage: name => `Удалить картинку: ${name}`,
 });
 const OMITTED_IMAGES_NOTE = names => `Image attachments (filenames only; image input is off for this model preset): ${JSON.stringify(names)}`;
 // Provider parts are transient. Let the meter remember a length against the chat
@@ -42,7 +42,7 @@ export function createAttachmentsManager(deps) {
         const normalized = normalizeAttachments(attachments);
         if (!normalized.length) return '';
         const names = normalized.map((item) => item.name).join('、');
-        return `[附图 ${normalized.length} 张：${names}]`;
+        return `[Изображений: ${normalized.length} — ${names}]`;
     }
 
     function buildTextWithAttachmentSummary(text, attachments) {
@@ -81,7 +81,7 @@ export function createAttachmentsManager(deps) {
     function createImageAttachmentFromFile(file) {
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
-            reader.onerror = () => reject(new Error(`读取图片失败：${file.name || '未命名图片'}`));
+            reader.onerror = () => reject(new Error(`Не удалось прочитать картинку: ${file.name || 'безымянная картинка'}`));
             reader.onload = () => {
                 resolve({
                     kind: 'image',
@@ -122,7 +122,7 @@ export function createAttachmentsManager(deps) {
         if (!remainingSlots) {
             return {
                 validFiles: [],
-                rejectedReason: `最多只能附 ${maxImageAttachments} 张图片`,
+                rejectedReason: `Можно приложить не больше картинок: ${maxImageAttachments}`,
                 reachedLimit: true,
                 hadOverflow: false,
             };
@@ -134,11 +134,11 @@ export function createAttachmentsManager(deps) {
 
         acceptedFiles.forEach((file) => {
             if (!acceptedImageMimeTypes.includes(file.type)) {
-                rejectedReason = '只支持 PNG、JPG、WEBP、GIF 图片';
+                rejectedReason = 'Поддерживаются только PNG, JPG, WEBP и GIF';
                 return;
             }
             if ((Number(file.size) || 0) > maxImageFileBytes) {
-                rejectedReason = `单张图片不能超过 ${Math.round(maxImageFileBytes / (1024 * 1024))}MB`;
+                rejectedReason = `Одна картинка не больше ${Math.round(maxImageFileBytes / (1024 * 1024))} МБ`;
                 return;
             }
             validFiles.push(file);
@@ -158,7 +158,7 @@ export function createAttachmentsManager(deps) {
 
         const { validFiles, rejectedReason, reachedLimit, hadOverflow } = validateImageFiles(normalizedFiles);
         if (!validFiles.length) {
-            showToast(rejectedReason || '没有可添加的图片');
+            showToast(rejectedReason || 'Нет картинок для добавления');
             return reachedLimit || Boolean(rejectedReason);
         }
 
@@ -168,11 +168,11 @@ export function createAttachmentsManager(deps) {
             state.draftAttachments = [...state.draftAttachments, ...attachments];
             render();
             if (rejectedReason || hadOverflow) {
-                showToast(rejectedReason || `最多只能附 ${maxImageAttachments} 张图片`);
+                showToast(rejectedReason || `Можно приложить не больше картинок: ${maxImageAttachments}`);
             }
             return true;
         } catch (error) {
-            showToast(String(error?.message || '读取图片失败'));
+            showToast(String(error?.message || 'Не удалось прочитать картинку'));
             return true;
         } finally {
             readingDraftImages -= validFiles.length;

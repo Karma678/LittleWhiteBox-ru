@@ -60,8 +60,8 @@ const NOTES = Object.freeze({
     omitted: (name, workspace) => `${name}: earlier image left out of this request to stay within the image limit. ${workspace ? 'ReadImage shows it again.' : 'The user can attach it again if needed.'}`,
 });
 const ERRORS = Object.freeze({
-    invalidUpload: '图片附件数据无效，无法处理。',
-    processingFailed: (name, error) => `图片处理失败（${name}）：${error.message || String(error)}`,
+    invalidUpload: 'Данные вложения-картинки недопустимы, обработка невозможна.',
+    processingFailed: (name, error) => `Не удалось обработать картинку (${name}): ${error.message || String(error)}`,
 });
 
 function uploadBlob(url) {

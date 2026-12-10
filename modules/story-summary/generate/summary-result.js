@@ -11,11 +11,11 @@ const FACT_PREDICATE_ALIASES = new Map([
 // Accept one extra cause beyond the prompt's target; never truncate valid links.
 const MAX_DIRECT_CAUSES = 3;
 const SOURCE_ERRORS = {
-    source_missing: '缺少来源楼层标注',
-    source_ambiguous: '来源楼层标注不唯一',
-    source_format: '来源楼层须为 (#X)、(#X-Y) 或 (#X、#Y)',
-    source_body_empty: '事件须有正文，不能只有楼层标注',
-    source_range: '来源楼层须按顺序落在本批范围内',
+    source_missing: 'Отсутствует пометка исходного сообщения',
+    source_ambiguous: 'Пометка исходного сообщения неоднозначна',
+    source_format: 'Пометка исходного сообщения должна иметь вид (#X), (#X-Y) или (#X, #Y)',
+    source_body_empty: 'У события должен быть текст, а не только пометка сообщения',
+    source_range: 'Пометки исходных сообщений должны идти по порядку и попадать в текущую партию',
 };
 
 function invalidSource(path, code) {
@@ -33,17 +33,17 @@ function invalid(path, reason) {
 }
 
 function object(value, path) {
-    if (!value || typeof value !== 'object' || Array.isArray(value)) invalid(path, '须为对象');
+    if (!value || typeof value !== 'object' || Array.isArray(value)) invalid(path, 'Должен быть объект');
     return value;
 }
 
 function text(value, path, allowEmpty = false) {
-    if (typeof value !== 'string' || (!allowEmpty && !value.trim())) invalid(path, '须为有效文本');
+    if (typeof value !== 'string' || (!allowEmpty && !value.trim())) invalid(path, 'Должен быть корректный текст');
     return value.trim();
 }
 
 function array(value, path) {
-    if (!Array.isArray(value)) invalid(path, '须为数组');
+    if (!Array.isArray(value)) invalid(path, 'Должен быть массив');
     return value;
 }
 
@@ -111,12 +111,12 @@ function resolveCauses(value, path, selfId, eventIds, newIds) {
         const position = ref.match(/^new-([1-9]\d*)$/);
         const id = position ? newIds[Number(position[1]) - 1]
             : /^evt-\d+$/.test(ref) && eventIds.has(ref) ? ref : undefined;
-        if (!id) invalid(`${path}[${i}]`, `引用 ${ref} 不存在；须指向已有事件或本批事件`);
-        if (id === selfId) invalid(`${path}[${i}]`, '事件不能引用自身为前因');
+        if (!id) invalid(`${path}[${i}]`, `Ссылка ${ref} не существует; укажите существующее событие или событие из этой партии`);
+        if (id === selfId) invalid(`${path}[${i}]`, 'Событие не может ссылаться на себя как на причину');
         return id;
     });
     const unique = [...new Set(resolved)];
-    if (unique.length > MAX_DIRECT_CAUSES) invalid(path, `直接前因最多为 ${MAX_DIRECT_CAUSES} 个`);
+    if (unique.length > MAX_DIRECT_CAUSES) invalid(path, `Прямых причин не больше ${MAX_DIRECT_CAUSES}`);
     return unique;
 }
 
@@ -125,7 +125,7 @@ function prepareArc(update, path) {
     const name = text(update.name, `${path}.name`);
     const trajectory = text(update.trajectory, `${path}.trajectory`);
     const progress = parseModelArcProgress(update.progress);
-    if (progress === null) invalid(`${path}.progress`, '须为有效数值或百分数');
+    if (progress === null) invalid(`${path}.progress`, 'Нужно корректное число или процент');
     return {
         name, trajectory, progress,
         ...(update.newMoment === undefined ? {} : { newMoment: text(update.newMoment, `${path}.newMoment`, true) }),
@@ -138,16 +138,16 @@ function prepareFact(update, path) {
     const predicate = text(update.p, `${path}.p`);
     const p = FACT_PREDICATE_ALIASES.get(predicate) || predicate;
     if (update.retracted !== undefined && typeof update.retracted !== 'boolean') {
-        invalid(`${path}.retracted`, '须为布尔值');
+        invalid(`${path}.retracted`, 'Нужно логическое значение');
     }
     if (update.retracted === true) return { s, p, retracted: true };
     const o = text(update.o, `${path}.o`);
-    if (typeof update.isState !== 'boolean') invalid(`${path}.isState`, '须为布尔值');
+    if (typeof update.isState !== 'boolean') invalid(`${path}.isState`, 'Нужно логическое значение');
     const fact = { s, p, o, isState: update.isState };
     if (isRelationFact(fact) && update.trend != null) {
         const trend = text(update.trend, `${path}.trend`, true);
         if (trend) {
-            if (!RELATION_TRENDS.includes(trend)) invalid(`${path}.trend`, '须为规定的关系趋势');
+            if (!RELATION_TRENDS.includes(trend)) invalid(`${path}.trend`, 'Нужно одно из заданных значений динамики связи');
             fact.trend = trend;
         }
     }
@@ -161,7 +161,7 @@ export function prepareSummaryResult(parsed, { existingEvents = [], startFloor, 
     const nextId = getNextEventId(existingEvents);
     if (rawEvents.length && (!Number.isSafeInteger(nextId)
         || rawEvents.length - 1 > Number.MAX_SAFE_INTEGER - nextId)) {
-        invalid('events', '事件编号超出安全整数范围');
+        invalid('events', 'Номер события выходит за безопасный диапазон целых');
     }
     const newIds = rawEvents.map((_, i) => `evt-${nextId + i}`);
     // Bind against the complete batch before any event is merged or saved.
@@ -170,7 +170,7 @@ export function prepareSummaryResult(parsed, { existingEvents = [], startFloor, 
         const path = `events[${i}]`;
         object(event, path);
         const memoryRole = event.memoryRole === undefined ? '' : text(event.memoryRole, `${path}.memoryRole`, true);
-        if (memoryRole && !EVENT_MEMORY_ROLES.includes(memoryRole)) invalid(`${path}.memoryRole`, '须为规定的记忆类型');
+        if (memoryRole && !EVENT_MEMORY_ROLES.includes(memoryRole)) invalid(`${path}.memoryRole`, 'Нужен один из заданных типов памяти');
         return {
             id: newIds[i],
             title: text(event.title, `${path}.title`),
@@ -186,7 +186,7 @@ export function prepareSummaryResult(parsed, { existingEvents = [], startFloor, 
     const keywords = optionalArray(parsed.keywords, 'keywords').map((keyword, i) => {
         const path = `keywords[${i}]`;
         object(keyword, path);
-        if (!['核心', '重要', '一般'].includes(keyword.weight)) invalid(`${path}.weight`, '须为核心、重要或一般');
+        if (!['核心', '重要', '一般'].includes(keyword.weight)) invalid(`${path}.weight`, 'Вес должен быть 核心, 重要 или 一般');
         return { text: text(keyword.text, `${path}.text`), weight: keyword.weight };
     });
     const newCharacters = names(optionalArray(parsed.newCharacters, 'newCharacters'), 'newCharacters');
@@ -194,7 +194,7 @@ export function prepareSummaryResult(parsed, { existingEvents = [], startFloor, 
         const path = `characterAliasUpdates[${i}]`;
         object(update, path);
         const from = names(update.from, `${path}.from`);
-        if (!from.length) invalid(`${path}.from`, '须包含旧称呼');
+        if (!from.length) invalid(`${path}.from`, 'Должно быть старое имя');
         return { to: text(update.to, `${path}.to`), from, evidence: text(update.evidence, `${path}.evidence`) };
     });
     return {

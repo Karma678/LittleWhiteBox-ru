@@ -158,7 +158,7 @@ export function getAgentConfigSaveButtonState(configSave = {}) {
     if (status === 'saving') {
         return {
             className: 'xb-assistant-save-button is-saving',
-            title: '正在保存配置',
+            title: 'Сохранение конфигурации',
         };
     }
     if (status === 'success') {

@@ -2,7 +2,7 @@ import { PLAN_STATUS } from '../../shared/plan-contract.js';
 import { currentCheckpoint } from '../state/compaction-history.js';
 import { projectTaskPlan } from '../state/task-plan.js';
 
-const LABEL = '任务计划';
+const LABEL = 'План задач';
 const STATUS_MARKS = { completed: '✓', in_progress: '●', pending: '○' };
 
 export function createTaskPlanStrip(state) {

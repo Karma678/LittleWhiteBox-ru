@@ -352,11 +352,11 @@ export function formatMetricsLog(metrics, { complete = true } = {}) {
     lines.push('════════════════════════════════════════');
     lines.push('          Recall Metrics Report         ');
     lines.push('════════════════════════════════════════');
-    if (!complete) lines.push('本轮未完成注入；以下为已采集的部分指标，0 不代表该阶段成功执行。');
+    if (!complete) lines.push('Внедрение в этом ходе не завершено; ниже — уже собранные показатели, 0 не означает успешного выполнения этапа.');
     lines.push('');
 
     if (m.external.failures.length) {
-        lines.push('[External Requests] 请求失败与重试记录');
+        lines.push('[External Requests] Записи о сбоях и повторах запросов');
         for (const failure of m.external.failures) {
             const details = [failure.kind];
             if (failure.status != null) details.push(`HTTP ${failure.status}`);
@@ -376,14 +376,14 @@ export function formatMetricsLog(metrics, { complete = true } = {}) {
         lines.push('');
     }
 
-    lines.push('[Query Length] 查询长度');
+    lines.push('[Query Length] Длина запроса');
     lines.push(`├─ query_v0_chars: ${m.query?.lengths?.v0Chars ?? 0}`);
     lines.push(`├─ query_v1_chars: ${m.query?.lengths?.v1Chars == null ? 'N/A' : m.query.lengths.v1Chars}`);
     lines.push(`└─ rerank_query_chars: ${m.query?.lengths?.rerankChars ?? 0}`);
     lines.push('');
 
     // Query Build
-    lines.push('[Query] 查询构建');
+    lines.push('[Query] Построение запроса');
     lines.push(`├─ build_time: ${m.query.buildTime}ms`);
     lines.push(`├─ refine_time: ${m.query.refineTime}ms`);
     lines.push(`├─ r1_weights: ${fmtWeights(m.query.segmentWeights)}`);
@@ -395,7 +395,7 @@ export function formatMetricsLog(metrics, { complete = true } = {}) {
     lines.push('');
 
     // Anchor (L0 StateAtoms)
-    lines.push('[Anchor] L0 StateAtoms - 语义锚点');
+    lines.push('[Anchor] L0 StateAtoms - семантические якоря');
     lines.push(`├─ need_recall: ${m.anchor.needRecall}`);
     if (m.anchor.needRecall) {
         lines.push(`├─ focus_terms: [${(m.anchor.focusTerms || []).join(', ')}]`);
@@ -406,7 +406,7 @@ export function formatMetricsLog(metrics, { complete = true } = {}) {
     lines.push('');
 
     // Lexical (MiniSearch)
-    lines.push('[Lexical] MiniSearch - 词法检索');
+    lines.push('[Lexical] MiniSearch - лексический поиск');
     lines.push(`├─ terms: [${(m.lexical.terms || []).slice(0, 8).join(', ')}]`);
     lines.push(`├─ atom_hits: ${m.lexical.atomHits}`);
     lines.push(`├─ chunk_hits: ${m.lexical.chunkHits}`);
@@ -440,7 +440,7 @@ export function formatMetricsLog(metrics, { complete = true } = {}) {
     lines.push('');
 
     // Fusion (W-RRF, floor-level)
-    lines.push('[Fusion] W-RRF (floor-level) - 多路融合');
+    lines.push('[Fusion] W-RRF (floor-level) - объединение каналов');
     lines.push(`├─ dense_floors: ${m.fusion.denseFloors}`);
     lines.push(`├─ lex_floors: ${m.fusion.lexFloors}`);
     if (m.fusion.lexDensityBonus > 0) {
@@ -466,7 +466,7 @@ export function formatMetricsLog(metrics, { complete = true } = {}) {
     lines.push('');
 
     // Constraint (L3 Facts)
-    lines.push('[Constraint] L3 Facts - 世界约束');
+    lines.push('[Constraint] L3 Facts - ограничения мира');
     lines.push(`├─ total: ${m.constraint.total}`);
     lines.push(`├─ filtered: ${m.constraint.filtered || 0}`);
     lines.push(`├─ injected: ${m.constraint.injected}`);
@@ -477,7 +477,7 @@ export function formatMetricsLog(metrics, { complete = true } = {}) {
     lines.push('');
 
     // Event (L2 Events)
-    lines.push('[Event] L2 Events - 事件摘要');
+    lines.push('[Event] L2 Events - сводки событий');
     lines.push(`├─ in_store: ${m.event.inStore}`);
     lines.push(`├─ considered: ${m.event.considered}`);
     if ((m.event.candidateVectorsMissing || 0) > 0) {
@@ -646,13 +646,13 @@ export function formatMetricsLog(metrics, { complete = true } = {}) {
     lines.push('');
 
     // Formatting
-    lines.push('[Formatting] 格式化');
+    lines.push('[Formatting] Форматирование');
     lines.push(`├─ sections: [${(m.formatting.sectionsIncluded || []).join(', ')}]`);
     lines.push(`└─ time: ${m.timing.formatting || 0}ms`);
     lines.push('');
 
     // Budget Summary
-    lines.push('[Budget] 预算');
+    lines.push('[Budget] Бюджет');
     lines.push(`├─ total_tokens: ${m.budget.total}`);
     lines.push(`├─ limit: ${m.budget.limit}`);
     lines.push(`├─ utilization: ${m.budget.utilization}%`);
@@ -668,7 +668,7 @@ export function formatMetricsLog(metrics, { complete = true } = {}) {
     lines.push('');
 
     // Timing
-    lines.push('[Timing] 计时');
+    lines.push('[Timing] Хронометраж');
     lines.push(`├─ query_build: ${m.query.buildTime}ms`);
     lines.push(`├─ query_refine: ${m.query.refineTime}ms`);
     lines.push(`├─ round1_embed: ${m.timing.round1Embed || 0}ms`);
@@ -720,7 +720,7 @@ export function formatMetricsLog(metrics, { complete = true } = {}) {
     lines.push('');
 
     // Quality Indicators
-    lines.push('[Quality] 质量指标');
+    lines.push('[Quality] Показатели качества');
     if (!complete) {
         lines.push('└─ not evaluated: recall did not complete with an injected result');
         return lines.join('\n');

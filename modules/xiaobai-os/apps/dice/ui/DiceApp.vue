@@ -56,7 +56,7 @@ function clearSheetFailure() {
     <main class="dice-app">
         <section aria-labelledby="dice-action-label" class="dice-feature">
             <div class="dice-switch-row">
-                <h1 id="dice-action-label">行动检定</h1>
+                <h1 id="dice-action-label">Проверка действий</h1>
                 <button
                     type="button" class="dice-switch" role="switch" aria-labelledby="dice-action-label" :aria-checked="state.actionChecksEnabled"
                     :disabled="busy" @click="send('dice/set-feature', { feature: 'actionChecksEnabled', enabled: !state.actionChecksEnabled })"
@@ -107,7 +107,7 @@ function clearSheetFailure() {
         </section>
         <section aria-labelledby="dice-encounter-label" class="dice-feature">
             <div class="dice-switch-row">
-                <h2 id="dice-encounter-label">随机遭遇</h2>
+                <h2 id="dice-encounter-label">Случайные встречи</h2>
                 <button
                     type="button" class="dice-switch" role="switch" aria-labelledby="dice-encounter-label" :aria-checked="state.encountersEnabled"
                     :disabled="busy" @click="send('dice/set-feature', { feature: 'encountersEnabled', enabled: !state.encountersEnabled })"

@@ -48,8 +48,8 @@ const unsubscribe = props.bridge.subscribe(event => {
 onUnmounted(() => {alive = false; unsubscribe(); if (voiceActive.value) {void request('messages/voice/stop').catch((caughtError) => { console.debug({ source: import.meta.url, operation: "module" }, caughtError); });}});
 </script>
 <template>
-    <article class="messages-bubble-row" :class="{ outgoing: message.sender === 'user', 'actions-selected': selected }" :data-message-id="message.id" tabindex="0" aria-label="消息操作" @click="select" @focus="emit('select', message.id)">
-        <div class="messages-bubble-actions" role="group" aria-label="消息操作">
+    <article class="messages-bubble-row" :class="{ outgoing: message.sender === 'user', 'actions-selected': selected }" :data-message-id="message.id" tabindex="0" aria-label="Действия с сообщением" @click="select" @focus="emit('select', message.id)">
+        <div class="messages-bubble-actions" role="group" aria-label="Действия с сообщением">
             <button :disabled="disabled" :title="permission?.reason" :class="{ 'is-unavailable': permission?.reason }" aria-haspopup="dialog" @click="$emit('deleteMessage', message.id)">Удалить</button>
             <button v-if="permission?.regenerate" :disabled="disabled" @click="$emit('regenerate', message.id)">重新回复</button>
         </div>

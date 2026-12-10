@@ -85,23 +85,23 @@ export function renderAppChrome(root, state, options = {}) {
     addImageButton.disabled = state.isBusy || state.draftAttachments.length >= maxImageAttachments;
     const addImageLabel = addImageButton.querySelector('.xb-assistant-compose-menu-label');
     addImageLabel.textContent = state.draftAttachments.length
-        ? `发送图片（${state.draftAttachments.length}/${maxImageAttachments}）`
-        : '发送图片';
+        ? `Отправить картинку (${state.draftAttachments.length}/${maxImageAttachments})`
+        : 'Отправить картинку';
 
     const localSourceSummary = getWorkspaceSummary();
     const addLocalFilesButton = root.querySelector('#xb-assistant-add-local-files');
     addLocalFilesButton.disabled = state.isBusy;
     const addLocalFilesLabel = addLocalFilesButton.querySelector('.xb-assistant-compose-menu-label');
     addLocalFilesLabel.textContent = localSourceSummary.fileCount
-        ? `选择文件（${localSourceSummary.fileCount}）`
-        : '选择文件';
+        ? `Выбрать файлы (${localSourceSummary.fileCount})`
+        : 'Выбрать файлы';
 
     const addLocalDirectoryButton = root.querySelector('#xb-assistant-add-local-directory');
     const directoryInput = root.querySelector('#xb-assistant-local-directory-input');
     const supportsDirectoryImport = directoryInput && 'webkitdirectory' in directoryInput;
     addLocalDirectoryButton.disabled = state.isBusy || !supportsDirectoryImport;
     addLocalDirectoryButton.hidden = !supportsDirectoryImport;
-    addLocalDirectoryButton.title = supportsDirectoryImport ? '导入本地文件夹源码' : '当前环境不支持文件夹导入';
+    addLocalDirectoryButton.title = supportsDirectoryImport ? 'Импортировать исходники локальной папки' : 'Текущее окружение не поддерживает импорт папок';
 
     const clearButton = root.querySelector('#xb-assistant-clear');
     clearButton.disabled = state.isBusy || state.isPreparingRun || state.isClearingConversation || (!state.messages.length && !state.compactions?.length);
@@ -124,8 +124,8 @@ export function renderAppChrome(root, state, options = {}) {
         saveButton.dataset.iconState = normalizedSaveIconState;
     }
     if (saveState === 'saving') {
-        saveButton.title = '正在保存配置';
-        saveButton.setAttribute('aria-label', '正在保存配置');
+        saveButton.title = 'Сохранение конфигурации';
+        saveButton.setAttribute('aria-label', 'Сохранение конфигурации');
     } else if (saveState === 'success') {
         saveButton.title = 'Настройки сохранены';
         saveButton.setAttribute('aria-label', 'Настройки сохранены');
@@ -172,7 +172,7 @@ export function renderAppChrome(root, state, options = {}) {
 
             const title = document.createElement('strong');
             title.className = 'xb-assistant-import-progress-title';
-            title.textContent = importState.label || '正在导入';
+            title.textContent = importState.label || 'Импорт…';
             header.appendChild(title);
 
             const percent = document.createElement('span');

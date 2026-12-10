@@ -8,7 +8,7 @@ export function loadDeliverySettings(storage = window.localStorage) {
     if (!saved || typeof saved !== 'object' || Array.isArray(saved)
         || (saved.enabled !== undefined && typeof saved.enabled !== 'boolean')
         || (saved.requirements !== undefined && typeof saved.requirements !== 'string')) {
-        throw new Error('答复交付设置格式无效');
+        throw new Error('Недопустимый формат настроек сдачи ответа');
     }
     return { enabled: saved.enabled === true, requirements: saved.requirements ?? DEFAULT_REQUIREMENTS };
 }
@@ -17,7 +17,7 @@ export function deliverySettingsForRun(reportError) {
     try {
         return loadDeliverySettings();
     } catch (error) {
-        reportError(`无法读取答复交付设置，本轮使用普通回复：${error.message || error}`);
+        reportError(`Не удалось прочитать настройки сдачи ответа; в этом раунде используется обычный ответ: ${error.message || error}`);
         return { enabled: false, requirements: DEFAULT_REQUIREMENTS };
     }
 }

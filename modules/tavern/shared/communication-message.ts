@@ -70,7 +70,7 @@ export function tavernCommunicationMessageSearchText(message: TavernCommunicatio
 }
 
 export function tavernCommunicationMessagePreviewText(message: TavernCommunicationMessageRecord): string {
-    if (message.payload.type === 'voice') {return `[语音] ${message.payload.transcript}`;}
-    if (message.payload.type === 'image') {return `[图片] ${message.payload.description}`;}
+    if (message.payload.type === 'voice') {return `[Озвучка] ${message.payload.transcript}`;}
+    if (message.payload.type === 'image') {return `[Картинка] ${message.payload.description}`;}
     return message.payload.text;
 }

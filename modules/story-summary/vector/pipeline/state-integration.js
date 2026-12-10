@@ -188,7 +188,7 @@ async function incrementalExtractAtomsInner(chatId, chat, onProgress, options, d
     }
 
     if (!pendingPairs.length) {
-        if (!isL0FloorDeferred(chat)) onProgress?.('已全部提取', 0, 0);
+        if (!isL0FloorDeferred(chat)) onProgress?.('Всё извлечено', 0, 0);
         return { built: 0, failed: 0, llmFailed: 0, vectorFailed: 0, cancelled: false };
     }
 
@@ -271,7 +271,7 @@ async function incrementalExtractAtomsInner(chatId, chat, onProgress, options, d
             activeFloors.delete(floor);
             if (!isCancelled() && !targetStale) {
                 completed++;
-                onProgress?.(`提取: ${completed}/${total}`, completed, total);
+                onProgress?.(`Извлечено: ${completed}/${total}`, completed, total);
             }
             activity.update({ completed, activeUnits: activeFloors.size, activeFloors: [...activeFloors] });
             if (DEBUG_CONCURRENCY && (completed % 25 === 0 || completed === total)) {

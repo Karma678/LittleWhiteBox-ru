@@ -804,7 +804,7 @@ function buildCommunicationTimelineEventContent(input: {
     messages: TavernCommunicationMessageRecord[];
 }): string {
     const playerName = normalizeInlineText(input.playerName, 120) || 'Пользователь';
-    const contactName = normalizeInlineText(input.contactName, 120) || '联系人';
+    const contactName = normalizeInlineText(input.contactName, 120) || 'Контакт';
     const lines = input.messages.map((message) => (
         `${message.role === 'user' ? playerName : contactName}（${tavernCommunicationPayloadTypeLabel(message.payload)}）：${escapeCommunicationEvidence(tavernCommunicationPayloadText(message.payload))}`
     ));

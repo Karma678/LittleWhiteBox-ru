@@ -611,9 +611,9 @@ function formatSafeFailure(code, httpStatus = null) {
 
 function getL0FailureAdvice(code) {
     if (code === 'l0_config_missing') {
-        return '请先配置 L0 API Key，再点击“生成/补齐”继续；已完成楼层不会重复生成。';
+        return 'Сначала укажите L0 API Key, затем нажмите «Создать/дополнить», чтобы продолжить; уже готовые сообщения повторно не обрабатываются.';
     }
-    return '请检查 L0 API、模型和网络后，再点击“生成/补齐”继续；已完成楼层不会重复生成。';
+    return 'Проверьте L0 API, модель и сеть, затем нажмите «Создать/дополнить», чтобы продолжить; уже готовые сообщения повторно не обрабатываются.';
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -682,7 +682,7 @@ function beginSummaryExecution(automatic = false) {
         controller: new AbortController(),
     };
     activeSummaryExecution = execution;
-    postToFrame({ type: 'SUMMARY_STATUS', statusText: '准备总结…' });
+    postToFrame({ type: 'SUMMARY_STATUS', statusText: 'Подготовка сводки…' });
     return execution;
 }
 
@@ -864,7 +864,7 @@ async function handleAnchorGenerateNow(targetChatId, writeSession) {
     try {
         const vectorCfg = getVectorConfig();
         if (!vectorCfg?.enabled) {
-            await executeSlashCommand("/echo severity=warning 请先启用向量检索");
+            await executeSlashCommand("/echo severity=warning Сначала включите векторный поиск");
             return;
         }
         const { chat } = getContext();
@@ -872,11 +872,11 @@ async function handleAnchorGenerateNow(targetChatId, writeSession) {
         const stats = await getAnchorStats();
         if (isCancelled()) return;
         if (stats.incomplete <= 0) {
-            await executeSlashCommand('/echo severity=info 记忆锚点已完整');
+            await executeSlashCommand('/echo severity=info Якоря памяти уже полны');
             return;
         }
         if (!vectorCfg.l0Api?.key) {
-            await executeSlashCommand('/echo severity=error 请配置 L0 API Key 后再生成锚点');
+            await executeSlashCommand('/echo severity=error Сначала укажите L0 API Key, затем создавайте якоря');
             return;
         }
         const result = await incrementalExtractAtoms(
@@ -894,9 +894,9 @@ async function handleAnchorGenerateNow(targetChatId, writeSession) {
         if (isCancelled() || result.cancelled) return;
         if (result.llmFailed > 0) {
             const failure = formatSafeFailure(result.failureCode, result.httpStatus);
-            await executeSlashCommand(`/echo severity=error 已保存成功提取的锚点；${result.llmFailed} 个楼层未完成（${failure}）。${getL0FailureAdvice(result.failureCode)}`);
+            await executeSlashCommand(`/echo severity=error Якоря успешно извлечены и сохранены; не завершено сообщений: ${result.llmFailed} (${failure}). ${getL0FailureAdvice(result.failureCode)}`);
         } else {
-            await executeSlashCommand('/echo severity=info 锚点生成完成，可在“向量数据”中补齐缺漏');
+            await executeSlashCommand('/echo severity=info Якоря созданы; недостающее можно дополнить в «Векторных данных»');
         }
     } catch (error) {
         if (error?.name === 'AbortError' || isCancelled()) return;
@@ -910,7 +910,7 @@ async function handleAnchorGenerateNow(targetChatId, writeSession) {
 async function handleAnchorGenerate() {
     if (guard.isAnyRunning('anchor', 'vector')) {
         postToFrame({ type: "ANCHOR_GEN_PROGRESS", current: -1, total: 0 });
-        await executeSlashCommand('/echo severity=info 向量或锚点任务正在运行，请稍后再试');
+        await executeSlashCommand('/echo severity=info Задача с векторами или якорями выполняется — повторите позже');
         return;
     }
     const release = guard.acquire('anchor');
@@ -1000,7 +1000,7 @@ async function generateVectorsNow(vectorCfg, targetChatId, writeSession) {
         const isTargetActive = () => getContext()?.chatId === targetChatId && activeChatId === targetChatId;
 
         if (!vectorCfg.embeddingApi?.key) {
-            postToFrame({ type: "VECTOR_ONLINE_STATUS", status: "error", message: "请配置 Embedding API Key" });
+            postToFrame({ type: "VECTOR_ONLINE_STATUS", status: "error", message: "Укажите Embedding API Key" });
             return;
         }
 
@@ -1038,9 +1038,9 @@ async function generateVectorsNow(vectorCfg, targetChatId, writeSession) {
         });
 
         if (!atoms.length) {
-            postToFrame({ type: "VECTOR_GEN_PROGRESS", phase: "L0", current: 0, total: 0, message: "L0 为空，跳过" });
+            postToFrame({ type: "VECTOR_GEN_PROGRESS", phase: "L0", current: 0, total: 0, message: "L0 пуст — пропуск" });
         } else {
-            postToFrame({ type: "VECTOR_GEN_PROGRESS", phase: "L0", current: 0, total: atoms.length, message: "L0 向量化..." });
+            postToFrame({ type: "VECTOR_GEN_PROGRESS", phase: "L0", current: 0, total: atoms.length, message: "Векторизация L0..." });
 
             let l0Completed = 0;
             for (let i = 0; i < atoms.length; i += batchSize) {
@@ -1094,9 +1094,9 @@ async function generateVectorsNow(vectorCfg, targetChatId, writeSession) {
 
         let l1Vectors = [];
         if (!allChunks.length) {
-            postToFrame({ type: "VECTOR_GEN_PROGRESS", phase: "L1", current: 0, total: 0, message: "L1 为空，跳过" });
+            postToFrame({ type: "VECTOR_GEN_PROGRESS", phase: "L1", current: 0, total: 0, message: "L1 пуст — пропуск" });
         } else {
-            postToFrame({ type: "VECTOR_GEN_PROGRESS", phase: "L1", current: 0, total: allChunks.length, message: "L1 向量化..." });
+            postToFrame({ type: "VECTOR_GEN_PROGRESS", phase: "L1", current: 0, total: allChunks.length, message: "Векторизация L1..." });
             if (isCancelled() || !isTargetActive()) return;
             await writeSession.commit(async () => {
                 await saveChunks(chatId, allChunks);
@@ -1135,9 +1135,9 @@ async function generateVectorsNow(vectorCfg, targetChatId, writeSession) {
             .filter((p) => p.text);
 
         if (!l2Pairs.length) {
-            postToFrame({ type: "VECTOR_GEN_PROGRESS", phase: "L2", current: 0, total: 0, message: "L2 为空，跳过" });
+            postToFrame({ type: "VECTOR_GEN_PROGRESS", phase: "L2", current: 0, total: 0, message: "L2 пуст — пропуск" });
         } else {
-            postToFrame({ type: "VECTOR_GEN_PROGRESS", phase: "L2", current: 0, total: l2Pairs.length, message: "L2 向量化..." });
+            postToFrame({ type: "VECTOR_GEN_PROGRESS", phase: "L2", current: 0, total: l2Pairs.length, message: "Векторизация L2..." });
 
             let l2Completed = 0;
             for (let i = 0; i < l2Pairs.length; i += batchSize) {
@@ -1255,10 +1255,10 @@ async function reportVectorRepairResult(targetChatId, result) {
 async function repairVectorsNow(vectorCfg, targetChatId, writeSession) {
     const result = await repairVectorLayers(vectorCfg, targetChatId, writeSession, {
         retryFailed: true,
-        onStage: phase => postToFrame({ type: 'VECTOR_GEN_PROGRESS', phase, current: 0, total: 0, message: `检查 ${phase} 缺漏...` }),
+        onStage: phase => postToFrame({ type: 'VECTOR_GEN_PROGRESS', phase, current: 0, total: 0, message: `Проверка пропусков ${phase}...` }),
         onProgress: (phase, current, total) => postToFrame({
             type: 'VECTOR_GEN_PROGRESS', phase, current, total,
-            message: total ? `${phase}：${current}/${total}` : `${phase} 无缺漏`,
+            message: total ? `${phase}：${current}/${total}` : `${phase}: пропусков нет`,
         }),
     });
     return reportVectorRepairResult(targetChatId, result);
@@ -1673,7 +1673,7 @@ async function rebuildActiveVectorCacheAfterSummary(execution) {
 
     try {
         logRecallRuntimeCheckpoint("afterSummaryRefresh:start", `chat=${chatId}`);
-        postSummaryExecution(execution, { type: 'SUMMARY_STATUS', statusText: '总结已保存，正在更新检索状态…' });
+        postSummaryExecution(execution, { type: 'SUMMARY_STATUS', statusText: 'Сводка сохранена, обновляем состояние поиска…' });
         let result = await refreshRecallRuntime(chatId, { reason: 'after-summary' });
         assertSummaryExecutionActive(execution);
         if (result?.stale) {
@@ -1766,7 +1766,7 @@ async function autoVectorizeMissingEventsInner(store, execution, writeSession, a
         if (e?.name === 'AbortError' || !isVectorWriteSessionCurrent(writeSession)) {
             throw createSummaryGenerationCancelledError();
         }
-        throw new Error('总结后的事件向量化失败', { cause: e });
+        throw new Error('Не удалось векторизовать события после сводки', { cause: e });
     }
 }
 
@@ -2763,7 +2763,7 @@ async function importSummaryMemoryPackage(rawText, targetChatId = '', targetChat
 
     const store = getSummaryStore();
     if (!store) {
-        throw new Error("无法读取当前聊天的总结存储");
+        throw new Error("Не удалось прочитать хранилище сводки для текущего чата");
     }
     const previous = readSummaryMemory();
     const next = prepareImportedSummary(previous, importedJson, (chat?.length || 0) - 1);
@@ -2993,8 +2993,8 @@ const hideState = createHideStateController({
     },
     onError: (error, stage) => {
         const message = stage === 'boundary'
-            ? '读取向量隐藏边界失败，已按有效总结边界恢复原文'
-            : stage === 'save' ? memorySaveError(error) : '更新楼层显隐失败';
+            ? 'Не удалось прочитать границу скрытия векторов — исходный текст восстановлен по действующей границе сводки'
+            : stage === 'save' ? memorySaveError(error) : 'Не удалось обновить видимость сообщений';
         xbLog.error(MODULE_ID, message, error);
         if (stage !== 'save' || shouldNotifyMemoryFailure(error, getMemoryCommitState())) window.toastr?.warning(message, 'Сводка сюжета');
     },
@@ -3339,7 +3339,7 @@ async function handleFrameMessage(event) {
                 await setStorySummaryEnabledForCurrentChat(data.enabled !== false);
             } catch (error) {
                 xbLog.warn(MODULE_ID, "Failed to update current chat story summary state", error);
-                postToFrame({ type: "SUMMARY_ERROR", message: "当前聊天开关未能保存，请重试" });
+                postToFrame({ type: "SUMMARY_ERROR", message: "Не удалось сохранить переключатель текущего чата — повторите попытку" });
                 notifyStorySummaryChatState();
             }
             break;
@@ -3602,7 +3602,7 @@ async function handleFrameMessage(event) {
                         },
                         async (writeSession) => {
                             if (getContext()?.chatId !== targetChatId) {
-                                throw new Error('聊天已切换，已取消恢复');
+                                throw new Error('Чат переключён — восстановление отменено');
                             }
                             return changeRecallData(targetChatId, () => restoreFromServer((status) => {
                                 postToFrame({ type: "VECTOR_IO_STATUS", status });
@@ -3614,7 +3614,7 @@ async function handleFrameMessage(event) {
                         },
                     );
                     if (!result) {
-                        postToFrame({ type: "VECTOR_RESTORE_RESULT", success: false, error: "恢复已取消" });
+                        postToFrame({ type: "VECTOR_RESTORE_RESULT", success: false, error: "Восстановление отменено" });
                         return;
                     }
                     postToFrame({
@@ -3643,7 +3643,7 @@ async function handleFrameMessage(event) {
 
         case "REQUEST_CLEAR": {
             if (guard.isAnyRunning('summary', 'vector', 'anchor')) {
-                await executeSlashCommand("/echo severity=warning 当前有任务运行中，暂时不能清理总结数据");
+                await executeSlashCommand("/echo severity=warning Сейчас выполняется задача — очистить данные сводки пока нельзя");
                 break;
             }
             const { chat, chatId } = getContext();
@@ -3669,7 +3669,7 @@ async function handleFrameMessage(event) {
             if (!cleared) break;
             if (getContext()?.chatId !== chatId) break;
             postToFrame({ type: 'RECALL_LOG', text: '' });
-            postToFrame({ type: 'SUMMARY_STATUS', statusText: '总结数据已清空' });
+            postToFrame({ type: 'SUMMARY_STATUS', statusText: 'Данные сводки очищены' });
             invalidateLexicalIndex();
             await clearHideState();
             const totalFloors = Array.isArray(chat) ? chat.length : 0;
@@ -3677,13 +3677,13 @@ async function handleFrameMessage(event) {
             await sendFrameBaseData(store, totalFloors);
             sendFrameFullData(store, totalFloors);
             notifyStorySummaryChatState();
-            await executeSlashCommand("/echo severity=info 剧情总结数据已清空");
+            await executeSlashCommand("/echo severity=info Данные сводки сюжета очищены");
             break;
         }
 
         case "REQUEST_ROLLBACK_ONCE": {
             if (guard.isAnyRunning('summary', 'vector', 'anchor')) {
-                await executeSlashCommand("/echo severity=warning 当前有任务运行中，暂时不能回退总结");
+                await executeSlashCommand("/echo severity=warning Сейчас выполняется задача — откатить сводку пока нельзя");
                 break;
             }
 
@@ -3693,7 +3693,7 @@ async function handleFrameMessage(event) {
             const currentStore = getSummaryStore();
             const rollbackTargetEndMesId = getRollbackOnceTargetEndMesId(currentStore);
             if (rollbackTargetEndMesId == null) {
-                await executeSlashCommand("/echo severity=info 当前没有可回退的总结快照");
+                await executeSlashCommand("/echo severity=info Откатывать нечего: подходящих снимков сводки нет");
                 break;
             }
 
@@ -3730,11 +3730,11 @@ async function handleFrameMessage(event) {
 
             if (result.clearedBoundary) {
                 const message = result.clearedAll
-                    ? "已回退首次总结，当前总结数据已清空"
-                    : "已回退首次总结；未被本次总结修改的内容已保留";
+                    ? "Первая сводка откачена, данные сводки очищены"
+                    : "Первая сводка откачена; изменения, не относящиеся к этой сводке, сохранены";
                 await executeSlashCommand(`/echo severity=info ${message}`);
             } else {
-                await executeSlashCommand(`/echo severity=info 已回退上一次总结，已总结楼层退回到 ${result.targetEndMesId + 1} 楼`);
+                await executeSlashCommand(`/echo severity=info Предыдущая сводка откачена — сводка снова заканчивается на сообщении №${result.targetEndMesId + 1}`);
             }
             break;
         }
@@ -3924,7 +3924,7 @@ async function handleFrameMessage(event) {
 
 async function handleManualGenerate(mesId, config) {
     if (isSummaryGenerating()) {
-        postToFrame({ type: "SUMMARY_STATUS", statusText: "上一轮总结仍在进行中..." });
+        postToFrame({ type: "SUMMARY_STATUS", statusText: "Предыдущая сводка ещё выполняется..." });
         notifySummaryState();
         return;
     }
@@ -4749,7 +4749,7 @@ async function registerEvents() {
     registerAfterAiGateHandler();
 
     CacheRegistry.register(MODULE_ID, {
-        name: "剧情总结运行缓存",
+        name: "Кэш выполнения сводки сюжета",
         getSize: () => {
             const vectorStats = getRecallRuntimeStats();
             const vectorItems = vectorStats.reduce((sum, item) => (
@@ -5022,7 +5022,7 @@ function showBackupManagerModal() {
     ].join(';');
     const title = document.createElement('span');
     title.style.cssText = 'font-weight:700;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
-    title.textContent = '服务器向量备份';
+    title.textContent = 'Резервные копии векторов на сервере';
     const badge = document.createElement('span');
     badge.id = 'lwb-backup-badge';
     badge.style.cssText = 'opacity:0.5;font-size:0.85em;margin-left:4px';
@@ -5068,7 +5068,7 @@ function showBackupManagerModal() {
     function renderList(files) {
         badge.textContent = `(${files.length})`;
         if (!files.length) {
-            listEl.innerHTML = '<div style="padding:12px;opacity:0.5;text-align:center">暂无备份记录</div>';
+            listEl.innerHTML = '<div style="padding:12px;opacity:0.5;text-align:center">Резервных копий пока нет</div>';
             return;
         }
         const sorted = [...files].sort((a, b) => new Date(b.backupTime) - new Date(a.backupTime));
@@ -5106,10 +5106,10 @@ function showBackupManagerModal() {
             const btnDel = document.createElement('button');
             btnDel.className = 'btn btn-sm';
             btnDel.style.cssText = 'padding:1px 10px;flex-shrink:0;color:#c00;border-color:#c00';
-            btnDel.textContent = '删';
+            btnDel.textContent = 'Удалить';
             btnDel.onclick = async () => {
-                if (!confirm(`确认删除此备份？\n${f.filename}`)) return;
-                setStatus('删除中...');
+                if (!confirm(`Удалить эту резервную копию?\n${f.filename}`)) return;
+                setStatus('Удаление...');
                 btnDel.disabled = true;
                 try {
                     await deleteServerBackup(f.filename, f.serverPath);
@@ -5119,12 +5119,12 @@ function showBackupManagerModal() {
                 } catch (e) {
                     if (isDeleteUnsupportedError(e)) {
                         backupDeleteSupported = false;
-                        backupDeleteUnsupportedReason = e.message || '宿主不支持删除接口';
-                        setStatus('⚠️ 只读模式：' + backupDeleteUnsupportedReason, true);
+                        backupDeleteUnsupportedReason = e.message || 'Хост не поддерживает интерфейс удаления';
+                        setStatus('⚠️ Только чтение: ' + backupDeleteUnsupportedReason, true);
                         // 禁用所有删除按钮
                         listEl.querySelectorAll('button').forEach(b => { b.disabled = true; });
                     } else {
-                        setStatus('删除失败: ' + (e.message || 'Неизвестно'), true);
+                        setStatus('Не удалось удалить: ' + (e.message || 'Неизвестно'), true);
                         btnDel.disabled = false;
                     }
                 }
@@ -5135,7 +5135,7 @@ function showBackupManagerModal() {
         });
 
         if (!backupDeleteSupported) {
-            setStatus('⚠️ 只读模式：' + backupDeleteUnsupportedReason, true);
+            setStatus('⚠️ Только чтение: ' + backupDeleteUnsupportedReason, true);
             listEl.querySelectorAll('button').forEach(b => { b.disabled = true; });
         }
     }

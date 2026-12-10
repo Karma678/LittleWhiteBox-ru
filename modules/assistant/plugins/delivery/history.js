@@ -1,9 +1,9 @@
 import { TOOL_DELIVER, TOOL_READ, TOOL_APPROVAL } from './protocol.js';
 
 export const deliveryActivityLabels = new Map([
-    [TOOL_READ, '读取本轮工作要求'],
-    [TOOL_APPROVAL, '确认可以交付答复'],
-    [TOOL_DELIVER, '交付最终答复'],
+    [TOOL_READ, 'Чтение требований к работе в этом раунде'],
+    [TOOL_APPROVAL, 'Подтверждение готовности сдать ответ'],
+    [TOOL_DELIVER, 'Сдача итогового ответа'],
 ]);
 
 /** Read only a completed tool result; an argument draft is not a delivered reply. */

@@ -171,7 +171,7 @@ export type TavernCommunicationMessagePayload =
     | { type: 'voice'; transcript: string; emotion?: string }
     | { type: 'image'; description: string; generationPrompt?: string; assetRef?: string };
 
-export const TAVERN_COMMUNICATION_REPLY_INTERRUPTED_ERROR = '回复请求已中断，请重试。';
+export const TAVERN_COMMUNICATION_REPLY_INTERRUPTED_ERROR = 'Запрос ответа прерван, повторите попытку.';
 export const TAVERN_COMMUNICATION_REPLY_LEASE_MS = 90_000;
 
 export interface TavernCommunicationReplyRequestRecord {
@@ -1104,7 +1104,7 @@ function createId(prefix = 'tavern-session'): string {
     return `${prefix}-${now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-function normalizeTitle(value = '', fallback = '小白酒馆会话'): string {
+function normalizeTitle(value = '', fallback = 'Сессия таверны 小白X'): string {
     const normalized = String(value || '').trim();
     return normalized.slice(0, 120) || fallback;
 }
@@ -1165,7 +1165,7 @@ function cloneStableCommunicationMessage(
     };
 }
 
-function normalizePresetName(value = '', fallback = '酒馆聊天预设'): string {
+function normalizePresetName(value = '', fallback = 'Чат-пресет SillyTavern'): string {
     const normalized = String(value || '').trim();
     return normalized.slice(0, 120) || fallback;
 }
@@ -1508,7 +1508,7 @@ export async function branchTavernSession(sessionId = ''): Promise<TavernSession
             const session: TavernSessionRecord = {
                 ...cloneSerializable(sourceSession, sourceSession),
                 id: nextSessionId,
-                title: normalizeTitle(`${sourceSession.title || sourceSession.characterName || '未命名会话'} · 分支`),
+                title: normalizeTitle(`${sourceSession.title || sourceSession.characterName || 'Сессия без названия'} · ветка`),
                 createdAt: timestamp,
                 updatedAt: timestamp,
                 storyTimelineRevision: 1,
@@ -2470,7 +2470,7 @@ export async function appendTavernUserMessageAndConfirmManagerCandidate(
                         trigger: 'accepted_turn',
                         status: 'queued',
                         inputSummary: String(candidate.inputSummary || ''),
-                        outputText: '已由下一条用户消息确认，等待按剧情顺序维护。',
+                        outputText: 'Подтверждено следующим сообщением пользователя; ждёт обслуживания в порядке сюжета.',
                         createdAt: timestamp,
                         updatedAt: timestamp,
                     };
@@ -3661,7 +3661,7 @@ export async function createRecoveredAcceptedTurnManagerRun(
             provider: '',
             model: '',
             inputSummary: String(source.inputSummary || ''),
-            outputText: '上次后台进程中断，任务已恢复队列。',
+            outputText: 'Прошлый фоновый процесс прервался; задача возвращена в очередь.',
             parsedAction: '',
             changedFiles: [],
             changedStates: [],
@@ -4726,7 +4726,7 @@ export async function rollbackManagerRunsForMessageRange(sessionId = '', fromOrd
     };
 }
 
-export function createUserPresetFromBuiltIn(name = '酒馆聊天预设'): TavernChatPromptPresetBundle {
+export function createUserPresetFromBuiltIn(name = 'Чат-пресет SillyTavern'): TavernChatPromptPresetBundle {
     return normalizeTavernChatPromptPresetBundle({
         ...createFallbackTavernChatPromptPresetBundle(),
         name: normalizePresetName(name),
@@ -4774,7 +4774,7 @@ export async function loadActiveTavernPreset(): Promise<TavernChatPromptPresetBu
     return createFallbackTavernChatPromptPresetBundle();
 }
 
-export async function deriveAndActivateDefaultTavernPreset(name = '酒馆聊天预设'): Promise<TavernPresetRecord> {
+export async function deriveAndActivateDefaultTavernPreset(name = 'Чат-пресет SillyTavern'): Promise<TavernPresetRecord> {
     const preset = createUserPresetFromBuiltIn(name);
     return saveTavernPreset(preset, { sourcePresetId: FALLBACK_TAVERN_CHAT_PRESET_ID });
 }

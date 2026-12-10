@@ -2,29 +2,29 @@ import { DEFAULT_REQUIREMENTS, supportsResponseDelivery } from './protocol.js';
 import { SETTINGS_COPY as S } from '../../app-src/ui/settings-menu.js';
 
 const COPY = {
-    off: 'Выключено', standard: 'Включено', custom: '已开启 · 自定义要求',
-    unsupported: '当前预设不支持交付',
-    unsaved: 'Есть несохранённые изменения', saved: '已保存，下轮生效', unavailable: '设置不可用',
-    loadError: reason => `无法读取设置：${reason}。可恢复默认后保存。`,
-    saveError: reason => `保存失败：${reason}。修改已保留。`,
+    off: 'Выключено', standard: 'Включено', custom: 'Включено · свои требования',
+    unsupported: 'Текущий пресет не поддерживает сдачу ответа',
+    unsaved: 'Есть несохранённые изменения', saved: 'Сохранено; применится со следующего раунда', unavailable: 'Настройки недоступны',
+    loadError: reason => `Не удалось прочитать настройки: ${reason}. Можно восстановить значения по умолчанию и сохранить.`,
+    saveError: reason => `Не удалось сохранить: ${reason}. Изменения сохранены.`,
 };
 
 export function deliveryPanelMarkup() {
     return `<div class="xb-assistant-delivery-entry">
         <button id="xb-assistant-delivery-summary" class="xb-assistant-api-summary" type="button" aria-haspopup="dialog" aria-controls="xb-assistant-delivery-popover" aria-expanded="false">
             <span class="xb-assistant-api-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/><path d="m8 11 3 3 5-6"/></svg></span>
-            <span class="xb-assistant-api-summary-text"><strong>答复交付</strong><small data-delivery-status></small></span>
+            <span class="xb-assistant-api-summary-text"><strong>Сдача ответа</strong><small data-delivery-status></small></span>
         </button>
         <section id="xb-assistant-delivery-popover" class="xb-assistant-settings-page" aria-labelledby="xb-assistant-delivery-title" hidden>
-            <header class="xb-assistant-api-popover-header"><strong id="xb-assistant-delivery-title">答复交付</strong><button data-delivery-close class="xb-assistant-text-button" type="button">${S.back}</button></header>
+            <header class="xb-assistant-api-popover-header"><strong id="xb-assistant-delivery-title">Сдача ответа</strong><button data-delivery-close class="xb-assistant-text-button" type="button">${S.back}</button></header>
             <div class="xb-assistant-api-popover-body xb-assistant-delivery-form">
-                <label><input type="checkbox" data-delivery-enabled> 启用答复交付</label>
-                <p>实验性功能。你可以在这里为小白助手添加额外的工作要求，调整它最终给出的答复。</p>
+                <label><input type="checkbox" data-delivery-enabled> Включить сдачу ответа</label>
+                <p>Экспериментальная функция. Здесь можно добавить помощнику 小白X дополнительные рабочие требования и скорректировать его итоговый ответ.</p>
                 <p data-delivery-availability role="status" hidden></p>
                 <label for="xb-assistant-delivery-requirements">Требования к работе</label>
                 <textarea id="xb-assistant-delivery-requirements" rows="6"></textarea>
-                <button data-delivery-default type="button">恢复默认要求</button>
-                <p>开启或关闭此功能、修改工作要求，都会改变发给模型的开头提示，影响缓存复用。建议在同一个任务中保持设置不变。</p>
+                <button data-delivery-default type="button">Вернуть требования по умолчанию</button>
+                <p>Включение и выключение этой функции, а также изменение рабочих требований меняют начальную подсказку, отправляемую модели, и мешают переиспользованию кэша. Рекомендуется не менять настройки в рамках одной задачи.</p>
                 <div class="xb-assistant-delivery-actions"><button data-delivery-save type="button">Сохранить</button><button data-delivery-discard type="button">Отменить изменения</button></div>
                 <small data-delivery-note role="status" aria-live="polite"></small>
             </div>

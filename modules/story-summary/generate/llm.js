@@ -161,7 +161,7 @@ export async function generateSummary({
     signal = null,
 }) {
     if (signal?.aborted) throw createSummaryGenerationCancelledError();
-    if (!newHistoryText?.trim()) throw new Error('新对话内容为空');
+    if (!newHistoryText?.trim()) throw new Error('Содержимое нового диалога пусто');
     const promptData = buildSummaryMessages(existingSummary, existingFacts, newHistoryText, historyRange, existingEventCount);
     try {
         const result = await generateFeatureText('summary', {

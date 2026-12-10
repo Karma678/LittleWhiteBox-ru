@@ -654,7 +654,7 @@ function parseSkillsCatalog(text = '') {
     const parsed = JSON.parse(text);
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)
         || parsed.version !== 1 || !Array.isArray(parsed.skills)) {
-        throw new Error('技能目录需要 version: 1 和 skills 数组；原文件未修改。');
+        throw new Error('Каталог навыков требует version: 1 и массив skills; исходный файл не изменён.');
     }
     const ids = new Set();
     const filenames = new Set();
@@ -668,7 +668,7 @@ function parseSkillsCatalog(text = '') {
             && (entry.enabled === undefined || typeof entry.enabled === 'boolean');
         const normalized = valid ? normalizeSkillCatalogEntry(entry) : null;
         if (!normalized || ids.has(normalized.id) || filenames.has(normalized.filename)) {
-            throw new Error(`技能目录第 ${index + 1} 项格式错误，或 id、filename 重复；原文件未修改。`);
+            throw new Error(`Ошибка формата элемента ${index + 1} каталога навыков или повтор id/filename; исходный файл не изменён.`);
         }
         ids.add(normalized.id);
         filenames.add(normalized.filename);
@@ -1206,9 +1206,9 @@ function findPathSuggestions(targetPath = '', indexedFiles = [], limit = MAX_PAT
     return suggestions;
 }
 
-function buildPathSuggestionMessage(suggestions = [], noun = '路径') {
+function buildPathSuggestionMessage(suggestions = [], noun = 'пути') {
     if (!Array.isArray(suggestions) || !suggestions.length) return '';
-    return `可尝试这些${noun}：${suggestions.join('、')}`;
+    return `Можно попробовать такие ${noun}: ${suggestions.join('、')}`;
 }
 
 function buildReadErrorResult(error, targetPath, extras = {}) {
@@ -1288,7 +1288,7 @@ async function listDirectory(args = {}, options = {}) {
             ok: false,
             error: 'directory_not_found',
             path: directoryPath,
-            message: `找不到目录：${directoryPath}`,
+            message: `Каталог не найден: ${directoryPath}`,
             suggestions: findPathSuggestions(directoryPath, files),
         };
     }
@@ -1297,7 +1297,7 @@ async function listDirectory(args = {}, options = {}) {
             ok: false,
             error: 'list_offset_out_of_range',
             path: directoryPath,
-            message: `offset ${offset} 超出目录范围；当前目录共有 ${items.length} 项。`,
+            message: `offset ${offset} вне диапазона каталога; в каталоге всего элементов: ${items.length}.`,
             entryCount: items.length,
             offset,
         };
@@ -1352,18 +1352,18 @@ async function readFile(args = {}, options = {}) {
         || Number.isFinite(requestedEndAlias);
     if (requestedTail !== null && hasTailConflictRange) {
         return buildReadErrorResult('read_tail_range_conflict', targetPath, {
-            message: 'tail 只能单独用于读取文件末尾，不能和 offset/limit/startLine/endLine 同时使用。',
+            message: 'tail можно использовать только отдельно для чтения конца файла; его нельзя сочетать с offset/limit/startLine/endLine.',
         });
     }
     if (!entry && directoryExists) {
         if (requestedTail !== null) {
             return buildReadErrorResult('read_tail_not_supported_for_directory', directoryPath || normalizeIndexedDirectoryPath(targetPath), {
-                message: 'tail 只支持文件，不支持目录；目录请继续使用 offset/limit 翻页。',
+                message: 'tail поддерживает только файлы, не каталоги; для каталогов продолжайте использовать offset/limit.',
             });
         }
         if ((directoryItems.length ? requestedOffset > directoryItems.length : requestedOffset > 1)) {
             return buildReadErrorResult('read_offset_out_of_range', directoryPath || normalizeIndexedDirectoryPath(targetPath), {
-                message: `offset ${requestedOffset} 超出目录范围；当前目录共有 ${directoryItems.length} 项。`,
+                message: `offset ${requestedOffset} вне диапазона каталога; в каталоге всего элементов: ${directoryItems.length}.`,
                 entryCount: directoryItems.length,
                 offset: requestedOffset,
             });
@@ -1390,18 +1390,18 @@ async function readFile(args = {}, options = {}) {
         const suggestions = findPathSuggestions(targetPath, indexedFiles);
         if (directoryPath && isLocalLookupTarget(targetPath)) {
             return buildReadErrorResult('directory_not_found', directoryPath, {
-                message: `找不到目录：${directoryPath}`,
+                message: `Каталог не найден: ${directoryPath}`,
                 suggestions,
             });
         }
         if (isLocalLookupTarget(targetPath)) {
             return buildReadErrorResult('local_file_not_found', targetPath, {
-                message: `找不到工作区文件：${targetPath}`,
+                message: `Файл рабочей области не найден: ${targetPath}`,
                 suggestions,
             });
         }
         return buildReadErrorResult('file_not_found', targetPath, {
-            message: `找不到路径：${targetPath}`,
+            message: `Путь не найден: ${targetPath}`,
             suggestions,
         });
     }
@@ -1550,7 +1550,7 @@ async function readFile(args = {}, options = {}) {
 
     if (requestedOffset > totalLines) {
         return buildReadErrorResult('read_offset_out_of_range', entry.publicPath, {
-            message: `offset ${requestedOffset} 超出文件范围；当前文件共有 ${totalLines} 行。`,
+            message: `offset ${requestedOffset} вне диапазона файла; в файле всего строк: ${totalLines}.`,
             lineCount: totalLines,
             offset: requestedOffset,
         });
@@ -2121,7 +2121,7 @@ async function readSkillsCatalogTool(_args = {}, options = {}) {
             ok: false,
             name: result.name,
             error: result.error,
-            message: `Skills.json 解析失败：${result.message}`,
+            message: `Не удалось разобрать Skills.json: ${result.message}`,
             details: String(result.content || ''),
         };
     }
@@ -2153,7 +2153,7 @@ async function readSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_identifier_required',
-            message: '必须提供 id 或 filename 其中之一。',
+            message: 'Нужно указать id или filename.',
         };
     }
 
@@ -2162,7 +2162,7 @@ async function readSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: catalogResult.error,
-            message: `Skills.json 解析失败：${catalogResult.message}`,
+            message: `Не удалось разобрать Skills.json: ${catalogResult.message}`,
         };
     }
 
@@ -2174,7 +2174,7 @@ async function readSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_not_found',
-            message: byId ? `目录里找不到 id 为 ${byId} 的 skill。` : `目录里找不到文件 ${byFilename} 对应的 skill。`,
+            message: byId ? `В каталоге нет навыка с id ${byId}.` : `В каталоге нет навыка для файла ${byFilename}.`,
         };
     }
 
@@ -2183,7 +2183,7 @@ async function readSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_file_not_found',
-            message: `skill 文件不存在：${skill.filename}`,
+            message: `Файл навыка не существует: ${skill.filename}`,
             id: skill.id,
             filename: skill.filename,
         };
@@ -2210,7 +2210,7 @@ async function updateSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_identifier_required',
-            message: '必须提供 id 或 filename 其中之一。',
+            message: 'Нужно указать id или filename.',
         };
     }
 
@@ -2219,7 +2219,7 @@ async function updateSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: catalogResult.error,
-            message: `Skills.json 解析失败：${catalogResult.message}`,
+            message: `Не удалось разобрать Skills.json: ${catalogResult.message}`,
         };
     }
 
@@ -2231,7 +2231,7 @@ async function updateSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_not_found',
-            message: byId ? `目录里找不到 id 为 ${byId} 的 skill。` : `目录里找不到文件 ${byFilename} 对应的 skill。`,
+            message: byId ? `В каталоге нет навыка с id ${byId}.` : `В каталоге нет навыка для файла ${byFilename}.`,
         };
     }
 
@@ -2240,7 +2240,7 @@ async function updateSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_file_not_found',
-            message: `skill 文件不存在：${skill.filename}`,
+            message: `Файл навыка не существует: ${skill.filename}`,
             id: skill.id,
             filename: skill.filename,
         };
@@ -2251,7 +2251,7 @@ async function updateSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_file_invalid',
-            message: `skill 文件格式无效，无法更新：${skill.filename}`,
+            message: `Недопустимый формат файла навыка, обновление невозможно: ${skill.filename}`,
             id: skill.id,
             filename: skill.filename,
         };
@@ -2293,28 +2293,28 @@ async function updateSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_title_required',
-            message: '更新 skill 时 title 不能为空。',
+            message: 'При обновлении навыка поле title не может быть пустым.',
         };
     }
     if (!summary) {
         return {
             ok: false,
             error: 'skill_summary_required',
-            message: '更新 skill 时 summary 不能为空。',
+            message: 'При обновлении навыка поле summary не может быть пустым.',
         };
     }
     if (!whenToUse) {
         return {
             ok: false,
             error: 'skill_when_to_use_required',
-            message: '更新 skill 时 when_to_use 不能为空。',
+            message: 'При обновлении навыка поле when_to_use не может быть пустым.',
         };
     }
     if (!content) {
         return {
             ok: false,
             error: 'skill_content_required',
-            message: '更新 skill 时正文不能为空。',
+            message: 'При обновлении навыка текст не может быть пустым.',
         };
     }
 
@@ -2323,7 +2323,7 @@ async function updateSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_sections_missing',
-            message: `skill 正文缺少必填章节：${validation.missing.join('、')}`,
+            message: `В тексте навыка нет обязательных разделов: ${validation.missing.join('、')}`,
         };
     }
 
@@ -2365,7 +2365,7 @@ async function updateSkillTool(args = {}, options = {}) {
         filename: skill.filename,
         enabled,
         updatedAt: now,
-        note: '技能正文和 Skills.json 已更新，当前会话技能目录会立即刷新。',
+        note: 'Текст навыка и Skills.json обновлены; каталог навыков текущей сессии обновится сразу.',
     };
 }
 
@@ -2381,7 +2381,7 @@ async function saveSkillWorkspaceFile(args = {}, options = {}) {
                 ok: result?.ok !== false,
                 path: buildMemoryNoteWorkspacePath('identity', options),
                 filename: getMemoryNoteDisplayName('identity', options),
-                title: '身份设定',
+                title: 'Настройки личности',
                 noteKind: 'identity',
             };
         }
@@ -2399,7 +2399,7 @@ async function saveSkillWorkspaceFile(args = {}, options = {}) {
         return {
             ok: false,
             error: 'memory_note_kind_required',
-            message: '记忆笔记保存失败：缺少 noteKind。',
+            message: 'Не удалось сохранить заметку памяти: отсутствует noteKind.',
         };
     }
 
@@ -2408,7 +2408,7 @@ async function saveSkillWorkspaceFile(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_identifier_required',
-            message: '必须提供技能文件名。',
+            message: 'Нужно указать имя файла навыка.',
         };
     }
 
@@ -2417,7 +2417,7 @@ async function saveSkillWorkspaceFile(args = {}, options = {}) {
         return {
             ok: false,
             error: catalogResult.error,
-            message: `Skills.json 解析失败：${catalogResult.message}`,
+            message: `Не удалось разобрать Skills.json: ${catalogResult.message}`,
         };
     }
 
@@ -2426,7 +2426,7 @@ async function saveSkillWorkspaceFile(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_not_found',
-            message: `目录里找不到文件 ${filename} 对应的 skill。`,
+            message: `В каталоге нет навыка для файла ${filename}.`,
         };
     }
 
@@ -2436,7 +2436,7 @@ async function saveSkillWorkspaceFile(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_file_invalid',
-            message: `skill 文件格式无效，无法更新：${filename}`,
+            message: `Недопустимый формат файла навыка, обновление невозможно: ${filename}`,
             id: skill.id,
             filename,
         };
@@ -2465,7 +2465,7 @@ async function generateSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_action_required',
-            message: 'GenerateSkill 必须提供 action=propose 或 action=save。',
+            message: 'GenerateSkill требует action=propose или action=save.',
         };
     }
 
@@ -2474,7 +2474,7 @@ async function generateSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: catalogResult.error,
-            message: `Skills.json 解析失败：${catalogResult.message}`,
+            message: `Не удалось разобрать Skills.json: ${catalogResult.message}`,
         };
     }
 
@@ -2486,21 +2486,21 @@ async function generateSkillTool(args = {}, options = {}) {
             return {
                 ok: false,
                 error: 'skill_title_required',
-                message: 'propose 阶段必须提供 title。',
+                message: 'На этапе propose нужно указать title.',
             };
         }
         if (!reason) {
             return {
                 ok: false,
                 error: 'skill_reason_required',
-                message: 'propose 阶段必须提供 reason。',
+                message: 'На этапе propose нужно указать reason.',
             };
         }
         if (!sourceSummary) {
             return {
                 ok: false,
                 error: 'skill_source_summary_required',
-                message: 'propose 阶段必须提供 sourceSummary。',
+                message: 'На этапе propose нужно указать sourceSummary.',
             };
         }
         const suggestion = createUniqueSkillIdentity(title, catalogResult.catalog);
@@ -2537,7 +2537,7 @@ async function generateSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_approval_token_invalid',
-            message: 'approvalToken 无效、已过期，或已经被使用过。',
+            message: 'approvalToken недействителен, истёк или уже был использован.',
         };
     }
 
@@ -2546,7 +2546,7 @@ async function generateSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_id_mismatch',
-            message: `save 阶段必须使用 propose 返回的 id：${proposal.id}`,
+            message: `На этапе save нужно использовать id из propose: ${proposal.id}`,
         };
     }
 
@@ -2583,28 +2583,28 @@ async function generateSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_title_required',
-            message: 'save 阶段必须提供 title。',
+            message: 'На этапе save нужно указать title.',
         };
     }
     if (!summary) {
         return {
             ok: false,
             error: 'skill_summary_required',
-            message: 'save 阶段必须提供 summary。',
+            message: 'На этапе save нужно указать summary.',
         };
     }
     if (!whenToUse) {
         return {
             ok: false,
             error: 'skill_when_to_use_required',
-            message: 'save 阶段必须提供 when_to_use。',
+            message: 'На этапе save нужно указать when_to_use.',
         };
     }
     if (!content.trim()) {
         return {
             ok: false,
             error: 'skill_content_required',
-            message: 'save 阶段必须提供 skill 正文。',
+            message: 'На этапе save нужно указать текст навыка.',
         };
     }
 
@@ -2613,7 +2613,7 @@ async function generateSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_sections_missing',
-            message: `skill 正文缺少必填章节：${validation.missing.join('、')}`,
+            message: `В тексте навыка нет обязательных разделов: ${validation.missing.join('、')}`,
         };
     }
 
@@ -2621,7 +2621,7 @@ async function generateSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_already_exists',
-            message: `技能已存在：${id}`,
+            message: `Навык уже существует: ${id}`,
         };
     }
 
@@ -2661,7 +2661,7 @@ async function generateSkillTool(args = {}, options = {}) {
 
     const missingFields = getMissingGenerateSkillSaveFields(args);
     const missingFieldsNotice = missingFields.length
-        ? `本次未传关键字段：${missingFields.join('、')}。必须继续调用 UpdateSkill 补齐。`
+        ? `В этот раз не переданы ключевые поля: ${missingFields.join('、')}. Нужно продолжить и дополнить их через UpdateSkill.`
         : '';
 
     return {
@@ -2676,7 +2676,7 @@ async function generateSkillTool(args = {}, options = {}) {
         when_to_use: whenToUse,
         enabled,
         updatedAt: now,
-        note: '技能正文和 Skills.json 已写入，当前会话技能目录会立即刷新。',
+        note: 'Текст навыка и Skills.json записаны; каталог навыков текущей сессии обновится сразу.',
         ...(missingFields.length
             ? {
                 missingFields,
@@ -2695,7 +2695,7 @@ async function deleteSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_identifier_required',
-            message: '必须提供 id 或 filename 其中之一。',
+            message: 'Нужно указать id или filename.',
         };
     }
 
@@ -2704,7 +2704,7 @@ async function deleteSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: catalogResult.error,
-            message: `Skills.json 解析失败：${catalogResult.message}`,
+            message: `Не удалось разобрать Skills.json: ${catalogResult.message}`,
         };
     }
 
@@ -2716,7 +2716,7 @@ async function deleteSkillTool(args = {}, options = {}) {
         return {
             ok: false,
             error: 'skill_not_found',
-            message: byId ? `目录里找不到 id 为 ${byId} 的 skill。` : `目录里找不到文件 ${byFilename} 对应的 skill。`,
+            message: byId ? `В каталоге нет навыка с id ${byId}.` : `В каталоге нет навыка для файла ${byFilename}.`,
         };
     }
 
@@ -2734,8 +2734,8 @@ async function deleteSkillTool(args = {}, options = {}) {
         filename: skill.filename,
         fileDeleted: deleteResult.deleted === true,
         note: deleteResult.deleted === true
-            ? '技能正文文件和 Skills.json 已删除，当前会话技能目录会立即刷新。'
-            : '技能目录项已删除；原 skill 文件本就不存在，当前会话技能目录会立即刷新。',
+            ? 'Файл текста навыка и Skills.json удалены; каталог навыков текущей сессии обновится сразу.'
+            : 'Элемент каталога навыков удалён; исходного файла навыка и так не было, каталог навыков текущей сессии обновится сразу.',
     };
 }
 
@@ -2792,7 +2792,7 @@ async function readSkillsRuntimeData(options = {}) {
                 name: getMemoryNoteDisplayName('identity', options),
                 filename: getMemoryNoteDisplayName('identity', options),
                 id: 'assistant-identity-note',
-                title: '身份设定',
+                title: 'Настройки личности',
                 summary: '助手长期身份、风格与协作方式。',
                 triggers: [],
                 slashTriggers: [],
@@ -2989,7 +2989,7 @@ async function runSlashCommand(args = {}, options = {}) {
                 isError: true,
                 errorMessage: 'slash_command_required',
             }),
-            note: '必须提供要执行的斜杠命令。',
+            note: 'Нужно указать слэш-команду для выполнения.',
         };
     }
 
@@ -3000,7 +3000,7 @@ async function runSlashCommand(args = {}, options = {}) {
     try {
         const context = getContext();
         if (typeof context.executeSlashCommandsWithOptions !== 'function') {
-            throw new Error('executeSlashCommandsWithOptions 函数不可用');
+            throw new Error('Функция executeSlashCommandsWithOptions недоступна');
         }
 
         const substitutedCommand = typeof context.substituteParams === 'function'
@@ -3083,7 +3083,7 @@ async function runJavaScriptApi(args = {}, options = {}) {
         const shapedNote = shapedOutput.charLimited
             ? [
                 String(result?.note || '').trim(),
-                '输出已截断：优先只读需要的字段，先用 Object.keys() 看结构，避免整对象 JSON.stringify。',
+                'Вывод обрезан: читайте только нужные поля, сначала посмотрите структуру через Object.keys() и не применяйте JSON.stringify к объекту целиком.',
             ].filter(Boolean).join(' ')
             : result?.note;
         return buildJavaScriptApiToolResult({
@@ -3112,7 +3112,7 @@ async function runJavaScriptApi(args = {}, options = {}) {
             calledApis: [],
             note: [code, purpose, expectedOutput].every(Boolean)
                 ? ''
-                : '必须提供 code、purpose、expectedOutput。',
+                : 'Нужно указать code, purpose и expectedOutput.',
         });
     }
 }

@@ -219,7 +219,7 @@ export function createAssistantHostWindow(options) {
         `;
 
         const titleBar = document.createElement('div');
-        titleBar.setAttribute('aria-label', '拖动小白助手窗口');
+        titleBar.setAttribute('aria-label', 'Перетащить окно помощника');
         titleBar.style.cssText = `
             position: absolute;
             top: 0;
@@ -254,8 +254,8 @@ export function createAssistantHostWindow(options) {
         const minimizedIcon = document.createElement('button');
         minimizedIcon.type = 'button';
         minimizedIcon.className = 'xb-assistant-minimized-icon';
-        minimizedIcon.setAttribute('aria-label', '恢复小白助手');
-        minimizedIcon.title = '唤醒小白助手';
+        minimizedIcon.setAttribute('aria-label', 'Восстановить помощника');
+        minimizedIcon.title = 'Развернуть помощника';
         minimizedIcon.style.cssText = 'position: absolute; z-index: 10001;';
         minimizedIcon.innerHTML = `
             <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -315,7 +315,7 @@ export function createAssistantHostWindow(options) {
 
         const resizeHint = document.createElement('div');
         resizeHint.setAttribute('aria-hidden', 'true');
-        resizeHint.title = '可拖动右下角调整大小';
+        resizeHint.title = 'Перетащите правый нижний угол, чтобы изменить размер';
         resizeHint.style.cssText = `
             position: absolute;
             right: 0;

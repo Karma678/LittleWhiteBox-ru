@@ -31,7 +31,7 @@ let messageListenerBound = false;
 let leasedRuntimeCount = 0;
 
 CacheRegistry.register(MODULE_ID, {
-    name: 'Blob URL 缓存',
+    name: 'Кэш Blob URL',
     getSize: () => hashToBlobUrl.size,
     getBytes: () => {
         let bytes = 0;
@@ -126,7 +126,7 @@ function releaseIframeBlob(iframe) {
 }
 
 export function clearBlobCaches() {
-    try { xbLog.info(MODULE_ID, '清空 Blob 缓存'); } catch (error) { console.warn({ source: import.meta.url, operation: 'clearBlobCaches' }, error); }
+    try { xbLog.info(MODULE_ID, 'Очистить кэш Blob'); } catch (error) { console.warn({ source: import.meta.url, operation: 'clearBlobCaches' }, error); }
     hashToBlobUrl.forEach(u => { try { URL.revokeObjectURL(u); } catch (caughtError) { console.warn({ source: import.meta.url, operation: "clearBlobCaches" }, caughtError); } });
     hashToBlobUrl.clear();
     hashToBlobBytes.clear();
@@ -180,7 +180,7 @@ async function fetchExternalHtml(url, signal) {
 
 async function loadExternalUrl(iframe, url, settings, { signal, scheduleTimeout = setTimeout } = {}) {
     try {
-        iframe.srcdoc = '<!DOCTYPE html><html><body style="display:flex;justify-content:center;align-items:center;height:100px;color:#888;font-family:sans-serif;background:transparent">加载中...</body></html>';
+        iframe.srcdoc = '<!DOCTYPE html><html><body style="display:flex;justify-content:center;align-items:center;height:100px;color:#888;font-family:sans-serif;background:transparent">Загрузка...</body></html>';
 
         let html = await fetchExternalHtml(url, signal);
         if (signal?.aborted) return;

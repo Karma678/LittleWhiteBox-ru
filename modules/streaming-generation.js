@@ -172,7 +172,7 @@ class StreamingGeneration {
                 console.error('[xbgen:callAPI] 不支持的 api:', opts.api);
                 try { xbLog.error('streamingGeneration', `unsupported api: ${opts.api}`, null); } catch (error) { console.warn({ source: import.meta.url, operation: 'callAPI' }, error); }
             }
-            if (!source) throw new Error(`不支持的 api: ${opts.api}`);
+            if (!source) throw new Error(`Не поддерживается api: ${opts.api}`);
             
             const model = String(opts.model || '').trim();
             const isGoogleSource = source === chat_completion_sources.MAKERSUITE || source === chat_completion_sources.VERTEXAI;
@@ -181,7 +181,7 @@ class StreamingGeneration {
             if (!model) {
                 try { xbLog.error('streamingGeneration', 'missing model', null); } catch (error) { console.warn({ source: import.meta.url, operation: 'callAPI' }, error); }
             }
-            if (!model) throw new Error('未检测到当前模型，请在聊天面板选择模型或在插件设置中为分析显式指定模型。');
+            if (!model) throw new Error('Текущая модель не определена. Выберите модель в панели чата или укажите её явно в настройках плагина для анализа.');
             
             try {
                 if (xbLog.isEnabled?.()) {
@@ -274,7 +274,7 @@ class StreamingGeneration {
                 if (customUrl) {
                     body.custom_url = customUrl;
                 } else {
-                    throw new Error('未配置自定义后端URL，请在命令中提供 apiurl 或在设置中填写 custom_url');
+                    throw new Error('URL своего бэкенда не настроен: укажите apiurl в команде или заполните custom_url в настройках');
                 }
                 const customIncludeHeaders = String(oai_settings?.custom_include_headers || '').trim();
                 if (cmdApiPwd) {
@@ -522,21 +522,21 @@ class StreamingGeneration {
                     /too many tokens/i.test(rawMsg)
                 ) {
                     errorMessage =
-                        '输入过长：当前对话内容超过了所选模型或代理的上下文长度限制。\n' +
-                        `原始信息：${rawMsg}`;
+                        'Слишком длинный ввод: содержимое диалога превышает лимит контекста выбранной модели или прокси.\n' +
+                        `Исходное сообщение: ${rawMsg}`;
                 } else if (
                     /quota/i.test(rawMsg) ||
                     /rate limit/i.test(rawMsg) ||
                     code === 'insufficient_quota'
                 ) {
                     errorMessage =
-                        '请求被配额或限流拒绝：当前 API 额度可能已用尽，或触发了限流。\n' +
-                        `原始信息：${rawMsg || code}`;
+                        'Запрос отклонён из-за квоты или лимита: возможно, квота API исчерпана или сработало ограничение частоты.\n' +
+                        `Исходное сообщение: ${rawMsg || code}`;
                 } else if (code === 'bad_request') {
                     errorMessage =
-                        '请求被上游 API 以 Bad Request 拒绝。\n' +
-                        '可能原因：参数格式不符合要求、模型名错误，或输入内容不被当前通道接受。\n\n' +
-                        `原始信息：${rawMsg || code}`;
+                        'Вышестоящий API отклонил запрос как Bad Request.\n' +
+                        'Возможные причины: неверный формат параметров, неверное имя модели или содержимое не принимается текущим каналом.\n\n' +
+                        `Исходное сообщение: ${rawMsg || code}`;
                 } else {
                     errorMessage = rawMsg || code || JSON.stringify(detail);
                 }
@@ -1413,59 +1413,59 @@ class StreamingGeneration {
 
     registerCommands() {
         const commonArgs = [
-            { name: 'id', description: '会话ID', typeList: [ARGUMENT_TYPE.STRING] },
-            { name: 'api', description: '后端: openai/claude/gemini/cohere/deepseek/custom', typeList: [ARGUMENT_TYPE.STRING] },
-            { name: 'net', description: '联网 on/off', typeList: [ARGUMENT_TYPE.STRING], enumList: ['on','off'] },
-            { name: 'apiurl', description: '自定义后端URL', typeList: [ARGUMENT_TYPE.STRING] },
-            { name: 'apipassword', description: '后端密码', typeList: [ARGUMENT_TYPE.STRING] },
+            { name: 'id', description: 'ID сессии', typeList: [ARGUMENT_TYPE.STRING] },
+            { name: 'api', description: 'Бэкенд: openai/claude/gemini/cohere/deepseek/custom', typeList: [ARGUMENT_TYPE.STRING] },
+            { name: 'net', description: 'Доступ в сеть: on/off', typeList: [ARGUMENT_TYPE.STRING], enumList: ['on','off'] },
+            { name: 'apiurl', description: 'URL своего бэкенда', typeList: [ARGUMENT_TYPE.STRING] },
+            { name: 'apipassword', description: 'Пароль бэкенда', typeList: [ARGUMENT_TYPE.STRING] },
             { name: 'model', description: 'Имя модели', typeList: [ARGUMENT_TYPE.STRING] },
-            { name: 'position', description: '插入位置：bottom/history', typeList: [ARGUMENT_TYPE.STRING], enumList: ['bottom', 'history'] },
-            { name: 'temperature', description: '温度', typeList: [ARGUMENT_TYPE.STRING] },
-            { name: 'presence_penalty', description: '存在惩罚', typeList: [ARGUMENT_TYPE.STRING] },
-            { name: 'frequency_penalty', description: '频率惩罚', typeList: [ARGUMENT_TYPE.STRING] },
+            { name: 'position', description: 'Позиция вставки: bottom/history', typeList: [ARGUMENT_TYPE.STRING], enumList: ['bottom', 'history'] },
+            { name: 'temperature', description: 'Температура', typeList: [ARGUMENT_TYPE.STRING] },
+            { name: 'presence_penalty', description: 'Штраф за присутствие', typeList: [ARGUMENT_TYPE.STRING] },
+            { name: 'frequency_penalty', description: 'Штраф за частоту', typeList: [ARGUMENT_TYPE.STRING] },
             { name: 'top_p', description: 'Top P', typeList: [ARGUMENT_TYPE.STRING] },
             { name: 'top_k', description: 'Top K', typeList: [ARGUMENT_TYPE.STRING] },
-            { name: 'max_tokens', description: '最大回复长度', typeList: [ARGUMENT_TYPE.STRING] },
+            { name: 'max_tokens', description: 'Максимальная длина ответа', typeList: [ARGUMENT_TYPE.STRING] },
         ];
         SlashCommandParser.addCommandObject(SlashCommand.fromProps({
             name: 'xbgen',
             callback: (args, prompt) => this.xbgenCommand(args, prompt),
             namedArgumentList: [
-                { name: 'as', description: '消息角色', typeList: [ARGUMENT_TYPE.STRING], defaultValue: 'system', enumList: ['user', 'system', 'assistant'] },
-                { name: 'nonstream', description: '非流式：true/false', typeList: [ARGUMENT_TYPE.STRING], enumList: ['true', 'false'] },
-                { name: 'lock', description: '生成时锁定输入 on/off', typeList: [ARGUMENT_TYPE.STRING], enumList: ['on', 'off'] },
+                { name: 'as', description: 'Роль сообщения', typeList: [ARGUMENT_TYPE.STRING], defaultValue: 'system', enumList: ['user', 'system', 'assistant'] },
+                { name: 'nonstream', description: 'Не потоковый режим: true/false', typeList: [ARGUMENT_TYPE.STRING], enumList: ['true', 'false'] },
+                { name: 'lock', description: 'Блокировать ввод при генерации: on/off', typeList: [ARGUMENT_TYPE.STRING], enumList: ['on', 'off'] },
                 ...commonArgs
             ].map(SlashCommandNamedArgument.fromProps),
             unnamedArgumentList: [SlashCommandArgument.fromProps({
-                description: '生成提示文本', typeList: [ARGUMENT_TYPE.STRING], isRequired: true
+                description: 'Текст подсказки для генерации', typeList: [ARGUMENT_TYPE.STRING], isRequired: true
             })],
-            helpString: '使用完整上下文进行流式生成',
+            helpString: 'Потоковая генерация с полным контекстом',
             returns: 'session ID'
         }));
         SlashCommandParser.addCommandObject(SlashCommand.fromProps({
             name: 'xbgenraw',
             callback: (args, prompt) => this.xbgenrawCommand(args, prompt),
             namedArgumentList: [
-                { name: 'as', description: '消息角色', typeList: [ARGUMENT_TYPE.STRING], defaultValue: 'user', enumList: ['user', 'system', 'assistant'] },
-                { name: 'nonstream', description: '非流式：true/false', typeList: [ARGUMENT_TYPE.STRING], enumList: ['true', 'false'] },
-                { name: 'lock', description: '生成时锁定输入 on/off', typeList: [ARGUMENT_TYPE.STRING], enumList: ['on', 'off'] },
-                { name: 'addon', description: '附加上下文', typeList: [ARGUMENT_TYPE.STRING] },
-                { name: 'topsys', description: '置顶 system', typeList: [ARGUMENT_TYPE.STRING] },
-                { name: 'topuser', description: '置顶 user', typeList: [ARGUMENT_TYPE.STRING] },
-                { name: 'topassistant', description: '置顶 assistant', typeList: [ARGUMENT_TYPE.STRING] },
-                { name: 'bottomsys', description: '置底 system', typeList: [ARGUMENT_TYPE.STRING] },
-                { name: 'bottomuser', description: '置底 user', typeList: [ARGUMENT_TYPE.STRING] },
-                { name: 'bottomassistant', description: '置底 assistant', typeList: [ARGUMENT_TYPE.STRING] },
-                { name: 'top', description: '复合置顶: assistant={A};user={B};sys={C}', typeList: [ARGUMENT_TYPE.STRING] },
-                { name: 'bottom', description: '复合置底: assistant={C};sys={D1}', typeList: [ARGUMENT_TYPE.STRING] },
-                { name: 'top64', description: '复合置顶(base64-url安全编码)', typeList: [ARGUMENT_TYPE.STRING] },
-                { name: 'bottom64', description: '复合置底(base64-url安全编码)', typeList: [ARGUMENT_TYPE.STRING] },
+                { name: 'as', description: 'Роль сообщения', typeList: [ARGUMENT_TYPE.STRING], defaultValue: 'user', enumList: ['user', 'system', 'assistant'] },
+                { name: 'nonstream', description: 'Не потоковый режим: true/false', typeList: [ARGUMENT_TYPE.STRING], enumList: ['true', 'false'] },
+                { name: 'lock', description: 'Блокировать ввод при генерации: on/off', typeList: [ARGUMENT_TYPE.STRING], enumList: ['on', 'off'] },
+                { name: 'addon', description: 'Дополнительный контекст', typeList: [ARGUMENT_TYPE.STRING] },
+                { name: 'topsys', description: 'system в начале', typeList: [ARGUMENT_TYPE.STRING] },
+                { name: 'topuser', description: 'user в начале', typeList: [ARGUMENT_TYPE.STRING] },
+                { name: 'topassistant', description: 'assistant в начале', typeList: [ARGUMENT_TYPE.STRING] },
+                { name: 'bottomsys', description: 'system в конце', typeList: [ARGUMENT_TYPE.STRING] },
+                { name: 'bottomuser', description: 'user в конце', typeList: [ARGUMENT_TYPE.STRING] },
+                { name: 'bottomassistant', description: 'assistant в конце', typeList: [ARGUMENT_TYPE.STRING] },
+                { name: 'top', description: 'Составной блок в начале: assistant={A};user={B};sys={C}', typeList: [ARGUMENT_TYPE.STRING] },
+                { name: 'bottom', description: 'Составной блок в конце: assistant={C};sys={D1}', typeList: [ARGUMENT_TYPE.STRING] },
+                { name: 'top64', description: 'Составной блок в начале (base64-url)', typeList: [ARGUMENT_TYPE.STRING] },
+                { name: 'bottom64', description: 'Составной блок в конце (base64-url)', typeList: [ARGUMENT_TYPE.STRING] },
                 ...commonArgs
             ].map(SlashCommandNamedArgument.fromProps),
             unnamedArgumentList: [SlashCommandArgument.fromProps({
-                description: '原始提示文本', typeList: [ARGUMENT_TYPE.STRING], isRequired: false
+                description: 'Исходный текст подсказки', typeList: [ARGUMENT_TYPE.STRING], isRequired: false
             })],
-            helpString: '使用原始提示进行流式生成',
+            helpString: 'Потоковая генерация с исходной подсказкой',
             returns: 'session ID'
         }));
     }
@@ -1503,7 +1503,7 @@ class StreamingGeneration {
 const streamingGeneration = new StreamingGeneration();
 
 CacheRegistry.register('streamingGeneration', {
-    name: '流式生成会话',
+    name: 'Сессия потоковой генерации',
     getSize: () => streamingGeneration?.sessions?.size || 0,
     getBytes: () => {
         try {

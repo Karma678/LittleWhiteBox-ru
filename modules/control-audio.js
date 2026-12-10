@@ -35,7 +35,7 @@ const AudioHost = (() => {
      */
     async function playUrl(url, loop = false, area = 'primary', volume10 = 5) {
         const u = String(url || "").trim();
-        if (!/^https?:\/\//i.test(u)) throw new Error("仅支持 http/https 链接");
+        if (!/^https?:\/\//i.test(u)) throw new Error("Поддерживаются только ссылки http/https");
         const a = getOrCreate(area);
         a.loop = !!loop;
 
@@ -47,7 +47,7 @@ const AudioHost = (() => {
         const inst = instances[area];
         if (inst.currentUrl && u === inst.currentUrl) {
             if (a.paused) await a.play();
-            return `继续播放: ${u}`;
+            return `Продолжение: ${u}`;
         }
 
         inst.currentUrl = u;
@@ -58,7 +58,7 @@ const AudioHost = (() => {
         } else {
             try { a.currentTime = 0; await a.play(); } catch (caughtError) { console.warn({ source: import.meta.url, operation: "playUrl" }, caughtError); }
         }
-        return `播放: ${u}`;
+        return `Воспроизведение: ${u}`;
     }
 
     /**
@@ -98,7 +98,7 @@ const AudioHost = (() => {
                 try { inst.audio.pause(); } catch (caughtError) { console.warn({ source: import.meta.url, operation: "stopAll" }, caughtError); }
             }
         }
-        return "已全部停止";
+        return "Всё остановлено";
     }
 
     /**
@@ -112,7 +112,7 @@ const AudioHost = (() => {
             try { inst.audio.removeAttribute('src'); inst.audio.load(); } catch (caughtError) { console.warn({ source: import.meta.url, operation: "clear" }, caughtError); }
         }
         inst.currentUrl = "";
-        return "已清除";
+        return "Очищено";
     }
 
     return { playUrl, stop, stopAll, clear, getCurrentUrl, reset };
@@ -157,7 +157,7 @@ function registerSlash() {
                                 return AudioHost.clear(area);
                             }
                             AudioHost.reset();
-                            return "已全部清除";
+                            return "Всё очищено";
                         }
 
                     if (action === "on" || (!action && url)) {
@@ -166,24 +166,24 @@ function registerSlash() {
 
                     if (!url && !action) {
                             const cur = AudioHost.getCurrentUrl(area);
-                            return cur ? `当前播放(${area}): ${cur}` : "未在播放。用法: /xbaudio [play=on] [mode=loop] [area=primary/secondary] [volume=5] URL | /xbaudio list | /xbaudio play=off (未指定 area 将关闭全部)";
+                            return cur ? `Сейчас играет (${area}): ${cur}` : "Ничего не воспроизводится. Использование: /xbaudio [play=on] [mode=loop] [area=primary/secondary] [volume=5] URL | /xbaudio list | /xbaudio play=off (без area выключается всё)";
                     }
 
-                        return "用法: /xbaudio play=off | /xbaudio play=off area=primary/secondary | /xbaudio play=clear | /xbaudio play=clear area=primary/secondary | /xbaudio [play=on] [mode=loop/once] [area=primary/secondary] [volume=1-10] URL | /xbaudio list (默认: play=on mode=loop area=primary volume=5；未指定 area 的 play=off 关闭全部；未指定 area 的 play=clear 清除全部)";
+                        return "Использование: /xbaudio play=off | /xbaudio play=off area=primary/secondary | /xbaudio play=clear | /xbaudio play=clear area=primary/secondary | /xbaudio [play=on] [mode=loop/once] [area=primary/secondary] [volume=1-10] URL | /xbaudio list (по умолчанию: play=on mode=loop area=primary volume=5; play=off без area выключает всё; play=clear без area очищает всё)";
                 } catch (e) {
-                    return `错误: ${e.message || e}`;
+                    return `Ошибка: ${e.message || e}`;
                 }
             },
             namedArgumentList: [
-                SlashCommandNamedArgument.fromProps({ name: "play", description: "on/off/clear 或留空以默认播放", typeList: [ARGUMENT_TYPE.STRING], enumList: ["on", "off", "clear"] }),
+                SlashCommandNamedArgument.fromProps({ name: "play", description: "on/off/clear или пусто для воспроизведения по умолчанию", typeList: [ARGUMENT_TYPE.STRING], enumList: ["on", "off", "clear"] }),
                 SlashCommandNamedArgument.fromProps({ name: "mode", description: "once/loop", typeList: [ARGUMENT_TYPE.STRING], enumList: ["once", "loop"] }),
-                    SlashCommandNamedArgument.fromProps({ name: "area", description: "primary/secondary (play=off 未指定 area 关闭全部)", typeList: [ARGUMENT_TYPE.STRING], enumList: ["primary", "secondary"] }),
-                    SlashCommandNamedArgument.fromProps({ name: "volume", description: "音量 1-10（默认 5）", typeList: [ARGUMENT_TYPE.NUMBER] }),
+                    SlashCommandNamedArgument.fromProps({ name: "area", description: "primary/secondary (play=off без area выключает всё)", typeList: [ARGUMENT_TYPE.STRING], enumList: ["primary", "secondary"] }),
+                    SlashCommandNamedArgument.fromProps({ name: "volume", description: "Громкость 1–10 (по умолчанию 5)", typeList: [ARGUMENT_TYPE.NUMBER] }),
             ],
             unnamedArgumentList: [
-                SlashCommandArgument.fromProps({ description: "音频URL (http/https) 或 list", typeList: [ARGUMENT_TYPE.STRING] }),
+                SlashCommandArgument.fromProps({ description: "URL аудио (http/https) или list", typeList: [ARGUMENT_TYPE.STRING] }),
             ],
-                helpString: "播放网络音频。示例: /xbaudio https://files.catbox.moe/0ryoa5.mp3 (默认: play=on mode=loop area=primary volume=5) | /xbaudio area=secondary volume=8 https://files.catbox.moe/0ryoa5.mp3 | /xbaudio list | /xbaudio play=off (未指定 area 关闭全部) | /xbaudio play=off area=primary | /xbaudio play=clear (未指定 area 清除全部)",
+                helpString: "Воспроизводит аудио из сети. Примеры: /xbaudio https://files.catbox.moe/0ryoa5.mp3 (по умолчанию: play=on mode=loop area=primary volume=5) | /xbaudio area=secondary volume=8 https://files.catbox.moe/0ryoa5.mp3 | /xbaudio list | /xbaudio play=off (без area выключает всё) | /xbaudio play=off area=primary | /xbaudio play=clear (без area очищает всё)",
         });
         SlashCommandParser.addCommandObject(registeredCommand);
         if (event_types?.CHAT_CHANGED) {

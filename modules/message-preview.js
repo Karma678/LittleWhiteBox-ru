@@ -6,7 +6,7 @@ import { observeAsyncCallback, observeBackgroundTask } from '../shared/common/as
 
 
 const C = { MAX_HISTORY: 10, CHECK: 200, DEBOUNCE: 300, CLEAN: 300000, TARGET: "/api/backends/chat-completions/generate", TIMEOUT: 30 };
-const REQUEST_ERRORS = { unsupportedBody: '无法只读获取此请求体', previewCancelled: '拦截已取消' };
+const REQUEST_ERRORS = { unsupportedBody: 'Не удалось прочитать тело запроса без изменений', previewCancelled: 'Перехват отменён' };
 const S = { active: false, isPreview: false, isLong: false, isHistoryUiBound: false, previewData: null, previewIds: new Set(), interceptedIds: [], history: [], generation: null, listeners: [], resolve: null, reject: null, sendBtnWasDisabled: null, longPressTimer: null, longPressDelay: 1000, chatLenBefore: 0, restoreLong: null, cleanTimer: null, previewAbort: null, tailAPI: null, genEndedOff: null, pendingPurge: false };
 const historyButtonOwnership = createMessageButtonOwnership();
 const runtimeOptions = { supportsPreview: true };
@@ -158,15 +158,15 @@ function createMovableModal(title, content) {
   // Template-only UI markup.
   footer.innerHTML = `
     <div class="mp-tabs">
-      <button class="mp-btn mp-tab-btn active" data-view="beautified" id="mp-view-beautified">美化</button>
+      <button class="mp-btn mp-tab-btn active" data-view="beautified" id="mp-view-beautified">Оформление</button>
       <button class="mp-btn mp-tab-btn" data-view="raw" id="mp-view-raw">原始JSON</button>
-      <button class="mp-btn mp-tab-btn" data-view="backend" id="mp-view-backend">模拟后端</button>
+      <button class="mp-btn mp-tab-btn" data-view="backend" id="mp-view-backend">Имитация бэкенда</button>
     </div>
-    <input type="text" class="mp-search-input" placeholder="搜索..." />
+    <input type="text" class="mp-search-input" placeholder="Поиск..." />
     <button class="mp-btn mp-search-btn" id="mp-search-prev">↑</button>
     <button class="mp-btn mp-search-btn" id="mp-search-next">↓</button>
     <span class="mp-search-info" id="mp-search-info"></span>
-    <button class="mp-btn" id="mp-focus-search">搜索</button>
+    <button class="mp-btn" id="mp-focus-search">Поиск</button>
     <button class="mp-btn" id="mp-close">Закрыть</button>
   `;
   modal.appendChild(header);
@@ -248,7 +248,7 @@ function createMovableModal(title, content) {
     updateSearchInfo();
     if (searchResults.length > 0) highlightCurrent();
   }
-  function updateSearchInfo() { if (!searchResults.length) searchInfo.textContent = searchInput.value.trim() ? '无结果' : ''; else searchInfo.textContent = `${currentIndex + 1}/${searchResults.length}`; }
+  function updateSearchInfo() { if (!searchResults.length) searchInfo.textContent = searchInput.value.trim() ? 'Ничего не найдено' : ''; else searchInfo.textContent = `${currentIndex + 1}/${searchResults.length}`; }
   function highlightCurrent() {
     const root = getActiveView();
     root.querySelectorAll('.mp-highlight.current').forEach(el => el.classList.remove('current'));
@@ -667,7 +667,7 @@ const simulateBackendPayload = (d) => {
 };
 const formatPreview = (d) => {
   const msgs = rawMessages(d);
-  let out = `↓请求消息↓(${msgs.length})\n${"-".repeat(30)}\n`;
+  let out = `↓Запрос сообщений↓(${msgs.length})\n${"-".repeat(30)}\n`;
   msgs.forEach((m, i) => {
     const txt = displayContent(m?.content);
     const safeTxt = escapeHtml(txt);
@@ -686,11 +686,11 @@ const buildPreviewHtml = (d) => {
   return `<div class="message-preview-container">
     <div class="mp-view active" data-view="${VIEW_MODES.BEAUTIFIED}"><div class="message-preview-content-box mp-view-content">${formatted}</div></div>
     <div class="mp-view" data-view="${VIEW_MODES.RAW}"><div class="message-preview-content-box mp-view-content"><pre class="mp-state-raw">${raw}</pre></div></div>
-    <div class="mp-view" data-view="${VIEW_MODES.BACKEND}"><div class="message-preview-content-box mp-view-content"><div class="mp-backend-note">模拟后端：前端按已知规则推演，尽量贴近酒馆后端真实发送格式。</div><pre class="mp-state-backend">${backend}</pre></div></div>
+    <div class="mp-view" data-view="${VIEW_MODES.BACKEND}"><div class="message-preview-content-box mp-view-content"><div class="mp-backend-note">Имитация бэкенда: страница воспроизводит известные правила, чтобы максимально приблизиться к реальному формату запроса сервера SillyTavern.</div><pre class="mp-state-backend">${backend}</pre></div></div>
   </div>`;
 };
 const openPopup = async (html, title) => { createMovableModal(title, html); };
-const displayPreview = async (d) => { try { await openPopup(buildPreviewHtml(d), "消息拦截"); } catch { toastr.error("显示拦截失败"); } };
+const displayPreview = async (d) => { try { await openPopup(buildPreviewHtml(d), "Перехват сообщений"); } catch { toastr.error("Не удалось показать перехват"); } };
 
 const pushHistory = (r) => { S.history.unshift(r); if (S.history.length > C.MAX_HISTORY) S.history.length = C.MAX_HISTORY; };
 const extractUser = (ms) => { if (!Array.isArray(ms)) return ""; for (let i = ms.length - 1; i >= 0; i--) if (ms[i]?.role === "user") return ms[i].content || ""; return ""; };
@@ -888,7 +888,7 @@ async function interceptPreview(snapshot) {
 
   S.previewData = { url: snapshot.url, method: snapshot.method, requestBody: body, requestData: data, timestamp: snapshot.timestamp, userInput, isPreview: true };
   if (S.isLong) { setTimeout(() => { observeBackgroundTask(displayPreview(S.previewData), { source: import.meta.url, operation: "callback" }); }, 100); } else if (S.resolve) { S.resolve({ success: true, data: S.previewData }); S.resolve = S.reject = null; }
-  const payload = S.isLong ? { choices: [{ message: { content: "【小白X】已拦截消息" }, finish_reason: "stop" }], intercepted: true } : { choices: [{ message: { content: "" }, finish_reason: "stop" }] };
+  const payload = S.isLong ? { choices: [{ message: { content: "【小白X】 сообщение перехвачено" }, finish_reason: "stop" }], intercepted: true } : { choices: [{ message: { content: "" }, finish_reason: "stop" }] };
   return new Response(JSON.stringify(payload), { status: 200, headers: { "Content-Type": "application/json" } });
 }
 
@@ -899,7 +899,7 @@ const addHistoryButtonsDebounced = debounce(() => {
   $("#chat .mes").each(function () {
     const id = parseInt($(this).attr("mesid")), isUser = $(this).attr("is_user") === "true";
     if (id <= 0 || isUser) return;
-    const btn = $(`<div class="mes_btn mes_history_preview" title="查看历史API请求"><i class="fa-regular fa-note-sticky"></i></div>`).on("click", (e) => { e.preventDefault(); e.stopPropagation(); observeBackgroundTask(showHistoryPreview(id), { source: import.meta.url, operation: "callback" }); });
+    const btn = $(`<div class="mes_btn mes_history_preview" title="Посмотреть прошлые API-запросы"><i class="fa-regular fa-note-sticky"></i></div>`).on("click", (e) => { e.preventDefault(); e.stopPropagation(); observeBackgroundTask(showHistoryPreview(id), { source: import.meta.url, operation: "callback" }); });
     if (window.registerButtonToSubContainer && window.registerButtonToSubContainer(id, btn[0])) return;
     $(this).find(".flex-container.flex1.alignitemscenter").append(btn);
   });
@@ -912,7 +912,7 @@ function mountHistoryButton(message, messageId) {
 
   const button = document.createElement('div');
   button.className = 'mes_btn mes_history_preview';
-  button.title = '查看历史API请求';
+  button.title = 'Посмотреть прошлые API-запросы';
   const icon = document.createElement('i');
   icon.className = 'fa-regular fa-note-sticky';
   button.appendChild(icon);
@@ -941,8 +941,8 @@ const triggerSend = () => {
 async function showPreview() {
   let toast = null, backup = null, captured = false;
   try {
-    const set = getSettings(); if (!set.preview.enabled || !geEnabled()) return toastr.warning("消息拦截功能未启用");
-    const text = String($q("#send_textarea").val() || "").trim(); if (!text) return toastr.error("请先输入消息内容");
+    const set = getSettings(); if (!set.preview.enabled || !geEnabled()) return toastr.warning("Перехват сообщений не включён");
+    const text = String($q("#send_textarea").val() || "").trim(); if (!text) return toastr.error("Сначала введите текст сообщения");
 
     backup = text; disableSend(true);
     const ctx = getContext();
@@ -960,24 +960,24 @@ async function showPreview() {
 
     S.genEndedOff = oneShotOnLast(event_types.GENERATION_ENDED, endHandler);
 
-    toast = toastr.info(`正在拦截请求...（${set.preview.timeoutSeconds}秒超时）`, "消息拦截", { timeOut: 0, tapToDismiss: false });
+    toast = toastr.info(`Перехват запроса... (таймаут ${set.preview.timeoutSeconds} сек.)`, "Перехват сообщений", { timeOut: 0, tapToDismiss: false });
 
-    if (!triggerSend()) throw new Error("无法触发发送事件");
+    if (!triggerSend()) throw new Error("Не удалось вызвать событие отправки");
 
     const res = await waitIntercept().catch((e) => ({ success: false, error: e?.message || e }));
     captured = res.success;
     if (toast) { toastr.clear(toast); toast = null; }
-    if (res.success) { await displayPreview(res.data); toastr.success("拦截成功！", "", { timeOut: 3000 }); }
-    else toastr.error(`拦截失败: ${res.error}`, "", { timeOut: 5000 });
+    if (res.success) { await displayPreview(res.data); toastr.success("Перехват выполнен!", "", { timeOut: 3000 }); }
+    else toastr.error(`Перехват не удался: ${res.error}`, "", { timeOut: 5000 });
   } catch (e) {
-    if (toast) toastr.clear(toast); toastr.error(`拦截异常: ${e.message}`, "", { timeOut: 5000 });
+    if (toast) toastr.clear(toast); toastr.error(`Ошибка перехвата: ${e.message}`, "", { timeOut: 5000 });
   } finally {
     if (!captured) {
       S.genEndedOff?.();
       S.genEndedOff = null;
       S.pendingPurge = false;
     }
-    try { S.previewAbort?.abort("拦截结束"); } catch (caughtError) { console.warn({ source: import.meta.url, operation: "showPreview" }, caughtError); } S.previewAbort = null;
+    try { S.previewAbort?.abort("Перехват завершён"); } catch (caughtError) { console.warn({ source: import.meta.url, operation: "showPreview" }, caughtError); } S.previewAbort = null;
     if (S.resolve) S.resolve({ success: false, error: REQUEST_ERRORS.previewCancelled }); S.resolve = S.reject = null;
     S.isPreview = false; S.previewData = null;
     disableSend(false); if (backup) $q("#send_textarea").val(backup);
@@ -988,9 +988,9 @@ async function showHistoryPreview(messageId) {
   try {
     const set = getSettings(); if (!set.recorded.enabled || !geEnabled()) return;
     const rec = findRec(messageId);
-    if (rec?.requestBody != null) await openPopup(buildPreviewHtml({ ...rec, isHistoryPreview: true, targetMessageId: messageId }), `消息历史查看 - 第 ${messageId + 1} 条消息`);
-    else toastr.warning(`未找到第 ${messageId + 1} 条消息的API请求记录`);
-  } catch { toastr.error("查看历史消息失败"); }
+    if (rec?.requestBody != null) await openPopup(buildPreviewHtml({ ...rec, isHistoryPreview: true, targetMessageId: messageId }), `Просмотр истории — сообщение ${messageId + 1}`);
+    else toastr.warning(`Не найдена запись API-запроса для сообщения ${messageId + 1}`);
+  } catch { toastr.error("Не удалось посмотреть историю сообщений"); }
 }
 
 const cleanupMemory = () => {
@@ -1031,11 +1031,11 @@ const toggleLong = () => {
   const $b = $q("#message_preview_btn");
   if (S.isLong) {
     $b.css("color", "red");
-    toastr.info("持续拦截已开启", "", { timeOut: 2000 });
+    toastr.info("Постоянный перехват включён", "", { timeOut: 2000 });
   } else {
     $b.css("color", "");
     S.pendingPurge = false;
-    toastr.info("持续拦截已关闭", "", { timeOut: 2000 });
+    toastr.info("Постоянный перехват выключен", "", { timeOut: 2000 });
   }
 };
 const bindBtn = () => {
@@ -1046,7 +1046,7 @@ const bindBtn = () => {
 };
 
 const waitIntercept = () => new Promise((resolve, reject) => {
-  const t = setTimeout(() => { if (S.resolve) { S.resolve({ success: false, error: `等待超时 (${getSettings().preview.timeoutSeconds}秒)` }); S.resolve = S.reject = null; } }, getSettings().preview.timeoutSeconds * 1000);
+  const t = setTimeout(() => { if (S.resolve) { S.resolve({ success: false, error: `Время ожидания истекло (${getSettings().preview.timeoutSeconds} сек.)` }); S.resolve = S.reject = null; } }, getSettings().preview.timeoutSeconds * 1000);
   S.resolve = (v) => { clearTimeout(t); resolve(v); }; S.reject = (e) => { clearTimeout(t); reject(e); };
 });
 
@@ -1074,7 +1074,7 @@ function initMessagePreview() {
     if (set.recorded.enabled) { S.history = history; S.generation = generation; }
     if (!runtimeOptions.supportsPreview && set.preview.enabled) return;
     S.tailAPI = typeof eventSource.makeLast === 'function' ? null : installEventSourceTail(eventSource);
-    const btn = $(`<div id="message_preview_btn" class="fa-regular fa-note-sticky interactable" title="预览消息"></div>`);
+    const btn = $(`<div id="message_preview_btn" class="fa-regular fa-note-sticky interactable" title="Предпросмотр сообщения"></div>`);
     $("#send_but").before(btn); bindBtn();
     $("#xiaobaix_preview_enabled").prop("checked", set.preview.enabled).on("change.xbMessagePreview", function () {
       if (!geEnabled()) return; set.preview.enabled = $(this).prop("checked"); saveSettingsDebounced();
@@ -1095,7 +1095,7 @@ function initMessagePreview() {
     if (set.preview.enabled || set.recorded.enabled) addEvents();
     if (window.registerModuleCleanup) window.registerModuleCleanup("messagePreview", () => cleanup({ detachFetch: false }));
     if (set.preview.enabled) S.cleanTimer = setInterval(cleanupMemory, C.CLEAN);
-  } catch { toastr.error("模块初始化失败"); }
+  } catch { toastr.error("Не удалось инициализировать модуль"); }
 }
 
 // Install before delayed UI initialization, so later fetch wrappers capture

@@ -955,16 +955,16 @@ function showNavigationButtons($targetMes) {
     if (!$verticalWrapper.length) return;
 
     const settings = getSettings();
-    const buttonText = settings.showAllMessages ? '切换：锁定单回合' : '切换：传统多楼层';
+    const buttonText = settings.showAllMessages ? 'Переключить: один ход' : 'Переключить: обычные сообщения';
     const navigationHtml = `
         <div class="immersive-navigation">
-            <button class="immersive-nav-btn immersive-swipe-left" title="左滑消息">
+            <button class="immersive-nav-btn immersive-swipe-left" title="Прокрутить сообщения влево">
                 <i class="fa-solid fa-chevron-left"></i>
             </button>
-            <button class="immersive-nav-btn immersive-toggle" title="切换显示模式">
+            <button class="immersive-nav-btn immersive-toggle" title="Переключить режим отображения">
                 |${buttonText}|
             </button>
-            <button class="immersive-nav-btn immersive-swipe-right" title="右滑消息"
+            <button class="immersive-nav-btn immersive-swipe-right" title="Прокрутить сообщения вправо"
                     style="display: flex; align-items: center; gap: 1px;">
                 <div class="swipes-counter" style="opacity: 0.7; justify-content: flex-end; margin-bottom: 0 !important;">
                     1&ZeroWidthSpace;/&ZeroWidthSpace;1

@@ -3926,7 +3926,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/compiler.js",
       "relativePath": "modules/draw/providers/novelai/compiler.js",
       "extension": ".js",
-      "sizeBytes": 16512
+      "sizeBytes": 16749
     },
     {
       "source": "littlewhitebox",
@@ -3996,7 +3996,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/novel-draw.js",
       "relativePath": "modules/draw/providers/novelai/novel-draw.js",
       "extension": ".js",
-      "sizeBytes": 269245
+      "sizeBytes": 269275
     },
     {
       "source": "littlewhitebox",

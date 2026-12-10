@@ -1,6 +1,6 @@
 export const JOURNEY_COPY = Object.freeze({
     city: '赤炉城', begin: '开始旅程', identity: '你的旅人', name: '姓名', namePlaceholder: '旅人的名字', gender: '性别',
-    genders: { male: 'М', female: 'Ж' }, next: 'Продолжить', back: 'Назад', enter: '启程', title: '返回标题',
+    genders: { male: 'М', female: 'Ж' }, next: 'Продолжить', back: 'Назад', enter: 'В путь', title: '返回标题',
     age: '年龄', agePlaceholder: '选择年龄',
     chooseWeapon: '选择职业',
     controls: 'Действия', equipment: '遗物', identityRole: '外地旅人',

@@ -103,7 +103,7 @@ export function createMessageRecordView(doc: Document) {
     function paintWindow(): void {
         const restoreFocus = body.contains(doc.activeElement);
         const fragment = renderRecordWindow(nodes, start, end, multipleContacts, doc);
-        if (start > 0) {fragment.prepend(pageButton('查看更早消息', -1));}
+        if (start > 0) {fragment.prepend(pageButton('Посмотреть более ранние сообщения', -1));}
         if (end < nodes.length) {fragment.append(pageButton('查看较新消息', 1));}
         content.replaceChildren(fragment);
         if (content.parentNode !== body) {body.replaceChildren(content);}

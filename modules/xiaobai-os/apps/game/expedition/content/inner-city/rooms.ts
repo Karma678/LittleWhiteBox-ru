@@ -67,7 +67,7 @@ export const CITY_ROOMS = {
         furniture: [furnishing('bed', '铺着干净被褥的客床', 'bed', -5, -4, 4, 6, { tint: 'sage' }),
             furnishing('wardrobe', '客用衣物柜', 'wardrobe', 6, -7, 4, 2),
             furnishing('table', '灯与茶杯所在的小桌', 'table', 5, 0, 4, 2),
-            furnishing('chair', '木椅', 'chair', 5, 3, 2, 2),
+            furnishing('chair', 'Деревянный стул', 'chair', 5, 3, 2, 2),
             furnishing('wash', '盆架与清水', 'basin', -7, 5, 2, 2)],
     },
 } as const satisfies Record<string, LivingSpace>;

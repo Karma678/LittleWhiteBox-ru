@@ -1,5 +1,5 @@
 {
-  "buildId": "a61219c96cecc0f2d518",
+  "buildId": "86e8c3e0b1931f47b5cc",
   "entries": {
     "apps/assistant": {
       "file": "apps/assistant-Bjifmf0h.js",
@@ -307,15 +307,15 @@
         "shared/generate-interceptor-CbTM7Ii-.js",
         "shared/relation-graph-BAl67AC1.js",
         "shared/panel-escape-Barfg0x2.js",
-        "shared/gallery-cache-Br0z1I4H.js",
+        "shared/gallery-cache-D7bmMLFY.js",
         "shared/scene-placement-CK14I_oP.js",
         "shared/chat-message-image-markup-CLvPoI0O.js",
-        "shared/card-tag-editor-C5IRhyMM.js",
+        "shared/card-tag-editor-DMn5TXp0.js",
         "shared/gallery-image-codec-Dd0FISPb.js",
         "shared/plan-contract-BY06fYP7.js",
         "shared/identifier-BmY7aKNz.js",
-        "shared/draw-common-JGJUFptE.js",
-        "shared/floor-image-job-g-t42NBE.js",
+        "shared/draw-common-Cy8NOwDM.js",
+        "shared/floor-image-job-D-Vf8WUi.js",
         "shared/js-yaml-onWw6tsF.js",
         "shared/json-candidate-CmEyWwSp.js",
         "shared/context-policy-B1icddP0.js",
@@ -353,12 +353,12 @@
         "shared/var-commands-DuPx8Rtp.js",
         "shared/service-DNuSmc2e.js",
         "shared/service-DEoCeDBm.js",
-        "shared/novel-draw-DLUbl_sc.js",
-        "shared/compiler-YvtVQEmP.js",
-        "shared/agent-settings-surface-g0bvTkAN.js",
-        "shared/sd-draw-Dm10iTIu.js",
-        "shared/comfy-draw-J_2KPK0F.js",
-        "shared/planning-C_XUM8Bc.js",
+        "shared/novel-draw-D-bdaOzK.js",
+        "shared/compiler-C-7KKzsY.js",
+        "shared/agent-settings-surface-CZDLwroH.js",
+        "shared/sd-draw-DSK7leBg.js",
+        "shared/comfy-draw-BpnOW1JU.js",
+        "shared/planning-D5VQ-Wv5.js",
         "shared/tts-voices-z5Vnh05z.js",
         "shared/message-toolbar-DqDV3oLB.js",
         "shared/host-tool-error-CmuUPhhS.js",
@@ -370,8 +370,8 @@
         "shared/server-storage-D2kxWBeu.js",
         "host/plugin.js",
         "runtime/agent-core-BKKpiHeK.js",
-        "shared/provider-floating-panel-BnYqLIMu.js",
-        "shared/settings-ui-D0O0hcUo.js",
+        "shared/provider-floating-panel-DY6pwINK.js",
+        "shared/settings-ui-BR1DOT1A.js",
         "shared/jsapi-runtime-DPMBgZDN.js",
         "shared/log-tool-BdeNpkFu.js",
         "shared/service-DEoCeDBm.js",
@@ -382,7 +382,7 @@
         "shared/plan-contract-BY06fYP7.js",
         "shared/host-D0Tp5JNG.js",
         "shared/copy-CBax-3TW.js",
-        "shared/tavern-CzEzexcT.js",
+        "shared/tavern-pu-tS0OA.js",
         "shared/debug-panel-DDyXaMwb.js"
       ],
       "css": []
@@ -824,13 +824,13 @@
       "dynamicImports": [],
       "css": []
     },
-    "shared/agent-settings-surface-g0bvTkAN.js": {
+    "shared/agent-settings-surface-CZDLwroH.js": {
       "imports": [
         "shared/rolldown-runtime-W-g5d7YK.js",
         "shared/preload-helper-BdDHxvum.js",
         "shared/async-errors-C4kfchr9.js",
         "shared/event-manager-CYPPWJX7.js",
-        "shared/gallery-cache-Br0z1I4H.js",
+        "shared/gallery-cache-D7bmMLFY.js",
         "shared/character-library-CyCIrid2.js",
         "shared/character-group-presets-B2RBoIJG.js",
         "shared/provider-resolution-NLMXR1LA.js",
@@ -891,21 +891,21 @@
       "dynamicImports": [],
       "css": []
     },
-    "shared/card-tag-editor-C5IRhyMM.js": {
+    "shared/card-tag-editor-DMn5TXp0.js": {
       "imports": [
         "shared/rolldown-runtime-W-g5d7YK.js",
         "shared/async-errors-C4kfchr9.js",
         "shared/panel-escape-Barfg0x2.js",
-        "shared/gallery-cache-Br0z1I4H.js",
+        "shared/gallery-cache-D7bmMLFY.js",
         "shared/scene-placement-CK14I_oP.js",
         "shared/chat-message-image-markup-CLvPoI0O.js",
         "shared/html-escape-BTGZvUKZ.js",
         "shared/gallery-image-codec-Dd0FISPb.js",
         "shared/plan-contract-BY06fYP7.js",
         "shared/identifier-BmY7aKNz.js",
-        "shared/draw-common-JGJUFptE.js",
-        "shared/floor-image-job-g-t42NBE.js",
-        "shared/compiler-YvtVQEmP.js",
+        "shared/draw-common-Cy8NOwDM.js",
+        "shared/floor-image-job-D-Vf8WUi.js",
+        "shared/compiler-C-7KKzsY.js",
         "shared/request-contract-Cwg-5ElW.js"
       ],
       "dynamicImports": [],
@@ -979,7 +979,7 @@
       "dynamicImports": [],
       "css": []
     },
-    "shared/comfy-draw-J_2KPK0F.js": {
+    "shared/comfy-draw-BpnOW1JU.js": {
       "imports": [
         "shared/rolldown-runtime-W-g5d7YK.js",
         "shared/preload-helper-BdDHxvum.js",
@@ -988,19 +988,19 @@
         "shared/event-manager-CYPPWJX7.js",
         "shared/server-storage-D2kxWBeu.js",
         "shared/panel-escape-Barfg0x2.js",
-        "shared/gallery-cache-Br0z1I4H.js",
+        "shared/gallery-cache-D7bmMLFY.js",
         "shared/scene-placement-CK14I_oP.js",
-        "shared/card-tag-editor-C5IRhyMM.js",
+        "shared/card-tag-editor-DMn5TXp0.js",
         "shared/html-escape-BTGZvUKZ.js",
         "shared/character-library-CyCIrid2.js",
         "shared/character-group-presets-B2RBoIJG.js",
         "shared/gallery-image-codec-Dd0FISPb.js",
         "shared/plan-contract-BY06fYP7.js",
-        "shared/draw-common-JGJUFptE.js",
+        "shared/draw-common-Cy8NOwDM.js",
         "shared/textarea-autofit-OixiAzbB.js",
-        "shared/floor-image-job-g-t42NBE.js",
-        "shared/compiler-YvtVQEmP.js",
-        "shared/agent-settings-surface-g0bvTkAN.js",
+        "shared/floor-image-job-D-Vf8WUi.js",
+        "shared/compiler-C-7KKzsY.js",
+        "shared/agent-settings-surface-CZDLwroH.js",
         "shared/danbooru-local-db-B52zkIcd.js",
         "shared/request-contract-Cwg-5ElW.js",
         "shared/api-preset-page-CrFuk44p.js",
@@ -1008,17 +1008,17 @@
         "shared/scene-planner-chain-view-D8JTaZKj.js"
       ],
       "dynamicImports": [
-        "shared/floating-panel-DlOWciiA.js"
+        "shared/floating-panel-Ckcie4L5.js"
       ],
       "css": []
     },
-    "shared/compiler-YvtVQEmP.js": {
+    "shared/compiler-C-7KKzsY.js": {
       "imports": [
         "shared/rolldown-runtime-W-g5d7YK.js",
         "shared/preload-helper-BdDHxvum.js",
         "shared/debug-core-7FjxM3aZ.js",
         "shared/google-vertex-CX5US9sn.js",
-        "shared/gallery-cache-Br0z1I4H.js",
+        "shared/gallery-cache-D7bmMLFY.js",
         "shared/scene-placement-CK14I_oP.js",
         "shared/html-escape-BTGZvUKZ.js",
         "shared/gallery-image-codec-Dd0FISPb.js",
@@ -1174,13 +1174,13 @@
       "dynamicImports": [],
       "css": []
     },
-    "shared/draw-common-JGJUFptE.js": {
+    "shared/draw-common-Cy8NOwDM.js": {
       "imports": [
         "shared/rolldown-runtime-W-g5d7YK.js",
         "shared/preload-helper-BdDHxvum.js",
         "shared/event-manager-CYPPWJX7.js",
         "shared/generate-interceptor-CbTM7Ii-.js",
-        "shared/gallery-cache-Br0z1I4H.js",
+        "shared/gallery-cache-D7bmMLFY.js",
         "shared/scene-placement-CK14I_oP.js",
         "shared/html-escape-BTGZvUKZ.js",
         "shared/character-library-CyCIrid2.js",
@@ -1190,11 +1190,11 @@
       "dynamicImports": [],
       "css": []
     },
-    "shared/draw-run-ui-state-CK3DXP3B.js": {
+    "shared/draw-run-ui-state-DDqcPmFf.js": {
       "imports": [
         "shared/plan-contract-BY06fYP7.js",
-        "shared/draw-common-JGJUFptE.js",
-        "shared/floor-image-job-g-t42NBE.js"
+        "shared/draw-common-Cy8NOwDM.js",
+        "shared/floor-image-job-D-Vf8WUi.js"
       ],
       "dynamicImports": [],
       "css": []
@@ -1224,48 +1224,48 @@
       "dynamicImports": [],
       "css": []
     },
-    "shared/floating-panel-Ck7paCnw.js": {
+    "shared/floating-panel-Ckcie4L5.js": {
       "imports": [
-        "shared/draw-common-JGJUFptE.js",
-        "shared/sd-draw-Dm10iTIu.js",
-        "shared/provider-floating-panel-BnYqLIMu.js"
+        "shared/draw-common-Cy8NOwDM.js",
+        "shared/comfy-draw-BpnOW1JU.js",
+        "shared/provider-floating-panel-DY6pwINK.js"
       ],
       "dynamicImports": [],
       "css": []
     },
-    "shared/floating-panel-D_KhHUUn.js": {
+    "shared/floating-panel-CxMmey6a.js": {
+      "imports": [
+        "shared/draw-common-Cy8NOwDM.js",
+        "shared/sd-draw-DSK7leBg.js",
+        "shared/provider-floating-panel-DY6pwINK.js"
+      ],
+      "dynamicImports": [],
+      "css": []
+    },
+    "shared/floating-panel-CynCoqDD.js": {
       "imports": [
         "shared/async-errors-C4kfchr9.js",
         "shared/panel-escape-Barfg0x2.js",
-        "shared/gallery-cache-Br0z1I4H.js",
+        "shared/gallery-cache-D7bmMLFY.js",
         "shared/plan-contract-BY06fYP7.js",
-        "shared/draw-common-JGJUFptE.js",
-        "shared/floor-image-job-g-t42NBE.js",
-        "shared/novel-draw-DLUbl_sc.js",
+        "shared/draw-common-Cy8NOwDM.js",
+        "shared/floor-image-job-D-Vf8WUi.js",
+        "shared/novel-draw-D-bdaOzK.js",
         "shared/message-toolbar-DqDV3oLB.js",
-        "shared/draw-run-ui-state-CK3DXP3B.js"
+        "shared/draw-run-ui-state-DDqcPmFf.js"
       ],
       "dynamicImports": [],
       "css": []
     },
-    "shared/floating-panel-DlOWciiA.js": {
-      "imports": [
-        "shared/draw-common-JGJUFptE.js",
-        "shared/comfy-draw-J_2KPK0F.js",
-        "shared/provider-floating-panel-BnYqLIMu.js"
-      ],
-      "dynamicImports": [],
-      "css": []
-    },
-    "shared/floor-image-job-g-t42NBE.js": {
+    "shared/floor-image-job-D-Vf8WUi.js": {
       "imports": [
         "shared/async-errors-C4kfchr9.js",
-        "shared/gallery-cache-Br0z1I4H.js",
+        "shared/gallery-cache-D7bmMLFY.js",
         "shared/scene-placement-CK14I_oP.js",
         "shared/identity-5HfkUKqx.js",
         "shared/identifier-BmY7aKNz.js",
         "shared/copy-CBArv97t.js",
-        "shared/draw-common-JGJUFptE.js",
+        "shared/draw-common-Cy8NOwDM.js",
         "shared/provider-resolution-NLMXR1LA.js"
       ],
       "dynamicImports": [],
@@ -1276,7 +1276,7 @@
       "dynamicImports": [],
       "css": []
     },
-    "shared/gallery-cache-Br0z1I4H.js": {
+    "shared/gallery-cache-D7bmMLFY.js": {
       "imports": [
         "shared/rolldown-runtime-W-g5d7YK.js",
         "shared/preload-helper-BdDHxvum.js",
@@ -1297,7 +1297,7 @@
       "dynamicImports": [
         "shared/server-storage-D2kxWBeu.js",
         "shared/html-escape-BTGZvUKZ.js",
-        "shared/draw-common-JGJUFptE.js"
+        "shared/draw-common-Cy8NOwDM.js"
       ],
       "css": []
     },
@@ -1577,7 +1577,7 @@
       "dynamicImports": [],
       "css": []
     },
-    "shared/novel-draw-DLUbl_sc.js": {
+    "shared/novel-draw-D-bdaOzK.js": {
       "imports": [
         "shared/rolldown-runtime-W-g5d7YK.js",
         "shared/preload-helper-BdDHxvum.js",
@@ -1586,9 +1586,9 @@
         "shared/event-manager-CYPPWJX7.js",
         "shared/server-storage-D2kxWBeu.js",
         "shared/panel-escape-Barfg0x2.js",
-        "shared/gallery-cache-Br0z1I4H.js",
+        "shared/gallery-cache-D7bmMLFY.js",
         "shared/scene-placement-CK14I_oP.js",
-        "shared/card-tag-editor-C5IRhyMM.js",
+        "shared/card-tag-editor-DMn5TXp0.js",
         "shared/html-escape-BTGZvUKZ.js",
         "shared/character-library-CyCIrid2.js",
         "shared/character-group-presets-B2RBoIJG.js",
@@ -1597,22 +1597,22 @@
         "shared/plan-contract-BY06fYP7.js",
         "shared/identifier-BmY7aKNz.js",
         "shared/copy-CBArv97t.js",
-        "shared/draw-common-JGJUFptE.js",
-        "shared/floor-image-job-g-t42NBE.js",
+        "shared/draw-common-Cy8NOwDM.js",
+        "shared/floor-image-job-D-Vf8WUi.js",
         "shared/js-yaml-onWw6tsF.js",
         "shared/after-ai-gate-rkMw-_iu.js",
         "shared/quick-test-session-CQuT30LS.js",
         "shared/draw-backend-copy-DTyhjBEn.js",
         "shared/scene-planner-layout-DSYu07iG.js",
-        "shared/compiler-YvtVQEmP.js",
-        "shared/agent-settings-surface-g0bvTkAN.js",
+        "shared/compiler-C-7KKzsY.js",
+        "shared/agent-settings-surface-CZDLwroH.js",
         "shared/danbooru-local-db-B52zkIcd.js",
         "shared/request-contract-Cwg-5ElW.js"
       ],
       "dynamicImports": [
-        "shared/floating-panel-D_KhHUUn.js",
+        "shared/floating-panel-CynCoqDD.js",
         "shared/msgpack-EEcozSlQ.js",
-        "shared/gallery-cache-Br0z1I4H.js"
+        "shared/gallery-cache-D7bmMLFY.js"
       ],
       "css": []
     },
@@ -1669,17 +1669,17 @@
       "dynamicImports": [],
       "css": []
     },
-    "shared/planning-C_XUM8Bc.js": {
+    "shared/planning-D5VQ-Wv5.js": {
       "imports": [
         "shared/storage-file-BE2pA1XM.js",
-        "shared/gallery-cache-Br0z1I4H.js",
+        "shared/gallery-cache-D7bmMLFY.js",
         "shared/scene-placement-CK14I_oP.js",
         "shared/html-escape-BTGZvUKZ.js",
         "shared/character-library-CyCIrid2.js",
         "shared/plan-contract-BY06fYP7.js",
-        "shared/draw-common-JGJUFptE.js",
+        "shared/draw-common-Cy8NOwDM.js",
         "shared/scene-planner-layout-DSYu07iG.js",
-        "shared/compiler-YvtVQEmP.js"
+        "shared/compiler-C-7KKzsY.js"
       ],
       "dynamicImports": [],
       "css": []
@@ -1749,16 +1749,16 @@
       ],
       "css": []
     },
-    "shared/provider-floating-panel-BnYqLIMu.js": {
+    "shared/provider-floating-panel-DY6pwINK.js": {
       "imports": [
         "shared/async-errors-C4kfchr9.js",
         "shared/panel-escape-Barfg0x2.js",
-        "shared/gallery-cache-Br0z1I4H.js",
+        "shared/gallery-cache-D7bmMLFY.js",
         "shared/plan-contract-BY06fYP7.js",
-        "shared/draw-common-JGJUFptE.js",
-        "shared/floor-image-job-g-t42NBE.js",
+        "shared/draw-common-Cy8NOwDM.js",
+        "shared/floor-image-job-D-Vf8WUi.js",
         "shared/message-toolbar-DqDV3oLB.js",
-        "shared/draw-run-ui-state-CK3DXP3B.js"
+        "shared/draw-run-ui-state-DDqcPmFf.js"
       ],
       "dynamicImports": [],
       "css": []
@@ -1772,16 +1772,16 @@
       "dynamicImports": [],
       "css": []
     },
-    "shared/provider-settings-markup-BB4cv4T8.js": {
+    "shared/provider-settings-markup-WWBtEI2D.js": {
       "imports": [
         "shared/async-errors-C4kfchr9.js",
         "shared/panel-escape-Barfg0x2.js",
-        "shared/gallery-cache-Br0z1I4H.js",
+        "shared/gallery-cache-D7bmMLFY.js",
         "shared/html-escape-BTGZvUKZ.js",
         "shared/gallery-image-codec-Dd0FISPb.js",
-        "shared/draw-common-JGJUFptE.js",
+        "shared/draw-common-Cy8NOwDM.js",
         "shared/textarea-autofit-OixiAzbB.js",
-        "shared/agent-settings-surface-g0bvTkAN.js",
+        "shared/agent-settings-surface-CZDLwroH.js",
         "shared/api-preset-page-CrFuk44p.js"
       ],
       "dynamicImports": [],
@@ -1880,7 +1880,7 @@
       "dynamicImports": [],
       "css": []
     },
-    "shared/sd-draw-Dm10iTIu.js": {
+    "shared/sd-draw-DSK7leBg.js": {
       "imports": [
         "shared/preload-helper-BdDHxvum.js",
         "shared/constants-RJ4jNr01.js",
@@ -1888,27 +1888,27 @@
         "shared/event-manager-CYPPWJX7.js",
         "shared/server-storage-D2kxWBeu.js",
         "shared/panel-escape-Barfg0x2.js",
-        "shared/gallery-cache-Br0z1I4H.js",
+        "shared/gallery-cache-D7bmMLFY.js",
         "shared/scene-placement-CK14I_oP.js",
-        "shared/card-tag-editor-C5IRhyMM.js",
+        "shared/card-tag-editor-DMn5TXp0.js",
         "shared/html-escape-BTGZvUKZ.js",
         "shared/character-library-CyCIrid2.js",
         "shared/character-group-presets-B2RBoIJG.js",
         "shared/gallery-image-codec-Dd0FISPb.js",
         "shared/plan-contract-BY06fYP7.js",
-        "shared/draw-common-JGJUFptE.js",
-        "shared/floor-image-job-g-t42NBE.js",
-        "shared/compiler-YvtVQEmP.js",
-        "shared/agent-settings-surface-g0bvTkAN.js",
+        "shared/draw-common-Cy8NOwDM.js",
+        "shared/floor-image-job-D-Vf8WUi.js",
+        "shared/compiler-C-7KKzsY.js",
+        "shared/agent-settings-surface-CZDLwroH.js",
         "shared/danbooru-local-db-B52zkIcd.js",
         "shared/request-contract-Cwg-5ElW.js",
         "shared/api-preset-page-CrFuk44p.js",
-        "shared/provider-settings-markup-BB4cv4T8.js",
+        "shared/provider-settings-markup-WWBtEI2D.js",
         "shared/llm-records-view-BF0NBTjf.js",
         "shared/scene-planner-chain-view-D8JTaZKj.js"
       ],
       "dynamicImports": [
-        "shared/floating-panel-Ck7paCnw.js"
+        "shared/floating-panel-CxMmey6a.js"
       ],
       "css": []
     },
@@ -1978,32 +1978,32 @@
       ],
       "css": []
     },
-    "shared/settings-ui-D0O0hcUo.js": {
+    "shared/settings-ui-BR1DOT1A.js": {
       "imports": [
         "shared/rolldown-runtime-W-g5d7YK.js",
         "shared/preload-helper-BdDHxvum.js",
         "shared/constants-RJ4jNr01.js",
         "shared/async-errors-C4kfchr9.js",
         "shared/panel-escape-Barfg0x2.js",
-        "shared/gallery-cache-Br0z1I4H.js",
+        "shared/gallery-cache-D7bmMLFY.js",
         "shared/html-escape-BTGZvUKZ.js",
         "shared/character-group-presets-B2RBoIJG.js",
         "shared/plan-contract-BY06fYP7.js",
         "shared/identifier-BmY7aKNz.js",
-        "shared/draw-common-JGJUFptE.js",
+        "shared/draw-common-Cy8NOwDM.js",
         "shared/draw-backend-copy-DTyhjBEn.js",
         "shared/scene-planner-layout-DSYu07iG.js",
-        "shared/compiler-YvtVQEmP.js",
-        "shared/agent-settings-surface-g0bvTkAN.js",
+        "shared/compiler-C-7KKzsY.js",
+        "shared/agent-settings-surface-CZDLwroH.js",
         "shared/api-preset-page-CrFuk44p.js",
-        "shared/provider-settings-markup-BB4cv4T8.js",
+        "shared/provider-settings-markup-WWBtEI2D.js",
         "shared/preset-list-kit-FpK5fH3t.js",
-        "shared/planning-C_XUM8Bc.js",
+        "shared/planning-D5VQ-Wv5.js",
         "shared/prompt-layout-editor-D07-0OLl.js"
       ],
       "dynamicImports": [
         "host/plugin.js",
-        "shared/gallery-cache-Br0z1I4H.js",
+        "shared/gallery-cache-D7bmMLFY.js",
         "shared/settings-panel-BxZFxGlr.js"
       ],
       "css": []
@@ -2039,7 +2039,7 @@
       "dynamicImports": [],
       "css": []
     },
-    "shared/tavern-CzEzexcT.js": {
+    "shared/tavern-pu-tS0OA.js": {
       "imports": [
         "shared/preload-helper-BdDHxvum.js",
         "shared/build-assets-CzCSC94G.js",
@@ -2052,8 +2052,8 @@
         "shared/message-assembler-CnIsS6Ch.js"
       ],
       "dynamicImports": [
-        "shared/gallery-cache-Br0z1I4H.js",
-        "shared/draw-common-JGJUFptE.js"
+        "shared/gallery-cache-D7bmMLFY.js",
+        "shared/draw-common-Cy8NOwDM.js"
       ],
       "css": []
     },

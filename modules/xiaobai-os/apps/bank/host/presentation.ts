@@ -9,18 +9,18 @@ import type {
 } from '../types.js';
 
 const RISK_LABELS: Readonly<Record<BankRiskView, string>> = Object.freeze({
-    low: '低风险',
-    medium: '中风险',
-    high: '高风险',
+    low: 'Низкий риск',
+    medium: 'Средний риск',
+    high: 'Высокий риск',
 });
 
 const STATUS_LABELS: Readonly<Record<BankClientStatus, string>> = Object.freeze({
-    ready: '正常',
+    ready: 'Нормально',
     saving: 'Сохраняю',
-    unconfirmed: '需要检查保存',
-    conflict: '存档有变化',
+    unconfirmed: 'Нужно проверить сохранение',
+    conflict: 'Данные сохранения изменились',
     loading: 'Загрузка',
-    blocked: '暂时不可用',
+    blocked: 'Временно недоступно',
 });
 
 function bpsLabel(value: number): string {
@@ -29,7 +29,7 @@ function bpsLabel(value: number): string {
 }
 
 function amountRangeLabel(minimum: number, maximum: number): string {
-    return `${minimum.toLocaleString('zh-CN')} - ${maximum.toLocaleString('zh-CN')} 小白币`;
+    return `${minimum.toLocaleString('zh-CN')} - ${maximum.toLocaleString('zh-CN')} 小白-монет`;
 }
 
 function status(
@@ -39,24 +39,24 @@ function status(
     let message = '';
     if (view.turnConfirmationAbandoned) {
         next = 'conflict';
-        message = '上次计期的保存结果仍无法确认；为避免重复记账，本次不能重试。请重新进入酒馆核对银行记录。';
+        message = 'Результат прошлого расчёта всё ещё не подтверждён. Чтобы не задвоить записи, повторить нельзя. Зайдите в SillyTavern заново и сверьте записи банка.';
     } else if (view.writeState === 'loading') {
         next = 'loading';
     } else if (view.writeState === 'failed') {
         next = 'blocked';
-        message = '银行数据暂时无法读取，请稍后重试。';
+        message = 'Данные банка сейчас недоступны, повторите позже.';
     } else if (view.writeState === 'conflict') {
         next = 'conflict';
-        message = '服务器上的银行记录与当前内容不同，请刷新酒馆后再继续。';
+        message = 'Записи банка на сервере отличаются от текущих. Обновите SillyTavern и продолжите.';
     } else if (view.writeState === 'unconfirmed') {
         next = 'unconfirmed';
-        message = '还不确定上次是否保存成功，暂时不能交易。请先检查保存。';
+        message = 'Пока неизвестно, сохранилось ли прошлое изменение; операции временно недоступны. Сначала проверьте сохранение.';
     } else if (view.writeState === 'saving') {
         next = 'saving';
-        message = '正在保存银行记录和账目…';
+        message = 'Сохраняем записи банка и счета…';
     } else if (view.unsavedTurns > 0) {
         next = 'blocked';
-        message = `有 ${view.unsavedTurns} 回合未保存到银行，请重试计期后再交易。`;
+        message = `Не сохранено в банке ходов: ${view.unsavedTurns}. Повторите расчёт и только потом совершайте операции.`;
     }
     return { status: next, statusLabel: STATUS_LABELS[next], message };
 }
@@ -70,20 +70,20 @@ function activityView(
     const productName = products.find((product) => product.id === detail.productId)?.name || detail.productId;
     const resultLabel = detail.kind === 'deposit'
         ? detail.outcome === 'matured' ? 'Выплата в срок' : 'Досрочно'
-        : `到期收益 ${bpsLabel(detail.resolvedReturnBps)}`;
+        : `Доход к сроку ${bpsLabel(detail.resolvedReturnBps)}`;
     return {
         id: activity.id,
         ...(activity.sourceStoryId ? { sourceStoryId: activity.sourceStoryId } : {}),
         kind: detail.kind,
-        kindLabel: detail.kind === 'deposit' ? 'Срочный вклад' : '浮动理财',
+        kindLabel: detail.kind === 'deposit' ? 'Срочный вклад' : 'Плавающие инвестиции',
         productName,
         resultLabel,
         amountIn: activity.amountIn,
         payout: activity.payout,
         net: activity.net,
-        netLabel: activity.net === 0 ? '持平' : `${activity.net > 0 ? '收益' : '损失'} ${Math.abs(activity.net)} 小白币`,
+        netLabel: activity.net === 0 ? 'Без изменений' : `${activity.net > 0 ? 'Доход' : 'Убыток'} ${Math.abs(activity.net)} 小白-монет`,
         assistantTurn: activity.assistantTurn,
-        turnLabel: `第 ${activity.assistantTurn} 回合`,
+        turnLabel: `Ход ${activity.assistantTurn}`,
         createdAt: activity.createdAt,
     };
 }
@@ -119,7 +119,7 @@ export function presentBankState({
         earlyWithdrawalAmount: position.earlyWithdrawalAmount,
         claimable: position.claimable,
         status: position.claimable ? 'claimable' as const : 'locked' as const,
-        statusLabel: position.claimable ? '可领取' : `剩余 ${position.remainingTurns} 回合`,
+        statusLabel: position.claimable ? 'К получению' : `Осталось ходов: ${position.remainingTurns}`,
     }));
     const investments = serviceView.investments.map((position): BankFundPositionView => {
         const base = {
@@ -133,13 +133,13 @@ export function presentBankState({
             remainingTurns: position.remainingTurns,
         };
         if (!position.claimable) {
-            return { ...base, claimable: false, status: 'locked', statusLabel: `剩余 ${position.remainingTurns} 回合` };
+            return { ...base, claimable: false, status: 'locked', statusLabel: `Осталось ходов: ${position.remainingTurns}` };
         }
         return {
             ...base,
             claimable: true,
             status: 'claimable',
-            statusLabel: '可领取',
+            statusLabel: 'К получению',
             resolvedReturnBps: position.resolvedReturnBps,
             returnLabel: bpsLabel(position.resolvedReturnBps),
             settlementAmount: position.settlementAmount,
@@ -164,7 +164,7 @@ export function presentBankState({
                 id: product.id,
                 name: product.name,
                 lockRounds: product.lockRounds,
-                lockLabel: `${product.lockRounds} 次主剧情回复`,
+                lockLabel: `Ответов сюжета: ${product.lockRounds}`,
                 interestBps: product.interestBps,
                 interestLabel: bpsLabel(product.interestBps),
                 earlyPenaltyBps: product.earlyPenaltyBps,
@@ -178,10 +178,10 @@ export function presentBankState({
                 name: product.name,
                 description: product.description,
                 lockRounds: product.lockRounds,
-                lockLabel: `${product.lockRounds} 次主剧情回复`,
+                lockLabel: `Ответов сюжета: ${product.lockRounds}`,
                 returnMinBps: product.returnRangeBps.min,
                 returnMaxBps: product.returnRangeBps.max,
-                returnLabel: `${bpsLabel(product.returnRangeBps.min)} 至 ${bpsLabel(product.returnRangeBps.max)}`,
+                returnLabel: `${bpsLabel(product.returnRangeBps.min)} ~ ${bpsLabel(product.returnRangeBps.max)}`,
                 riskLevel: product.riskLevel,
                 riskLabel: RISK_LABELS[product.riskLevel],
                 minAmount: product.minAmount,

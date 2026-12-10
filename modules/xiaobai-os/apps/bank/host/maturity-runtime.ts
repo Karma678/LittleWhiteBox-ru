@@ -9,10 +9,10 @@ export interface BankMaturityNotice {
 }
 
 const MATURITY_COPY = {
-    titles: { deposit: '定期存单已到期', fund: '理财已到期' },
-    message: (name: string, amount: number) => `「${name}」已到期，可在小白 OS 银行领取 ${amount.toLocaleString('zh-CN')} 小白币。`,
-    baselineReadFailed: '[LittleWhiteBox] 暂时无法读取银行到期通知基线',
-    notificationFailed: '[LittleWhiteBox] 银行到期通知未能显示',
+    titles: { deposit: 'Срочный вклад истёк', fund: 'Инвестиция истекла' },
+    message: (name: string, amount: number) => `«${name}»: срок истёк, в банке 小白 OS можно получить ${amount.toLocaleString('zh-CN')} 小白-монет.`,
+    baselineReadFailed: '[LittleWhiteBox] Не удалось прочитать базу уведомлений о сроках банка',
+    notificationFailed: '[LittleWhiteBox] Уведомление о сроке банка не показано',
 };
 
 /** Bank is user-scoped: confirmed maturities notify with the OS closed and across chat changes. */

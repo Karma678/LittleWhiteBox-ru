@@ -42,7 +42,7 @@ export function useWorldState(props: XiaobaiOsAppProps) {
             const message = caught instanceof Error ? caught.message : '';
             if (message === 'host_request_timeout') { return; }
             localMessage.value = caught instanceof HostRequestError && caught.code === 'app_request_failed' ? message
-                : '操作未完成，请稍后重试。';
+                : 'Операция не завершена, повторите позже.';
             localError.value = true;
         } finally { if (mounted) { pending.value = false; } }
     }

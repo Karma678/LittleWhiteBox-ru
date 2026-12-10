@@ -32,11 +32,11 @@ export interface DiceSessionPort<T extends ActionCheckTarget> {
 }
 
 const errors: Record<string, string> = {
-    dice_check_limit: `本条回复已检定 ${MAX_ACTION_CHECKS} 次，不再继续掷骰。`,
-    [COC7_SHEET_ERRORS.missing]: '请先在 Dice 中分配并保存人物能力，未掷骰。',
-    [COC7_SHEET_ERRORS.invalid]: '人物能力分配无效，未掷骰。请在 Dice 中重新分配或重置。',
+    dice_check_limit: `Проверок для этого ответа уже ${MAX_ACTION_CHECKS}; новых бросков не будет.`,
+    [COC7_SHEET_ERRORS.missing]: 'Сначала распределите и сохраните характеристики персонажа в Dice; бросок не выполнен.',
+    [COC7_SHEET_ERRORS.invalid]: 'Распределение характеристик недопустимо, бросок не выполнен. Распределите заново или сбросьте в Dice.',
 };
-const invalidRequest = '这次检定信息不完整或格式无效，未掷骰。';
+const invalidRequest = 'Данные проверки неполные или в неверном формате; бросок не выполнен.';
 
 /** One ephemeral choice. Generation is entered only by continueCheck, never by draining a roll. */
 export function createActionCheckSession<T extends ActionCheckTarget>(port: DiceSessionPort<T>) {

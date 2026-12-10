@@ -11,15 +11,15 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ cancel: []; confirm: [amount?: number] }>();
 const amount = ref(props.product ? String(props.product.minAmount) : '');
-const title = computed(() => props.mode === 'deposit-open' ? 'Открыть вклад' : props.mode === 'fund-open' ? '申购理财' : 'Досрочно');
+const title = computed(() => props.mode === 'deposit-open' ? 'Открыть вклад' : props.mode === 'fund-open' ? 'Покупка инвестиции' : 'Досрочно');
 const amountValue = computed(() => /^\d+$/.test(amount.value.trim()) ? Number(amount.value) : 0);
 const validationMessage = computed(() => {
     if (props.mode === 'withdraw') {return '';}
-    if (!props.product || !Number.isSafeInteger(amountValue.value) || amountValue.value <= 0) {return '请输入正整数金额';}
+    if (!props.product || !Number.isSafeInteger(amountValue.value) || amountValue.value <= 0) {return 'Введите целое положительное число';}
     if (amountValue.value < props.product.minAmount || amountValue.value > props.product.maxAmount) {
-        return `金额须在 ${props.product.minAmount.toLocaleString('zh-CN')} 至 ${props.product.maxAmount.toLocaleString('zh-CN')} 之间`;
+        return `Сумма должна быть от ${props.product.minAmount.toLocaleString('zh-CN')} до ${props.product.maxAmount.toLocaleString('zh-CN')}`;
     }
-    if (amountValue.value > props.balance) {return '可用余额不足';}
+    if (amountValue.value > props.balance) {return 'Недостаточно доступных средств';}
     return '';
 });
 const depositProduct = computed(() => props.mode === 'deposit-open' ? props.product as BankDepositProductView : null);
@@ -43,20 +43,20 @@ function submit(): void {
     <AppDialog class="bank-dialog" :aria-label="title" :busy="busy" @close="emit('cancel')">
         <form @submit.prevent="submit">
             <h2>{{ title }}</h2>
-            <div class="bank-dialog-subject"><strong>{{ position?.name || product?.name }}</strong><span v-if="product">{{ product.lockRounds }} 回合</span></div>
+            <div class="bank-dialog-subject"><strong>{{ position?.name || product?.name }}</strong><span v-if="product">Ходов: {{ product.lockRounds }}</span></div>
             <template v-if="mode !== 'withdraw'">
-                <label class="bank-dialog-field"><span>{{ mode === 'deposit-open' ? '存入金额' : '申购金额' }}</span><span class="bank-amount-input"><i>¤</i><input v-model="amount" :disabled="busy" type="text" inputmode="numeric" autocomplete="off" aria-describedby="bank-amount-help"></span></label>
-                <small id="bank-amount-help" class="bank-amount-help">钱包可用 ¤ {{ balance.toLocaleString('zh-CN') }} · {{ product?.amountLabel }}</small>
+                <label class="bank-dialog-field"><span>{{ mode === 'deposit-open' ? 'Сумма вклада' : 'Сумма покупки' }}</span><span class="bank-amount-input"><i>¤</i><input v-model="amount" :disabled="busy" type="text" inputmode="numeric" autocomplete="off" aria-describedby="bank-amount-help"></span></label>
+                <small id="bank-amount-help" class="bank-amount-help">В кошельке ¤ {{ balance.toLocaleString('zh-CN') }} · {{ product?.amountLabel }}</small>
                 <div class="bank-quick-amounts"><button v-for="value in quickAmounts" :key="value" type="button" :disabled="busy" :aria-pressed="amountValue === value" @click="amount = String(value)">¤ {{ value.toLocaleString('zh-CN') }}</button></div>
             </template>
             <p v-if="validationMessage" class="bank-inline-error" role="status">{{ validationMessage }}</p>
-            <dl v-if="depositProduct" class="bank-dialog-summary"><div><dt>整期收益率</dt><dd>{{ depositProduct.interestLabel }}</dd></div><div v-if="estimatedMaturity !== null"><dt>到期到账（含本金）</dt><dd>¤ {{ estimatedMaturity.toLocaleString('zh-CN') }}</dd></div><div><dt>Досрочно</dt><dd>本金 {{ depositProduct.earlyPenaltyLabel }}，无利息</dd></div></dl>
-            <template v-if="fundProduct"><dl class="bank-dialog-summary"><div><dt>整期收益区间</dt><dd>{{ fundProduct.returnLabel }}</dd></div><div><dt>风险等级</dt><dd>{{ fundProduct.riskLabel }}</dd></div></dl><p class="bank-dialog-warning">可能损失本金。申购后不能提前退出，实际收益到期后揭晓。</p></template>
-            <template v-if="mode === 'withdraw' && position"><div class="bank-withdraw-amount"><span>现在实际到账</span><strong>¤ {{ position.earlyWithdrawalAmount.toLocaleString('zh-CN') }}</strong></div><dl class="bank-dialog-summary"><div><dt>原存入本金</dt><dd>¤ {{ position.principal.toLocaleString('zh-CN') }}</dd></div><div><dt>提前支取损失</dt><dd class="is-loss">¤ {{ (position.principal - position.earlyWithdrawalAmount).toLocaleString('zh-CN') }}</dd></div></dl><p class="bank-dialog-warning">不再获得到期利息，确认后不可撤销。</p></template>
-            <p v-if="claimableCount" class="bank-amount-help">另有 {{ claimableCount }} 笔到期资产，将随本次操作一并兑付至钱包。</p>
+            <dl v-if="depositProduct" class="bank-dialog-summary"><div><dt>Доходность за срок</dt><dd>{{ depositProduct.interestLabel }}</dd></div><div v-if="estimatedMaturity !== null"><dt>Выплата в срок (с основной суммой)</dt><dd>¤ {{ estimatedMaturity.toLocaleString('zh-CN') }}</dd></div><div><dt>Досрочно</dt><dd>Основная сумма {{ depositProduct.earlyPenaltyLabel }}, без процентов</dd></div></dl>
+            <template v-if="fundProduct"><dl class="bank-dialog-summary"><div><dt>Диапазон дохода за срок</dt><dd>{{ fundProduct.returnLabel }}</dd></div><div><dt>Уровень риска</dt><dd>{{ fundProduct.riskLabel }}</dd></div></dl><p class="bank-dialog-warning">Возможна потеря основной суммы. После покупки нельзя выйти досрочно; фактический доход станет известен по истечении срока.</p></template>
+            <template v-if="mode === 'withdraw' && position"><div class="bank-withdraw-amount"><span>Фактически к получению сейчас</span><strong>¤ {{ position.earlyWithdrawalAmount.toLocaleString('zh-CN') }}</strong></div><dl class="bank-dialog-summary"><div><dt>Изначальная сумма вклада</dt><dd>¤ {{ position.principal.toLocaleString('zh-CN') }}</dd></div><div><dt>Потери при досрочном снятии</dt><dd class="is-loss">¤ {{ (position.principal - position.earlyWithdrawalAmount).toLocaleString('zh-CN') }}</dd></div></dl><p class="bank-dialog-warning">Проценты к сроку больше не начисляются; после подтверждения отменить нельзя.</p></template>
+            <p v-if="claimableCount" class="bank-amount-help">Ещё к получению активов: {{ claimableCount }}; они будут зачислены в кошелёк вместе с этой операцией.</p>
             <p v-if="disabledReason && !busy" class="bank-inline-error" role="status">{{ disabledReason }}</p>
             <p v-if="error" class="bank-inline-error" role="alert">{{ error }}</p>
-            <footer class="bank-dialog-actions"><button type="button" class="bank-secondary-button" :disabled="busy" autofocus @click="emit('cancel')">Назад</button><button type="submit" class="bank-primary-button" :disabled="!canSubmit">{{ busy ? '正在保存…' : mode === 'withdraw' ? '确认支取' : mode === 'fund-open' ? '确认申购' : '确认存入' }}</button></footer>
+            <footer class="bank-dialog-actions"><button type="button" class="bank-secondary-button" :disabled="busy" autofocus @click="emit('cancel')">Назад</button><button type="submit" class="bank-primary-button" :disabled="!canSubmit">{{ busy ? 'Сохранение…' : mode === 'withdraw' ? 'Подтвердить снятие' : mode === 'fund-open' ? 'Подтвердить покупку' : 'Подтвердить вклад' }}</button></footer>
         </form>
     </AppDialog>
 </template>

@@ -377,7 +377,7 @@ onBeforeUnmount(() => { unsubscribe(); clearTimeout(previewTimer); });
             <p v-if="errorMessage" class="fourth-wall-dialog-error" role="alert">{{ errorMessage }}</p>
             <footer>
                 <button type="button" :disabled="saving" @click="clearOpen = false">Отмена</button>
-                <button type="button" class="is-danger" :disabled="saving" @click="clearHistory">清空聊天</button>
+                <button type="button" class="is-danger" :disabled="saving" @click="clearHistory">Очистить чат</button>
             </footer>
         </AppDialog>
     </main>

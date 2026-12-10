@@ -24,7 +24,7 @@ export function decideEncounter(recent: readonly (EncounterOutcome | undefined)[
         return { schemaVersion: 1, encounter: { outcome: 'cooldown' } };
     }
     const roll = random();
-    if (!Number.isFinite(roll) || roll < 0 || roll >= 1) { throw new RangeError('随机源返回了无效值。'); }
+    if (!Number.isFinite(roll) || roll < 0 || roll >= 1) { throw new RangeError('Источник случайности вернул недопустимое значение.'); }
     const outcome = roll < 0.01 ? 'high' : roll < 0.04 ? 'medium' : roll < 0.09 ? 'low' : 'none';
     return { schemaVersion: 1, encounter: { outcome } };
 }

@@ -125,7 +125,7 @@ export function createDiceGenerationAdapter(enabled: () => boolean, frequency: (
             const inGroup = is_group_generating;
             const callController = new AbortController();
             const callSignal = inGroup ? wrapperSignal : callController.signal;
-            if (!callSignal) { throw new Error('本次群聊已结束，无法继续检定。'); }
+            if (!callSignal) { throw new Error('Групповой чат завершён; проверку продолжить нельзя.'); }
             let settle!: () => void;
             const settled = new Promise<void>(resolve => { settle = resolve; });
             const own: NonNullable<typeof intention> = { target, candidate, signal: callSignal, settled, received: false,
@@ -346,10 +346,10 @@ export function createDiceGenerationAdapter(enabled: () => boolean, frequency: (
                 console.error('[LittleWhiteBox] Dice check preparation failed', error);
                 clearPrompt();
                 if (own) {
-                    own.error = '暂时无法继续行动检定。';
+                    own.error = 'Продолжить проверку действий сейчас нельзя.';
                     abort(true);
                 } else if (observed) {
-                    observed.error = '本次未能进行行动检定。';
+                    observed.error = 'Проверка действия не выполнена.';
                     // A native Continue must not silently inject an older/absent result.
                     if (type === 'continue') { abort(true); }
                 }

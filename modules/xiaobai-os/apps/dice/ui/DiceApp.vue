@@ -9,13 +9,13 @@ const props = defineProps<XiaobaiOsAppProps>();
 const state = ref(props.initialState as DiceClientState);
 const busy = ref(false);
 const error = ref<{ type: string; message: string } | null>(null);
-const continuationNotice = '使用不支持预填充的模型时，请关闭「续写预填充」，并保留预设「实用提示词」里的「继续推进」内容（不能为空）。';
+const continuationNotice = 'Если модель не поддерживает предзаполнение, отключите «предзаполнение продолжения» и сохраните содержимое «Продолжить» в пресете «Служебные промпты» (оно не может быть пустым).';
 const frequencyChoices: Record<ActionCheckFrequency, { label: string; description: string }> = {
-    standard: { label: '标准', description: '有风险或阻力，且成败会改变后续的行动才检定。' },
-    active: { label: '积极', description: '日常小目标，以及效果、耗时和代价的不确定性也可检定。' },
+    standard: { label: 'Стандартная', description: 'Проверка только для действий с риском или сопротивлением, где успех или провал меняет дальнейший ход.' },
+    active: { label: 'Активная', description: 'Проверяются и небольшие повседневные цели, а также неопределённость эффекта, времени и цены.' },
 };
 const ruleChoices: Record<ActionCheckRule, { label: string; description: string }> = {
-    d20: { label: '通用 D20', description: '不需要人物数值，由情境决定难度。' },
+    d20: { label: 'Универсальный D20', description: 'Числа персонажа не нужны: сложность задаёт ситуация.' },
     coc7: { label: COC7_UI.rule, description: COC7_UI.description },
 };
 let unsubscribe = () => {};
@@ -42,7 +42,7 @@ async function send(type: string, payload: Record<string, unknown>, reportError 
         return mounted && response.result.chatIdentity === identity;
     } catch (cause) {
         if (mounted && reportError) { error.value = { type, message: cause instanceof HostRequestError && cause.code === 'app_request_failed'
-            ? cause.message : '操作未完成，请稍后重试。' }; }
+            ? cause.message : 'Операция не завершена, повторите позже.' }; }
         return false;
     }
     finally { if (mounted) { busy.value = false; } }
@@ -61,12 +61,12 @@ function clearSheetFailure() {
                     type="button" class="dice-switch" role="switch" aria-labelledby="dice-action-label" :aria-checked="state.actionChecksEnabled"
                     :disabled="busy" @click="send('dice/set-feature', { feature: 'actionChecksEnabled', enabled: !state.actionChecksEnabled })"
                 >
-                    <span aria-hidden="true" /><span class="dice-sr">{{ state.actionChecksEnabled ? '关闭' : '开启' }}</span>
+                    <span aria-hidden="true" /><span class="dice-sr">{{ state.actionChecksEnabled ? 'Выключить' : 'Включить' }}</span>
                 </button>
             </div>
-            <p class="dice-intro">当你尝试不确定的事——说服陌生人、翻越高墙、破译符文——由骰点裁决，而非 AI。</p>
+            <p class="dice-intro">Когда вы берётесь за нечто неопределённое — убедить незнакомца, перелезть через стену, расшифровать руну, — решает бросок, а не ИИ.</p>
             <fieldset v-if="state.actionChecksEnabled" class="dice-frequency" :disabled="busy" aria-describedby="dice-rule-description">
-                <legend>检定规则</legend>
+                <legend>Правила проверки</legend>
                 <div class="dice-frequency-options">
                     <button
                         v-for="(choice, rule) in ruleChoices" :key="rule" type="button" class="dice-frequency-option"
@@ -79,7 +79,7 @@ function clearSheetFailure() {
                 <p id="dice-rule-description" aria-live="polite">{{ ruleChoices[state.actionCheckRule].description }}</p>
             </fieldset>
             <fieldset v-if="state.actionChecksEnabled && state.actionCheckRule === 'd20'" class="dice-frequency" :disabled="busy" aria-describedby="dice-frequency-description">
-                <legend>检定频率</legend>
+                <legend>Частота проверок</legend>
                 <div class="dice-frequency-options">
                     <button
                         v-for="(choice, frequency) in frequencyChoices" :key="frequency" type="button" class="dice-frequency-option"
@@ -99,10 +99,10 @@ function clearSheetFailure() {
                 @confirmed="clearSheetFailure"
             />
             <aside class="dice-notice">
-                <p>请勿开启酒馆的「自动续写」。</p>
+                <p>Не включайте «автоматическое продолжение» в SillyTavern.</p>
                 <p>{{ continuationNotice }}</p>
-                <p>酒馆 1.14 / 1.15：点击检定的「继续」会发送输入框中尚未发送的文字。</p>
-                <p>功能开启期间，会自动创建「小白 OS · 行动检定显示」全局正则。</p>
+                <p>SillyTavern 1.14 / 1.15: нажатие «Продолжить» в проверке отправит ещё не отправленный текст из поля ввода.</p>
+                <p>Пока функция включена, автоматически создаётся глобальное регулярное выражение «小白 OS · отображение проверки действий».</p>
             </aside>
         </section>
         <section aria-labelledby="dice-encounter-label" class="dice-feature">
@@ -112,12 +112,12 @@ function clearSheetFailure() {
                     type="button" class="dice-switch" role="switch" aria-labelledby="dice-encounter-label" :aria-checked="state.encountersEnabled"
                     :disabled="busy" @click="send('dice/set-feature', { feature: 'encountersEnabled', enabled: !state.encountersEnabled })"
                 >
-                    <span aria-hidden="true" /><span class="dice-sr">{{ state.encountersEnabled ? '关闭' : '开启' }}</span>
+                    <span aria-hidden="true" /><span class="dice-sr">{{ state.encountersEnabled ? 'Выключить' : 'Включить' }}</span>
                 </button>
             </div>
-            <p>偶尔为剧情添一点变数，也可从已开启的世界背景与剧情记忆中寻找灵感。</p>
-            <p class="dice-rates">轻微 5% <span aria-hidden="true">·</span> 中等 3% <span aria-hidden="true">·</span> 重大 1%</p>
-            <p class="dice-cooldown">触发后，接下来的两次用户发言不会触发新遭遇。不额外调用模型。</p>
+            <p>Иногда добавляет в сюжет немного непредсказуемости; вдохновение можно искать и во включённом фоне мира, и в памяти сюжета.</p>
+            <p class="dice-rates">Слабая 5% <span aria-hidden="true">·</span> Средняя 3% <span aria-hidden="true">·</span> Сильная 1%</p>
+            <p class="dice-cooldown">После срабатывания следующие два сообщения пользователя не вызывают новых встреч. Дополнительных вызовов модели нет.</p>
         </section>
         <section v-if="error" class="dice-recovery" aria-live="polite">
             <p>{{ error.message }}</p>

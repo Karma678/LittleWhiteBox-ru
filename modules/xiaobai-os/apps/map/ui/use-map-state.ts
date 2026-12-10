@@ -51,7 +51,7 @@ export function useMapState(props: XiaobaiOsAppProps) {
         const text = error instanceof Error ? error.message : String(error);
         if (text.includes('聊天已切换')) {return '聊天已切换，请重新打开地图。';}
         if (action === 'adopt') {return '已保存版本暂时加载不了，当前修改还在，请稍后重试。';}
-        if (action === 'settings' || action === 'projection') {return '设置未能保存，请重试。';}
+        if (action === 'settings' || action === 'projection') {return 'Не удалось сохранить настройки, повторите.';}
         return '地图操作未完成，请稍后重试。';
     }
     async function request(endpoint: string, action: Action, extra: Record<string, unknown> = {}): Promise<void> {

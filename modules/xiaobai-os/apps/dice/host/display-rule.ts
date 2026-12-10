@@ -2,7 +2,7 @@ import { ACTION_CHECK_DISPLAY_PATTERN } from '../protocol/markup.js';
 
 export const DICE_DISPLAY_RULE_ID = 'xiaobai-os-dice-action-check-display';
 export const DICE_DISPLAY_RULE = Object.freeze({
-    id: DICE_DISPLAY_RULE_ID, scriptName: '小白 OS · 行动检定显示（自动管理）',
+    id: DICE_DISPLAY_RULE_ID, scriptName: '小白 OS · отображение проверки действий (управляется автоматически)',
     findRegex: `/${ACTION_CHECK_DISPLAY_PATTERN}/gm`, replaceString: '$1', trimStrings: [],
     placement: [2], disabled: false, markdownOnly: true, promptOnly: false,
     runOnEdit: false, substituteRegex: 0, minDepth: null, maxDepth: null,

@@ -51,14 +51,14 @@ function isUnconfirmedSave(error: unknown): boolean {
 function requireString(value: unknown, name: string): string {
     if (typeof value !== 'string' || !value || value !== value.trim()
         || Array.from(value).length > 200 || /[\u0000-\u001f\u007f-\u009f]/u.test(value)) {
-        throw new Error(`${name}无效`);
+        throw new Error(`${name}: недопустимое значение`);
     }
     return value;
 }
 
 function requireInteger(value: unknown, name: string, minimum = 0): number {
     if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < minimum) {
-        throw new Error(`${name}无效`);
+        throw new Error(`${name}: недопустимое значение`);
     }
     return value;
 }
@@ -215,7 +215,7 @@ export function createGameController({
     function serviceCommand(payload: UnknownRecord): GameServiceCommand {
         return {
             ...requireCas(payload),
-            actionId: requireString(payload.actionId, '操作标识'),
+            actionId: requireString(payload.actionId, 'Идентификатор операции'),
         };
     }
 

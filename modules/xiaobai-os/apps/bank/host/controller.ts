@@ -19,8 +19,8 @@ import { presentBankActivityPage, presentBankState } from './presentation.js';
 type UnknownRecord = Record<string, unknown>;
 const BANK_ACTIVITY_PAGE_SIZE = 50;
 const BANK_PREPARATION_ERRORS = Object.freeze({
-    invalid: '银行记录校验失败，原数据及钱包未改动。请检查数据后重试。',
-    unavailable: '银行数据暂时无法读取，请稍后重试。',
+    invalid: 'Проверка записей банка не пройдена: исходные данные и кошелёк не изменены. Проверьте данные и повторите.',
+    unavailable: 'Данные банка сейчас недоступны, повторите позже.',
 });
 
 interface BankActivation {
@@ -44,13 +44,13 @@ function isUnconfirmedSave(error: unknown): boolean {
 
 function requireString(value: unknown, name: string): string {
     const result = typeof value === 'string' ? value.trim() : '';
-    if (!result || Array.from(result).length > 200) {throw new Error(`${name}无效`);}
+    if (!result || Array.from(result).length > 200) {throw new Error(`${name}: недопустимое значение`);}
     return result;
 }
 
 function requireAmount(value: unknown): number {
     if (typeof value !== 'number' || !Number.isSafeInteger(value) || value <= 0) {
-        throw new Error('开户金额无效');
+        throw new Error('Недопустимая сумма открытия счёта');
     }
     return value;
 }
@@ -62,7 +62,7 @@ function requireCas(payload: UnknownRecord): { expectedRevision: number; expecte
         || typeof expectedEventId !== 'string' || expectedEventId !== expectedEventId.trim()
         || Array.from(expectedEventId).length > 200
         || (expectedRevision === 0) !== (expectedEventId === '')) {
-        throw new Error('银行状态版本无效');
+        throw new Error('Недопустимая версия состояния банка');
     }
     return { expectedRevision, expectedEventId };
 }
@@ -83,8 +83,8 @@ export function createBankController({
     const currentChatIdentity = () => 'user';
 
     function assertActivation(payload: UnknownRecord = {}): BankActivation {
-        if (!activation) {throw new Error('银行 APP 未激活');}
-        if (String(payload.chatIdentity || '') !== activation.chatIdentity) {throw new Error('银行页面已切换');}
+        if (!activation) {throw new Error('Приложение «Банк» не активировано');}
+        if (String(payload.chatIdentity || '') !== activation.chatIdentity) {throw new Error('Страница банка сменилась');}
         return activation;
     }
 
@@ -97,9 +97,9 @@ export function createBankController({
         if (!preparation || preparation.activation !== activation) {return next;}
         if (next.status === 'unconfirmed' || next.status === 'conflict') {return next;}
         if (preparation.error) {
-            return { ...next, status: 'blocked', statusLabel: '暂时不可用', message: preparation.error };
+            return { ...next, status: 'blocked', statusLabel: 'Временно недоступно', message: preparation.error };
         }
-        return { ...next, status: 'loading', statusLabel: '正在载入', message: '' };
+        return { ...next, status: 'loading', statusLabel: 'Загрузка', message: '' };
     }
 
     function buildState(chatIdentity: string): BankClientState {
@@ -112,7 +112,7 @@ export function createBankController({
     }
 
     function emitState(current = activation): BankClientState {
-        if (!current) {throw new Error('银行 APP 未激活');}
+        if (!current) {throw new Error('Приложение «Банк» не активировано');}
         return postState(current, buildState(current.chatIdentity));
     }
 
@@ -171,7 +171,7 @@ export function createBankController({
         command: () => Promise<T>,
         completed: (result: T) => R,
     ): Promise<R> {
-        if (busy) {throw new Error('已有银行操作正在处理');}
+        if (busy) {throw new Error('Уже выполняется операция банка');}
         busy = true;
         try {
             const result = await command();
@@ -200,17 +200,17 @@ export function createBankController({
         const payload = isRecord(message.payload) ? message.payload : {};
         const current = assertActivation(payload);
         if (message.type === 'bank/refresh') {
-            if (busy) {throw new Error('已有银行操作正在处理');}
+            if (busy) {throw new Error('Уже выполняется операция банка');}
             preparation = null;
             if (typeof bank.refreshCurrent === 'function') { await bank.refreshCurrent(); }
             await prepare();
             return emitState(current);
         }
         if (message.type === 'bank/records/load-more') {
-            if (busy) {throw new Error('已有银行操作正在处理');}
+            if (busy) {throw new Error('Уже выполняется операция банка');}
             const offset = payload.offset;
             if (typeof offset !== 'number' || !Number.isSafeInteger(offset) || offset < 1) {
-                throw new Error('银行记录游标无效');
+                throw new Error('Недопустимый указатель записей банка');
             }
             const page: BankActivityPageView = presentBankActivityPage(bank.readCurrent({
                 activityOffset: offset,
@@ -230,12 +230,12 @@ export function createBankController({
         }
         const base = {
             ...requireCas(payload),
-            actionId: requireString(payload.actionId, '操作标识'),
+            actionId: requireString(payload.actionId, 'Идентификатор операции'),
         };
         if (message.type === 'bank/deposit/open') {
             const input: BankOpenDepositCommand = {
                 ...base,
-                productId: requireString(payload.productId, '存单产品') as BankOpenDepositCommand['productId'],
+                productId: requireString(payload.productId, 'Продукт вклада') as BankOpenDepositCommand['productId'],
                 amount: requireAmount(payload.amount),
             };
             return writeState(current, payload, () => bank.openDeposit(input));
@@ -243,14 +243,14 @@ export function createBankController({
         if (message.type === 'bank/deposit/withdraw') {
             const input: BankWithdrawDepositCommand = {
                 ...base,
-                positionId: requireString(payload.positionId, '存单头寸'),
+                positionId: requireString(payload.positionId, 'Позиция вклада'),
             };
             return writeState(current, payload, () => bank.withdrawDeposit(input));
         }
         if (message.type === 'bank/fund/open') {
             const input: BankOpenFundCommand = {
                 ...base,
-                productId: requireString(payload.productId, '理财产品') as BankOpenFundCommand['productId'],
+                productId: requireString(payload.productId, 'Инвестиционный продукт') as BankOpenFundCommand['productId'],
                 amount: requireAmount(payload.amount),
             };
             return writeState(current, payload, () => bank.openFund(input));
@@ -259,7 +259,7 @@ export function createBankController({
             const input: BankSettleDueCommand = base;
             return writeState(current, payload, () => bank.settleDue(input));
         }
-        throw new Error('未知的银行操作');
+        throw new Error('Неизвестная операция банка');
     }
 
     function handleExternalState(): void {

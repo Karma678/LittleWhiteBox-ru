@@ -5,10 +5,10 @@ export const DIALOGUE_COPY = Object.freeze({
     affection: '好感', context: 'Контекст', close: 'Закрыть', loading: '正在读取人物资料',
     retry: 'Прочитать заново', rawReply: '查看回复原文',
     reloadArtwork: '重新加载人物画面',
-    older: '查看更早消息', newer: '查看后续消息', latest: '回到最新',
+    older: '查看更早消息', newer: '查看后续消息', latest: 'К последним',
     regenerate: 'Сгенерировать заново', retrySend: '重试发送', sendFailed: '未完成回复，原消息已保留。', continue: 'Продолжить',
     phases: {
-        preparing: 'Подготовка', summarizing: '整理记忆中', waiting: '等待响应', thinking: '思考中',
+        preparing: 'Подготовка', summarizing: '整理记忆中', waiting: 'Ожидание ответа', thinking: 'Размышляет',
         replying: '生成回复中', saving: '保存回复中', stopping: 'Останавливаем',
     } satisfies Record<ConversationPhase, string>,
     elapsed: (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`,

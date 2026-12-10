@@ -10,7 +10,7 @@ import type { DiceResults } from './results.js';
 
 export interface RerollTarget { body: string; records: unknown }
 export const DICE_SAVE_RETRY_DELAYS = [300, 600, 1000] as const;
-const REROLL_TRANSACTION_TITLE = '骰子重掷';
+const REROLL_TRANSACTION_TITLE = 'Переброс костей';
 
 /** A delivered roll never waits for accounting. Only this page's short retry owns the candidate. */
 export function createDiceRerollService<T extends RerollTarget>(store: PartitionStore<DiceData>, files: XiaobaiOsFileControls,

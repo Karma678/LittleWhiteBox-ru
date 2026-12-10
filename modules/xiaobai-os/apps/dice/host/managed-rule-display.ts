@@ -18,7 +18,7 @@ export function showDiceDisplayRule(document: Document): void {
     name.className = 'regex_script_name flex1'; name.textContent = DICE_DISPLAY_RULE.scriptName;
     const status = document.createElement('span');
     status.className = 'fa-solid fa-lock'; status.setAttribute('role', 'img');
-    status.setAttribute('aria-label', '已启用，由 Dice 自动管理'); status.title = '已启用，由 Dice 自动管理';
+    status.setAttribute('aria-label', 'Включено, управляется Dice автоматически'); status.title = 'Включено, управляется Dice автоматически';
     row.append(name, status);
     existing?.remove(); list.prepend(row);
 }

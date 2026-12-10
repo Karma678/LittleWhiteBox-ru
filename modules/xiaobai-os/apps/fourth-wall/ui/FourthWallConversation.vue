@@ -173,7 +173,7 @@ watch(() => [props.generation.text, props.generation.thinking, props.generation.
             <span v-else class="fourth-wall-avatar is-placeholder" />
             <div class="fourth-wall-message-stack">
                 <details v-if="generation.thinking" class="fourth-wall-thinking" open>
-                    <summary>思考中</summary><div>{{ generation.thinking }}</div>
+                    <summary>Размышляет</summary><div>{{ generation.thinking }}</div>
                 </details>
                 <div class="fourth-wall-bubble">
                     <FourthWallContent v-if="generation.text" :content="streamingContent" />

@@ -243,8 +243,8 @@ onBeforeUnmount(() => {
         <div v-if="state.message || errorMessage || successMessage" class="shop-notice-area">
             <aside v-if="state.message || errorMessage" class="shop-notice" :class="{ 'is-error': errorMessage || state.status === 'blocked' || state.status === 'conflict' }" role="status">
                 <p>{{ errorMessage || state.message }}</p>
-                <button v-if="requiresConfirmation" type="button" :disabled="refreshing || actionBusy" @click="confirmSave">{{ refreshing ? '正在检查…' : '检查保存' }}</button>
-                <button v-else-if="state.status === 'blocked' || errorMessage" type="button" :disabled="refreshDisabled" @click="refresh">{{ refreshing ? '正在读取…' : '重新加载' }}</button>
+                <button v-if="requiresConfirmation" type="button" :disabled="refreshing || actionBusy" @click="confirmSave">{{ refreshing ? 'Проверка…' : 'Проверить сохранение' }}</button>
+                <button v-else-if="state.status === 'blocked' || errorMessage" type="button" :disabled="refreshDisabled" @click="refresh">{{ refreshing ? 'Чтение…' : 'Перезагрузить' }}</button>
             </aside>
             <div v-if="successMessage" class="shop-success" role="status"><ShopIcon name="check" /><span>{{ successMessage }}</span><button type="button" class="shop-icon-button" aria-label="关闭成功提示" @click="successMessage = ''"><ShopIcon name="close" /></button></div>
         </div>

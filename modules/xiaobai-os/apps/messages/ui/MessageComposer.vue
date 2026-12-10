@@ -39,13 +39,13 @@ function keydown(event: KeyboardEvent) {
         <div v-if="draft.image" class="messages-attachment-preview">
             <img :src="draft.image.dataUrl" :alt="draft.image.name">
             <span><strong>待发送的图片</strong><small>{{ draft.image.name }}</small></span>
-            <button type="button" class="messages-icon-button" aria-label="移除图片" :disabled="sending || reading" @click="remove"><MessageIcon name="close" /></button>
+            <button type="button" class="messages-icon-button" aria-label="Убрать картинку" :disabled="sending || reading" @click="remove"><MessageIcon name="close" /></button>
         </div>
         <p v-if="draft.image" class="messages-composer-hint">图片将随消息发送，需要当前模型支持看图。</p>
         <p v-if="reading || error" class="messages-composer-hint" role="status">{{ reading ? '正在读取图片…' : error }}</p>
         <p v-if="waitingFor" class="messages-composer-wait" role="status">正在等待 {{ waitingFor }} 的回复。可以先写好，稍后发送。</p>
         <div class="messages-composer-line">
-            <button type="button" class="messages-icon-button messages-attach" aria-label="选择图片" :disabled="sending || reading" @click="fileInput?.click()"><MessageIcon name="plus" /></button>
+            <button type="button" class="messages-icon-button messages-attach" aria-label="Выбрать картинку" :disabled="sending || reading" @click="fileInput?.click()"><MessageIcon name="plus" /></button>
             <textarea v-model="text" rows="1" maxlength="4000" enterkeyhint="enter" :placeholder="draft.image ? '给图片配句话…' : '说点什么…'" aria-label="Содержимое сообщения" :disabled="sending" @keydown="keydown" @compositionstart="composing = true" @compositionend="composing = false" />
             <button class="messages-send" type="submit" :disabled="disabled || reading || (!text.trim() && !draft.image)" aria-label="Отправить"><MessageIcon name="send" /></button>
         </div>

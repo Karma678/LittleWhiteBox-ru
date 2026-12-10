@@ -31,7 +31,7 @@ function closePositionLegs(activity: BankActivity): BankLeg[] {
             toAccountId: escrow,
             amount: activity.payout - activity.amountIn,
             kind: 'bank_position_profit',
-            title: '银行收益补足',
+            title: 'Доплата дохода банка',
         });
     }
     if (activity.payout > 0) {
@@ -40,7 +40,7 @@ function closePositionLegs(activity: BankActivity): BankLeg[] {
             toAccountId: 'player',
             amount: activity.payout,
             kind: 'bank_position_payout',
-            title: '银行头寸结算',
+            title: 'Расчёт позиции банка',
         });
     }
     if (activity.payout < activity.amountIn) {
@@ -49,7 +49,7 @@ function closePositionLegs(activity: BankActivity): BankLeg[] {
             toAccountId: 'system:sink',
             amount: activity.amountIn - activity.payout,
             kind: 'bank_position_loss',
-            title: '银行亏损核销',
+            title: 'Списание убытка банка',
         });
     }
     return legs;
@@ -69,7 +69,7 @@ export function buildBankEconomyLegs(event: BankEvent): EconomyActionLeg[] {
             toAccountId: `${BANK_ESCROW_PREFIX}${event.command.positionId}`,
             amount: event.command.amount,
             kind: 'bank_position_open',
-            title: '银行头寸开立',
+            title: 'Открытие позиции банка',
         });
     }
     return legs.map((leg, index) => ({

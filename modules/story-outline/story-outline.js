@@ -323,7 +323,7 @@ function getOutlineStore() {
     if (!chat_metadata) return null;
     const ext = chat_metadata.extensions ||= {}, lwb = ext[EXT_ID] ||= {};
     return lwb.storyOutline ||= {
-        mapData: null, stage: 0, deviationScore: 0, simulationTarget: 5, playerLocation: '家',
+        mapData: null, stage: 0, deviationScore: 0, simulationTarget: 5, playerLocation: 'Дом',
         outlineData: { meta: null, world: null, outdoor: null, indoor: null, sceneSetup: null, strangers: null, contacts: null },
         dataChecked: { meta: true, world: true, outdoor: true, indoor: true, sceneSetup: true, strangers: false, contacts: false, characterContactSms: false }
     };
@@ -526,7 +526,7 @@ function ensurePrompt() {
     if (!promptManager) return false;
     let prompt = promptManager.getPromptById(STORY_OUTLINE_ID);
     if (!prompt) {
-        promptManager.addPrompt({ identifier: STORY_OUTLINE_ID, name: '剧情地图', role: 'system', content: '', system_prompt: false, marker: false, extension: true }, STORY_OUTLINE_ID);
+        promptManager.addPrompt({ identifier: STORY_OUTLINE_ID, name: 'Карта сюжета', role: 'system', content: '', system_prompt: false, marker: false, extension: true }, STORY_OUTLINE_ID);
         prompt = promptManager.getPromptById(STORY_OUTLINE_ID);
     }
     const char = promptManager.activeCharacter;
@@ -596,7 +596,7 @@ function sendSettings() {
     postFrame({
         type: "LOAD_SETTINGS", globalSettings: getGlobalSettings(), commSettings: getCommSettings(),
         stage: store?.stage ?? 0, deviationScore: store?.deviationScore ?? 0,
-        simulationTarget: store?.simulationTarget ?? 5, playerLocation: store?.playerLocation ?? '家',
+        simulationTarget: store?.simulationTarget ?? 5, playerLocation: store?.playerLocation ?? 'Дом',
         dataChecked: store?.dataChecked || {}, outlineData: store?.outlineData || {}, promptConfig: getPromptConfigPayload?.(),
         characterCardName: charName, characterCardDescription: charDesc,
         characterContactSmsHistory: getCharSmsHistory()
@@ -613,7 +613,7 @@ function sendSimStateOnly() {
         stage: store?.stage ?? 0,
         deviationScore: store?.deviationScore ?? 0,
         simulationTarget: store?.simulationTarget ?? 5,
-        playerLocation: store?.playerLocation ?? '家',
+        playerLocation: store?.playerLocation ?? 'Дом',
     });
 }
 
@@ -676,7 +676,7 @@ function tickSimCountdown(store) {
     saveMetadataDebounced?.();
     sendSimStateOnly();
     if (prev > 0 && next <= 0) {
-        try { observeBackgroundTask(processCommands?.('/echo 该进行世界推演啦！'), { source: "modules/story-outline/story-outline.js", operation: "tickSimCountdown" }); } catch (caughtError) { console.warn({ source: import.meta.url, operation: "tickSimCountdown" }, caughtError); }
+        try { observeBackgroundTask(processCommands?.('/echo Пора запускать симуляцию мира!'), { source: "modules/story-outline/story-outline.js", operation: "tickSimCountdown" }); } catch (caughtError) { console.warn({ source: import.meta.url, operation: "tickSimCountdown" }, caughtError); }
     }
 }
 
@@ -709,18 +709,18 @@ function normalizeStep2Maps(data) {
 
 async function handleCheckUid({ uid, requestId }) {
     const num = parseInt(uid, 10);
-    if (!uid?.trim() || isNaN(num)) return replyErr("CHECK_WORLDBOOK_UID_RESULT", requestId, isNaN(num) ? 'UID必须是数字' : '请输入有效的UID');
+    if (!uid?.trim() || isNaN(num)) return replyErr("CHECK_WORLDBOOK_UID_RESULT", requestId, isNaN(num) ? 'UID должен быть числом' : 'Введите действительный UID');
     const books = await getCharWorldbooks();
-    if (!books.length) return replyErr("CHECK_WORLDBOOK_UID_RESULT", requestId, '当前角色卡没有绑定世界书');
+    if (!books.length) return replyErr("CHECK_WORLDBOOK_UID_RESULT", requestId, 'К текущей карточке персонажа не привязан лорбук');
     for (const book of books) {
         const data = await loadWorldInfo(book), entry = data?.entries?.[num];
         if (entry) {
             const keys = Array.isArray(entry.key) ? entry.key : [];
-            if (!keys.length) return replyErr("CHECK_WORLDBOOK_UID_RESULT", requestId, `在「${book}」中找到条目 UID ${uid}，但没有主要关键字`);
+            if (!keys.length) return replyErr("CHECK_WORLDBOOK_UID_RESULT", requestId, `В «${book}» найдена запись UID ${uid}, но у неё нет основных ключевых слов`);
             return reply("CHECK_WORLDBOOK_UID_RESULT", requestId, { primaryKeys: keys, worldbook: book, comment: entry.comment || '' });
         }
     }
-    replyErr("CHECK_WORLDBOOK_UID_RESULT", requestId, `在角色卡绑定的世界书中未找到 UID 为 ${uid} 的条目`);
+    replyErr("CHECK_WORLDBOOK_UID_RESULT", requestId, `В лорбуке карточки персонажа не найдена запись с UID ${uid}`);
 }
 
 async function handleSendSms({ requestId, contactName, worldbookUid, userMessage, chatHistory, summarizedCount }) {
@@ -748,8 +748,8 @@ async function handleSendSms({ requestId, contactName, worldbookUid, userMessage
 
         const msgs = buildSmsMessages(getCommonPromptVars({ contactName, userName, smsHistoryContent: buildSmsHistoryContent(histText), userMessage, characterContent: charContent }));
         const parsed = await callLLMJson({ messages: msgs, validate: V.sms });
-        reply('SMS_RESULT', requestId, parsed?.reply ? { reply: parsed.reply } : { error: '生成回复失败，请调整重试' });
-    } catch (e) { replyErr('SMS_RESULT', requestId, `生成失败: ${e.message}`); }
+        reply('SMS_RESULT', requestId, parsed?.reply ? { reply: parsed.reply } : { error: 'Не удалось создать ответ — измените запрос и повторите' });
+    } catch (e) { replyErr('SMS_RESULT', requestId, `Не удалось создать: ${e.message}`); }
 }
 
 async function handleLoadSmsHistory({ worldbookUid }) {
@@ -780,13 +780,13 @@ async function handleCompressSms({ requestId, worldbookUid, messages, contactNam
         if (worldbookUid === CHAR_CARD_UID) {
             const h = getCharSmsHistory(); existSum = h?.summaries || {};
             const keep = 4, toEnd = Math.max(sc, (messages?.length || 0) - keep);
-            if (toEnd <= sc) return replyErr('COMPRESS_SMS_RESULT', requestId, '没有足够的新消息需要总结');
-            const toSum = (messages || []).slice(sc, toEnd); if (toSum.length < 2) return replyErr('COMPRESS_SMS_RESULT', requestId, '需要至少2条消息才能进行总结');
+            if (toEnd <= sc) return replyErr('COMPRESS_SMS_RESULT', requestId, 'Нет достаточно новых сообщений для сводки');
+            const toSum = (messages || []).slice(sc, toEnd); if (toSum.length < 2) return replyErr('COMPRESS_SMS_RESULT', requestId, 'Для сводки нужно не меньше 2 сообщений');
             const convText = toSum.map(m => `${m.type === 'sent' ? userName : contactName}：${m.text}`).join('\n');
             const sumKeys = Object.keys(existSum).filter(k => k !== '_count').sort((a, b) => a - b);
             const existText = sumKeys.map(k => `${k}. ${existSum[k]}`).join('\n');
             const parsed = await callLLMJson({ messages: buildSummaryMessages(getCommonPromptVars({ existingSummaryContent: buildExistingSummaryContent(existText), conversationText: convText })), validate: V.sum });
-            const sum = parsed?.summary?.trim?.(); if (!sum) return replyErr('COMPRESS_SMS_RESULT', requestId, 'ECHO：总结生成出错，请重试');
+            const sum = parsed?.summary?.trim?.(); if (!sum) return replyErr('COMPRESS_SMS_RESULT', requestId, 'ECHO: не удалось создать сводку, повторите попытку');
             const nextK = Math.max(0, ...Object.keys(existSum).filter(k => k !== '_count').map(k => parseInt(k, 10)).filter(n => !isNaN(n))) + 1;
             existSum[String(nextK)] = sum;
             if (h) { h.messages = Array.isArray(messages) ? messages : (h.messages || []); h.summarizedCount = toEnd; h.summaries = existSum; saveMetadataDebounced?.(); }
@@ -797,13 +797,13 @@ async function handleCompressSms({ requestId, worldbookUid, messages, contactNam
         if (e?.entry) { const c = e.entry.content || '', [s, ed] = [c.indexOf('[SMS_HISTORY_START]'), c.indexOf('[SMS_HISTORY_END]')]; if (s !== -1 && ed !== -1) { const p = safe(() => JSON.parse(c.substring(s + 19, ed).trim())); const si = p?.find?.(i => typeof i === 'string' && i.startsWith('SMS_summary:')); if (si) existSum = safe(() => JSON.parse(si.substring(12))) || {}; } }
 
         const keep = 4, toEnd = Math.max(sc, messages.length - keep);
-        if (toEnd <= sc) return replyErr('COMPRESS_SMS_RESULT', requestId, '没有足够的新消息需要总结');
-        const toSum = messages.slice(sc, toEnd); if (toSum.length < 2) return replyErr('COMPRESS_SMS_RESULT', requestId, '需要至少2条消息才能进行总结');
+        if (toEnd <= sc) return replyErr('COMPRESS_SMS_RESULT', requestId, 'Нет достаточно новых сообщений для сводки');
+        const toSum = messages.slice(sc, toEnd); if (toSum.length < 2) return replyErr('COMPRESS_SMS_RESULT', requestId, 'Для сводки нужно не меньше 2 сообщений');
         const convText = toSum.map(m => `${m.type === 'sent' ? userName : contactName}：${m.text}`).join('\n');
         const sumKeys = Object.keys(existSum).filter(k => k !== '_count').sort((a, b) => a - b);
         const existText = sumKeys.map(k => `${k}. ${existSum[k]}`).join('\n');
         const parsed = await callLLMJson({ messages: buildSummaryMessages(getCommonPromptVars({ existingSummaryContent: buildExistingSummaryContent(existText), conversationText: convText })), validate: V.sum });
-        const sum = parsed?.summary?.trim?.(); if (!sum) return replyErr('COMPRESS_SMS_RESULT', requestId, 'ECHO：总结生成出错，请重试');
+        const sum = parsed?.summary?.trim?.(); if (!sum) return replyErr('COMPRESS_SMS_RESULT', requestId, 'ECHO: не удалось создать сводку, повторите попытку');
         const newSc = toEnd;
 
         if (e) {
@@ -817,7 +817,7 @@ async function handleCompressSms({ requestId, worldbookUid, messages, contactNam
             en.content = c.trim(); await saveWorldInfo(bookName, worldData);
         }
         reply('COMPRESS_SMS_RESULT', requestId, { summary: sum, newSummarizedCount: newSc });
-    } catch (e) { replyErr('COMPRESS_SMS_RESULT', requestId, `压缩失败: ${e.message}`); }
+    } catch (e) { replyErr('COMPRESS_SMS_RESULT', requestId, `Не удалось сжать сводку: ${e.message}`); }
 }
 
 async function handleCheckStrangerWb({ requestId, strangerName }) {
@@ -829,32 +829,32 @@ async function handleGenNpc({ requestId, strangerName, strangerInfo, npcType = '
     try {
         const comm = getCommSettings();
         const ctx = getContext(), char = ctx.characters?.[ctx.characterId];
-        if (!char) return replyErr('GENERATE_NPC_RESULT', requestId, '未找到当前角色卡');
+        if (!char) return replyErr('GENERATE_NPC_RESULT', requestId, 'Текущая карточка персонажа не найдена');
         const primary = char.data?.extensions?.world;
-        if (!primary || !world_names?.includes(primary)) return replyErr('GENERATE_NPC_RESULT', requestId, '角色卡未绑定世界书，请先绑定世界书');
+        if (!primary || !world_names?.includes(primary)) return replyErr('GENERATE_NPC_RESULT', requestId, 'К карточке персонажа не привязан лорбук — сначала привяжите его');
         const vars = getCommonPromptVars({ strangerName, strangerInfo: strangerInfo || '(无描述)' });
         const msgs = npcType === 'importantNpc'
             ? buildImportantNpcGenerationMessages(vars)
             : buildNpcGenerationMessages(vars);
         const npc = await callLLMJson({ messages: msgs, validate: V.npc });
-        if (!npc?.name) return replyErr('GENERATE_NPC_RESULT', requestId, 'NPC 生成失败：无法解析 JSON 数据');
-        const wd = await loadWorldInfo(primary); if (!wd) return replyErr('GENERATE_NPC_RESULT', requestId, `无法加载世界书: ${primary}`);
+        if (!npc?.name) return replyErr('GENERATE_NPC_RESULT', requestId, 'Не удалось создать NPC: не удалось разобрать JSON');
+        const wd = await loadWorldInfo(primary); if (!wd) return replyErr('GENERATE_NPC_RESULT', requestId, `Не удалось загрузить лорбук: ${primary}`);
         const { createWorldInfoEntry } = await import("../../../../../world-info.js");
-        const newE = createWorldInfoEntry(primary, wd); if (!newE) return replyErr('GENERATE_NPC_RESULT', requestId, '创建世界书条目失败');
+        const newE = createWorldInfoEntry(primary, wd); if (!newE) return replyErr('GENERATE_NPC_RESULT', requestId, 'Не удалось создать запись лорбука');
         Object.assign(newE, { key: npc.aliases || [npc.name], comment: npc.name, content: formatNpcToWorldbookContent(npc), constant: false, selective: true, disable: false, position: typeof comm.npcPosition === 'number' ? comm.npcPosition : 0, order: typeof comm.npcOrder === 'number' ? comm.npcOrder : 100 });
         await saveWorldInfo(primary, wd, true);
         reply('GENERATE_NPC_RESULT', requestId, { success: true, npcData: npc, worldbookUid: String(newE.uid), worldbook: primary });
-    } catch (e) { replyErr('GENERATE_NPC_RESULT', requestId, `生成失败: ${e.message}`); }
+    } catch (e) { replyErr('GENERATE_NPC_RESULT', requestId, `Не удалось создать: ${e.message}`); }
 }
 
 async function handleExtractStrangers({ requestId, existingContacts, existingStrangers }) {
     try {
         const msgs = buildExtractStrangersMessages(getCommonPromptVars({ existingContacts: existingContacts || [], existingStrangers: existingStrangers || [] }));
         const data = await callLLMJson({ messages: msgs, isArray: true, validate: V.arr });
-        if (!Array.isArray(data)) return replyErr('EXTRACT_STRANGERS_RESULT', requestId, '提取失败：无法解析 JSON 数据');
+        if (!Array.isArray(data)) return replyErr('EXTRACT_STRANGERS_RESULT', requestId, 'Не удалось извлечь: не удалось разобрать JSON');
         const strangers = data.filter(s => s?.name).map(s => ({ name: s.name, avatar: s.name[0] || '?', color: '#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0'), location: s.location || 'Неизвестно', info: s.info || '' }));
         reply('EXTRACT_STRANGERS_RESULT', requestId, { success: true, strangers });
-    } catch (e) { replyErr('EXTRACT_STRANGERS_RESULT', requestId, `提取失败: ${e.message}`); }
+    } catch (e) { replyErr('EXTRACT_STRANGERS_RESULT', requestId, `Не удалось извлечь: ${e.message}`); }
 }
 
 async function handleSceneSwitch({ requestId, prevLocationName, prevLocationInfo, targetLocationName, targetLocationType, targetLocationInfo, playerAction }) {
@@ -862,12 +862,12 @@ async function handleSceneSwitch({ requestId, prevLocationName, prevLocationInfo
         const store = getOutlineStore();
         const msgs = buildSceneSwitchMessages(getCommonPromptVars({ prevLocationName: prevLocationName || '未知地点', prevLocationInfo: prevLocationInfo || '', targetLocationName: targetLocationName || '未知地点', targetLocationType: targetLocationType || 'sub', targetLocationInfo: targetLocationInfo || '', playerAction: playerAction || '' }));
         const data = await callLLMJson({ messages: msgs, validate: V.scene });
-        if (!data || !V.scene(data)) return replyErr('SCENE_SWITCH_RESULT', requestId, '场景生成失败：无法解析 JSON 数据');
+        if (!data || !V.scene(data)) return replyErr('SCENE_SWITCH_RESULT', requestId, 'Не удалось создать сцену: не удалось разобрать JSON');
         const delta = data.review?.deviation?.score_delta || 0, old = store?.deviationScore || 0, newS = Math.min(100, Math.max(0, old + delta));
         if (store) { store.deviationScore = newS; tickSimCountdown(store); }
         const lm = data.local_map || data.scene_setup?.local_map || null;
         reply('SCENE_SWITCH_RESULT', requestId, { success: true, sceneData: { review: data.review, localMap: lm, strangers: [], scoreDelta: delta, newScore: newS } });
-    } catch (e) { replyErr('SCENE_SWITCH_RESULT', requestId, `场景切换失败: ${e.message}`); }
+    } catch (e) { replyErr('SCENE_SWITCH_RESULT', requestId, `Не удалось сменить сцену: ${e.message}`); }
 }
 
 async function handleExecSlash({ command }) {
@@ -885,19 +885,19 @@ async function handleSendInvite({ requestId, contactName, contactUid, targetLoca
         if (contactUid) { const es = Object.values(world_info?.entries || world_info || {}); charC = es.find(e => e.uid?.toString() === contactUid.toString())?.content || ''; }
         const msgs = buildInviteMessages(getCommonPromptVars({ contactName, userName: name1 || '{{user}}', targetLocation, smsHistoryContent: buildSmsHistoryContent(smsHistory || ''), characterContent: charC }));
         const data = await callLLMJson({ messages: msgs, validate: V.inv });
-        if (typeof data?.invite !== 'boolean') return replyErr('SEND_INVITE_RESULT', requestId, '邀请处理失败：无法解析 JSON 数据');
+        if (typeof data?.invite !== 'boolean') return replyErr('SEND_INVITE_RESULT', requestId, 'Не удалось обработать приглашение: не удалось разобрать JSON');
         reply('SEND_INVITE_RESULT', requestId, { success: true, inviteData: { accepted: data.invite, reply: data.reply, targetLocation } });
-    } catch (e) { replyErr('SEND_INVITE_RESULT', requestId, `邀请处理失败: ${e.message}`); }
+    } catch (e) { replyErr('SEND_INVITE_RESULT', requestId, `Не удалось обработать приглашение: ${e.message}`); }
 }
 
 async function handleGenLocalMap({ requestId, outdoorDescription }) {
     try {
         const msgs = buildLocalMapGenMessages(getCommonPromptVars({ outdoorDescription: outdoorDescription || '' }));
         const data = await callLLMJson({ messages: msgs, validate: V.lm });
-        if (!data?.inside) return replyErr('GENERATE_LOCAL_MAP_RESULT', requestId, '局部地图生成失败：无法解析 JSON 数据');
+        if (!data?.inside) return replyErr('GENERATE_LOCAL_MAP_RESULT', requestId, 'Не удалось создать локальную карту: не удалось разобрать JSON');
         tickSimCountdown(getOutlineStore());
         reply('GENERATE_LOCAL_MAP_RESULT', requestId, { success: true, localMapData: data.inside });
-    } catch (e) { replyErr('GENERATE_LOCAL_MAP_RESULT', requestId, `局部地图生成失败: ${e.message}`); }
+    } catch (e) { replyErr('GENERATE_LOCAL_MAP_RESULT', requestId, `Не удалось создать локальную карту: ${e.message}`); }
 }
 
 async function handleRefreshLocalMap({ requestId, locationName, currentLocalMap, outdoorDescription }) {
@@ -905,10 +905,10 @@ async function handleRefreshLocalMap({ requestId, locationName, currentLocalMap,
         const store = getOutlineStore();
         const msgs = buildLocalMapRefreshMessages(getCommonPromptVars({ locationName: locationName || store?.playerLocation || '未知地点', locationInfo: currentLocalMap?.description || '', currentLocalMap: currentLocalMap || null, outdoorDescription: outdoorDescription || '' }));
         const data = await callLLMJson({ messages: msgs, validate: V.lm });
-        if (!data?.inside) return replyErr('REFRESH_LOCAL_MAP_RESULT', requestId, '局部地图刷新失败：无法解析 JSON 数据');
+        if (!data?.inside) return replyErr('REFRESH_LOCAL_MAP_RESULT', requestId, 'Не удалось обновить локальную карту: не удалось разобрать JSON');
         tickSimCountdown(store);
         reply('REFRESH_LOCAL_MAP_RESULT', requestId, { success: true, localMapData: data.inside });
-    } catch (e) { replyErr('REFRESH_LOCAL_MAP_RESULT', requestId, `局部地图刷新失败: ${e.message}`); }
+    } catch (e) { replyErr('REFRESH_LOCAL_MAP_RESULT', requestId, `Не удалось обновить локальную карту: ${e.message}`); }
 }
 
 async function handleGenLocalScene({ requestId, locationName, locationInfo }) {
@@ -916,13 +916,13 @@ async function handleGenLocalScene({ requestId, locationName, locationInfo }) {
         const store = getOutlineStore();
         const msgs = buildLocalSceneGenMessages(getCommonPromptVars({ locationName: locationName || store?.playerLocation || '未知地点', locationInfo: locationInfo || '' }));
         const data = await callLLMJson({ messages: msgs, validate: V.lscene });
-        if (!data || !V.lscene(data)) return replyErr('GENERATE_LOCAL_SCENE_RESULT', requestId, '局部剧情生成失败：无法解析 JSON 数据');
+        if (!data || !V.lscene(data)) return replyErr('GENERATE_LOCAL_SCENE_RESULT', requestId, 'Не удалось создать локальный сюжет: не удалось разобрать JSON');
         tickSimCountdown(store);
         const ssf = data.side_story || null;
         const intro = (ssf?.Incident || '').trim();
         const ss = ssf ? { Facade: ssf.Facade || '', Undercurrent: ssf.Undercurrent || '' } : null;
         reply('GENERATE_LOCAL_SCENE_RESULT', requestId, { success: true, sceneSetup: { sideStory: ss, review: data.review || null }, introduce: intro, loc: locationName });
-    } catch (e) { replyErr('GENERATE_LOCAL_SCENE_RESULT', requestId, `局部剧情生成失败: ${e.message}`); }
+    } catch (e) { replyErr('GENERATE_LOCAL_SCENE_RESULT', requestId, `Не удалось создать локальный сюжет: ${e.message}`); }
 }
 
 async function handleGenWorld({ requestId, playerRequests }) {
@@ -979,60 +979,60 @@ async function handleGenWorld({ requestId, playerRequests }) {
             const msgs = buildWorldGenStep2Messages(getCommonPromptVars({ playerRequests, mode: 'assist' }));
             let wd = await callLLMJson({ messages: msgs, validate: V.wga });
             wd = normalizeStep2Maps(wd);
-            if (!wd?.maps?.outdoor || !Array.isArray(wd.maps.outdoor.nodes)) return replyErr('GENERATE_WORLD_RESULT', requestId, '生成失败：返回数据缺少地图节点');
+            if (!wd?.maps?.outdoor || !Array.isArray(wd.maps.outdoor.nodes)) return replyErr('GENERATE_WORLD_RESULT', requestId, 'Не удалось создать: в ответе нет узлов карты');
             if (store) { Object.assign(store, { stage: 0, deviationScore: 0, simulationTarget: randRange(3, 7) }); store.outlineData = { ...wd }; saveMetadataDebounced?.(); sendSimStateOnly(); }
             return reply('GENERATE_WORLD_RESULT', requestId, { success: true, worldData: wd });
         }
 
         // Step 1
-        postFrame({ type: 'GENERATE_WORLD_STATUS', requestId, message: '正在构思世界大纲 (Step 1/2)...' });
+        postFrame({ type: 'GENERATE_WORLD_STATUS', requestId, message: 'Продумываем план мира (Step 1/2)...' });
         const s1m = buildWorldGenStep1Messages(getCommonPromptVars({ playerRequests }));
         const s1d = normalizeStep1Data(await callLLMJson({ messages: s1m, validate: V.wg1 }));
 
         // 简化验证 - 只要有基本数据就行
         if (!s1d?.meta) {
-            return replyErr('GENERATE_WORLD_RESULT', requestId, 'Step 1 失败：无法解析大纲数据，请重试');
+            return replyErr('GENERATE_WORLD_RESULT', requestId, 'Step 1 не удался: не удалось разобрать данные плана, повторите попытку');
         }
         step1Cache = { step1Data: s1d, playerRequests: playerRequests || '' };
 
         // Step 2
-        postFrame({ type: 'GENERATE_WORLD_STATUS', requestId, message: 'Step 1 完成，1 秒后开始构建世界细节 (Step 2/2)...' });
+        postFrame({ type: 'GENERATE_WORLD_STATUS', requestId, message: 'Step 1 завершён, через 1 секунду начнём создание деталей мира (Step 2/2)...' });
         await new Promise(r => setTimeout(r, 1000));
-        postFrame({ type: 'GENERATE_WORLD_STATUS', requestId, message: '正在构建世界细节 (Step 2/2)...' });
+        postFrame({ type: 'GENERATE_WORLD_STATUS', requestId, message: 'Создаём детали мира (Step 2/2)...' });
 
         const s2m = buildWorldGenStep2Messages(getCommonPromptVars({ playerRequests, step1Data: s1d }));
         let s2d = await callLLMJson({ messages: s2m, validate: V.wg2 });
         s2d = normalizeStep2Maps(s2d);
         if (s2d?.world?.maps && !s2d?.maps) { s2d.maps = s2d.world.maps; delete s2d.world.maps; }
-        if (!s2d?.world || !s2d?.maps) return replyErr('GENERATE_WORLD_RESULT', requestId, 'Step 2 失败：无法生成有效的地图');
+        if (!s2d?.world || !s2d?.maps) return replyErr('GENERATE_WORLD_RESULT', requestId, 'Step 2 не удался: не удалось создать действительную карту');
 
         const final = { meta: s1d.meta, world: s2d.world, maps: s2d.maps, playerLocation: s2d.playerLocation };
         step1Cache = null;
         if (store) { Object.assign(store, { stage: 0, deviationScore: 0, simulationTarget: randRange(3, 7) }); store.outlineData = final; saveMetadataDebounced?.(); sendSimStateOnly(); }
         reply('GENERATE_WORLD_RESULT', requestId, { success: true, worldData: final });
-    } catch (e) { replyErr('GENERATE_WORLD_RESULT', requestId, `生成失败: ${e.message}`); }
+    } catch (e) { replyErr('GENERATE_WORLD_RESULT', requestId, `Не удалось создать: ${e.message}`); }
 }
 
 async function handleRetryStep2({ requestId }) {
     try {
-        if (!step1Cache?.step1Data?.meta) return replyErr('GENERATE_WORLD_RESULT', requestId, 'Step 2 重试失败：缺少 Step 1 数据，请重新开始生成');
+        if (!step1Cache?.step1Data?.meta) return replyErr('GENERATE_WORLD_RESULT', requestId, 'Повтор Step 2 не удался: нет данных Step 1, начните создание заново');
         const store = getOutlineStore(), s1d = step1Cache.step1Data, pr = step1Cache.playerRequests || '';
 
-        postFrame({ type: 'GENERATE_WORLD_STATUS', requestId, message: '1 秒后重试构建世界细节 (Step 2/2)...' });
+        postFrame({ type: 'GENERATE_WORLD_STATUS', requestId, message: 'Через 1 секунду повторим создание деталей мира (Step 2/2)...' });
         await new Promise(r => setTimeout(r, 1000));
-        postFrame({ type: 'GENERATE_WORLD_STATUS', requestId, message: '正在重试构建世界细节 (Step 2/2)...' });
+        postFrame({ type: 'GENERATE_WORLD_STATUS', requestId, message: 'Повторяем создание деталей мира (Step 2/2)...' });
 
         const s2m = buildWorldGenStep2Messages(getCommonPromptVars({ playerRequests: pr, step1Data: s1d }));
         let s2d = await callLLMJson({ messages: s2m, validate: V.wg2 });
         s2d = normalizeStep2Maps(s2d);
         if (s2d?.world?.maps && !s2d?.maps) { s2d.maps = s2d.world.maps; delete s2d.world.maps; }
-        if (!s2d?.world || !s2d?.maps) return replyErr('GENERATE_WORLD_RESULT', requestId, 'Step 2 失败：无法生成有效的地图');
+        if (!s2d?.world || !s2d?.maps) return replyErr('GENERATE_WORLD_RESULT', requestId, 'Step 2 не удался: не удалось создать действительную карту');
 
         const final = { meta: s1d.meta, world: s2d.world, maps: s2d.maps, playerLocation: s2d.playerLocation };
         step1Cache = null;
         if (store) { Object.assign(store, { stage: 0, deviationScore: 0, simulationTarget: randRange(3, 7) }); store.outlineData = final; saveMetadataDebounced?.(); sendSimStateOnly(); }
         reply('GENERATE_WORLD_RESULT', requestId, { success: true, worldData: final });
-    } catch (e) { replyErr('GENERATE_WORLD_RESULT', requestId, `Step 2 重试失败: ${e.message}`); }
+    } catch (e) { replyErr('GENERATE_WORLD_RESULT', requestId, `Повтор Step 2 не удался: ${e.message}`); }
 }
 
 async function handleSimWorld({ requestId, currentData, isAuto }) {
@@ -1041,11 +1041,11 @@ async function handleSimWorld({ requestId, currentData, isAuto }) {
         const mode = getGlobalSettings().mode || 'story';
         const msgs = buildWorldSimMessages(getCommonPromptVars({ currentWorldData: currentData || '{}' }));
         const data = await callLLMJson({ messages: msgs, validate: V.w });
-        if (!data || !V.w(data)) return replyErr('SIMULATE_WORLD_RESULT', requestId, mode === 'assist' ? '世界推演失败：无法解析 JSON 数据（需包含 world 或 maps 字段）' : '世界推演失败：无法解析 JSON 数据');
+        if (!data || !V.w(data)) return replyErr('SIMULATE_WORLD_RESULT', requestId, mode === 'assist' ? 'Симуляция мира не удалась: не удалось разобрать JSON (нужны поля world или maps)' : 'Симуляция мира не удалась: не удалось разобрать JSON');
         const orig = safe(() => JSON.parse(currentData)) || {}, merged = mergeSimData(orig, data);
         if (store) { store.stage = (store.stage || 0) + 1; store.simulationTarget = randRange(3, 7); saveMetadataDebounced?.(); sendSimStateOnly(); }
         reply('SIMULATE_WORLD_RESULT', requestId, { success: true, simData: merged, isAuto: !!isAuto });
-    } catch (e) { replyErr('SIMULATE_WORLD_RESULT', requestId, `推演失败: ${e.message}`); }
+    } catch (e) { replyErr('SIMULATE_WORLD_RESULT', requestId, `Симуляция не удалась: ${e.message}`); }
 }
 
 async function handleSaveSettings(d) {

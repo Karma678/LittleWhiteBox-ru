@@ -87,7 +87,7 @@ export function createEncounterRuntime(dependencies: {
                 clearPrompt();
                 if (!valid()) { abort(true); return; }
                 console.error('[LittleWhiteBox] Dice encounter preparation failed', error);
-                issue = { target, error: '本次未加入随机遭遇。' }; dependencies.changed();
+                issue = { target, error: 'Случайная встреча в этот раз не добавлена.' }; dependencies.changed();
             }
         }, GENERATE_INTERCEPTOR_ORDER.XIAOBAI_OS_DICE);
         events.on(event_types.GENERATE_AFTER_DATA, (_data: unknown, dryRun: unknown) => { if (!dryRun) { clearPrompt(); } });

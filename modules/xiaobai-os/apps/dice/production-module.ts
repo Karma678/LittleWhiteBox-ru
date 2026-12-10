@@ -79,18 +79,18 @@ export function createProductionDiceModule(settings: XiaobaiOsSettingsRepository
                 feature => feature === 'actionChecksEnabled' ? generation.cancel() : encounters.cancel(), sheets);
             cleanup = async () => {
                 const assertIdle = () => {
-                    if (isGenerating() || isChatSaving) { throw new Error('请等回复和保存结束，再清理 Dice 数据。'); }
+                    if (isGenerating() || isChatSaving) { throw new Error('Дождитесь завершения ответа и сохранения, затем очищайте данные Dice.'); }
                 };
                 assertIdle();
                 const source = captureDiceChat();
-                if (!source) { throw new Error('请先打开要清理的聊天。'); }
+                if (!source) { throw new Error('Сначала откройте чат, данные которого нужно очистить.'); }
                 await controller.disable();
                 await rerolls.idle();
                 const current = () => captureDiceChat()?.chat === source.chat && captureDiceChat()?.key === source.key;
                 const assertCurrent = () => {
                     if (!current()) { throw new DiceOperationError('dice_target_changed'); }
                     assertIdle();
-                    if (source.chat.some((_message, index) => isDiceMessageBeingEdited(index))) { throw new Error('请先结束消息编辑，再清理 Dice 数据。'); }
+                    if (source.chat.some((_message, index) => isDiceMessageBeingEdited(index))) { throw new Error('Сначала завершите редактирование сообщения, затем очищайте данные Dice.'); }
                 };
                 assertCurrent();
                 const checkIds = collectDiceCheckIds(source.chat);
@@ -106,8 +106,8 @@ export function createProductionDiceModule(settings: XiaobaiOsSettingsRepository
                 // Explicit data removal also removes the displayed slots. Never repaint a user's editor.
                 for (const message of changed) { updateMessageBlock(source.chat.indexOf(message), message); }
                 const result = await saveSillyTavernChat(current);
-                if (result.status !== 'confirmed') { throw new Error('还不确定 Dice 记录是否清理成功，请重新加载聊天后再试。'); }
-                if (!current()) { throw new Error('聊天已切换，未继续清理 Dice 数据。'); }
+                if (result.status !== 'confirmed') { throw new Error('Неизвестно, удалось ли очистить записи Dice. Перезагрузите чат и повторите.'); }
+                if (!current()) { throw new Error('Чат сменился; очистка данных Dice не продолжена.'); }
                 display.refresh();
                 encounterDisplay.refresh();
             };
@@ -123,7 +123,7 @@ export function createProductionDiceModule(settings: XiaobaiOsSettingsRepository
         },
         async dispose(runtime) { await runtime.stopBackground?.(); cleanup = null; },
         async clearData() {
-            if (!cleanup) { throw new Error('请先启用小白 OS 并打开要清理的聊天。'); }
+            if (!cleanup) { throw new Error('Сначала включите 小白 OS и откройте чат, который нужно очистить.'); }
             await cleanup();
             // Chat record cleanup must not clear the paid, user-owned character sheet.
         },

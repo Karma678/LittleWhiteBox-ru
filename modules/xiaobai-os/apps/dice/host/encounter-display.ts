@@ -29,7 +29,7 @@ export function createEncounterDisplay(runtime: ReturnType<typeof createEncounte
                 let error = issue?.target.message === message ? issue.error : '';
                 let level = null;
                 try { const records = readDiceRecords(message); if (records !== undefined) { level = encounterLevel(parseEncounterRecords(records).encounter.outcome); } }
-                catch { error = '这条随机遭遇记录暂时无法显示。'; }
+                catch { error = 'Эта запись случайной встречи сейчас недоступна.'; }
                 const editing = !!root.querySelector('.edit_textarea');
                 const signature = JSON.stringify([level, error, editing]);
                 const previous = rendered.get(root);

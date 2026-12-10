@@ -2356,12 +2356,12 @@
     <!-- Side Nav -->
     <div class="side-nav-wrap">
         <div class="side-menu side-glass">
-            <div class="side-menu-btn" id="btn-side-menu-toggle" title="快捷操作"><i class="fa-solid fa-ellipsis"></i></div>
+            <div class="side-menu-btn" id="btn-side-menu-toggle" title="Быстрые действия"><i class="fa-solid fa-ellipsis"></i></div>
             <div class="side-menu-panel" id="side-menu-panel">
-                <button class="btn btn-s fc g4" id="btn-gen-local-map"><i class="fa-solid fa-plus"></i>局部地图</button>
-                <button class="btn btn-s fc g4" id="btn-simulate"><i class="fa-solid fa-rotate"></i>世界推演</button>
+                <button class="btn btn-s fc g4" id="btn-gen-local-map"><i class="fa-solid fa-plus"></i>Локальная карта</button>
+                <button class="btn btn-s fc g4" id="btn-simulate"><i class="fa-solid fa-rotate"></i>Симуляция мира</button>
                 <button class="btn btn-s fc g4" id="btn-gen-local-scene"><i
-                        class="fa-solid fa-feather-pointed"></i>局部剧情</button>
+                        class="fa-solid fa-feather-pointed"></i>Локальный сюжет</button>
             </div>
         </div>
         <nav class="side-nav side-glass">
@@ -2373,10 +2373,10 @@
 
     <!-- Toolbar -->
     <div class="toolbar fc g10 usn">
-        <div class="toolbar-t">Доска 小白X<span>预测试</span></div>
+        <div class="toolbar-t">Доска 小白X<span>Предварительный тест</span></div>
         <button class="btn btn-s fc g6" id="btn-deduce"><i class="fa-solid fa-wand-magic-sparkles"></i>Сгенерировать</button>
         <button class="btn btn-s fc g6" id="btn-settings"><i class="fa-solid fa-gear"></i>Настроить</button>
-        <button class="theme-toggle" id="btn-theme" title="切换主题"><i class="fa-solid fa-moon"></i><i
+        <button class="theme-toggle" id="btn-theme" title="Переключить тему"><i class="fa-solid fa-moon"></i><i
                 class="fa-solid fa-sun"></i></button>
         <button class="btn btn-c fcc" id="btn-close">✕</button>
     </div>
@@ -2388,25 +2388,25 @@
             <div class="banner">
                 <img src="https://picsum.photos/800/300" alt="" />
                 <div class="banner-ov">
-                    <div>探索未知的世界...</div>
+                    <div>Исследуйте неизвестный мир...</div>
                 </div>
             </div>
 
             <div class="news-sec">
                 <div class="sec-hd">
-                    <h3 class="sec-t">最新消息</h3>
-                    <button class="btn btn-add fcc" id="btn-refresh-world-news" title="只刷新世界新闻"><i
+                    <h3 class="sec-t">Последние новости</h3>
+                    <button class="btn btn-add fcc" id="btn-refresh-world-news" title="Обновить только новости мира"><i
                             class="fa-solid fa-rotate"></i></button>
                 </div>
                 <div id="news-list"></div>
             </div>
 
             <div class="user-guide" id="user-guide">
-                <h3 class="sec-t">当前状态</h3>
-                <div class="user-guide-state" id="ug-state">尚未生成世界数据...</div>
-                <h3 class="sec-t mt12">行动指南</h3>
+                <h3 class="sec-t">Текущее состояние</h3>
+                <div class="user-guide-state" id="ug-state">Данные мира ещё не созданы...</div>
+                <h3 class="sec-t mt12">Рекомендуемые действия</h3>
                 <div class="user-guide-actions" id="ug-actions">
-                    <div class="user-guide-action">等待世界生成...</div>
+                    <div class="user-guide-action">Ожидаем создание мира...</div>
                 </div>
             </div>
         </div>
@@ -2416,13 +2416,13 @@
             <div id="mapWrap">
                 <div class="map-lbl" id="map-lbl">
                     <i class="fa-solid fa-map-location-dot"></i>
-                    <span id="map-lbl-t">大地图</span>
+                    <span id="map-lbl-t">Карта мира</span>
                     <i class="fa-solid fa-chevron-down"></i>
                     <select id="map-lbl-select" class="map-lbl-sel"></select>
                 </div>
                 <div class="map-act">
                     <button class="btn btn-s btn-p fc g6" id="btn-goto"><i class="fa-solid fa-location-arrow"></i><span
-                            id="goto-t">前往</span></button>
+                            id="goto-t">Перейти</span></button>
                 </div>
                 <div id="inner"><svg id="lines"></svg></div>
             </div>
@@ -2433,7 +2433,7 @@
                 <div class="info-w">
                     <div class="info-h">
                         <div class="info-t" id="info-t"></div>
-                        <div class="info-bk" id="info-bk">← 返回</div>
+                        <div class="info-bk" id="info-bk">← Назад</div>
                     </div>
                     <div class="info-c" id="info-c"></div>
                 </div>
@@ -2444,10 +2444,10 @@
         <div class="page page-pad" id="page-comm">
             <div class="comm-hd">
                 <div class="comm-tabs">
-                    <div class="comm-tab act" data-t="stranger">陌路人</div>
-                    <div class="comm-tab" data-t="contact">联络人</div>
+                    <div class="comm-tab act" data-t="stranger">Незнакомцы</div>
+                    <div class="comm-tab" data-t="contact">Контакты</div>
                 </div>
-                <button class="btn btn-add fcc" id="btn-refresh-strangers" title="微信摇一摇，寻找遇过的陌生人"><i
+                <button class="btn btn-add fcc" id="btn-refresh-strangers" title="Встряхнуть, чтобы найти встреченных незнакомцев"><i
                         class="fa-solid fa-street-view"></i></button>
                 <button class="btn btn-add fcc" id="btn-add-ct"><i class="fa-solid fa-plus"></i></button>
             </div>
@@ -2465,16 +2465,16 @@
                 <div class="chat-st" id="chat-st"></div>
             </div>
             <div class="chat-hd-acts">
-                <button class="chat-compress" id="chat-compress" title="压缩总结"><i
+                <button class="chat-compress" id="chat-compress" title="Сжать сводку"><i
                         class="fa-solid fa-compress"></i></button>
-                <button class="chat-clr" id="chat-clr" title="清空记录"><i class="fa-solid fa-trash"></i></button>
+                <button class="chat-clr" id="chat-clr" title="Очистить историю"><i class="fa-solid fa-trash"></i></button>
                 <button class="chat-x" id="chat-x"><i class="fa-solid fa-xmark"></i></button>
             </div>
         </div>
         <div class="chat-msgs" id="chat-msgs"></div>
         <div class="chat-in-w">
             <button class="chat-send" id="chat-back" title="Откатить"><i class="fa-solid fa-rotate-left"></i></button>
-            <input type="text" class="chat-in" id="chat-in" placeholder="输入消息..." />
+            <input type="text" class="chat-in" id="chat-in" placeholder="Введите сообщение..." />
             <button class="chat-send" id="chat-send"><i class="fa-solid fa-paper-plane"></i></button>
         </div>
     </div>
@@ -2486,7 +2486,7 @@
         </div>
         <div class="side-pop-ct">
             <div class="side-pop-hd fc jsb">
-                <span>场景描述</span>
+                <span>Описание сцены</span>
                 <button class="btn btn-s fc g4" id="btn-refresh-local-map"><i
                         class="fa-solid fa-rotate-right"></i>Обновить</button>
             </div>
@@ -2505,7 +2505,7 @@
             <div class="pop-info">
                 <div class="pop-info-h">
                     <div class="pop-info-t" id="mob-info-t"></div>
-                    <div class="pop-info-bk" id="mob-info-bk">← 返回</div>
+                    <div class="pop-info-bk" id="mob-info-bk">← Назад</div>
                 </div>
                 <div id="mob-info-c"></div>
             </div>
@@ -2519,11 +2519,11 @@
             <div class="modal-hd fc">
                 <nav class="settings-nav">
                     <button class="set-nav-item act" onclick="clickTab(this, 'tab-general')"><i
-                            class="fa-solid fa-sliders"></i> <span class="nav-txt">常规</span></button>
+                            class="fa-solid fa-sliders"></i> <span class="nav-txt">Общие</span></button>
                     <button class="set-nav-item" onclick="clickTab(this, 'tab-conn')"><i class="fa-solid fa-link"></i>
-                        <span class="nav-txt">连接</span></button>
+                        <span class="nav-txt">Подключение</span></button>
                     <button class="set-nav-item" onclick="clickTab(this, 'tab-data')"><i
-                            class="fa-solid fa-database"></i> <span class="nav-txt">数据</span></button>
+                            class="fa-solid fa-database"></i> <span class="nav-txt">Данные</span></button>
                 </nav>
                 <button class="modal-x fcc">✕</button>
             </div>
@@ -2534,44 +2534,44 @@
                     <!-- Tab: General -->
                     <div class="set-tab-page act" id="tab-general">
                         <div class="set-group">
-                            <div class="set-group-t">运行模式</div>
+                            <div class="set-group-t">Режим работы</div>
                             <div class="form-g mb4">
                                 <select class="form-in" id="set-mode">
-                                    <option value="story">故事模式 (Story Mode)</option>
-                                    <option value="assist">辅助模式 (Assist Mode)</option>
+                                    <option value="story">Сюжетный режим (Story Mode)</option>
+                                    <option value="assist">Вспомогательный режим (Assist Mode)</option>
                                 </select>
                                 <div class="tips-box"><i class="fa-solid fa-circle-info"></i>
-                                    故事模式包含完整的世界模拟；辅助模式仅用于生成辅助地图/剧情。</div>
+                                    Сюжетный режим включает полную симуляцию мира; вспомогательный — только для создания вспомогательных карт и сюжета.</div>
                             </div>
                         </div>
 
                         <div class="set-group">
-                            <div class="set-group-t">剧情控制</div>
+                            <div class="set-group-t">Управление сюжетом</div>
                             <div class="set-row g20">
                                 <div class="form-g f1">
-                                    <label class="form-l">当前阶段 (Stage)</label>
+                                    <label class="form-l">Текущая стадия (Stage)</label>
                                     <input type="number" class="form-in" id="set-stage" min="0" max="10" value="0" />
                                 </div>
                                 <div class="form-g f1">
-                                    <label class="form-l">偏离分数 (Deviation)</label>
+                                    <label class="form-l">Отклонение (Deviation)</label>
                                     <input type="number" class="form-in" id="set-deviation" min="0" max="100"
                                         value="0" />
                                 </div>
                             </div>
                             <div class="form-g">
-                                <label class="form-l">推演倒计时 (Sim Countdown)</label>
+                                <label class="form-l">Счётчик симуляции (Sim Countdown)</label>
                                 <div class="fc g10">
                                     <input type="number" class="form-in f1" id="set-sim-target" value="5" />
-                                    <span class="fs12 c2">行动数</span>
+                                    <span class="fs12 c2">Действий</span>
                                 </div>
-                                <div class="set-hint">当数值≤0时提醒进行世界推演。</div>
+                                <div class="set-hint">Когда значение ≤ 0, напоминать о симуляции мира.</div>
                             </div>
                         </div>
 
                         <div class="set-group">
                             <div class="set-group-t">История</div>
                             <div class="set-test">
-                                <label class="form-l">上下文楼层数</label>
+                                <label class="form-l">Сообщений в контексте</label>
                                 <input type="number" class="form-in w100" id="set-history-count" min="0" max="200"
                                     value="50" />
 
@@ -2584,21 +2584,21 @@
                     <!-- Tab: Data -->
                     <div class="set-tab-page" id="tab-data">
                         <div class="set-group">
-                            <div class="set-group-t">NPC 生成设置</div>
+                            <div class="set-group-t">Настройки создания NPC</div>
                             <div class="set-row g20">
                                 <div class="form-g f1">
                                     <label class="form-l">Позиция вставки</label>
                                     <select class="form-in" id="set-npc-position">
-                                        <option value="0">Char 前</option>
-                                        <option value="1">Char 后</option>
-                                        <option value="2">AN 前</option>
-                                        <option value="3">AN 后</option>
-                                        <option value="5">EM 前</option>
-                                        <option value="6">EM 后</option>
+                                        <option value="0">До Char</option>
+                                        <option value="1">После Char</option>
+                                        <option value="2">До AN</option>
+                                        <option value="3">После AN</option>
+                                        <option value="5">До EM</option>
+                                        <option value="6">После EM</option>
                                     </select>
                                 </div>
                                 <div class="form-g f1">
-                                    <label class="form-l">条目顺序</label>
+                                    <label class="form-l">Порядок записей</label>
                                     <input type="number" class="form-in" id="set-npc-order" min="0" max="1000"
                                         value="100" />
                                 </div>
@@ -2606,16 +2606,16 @@
                         </div>
 
                         <div class="set-group">
-                            <div class="set-group-t">预设数据 (Presets)</div>
-                            <div class="set-hint mb12">勾选要写入预设的数据块:</div>
+                            <div class="set-group-t">Данные пресета (Presets)</div>
+                            <div class="set-hint mb12">Отметьте блоки данных для записи в пресет:</div>
                             <div id="data-list" class="data-grid"></div>
                         </div>
 
                         <div class="set-group">
-                            <div class="set-group-t">高级模板</div>
-                            <div class="set-hint mb10">自定义提示词与JSON格式。</div>
+                            <div class="set-group-t">Расширенные шаблоны</div>
+                            <div class="set-hint mb10">Свои промпты и формат JSON.</div>
                             <button class="btn btn-s w100" id="btn-adv-prompts"><i class="fa-solid fa-pen"></i>
-                                编辑高级模板</button>
+                                Редактировать расширенные шаблоны</button>
                         </div>
                     </div>
                 </div>
@@ -2633,23 +2633,23 @@
         <div class="modal-bd"></div>
         <div class="modal-p lg settings-modal">
             <div class="modal-hd fc">
-                <h2>高级设置 · 模板编辑</h2><button class="modal-x fcc">✕</button>
+                <h2>Расширенные настройки · Редактирование шаблонов</h2><button class="modal-x fcc">✕</button>
             </div>
             <div class="adv-layout">
                 <!-- Sidebar -->
                 <div class="adv-sidebar">
                     <div class="form-g">
-                        <label class="form-l">选择模板</label>
+                        <label class="form-l">Выбрать шаблон</label>
                         <select class="form-in" id="adv-key"></select>
-                        <div class="set-hint mt8">优先级：角色卡 &gt; 原保存 &gt; 默认。</div>
+                        <div class="set-hint mt8">Приоритет: карточка персонажа &gt; сохранённое &gt; по умолчанию.</div>
                     </div>
                 </div>
 
                 <!-- Main Content -->
                 <div class="adv-main">
                     <div class="adv-section">
-                        <div class="adv-h-title">UAUA 提示词 (JS Function String)</div>
-                        <div id="adv-attr-notice" style="font-size:11px;color:#aaa;margin:-4px 0 6px 0;display:none;">原调色盘提示词经由三明月佬授权二创使用，请勿未经允许散播</div>
+                        <div class="adv-h-title">Промпт UAUA (JS Function String)</div>
+                        <div id="adv-attr-notice" style="font-size:11px;color:#aaa;margin:-4px 0 6px 0;display:none;">Оригинальный промпт палитры доработан с разрешения 三明月佬; не распространяйте без разрешения.</div>
                         <div class="uaua-grid">
                             <div class="form-g"><label class="form-l">User 1 (u1)</label><textarea class="ed-ta-adv"
                                     id="adv-u1"></textarea></div>
@@ -2663,21 +2663,21 @@
                     </div>
 
                     <div class="adv-section" id="adv-json-wrap">
-                        <div class="adv-h-title">JSON 模板</div>
+                        <div class="adv-h-title">Шаблон JSON</div>
                         <textarea class="ed-ta-adv" id="adv-json" style="min-height:300px;font-size:13px"></textarea>
                     </div>
                 </div>
             </div>
             <div class="modal-ft fc">
                 <div class="fc g10 f1">
-                    <button class="btn btn-s" id="adv-reset"><i class="fa-solid fa-rotate-left"></i> 重置</button>
-                    <select class="form-in w140" id="adv-scope" title="选择来源">
+                    <button class="btn btn-s" id="adv-reset"><i class="fa-solid fa-rotate-left"></i> Сбросить</button>
+                    <select class="form-in w140" id="adv-scope" title="Выбрать источник">
                         <option value="character">Персонаж</option>
-                        <option value="global">通用</option>
+                        <option value="global">Общий</option>
                     </select>
                 </div>
-                <button class="btn btn-s" id="adv-save-global">通用保存</button>
-                <button class="btn btn-s btn-p" id="adv-save-char">角色卡保存</button>
+                <button class="btn btn-s" id="adv-save-global">Сохранить общий</button>
+                <button class="btn btn-s btn-p" id="adv-save-char">Сохранить в карточку</button>
             </div>
         </div>
     </div>
@@ -2687,7 +2687,7 @@
         <div class="modal-bd"></div>
         <div class="modal-p">
             <div class="modal-hd fc">
-                <h2 id="data-edit-title">编辑数据</h2><button class="modal-x fcc">✕</button>
+                <h2 id="data-edit-title">Редактировать данные</h2><button class="modal-x fcc">✕</button>
             </div>
             <div class="modal-by">
                 <textarea class="ed-ta" id="data-edit-ta"></textarea>
@@ -2704,15 +2704,15 @@
         <div class="modal-bd"></div>
         <div class="modal-p sm">
             <div class="modal-hd fc">
-                <h2>确认前往</h2><button class="modal-x fcc">✕</button>
+                <h2>Подтвердить переход</h2><button class="modal-x fcc">✕</button>
             </div>
             <div class="modal-by">
                 <div class="goto-d" id="goto-d"></div>
-                <div class="form-g"><label class="form-l">任务目标（可选）</label><textarea class="form-in form-ta"
-                        id="goto-task" placeholder="描述你要做什么..."></textarea></div>
+                <div class="form-g"><label class="form-l">Цель задачи (необязательно)</label><textarea class="form-in form-ta"
+                        id="goto-task" placeholder="Опишите, что нужно сделать..."></textarea></div>
             </div>
             <div class="modal-ft fc"><button class="btn btn-s m-cancel">Отмена</button><button class="btn btn-s btn-p"
-                    id="goto-ok">确认前往</button></div>
+                    id="goto-ok">Подтвердить переход</button></div>
         </div>
     </div>
 
@@ -2721,16 +2721,16 @@
         <div class="modal-bd"></div>
         <div class="modal-p sm">
             <div class="modal-hd fc">
-                <h2>邀请前往</h2><button class="modal-x fcc">✕</button>
+                <h2>Приглашение посетить</h2><button class="modal-x fcc">✕</button>
             </div>
             <div class="modal-by">
                 <div class="goto-d" id="inv-t"></div>
-                <div class="form-g"><label class="form-l">选择地点</label>
+                <div class="form-g"><label class="form-l">Выбрать место</label>
                     <div class="loc-list" id="loc-list"></div>
                 </div>
             </div>
             <div class="modal-ft fc"><button class="btn btn-s m-cancel">Отмена</button><button class="btn btn-s btn-p"
-                    id="inv-ok">发送邀请</button></div>
+                    id="inv-ok">Отправить приглашение</button></div>
         </div>
     </div>
 
@@ -2739,19 +2739,19 @@
         <div class="modal-bd"></div>
         <div class="modal-p">
             <div class="modal-hd fc">
-                <h2>世界生成</h2><button class="modal-x fcc">✕</button>
+                <h2>Создание мира</h2><button class="modal-x fcc">✕</button>
             </div>
             <div class="modal-by">
                 <div class="form-g">
-                    <label class="form-l">玩家特殊需求（可选）</label>
+                    <label class="form-l">Особые пожелания игрока (необязательно)</label>
                     <textarea class="form-in form-ta" id="world-gen-req" rows="4"
-                        placeholder="例如：希望有更多悬疑元素、增加一个神秘组织..."></textarea>
-                    <div class="set-hint">AI 会根据当前世界观和你的需求生成完整的世界数据</div>
+                        placeholder="Например: больше загадок, добавить тайную организацию..."></textarea>
+                    <div class="set-hint">ИИ создаст полные данные мира с учётом текущего мира и ваших пожеланий</div>
                 </div>
                 <div id="world-gen-status" class="set-hint"></div>
             </div>
             <div class="modal-ft fc"><button class="btn btn-s m-cancel">Отмена</button><button class="btn btn-s btn-p"
-                    id="world-gen-ok"><i class="fa-solid fa-wand-magic-sparkles"></i> 开始生成</button></div>
+                    id="world-gen-ok"><i class="fa-solid fa-wand-magic-sparkles"></i> Начать создание</button></div>
         </div>
     </div>
 
@@ -2760,25 +2760,25 @@
         <div class="modal-bd"></div>
         <div class="modal-p">
             <div class="modal-hd fc">
-                <h2>世界推演</h2><button class="modal-x fcc">✕</button>
+                <h2>Симуляция мира</h2><button class="modal-x fcc">✕</button>
             </div>
             <div class="modal-by">
                 <div class="form-g">
                     <div class="set-hint mb12">
-                        <strong>推演模式</strong>：根据玩家行为和时间流逝，演化世界状态。
+                        <strong>Режим симуляции</strong>: мир развивается по действиям игрока и с течением времени.
                         <ul class="lh15" style="margin:8px 0;padding-left:20px;font-size:12px">
-                            <li>L1/L2 将大幅更新</li>
-                            <li>L3/L4 适度调整</li>
-                            <li>L5 保持不变</li>
-                            <li>Stage 将推进到下一阶段</li>
+                            <li>L1/L2 будут значительно обновлены</li>
+                            <li>L3/L4 будут умеренно скорректированы</li>
+                            <li>L5 останется без изменений</li>
+                            <li>Stage перейдёт на следующую стадию</li>
                         </ul>
                     </div>
-                    <div class="set-hint warn">⚠️ 此操作会覆盖当前世界数据，建议先备份</div>
+                    <div class="set-hint warn">⚠️ Это действие перезапишет текущие данные мира; сначала сделайте резервную копию</div>
                 </div>
                 <div id="world-sim-status" class="set-hint"></div>
             </div>
             <div class="modal-ft fc"><button class="btn btn-s m-cancel">Отмена</button><button class="btn btn-s btn-p"
-                    id="world-sim-ok"><i class="fa-solid fa-rotate"></i> 开始推演</button></div>
+                    id="world-sim-ok"><i class="fa-solid fa-rotate"></i> Начать симуляцию</button></div>
         </div>
     </div>
 
@@ -2787,21 +2787,21 @@
         <div class="modal-bd"></div>
         <div class="modal-p sm">
             <div class="modal-hd fc">
-                <h2>添加联络人</h2><button class="modal-x fcc">✕</button>
+                <h2>Добавить контакт</h2><button class="modal-x fcc">✕</button>
             </div>
             <div class="modal-by">
                 <div class="form-g">
-                    <label class="form-l">UID（世界书条目UID）</label>
+                    <label class="form-l">UID (UID записи лорбука)</label>
                     <div class="set-row">
-                        <input type="text" class="form-in" id="add-uid" placeholder="请输入世界书条目UID" />
-                        <button class="btn btn-s" id="btn-check-uid"><i class="fa-solid fa-search"></i> 检查</button>
+                        <input type="text" class="form-in" id="add-uid" placeholder="Введите UID записи лорбука" />
+                        <button class="btn btn-s" id="btn-check-uid"><i class="fa-solid fa-search"></i> Проверить</button>
                     </div>
-                    <div class="set-hint">输入角色卡绑定世界书的条目UID</div>
+                    <div class="set-hint">Введите UID записи лорбука карточки персонажа</div>
                 </div>
                 <div class="form-g" id="name-select-group" style="display:none">
-                    <label class="form-l">选择名字</label>
+                    <label class="form-l">Выбрать имя</label>
                     <select class="form-in" id="add-name">
-                        <option value="">-- 请选择 --</option>
+                        <option value="">-- Выберите --</option>
                     </select>
                 </div>
                 <div id="uid-check-err" class="ed-err"></div>
@@ -2816,12 +2816,12 @@
         <div class="modal-bd"></div>
         <div class="modal-p sm">
             <div class="modal-hd fc">
-                <h2 id="res-title">操作结果</h2><button class="modal-x fcc">✕</button>
+                <h2 id="res-title">Результат операции</h2><button class="modal-x fcc">✕</button>
             </div>
             <div class="modal-by">
                 <div id="res-msg"></div>
                 <div id="res-record-box">
-                    <div class="set-hint mb4">详细记录：</div>
+                    <div class="set-hint mb4">Подробности:</div>
                     <pre id="res-record"></pre>
                 </div>
             </div>

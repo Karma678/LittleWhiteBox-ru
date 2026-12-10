@@ -4,8 +4,8 @@ import type { WalletStatus } from '../types.js';
 import WalletIcon from './WalletIcon.vue';
 const props = defineProps<{ balance: number; currency: string; status: WalletStatus }>();
 const statusLabel = computed(() => ({
-    ready: '正常', loading: 'Подготовка', saving: 'Сохраняю',
-    unconfirmed: '需要检查保存', conflict: '账本有变化', blocked: '暂时不可用',
+    ready: 'Нормально', loading: 'Подготовка', saving: 'Сохраняю',
+    unconfirmed: 'Нужно проверить сохранение', conflict: '账本有变化', blocked: 'Временно недоступно',
 })[props.status]);
 </script>
 <template>

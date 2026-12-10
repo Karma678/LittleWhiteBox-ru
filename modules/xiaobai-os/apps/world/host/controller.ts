@@ -103,7 +103,7 @@ export function createWorldController({ world, settings, maintenance, getChatIde
                         notice = start();
                     }
                     else if (message.type === 'world/subscribe' || message.type === 'world/background') {
-                        if (typeof payload.enabled !== 'boolean') { throw new Error('开关值无效。'); }
+                        if (typeof payload.enabled !== 'boolean') { throw new Error('Недопустимое значение переключателя.'); }
                         const key = message.type === 'world/subscribe' ? 'subscribed' : 'injectToStory';
                         const before = settings.read()!.apps.world[key];
                         if (key === 'subscribed' && payload.enabled && !before) {
@@ -114,7 +114,7 @@ export function createWorldController({ world, settings, maintenance, getChatIde
                         if (!guard()) { throw new Error('页面已切换，本次操作已停止。'); }
                         const updateGeneration = cancellationGeneration;
                         try { await settings.setWorldPreference(key, payload.enabled); }
-                        catch { throw new Error('设置未能保存，请重试。'); }
+                        catch { throw new Error('Не удалось сохранить настройки, повторите.'); }
                         // Page closure is harmless; cancellation during the save is permanent for this update.
                         if (key === 'subscribed' && payload.enabled && !before
                             && updateGeneration === cancellationGeneration

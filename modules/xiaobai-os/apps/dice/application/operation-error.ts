@@ -1,12 +1,12 @@
 const messages = {
-    dice_target_changed: '原回复已变更，未执行操作。',
-    dice_busy: '请等待当前操作结束。',
-    dice_disabled: '请先开启行动检定。',
-    dice_insufficient_funds: '小白币不足。',
-    dice_continue_failed: '骰点已保留，暂时无法续写。',
-    dice_check_failed: '本次未完成行动检定。',
-    dice_results_unavailable: '暂时无法读取骰点。',
-    dice_result_save_failed: '本次骰点未能确认保存，请勿立即刷新。',
+    dice_target_changed: 'Исходный ответ изменился; операция не выполнена.',
+    dice_busy: 'Дождитесь завершения текущей операции.',
+    dice_disabled: 'Сначала включите проверку действий.',
+    dice_insufficient_funds: 'Недостаточно 小白-монет.',
+    dice_continue_failed: 'Результат броска сохранён; продолжение сейчас недоступно.',
+    dice_check_failed: 'Проверка действия не выполнена.',
+    dice_results_unavailable: 'Результат броска сейчас недоступен.',
+    dice_result_save_failed: 'Сохранение результата броска не подтверждено; не обновляйте страницу сразу.',
 } as const;
 
 export type DiceOperationCode = keyof typeof messages;

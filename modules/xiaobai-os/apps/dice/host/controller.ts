@@ -21,7 +21,7 @@ export function createDiceController(settings: Pick<XiaobaiOsSettingsRepository,
         try { await save(); }
         catch (error) {
             console.error('[LittleWhiteBox] Dice settings save failed', error);
-            throw new Error('设置未能保存，请重试。');
+            throw new Error('Не удалось сохранить настройки, повторите.');
         }
     }
 
@@ -30,14 +30,14 @@ export function createDiceController(settings: Pick<XiaobaiOsSettingsRepository,
             try { await ensureDisplay(); }
             catch (error) {
                 console.error('[LittleWhiteBox] Dice display setup failed', error);
-                throw new Error('行动检定暂时无法开启，请检查酒馆的正则扩展。');
+                throw new Error('Проверку действий пока нельзя включить: проверьте расширение регулярных выражений в SillyTavern.');
             }
         }
-        if (!guard()) { throw new Error('聊天或页面已切换。'); }
+        if (!guard()) { throw new Error('Чат или страница сменились.'); }
         await savePreference(() => settings.setDiceFeature(feature, enabled));
         // A global preference also applies if the chat changes during its save.
         if (!enabled && !unsubscribe) { cancel(feature); }
-        if (!guard()) { throw new Error('聊天或页面已切换。'); }
+        if (!guard()) { throw new Error('Чат или страница сменились.'); }
         emit();
     }
 
@@ -61,17 +61,17 @@ export function createDiceController(settings: Pick<XiaobaiOsSettingsRepository,
         async handleMessage(message) {
             const payload = message.payload as { chatIdentity?: string; feature?: string; enabled?: boolean; frequency?: unknown; rule?: unknown; sheet?: unknown } | undefined;
             const owner = activation;
-            if (!owner?.isCurrent() || payload?.chatIdentity !== state().chatIdentity) { throw new Error('聊天或页面已切换。'); }
+            if (!owner?.isCurrent() || payload?.chatIdentity !== state().chatIdentity) { throw new Error('Чат или страница сменились.'); }
             if (message.type === 'dice/set-feature') {
-                if (typeof payload?.enabled !== 'boolean' || !['actionChecksEnabled', 'encountersEnabled'].includes(payload.feature ?? '')) { throw new Error('开关值无效。'); }
+                if (typeof payload?.enabled !== 'boolean' || !['actionChecksEnabled', 'encountersEnabled'].includes(payload.feature ?? '')) { throw new Error('Недопустимое значение переключателя.'); }
                 await setEnabled(payload.feature as DiceFeature, payload.enabled,
                     () => activation === owner && owner.isCurrent() && payload.chatIdentity === getChatIdentity());
             } else if (message.type === 'dice/set-rule') {
                 const rule = payload?.rule;
-                if (!isActionCheckRule(rule)) { throw new Error('检定规则无效。'); }
+                if (!isActionCheckRule(rule)) { throw new Error('Недопустимое правило проверки.'); }
                 await savePreference(() => settings.setDiceActionCheckRule(rule));
                 if (activation !== owner || !owner.isCurrent() || payload.chatIdentity !== getChatIdentity()) {
-                    throw new Error('聊天或页面已切换。');
+                    throw new Error('Чат или страница сменились.');
                 }
                 emit();
             } else if (message.type === 'dice/set-coc7-sheet') {
@@ -79,20 +79,20 @@ export function createDiceController(settings: Pick<XiaobaiOsSettingsRepository,
                 try { await sheets.save(sheet, () => activation === owner && owner.isCurrent()); }
                 finally { emit(); }
                 if (activation !== owner || !owner.isCurrent() || payload?.chatIdentity !== getChatIdentity()) {
-                    throw new Error('聊天或页面已切换。');
+                    throw new Error('Чат или страница сменились.');
                 }
                 emit();
             } else if (message.type === 'dice/confirm-sheet-save') {
                 await sheets.confirm(); emit();
             } else if (message.type === 'dice/set-frequency') {
                 const frequency = payload?.frequency;
-                if (!isActionCheckFrequency(frequency)) { throw new Error('检定频率无效。'); }
+                if (!isActionCheckFrequency(frequency)) { throw new Error('Недопустимая частота проверок.'); }
                 await savePreference(() => settings.setDiceActionCheckFrequency(frequency));
                 if (activation !== owner || !owner.isCurrent() || payload?.chatIdentity !== getChatIdentity()) {
-                    throw new Error('聊天或页面已切换。');
+                    throw new Error('Чат или страница сменились.');
                 }
                 emit();
-            } else { throw new Error('未知的 Dice 操作。'); }
+            } else { throw new Error('Неизвестная операция Dice.'); }
             return state();
         },
         async disable() { await setEnabled('actionChecksEnabled', false); await setEnabled('encountersEnabled', false); },

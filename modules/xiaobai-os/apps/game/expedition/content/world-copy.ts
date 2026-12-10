@@ -27,5 +27,5 @@ export const WORLD_COPY = Object.freeze({
         cargo: { title: '归还的货签', body: '货车上是药材和冷却管件。\n\n哨站随货送来的放还单：\n“冷却管件十二副，库中仅此，余者冻裂报损。”\n\n管件箱里夹着的出库签：\n“本箱原装二十四副，出十二，存十二，完好。”' },
         orders: { title: '主闸控制台', body: '封锁的闸齿停了下来，外墙的输送轨道正在逐段亮起。控制台上的旧命令只有“内城优先”四个字，没有撤销日期。' },
     },
-    actions: { inspect: 'Просмотр', talk: '交谈', rest: '休整', travel: '前往', close: 'Назад', interact: '交互', next: '切换对象', map: 'Карта', resume: 'Продолжить', move: '移动', controls: 'WASD 或方向键移动，E 交互', paused: '已暂停' },
+    actions: { inspect: 'Просмотр', talk: '交谈', rest: '休整', travel: 'Перейти', close: 'Назад', interact: '交互', next: '切换对象', map: 'Карта', resume: 'Продолжить', move: '移动', controls: 'WASD 或方向键移动，E 交互', paused: '已暂停' },
 });

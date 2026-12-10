@@ -50,13 +50,13 @@ export async function upgradeBankUserFile(files: UserTransactions): Promise<void
                 economy.postAction({ legs: [
                     ...(paid > position.principal ? [{ fromAccountId: 'counterparty:bank:reserve',
                         toAccountId: escrow, amount: paid - position.principal, kind: 'bank_position_profit',
-                        title: '银行收益补足', idempotencyKey: `${key}:profit`, actionId: key, sourceId: key }] : []),
+                        title: 'Доплата дохода банка', idempotencyKey: `${key}:profit`, actionId: key, sourceId: key }] : []),
                     ...(paid > 0 ? [{ fromAccountId: escrow, toAccountId: 'player', amount: paid,
-                        kind: 'bank_position_payout', title: '旧存单升级结算',
+                        kind: 'bank_position_payout', title: 'Расчёт при обновлении старого вклада',
                         idempotencyKey: `${key}:payout`, actionId: key, sourceId: key }] : []),
                     ...(paid < position.principal ? [{ fromAccountId: escrow, toAccountId: 'system:sink',
                         amount: position.principal - paid, kind: 'bank_position_loss',
-                        title: '银行亏损核销', idempotencyKey: `${key}:loss`, actionId: key, sourceId: key }] : []),
+                        title: 'Списание убытка банка', idempotencyKey: `${key}:loss`, actionId: key, sourceId: key }] : []),
                 ] });
                 if (economy.getAccountBalance(escrow) !== 0) {throw new Error('bank_upgrade_escrow_unsettled');}
                 global.history.push({ ...activity, sourceStoryId: scopeId,

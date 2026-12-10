@@ -34,7 +34,7 @@ export function captureDiceChat(): DiceChat | null {
 }
 
 export async function ensureDiceDisplayRule(): Promise<void> {
-    if ((extension_settings.disabledExtensions as string[]).includes('regex')) { throw new Error('请先启用酒馆的正则扩展，再开启行动检定。'); }
+    if ((extension_settings.disabledExtensions as string[]).includes('regex')) { throw new Error('Сначала включите расширение регулярных выражений в SillyTavern, затем проверку действий.'); }
     const repaired = repairDiceDisplayRules(getScriptsByType(SCRIPT_TYPES.GLOBAL));
     // Native GLOBAL setter schedules its own settings save; it is not a disk acknowledgement.
     if (repaired) { await saveScriptsByType(repaired as ReturnType<typeof getScriptsByType>, SCRIPT_TYPES.GLOBAL); }
@@ -47,8 +47,8 @@ export async function waitForDiceHost(target: DiceTarget, signal: AbortSignal, i
     const started = Date.now();
     let previous: DiceHostWait | undefined;
     while (true) {
-        if (signal.aborted || !isDiceTargetCurrent(captureDiceChat(), target)) { throw new Error('聊天或回复已变化。'); }
-        if (isDiceMessageBeingEdited(target.index)) { throw new Error('请先结束消息编辑。'); }
+        if (signal.aborted || !isDiceTargetCurrent(captureDiceChat(), target)) { throw new Error('Чат или ответ изменились.'); }
+        if (isDiceMessageBeingEdited(target.index)) { throw new Error('Сначала завершите редактирование сообщения.'); }
         // Observe native generation/save cleanup without clearing its flags or processor.
         const blocker = inGroup ? null : readBlocker();
         const blockers = blocker ? [blocker] : [];

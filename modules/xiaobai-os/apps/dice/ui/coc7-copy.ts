@@ -6,7 +6,7 @@ export const COC7_UI = {
     ...COC7_SHEET_COPY,
     title: '人物属性', rule: 'D100 属性鉴定', generate: '一键随机', close: '关闭人物属性',
     saved: 'Сохранено', repair: '需重新分配', repairNotice: '人物属性需重新分配，新检定已暂停。',
-    save: 'Сохранить', saving: 'Сохранение…', cancel: '取消修改', reset: '重置', confirmReset: '确认重置',
+    save: 'Сохранить', saving: 'Сохранение…', cancel: '取消修改', reset: 'Сбросить', confirmReset: '确认重置',
     resetQuestion: '是否确认重置？', cancelReset: 'Отмена', resetting: '重置中…',
     resetNotice: `花费 ${COC7_RESET_COST} 小白币，清空已保存的人物属性。聊天和已掷结果保留。`,
     damaged: '人物属性不符合当前分配规则，请重新分配或重置。操作成功前保留原数据，历史骰子不变。',

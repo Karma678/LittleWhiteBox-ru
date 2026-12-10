@@ -43,7 +43,7 @@ function identityKey(identity: ReturnType<ShopControllerDependencies['getChatIde
 
 function requireString(value: unknown, name: string): string {
     const result = typeof value === 'string' ? value.trim() : '';
-    if (!result || Array.from(result).length > 200) {throw new Error(`${name}无效`);}
+    if (!result || Array.from(result).length > 200) {throw new Error(`${name}: недопустимое значение`);}
     return result;
 }
 
@@ -195,7 +195,7 @@ export function createShopController({
         }
         const base = {
             ...requireCas(payload),
-            actionId: requireString(payload.actionId, '操作标识'),
+            actionId: requireString(payload.actionId, 'Идентификатор операции'),
         };
         if (message.type === 'shop/purchase') {
             const input: ShopPurchaseCommand = {

@@ -1,7 +1,7 @@
 import { mountTextApiSettings } from '../text-api/settings-ui.js';
 import { DOMPurify } from '../../../../../../lib.js';
 import { tryParseJson } from '../../shared/common/json-candidate.js';
-const D = { stage: 0, deviationScore: 0, simulationTarget: 5, meta: { truth: null, onion_layers: null, timeline: null, user_guide: null }, world: {}, maps: { outdoor: { nodes: [] }, indoor: null }, sceneSetup: null, contacts: { strangers: [], contacts: [{ name: "{{characterName}}", avatar: "", color: "#555", location: "在线", info: "", online: true, worldbookUid: "__CHARACTER_CARD__", messages: [], summarizedCount: 0 }] } };
+const D = { stage: 0, deviationScore: 0, simulationTarget: 5, meta: { truth: null, onion_layers: null, timeline: null, user_guide: null }, world: {}, maps: { outdoor: { nodes: [] }, indoor: null }, sceneSetup: null, contacts: { strangers: [], contacts: [{ name: "{{characterName}}", avatar: "", color: "#555", location: "В сети", info: "", online: true, worldbookUid: "__CHARACTER_CARD__", messages: [], summarizedCount: 0 }] } };
 let charSmsHistory = { messages: [], summarizedCount: 0, summaries: {} };
 const $ = (t) => document.getElementById(t), $$ = (t) => document.querySelectorAll(t), isMob = () => innerWidth <= 550, escHtml = (t) => t.replace(/[&<>"']/g, ((t2) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[t2])), h = (t) => escHtml(String(t ?? "")), stripXml = (t) => t ? t.replace(/<(\w+)[^>]*>[\s\S]*?<\/\1>/g, "").replace(/<[^>]+\/?>/g, "").trim() : "", parseLinks = (t) => h(t).replace(/\*\*([^*]+)\*\*/g, '<span class="loc-lk" data-loc="$1">$1</span>'), PARENT_ORIGIN = (() => {
   try {
@@ -69,11 +69,11 @@ const bindLinks = (t) => t.querySelectorAll(".loc-lk").forEach(((t2) => t2.oncli
   const s = t2.dataset.loc, o = nodes.find(((t3) => t3.name === s));
   if (o) return panTo(o), void showInfo(o);
   const a = getCurInside(), n = a?.nodes?.find(((t3) => t3.name === s));
-  n && ($("info-t").textContent = n.name, $("info-c").textContent = n.info || "暂无信息...", $("tip").classList.add("show"), $("btn-goto").classList.remove("show"), isMob() && ($("mob-info-t").textContent = n.name, $("mob-info-c").textContent = n.info || "暂无信息...", popup.classList.contains("act") || openPop(1)));
+  n && ($("info-t").textContent = n.name, $("info-c").textContent = n.info || "Информации пока нет...", $("tip").classList.add("show"), $("btn-goto").classList.remove("show"), isMob() && ($("mob-info-t").textContent = n.name, $("mob-info-c").textContent = n.info || "Информации пока нет...", popup.classList.contains("act") || openPop(1)));
 })), bindFold = (t) => t.querySelector(".fold-h").onclick = () => t.classList.toggle("exp");
 $$(".modal-bd,.modal-x,.m-cancel").forEach(((t) => t.onclick = () => t.closest(".modal").classList.remove("act")));
 const openChat = (t) => {
-  chatTgt = t, $("chat-av").textContent = t.avatar, $("chat-av").style.background = t.color, $("chat-nm").textContent = t.name, $("chat-st").textContent = t.online ? "● 在线" : t.location, !t.worldbookUid || t.messages && t.messages.length ? renderMsgs() : post("LOAD_SMS_HISTORY", { worldbookUid: t.worldbookUid }), chat.classList.add("act"), $("chat-in").focus();
+  chatTgt = t, $("chat-av").textContent = t.avatar, $("chat-av").style.background = t.color, $("chat-nm").textContent = t.name, $("chat-st").textContent = t.online ? "● В сети" : t.location, !t.worldbookUid || t.messages && t.messages.length ? renderMsgs() : post("LOAD_SMS_HISTORY", { worldbookUid: t.worldbookUid }), chat.classList.add("act"), $("chat-in").focus();
 }, closeChat = () => {
   chat.classList.remove("act"), chatTgt = null, smsGen = false;
 }, renderMsgs = () => {
@@ -81,12 +81,12 @@ const openChat = (t) => {
   const t = chatTgt.messages || [], e = chatTgt.summarizedCount || 0;
   let s = "";
   t.length ? t.forEach(((t2, o) => {
-    e > 0 && o === e && (s += '<div class="chat-divider">—— 以上为已总结消息 ——</div>'), s += `<div class="chat-msg ${"sent" === t2.type ? "sent" : "recv"}${t2.typing ? " typing" : ""}"><div>${escHtml(stripXml(t2.text))}</div></div>`;
-  })) : s = '<div class="chat-emp">暂无消息，开始聊天吧</div>', $("chat-msgs").innerHTML = DOMPurify.sanitize(s), $("chat-msgs").scrollTop = $("chat-msgs").scrollHeight, $("chat-compress").disabled = t.length - e < 2 || smsGen, $("chat-back").disabled = !t.length || smsGen;
+    e > 0 && o === e && (s += '<div class="chat-divider">—— Выше: уже суммированные сообщения ——</div>'), s += `<div class="chat-msg ${"sent" === t2.type ? "sent" : "recv"}${t2.typing ? " typing" : ""}"><div>${escHtml(stripXml(t2.text))}</div></div>`;
+  })) : s = '<div class="chat-emp">Сообщений пока нет — начните переписку</div>', $("chat-msgs").innerHTML = DOMPurify.sanitize(s), $("chat-msgs").scrollTop = $("chat-msgs").scrollHeight, $("chat-compress").disabled = t.length - e < 2 || smsGen, $("chat-back").disabled = !t.length || smsGen;
 }, sendMsg = () => {
   const t = $("chat-in").value.trim();
   if (!t || !chatTgt || smsGen) return;
-  chatTgt.messages = chatTgt.messages || [], chatTgt.messages.push({ type: "sent", text: t }), $("chat-in").value = "", renderMsgs(), smsGen = true, $("chat-in").disabled = $("chat-send").disabled = $("chat-back").disabled = true, chatTgt.messages.push({ type: "received", text: "正在输入...", typing: true }), renderMsgs();
+  chatTgt.messages = chatTgt.messages || [], chatTgt.messages.push({ type: "sent", text: t }), $("chat-in").value = "", renderMsgs(), smsGen = true, $("chat-in").disabled = $("chat-send").disabled = $("chat-back").disabled = true, chatTgt.messages.push({ type: "received", text: "Печатает...", typing: true }), renderMsgs();
   const e = Req.create("sms");
   Req.set("sms", { tgt: chatTgt }), post("SEND_SMS", { requestId: e, contactName: chatTgt.name, worldbookUid: chatTgt.worldbookUid, userMessage: t, chatHistory: chatTgt.messages.filter(((t2) => !t2.typing)).slice(-20), summarizedCount: chatTgt.summarizedCount || 0 });
 }, isCharCardContact = (t) => "__CHARACTER_CARD__" === t?.worldbookUid, contactsForSave = () => (D.contacts.contacts || []).filter(((t) => !isCharCardContact(t))), saveCt = () => post("SAVE_CONTACTS", { contacts: contactsForSave(), strangers: D.contacts.strangers }), saveChat = (t) => post("SAVE_SMS_HISTORY", { worldbookUid: t.worldbookUid, contactName: t.name, messages: t.messages.filter(((t2) => !t2.typing)), summarizedCount: t.summarizedCount || 0 });
@@ -98,12 +98,12 @@ $("chat-x").onclick = closeChat, $("chat-back").onclick = () => {
     chatTgt.summarizedCount = Math.min(chatTgt.summarizedCount || 0, t.length), renderMsgs(), saveCt(), chatTgt.worldbookUid && saveChat(chatTgt);
   }
 }, $("chat-clr").onclick = () => {
-  chatTgt && confirm(`确定要清空与 ${chatTgt.name} 的所有聊天记录吗？`) && (chatTgt.messages = [], chatTgt.summarizedCount = 0, renderMsgs(), saveCt(), chatTgt.worldbookUid && saveChat(chatTgt));
+  chatTgt && confirm(`Очистить всю историю переписки с ${chatTgt.name}?`) && (chatTgt.messages = [], chatTgt.summarizedCount = 0, renderMsgs(), saveCt(), chatTgt.worldbookUid && saveChat(chatTgt));
 }, $("chat-compress").onclick = () => {
   if (!chatTgt || smsGen) return;
   const t = chatTgt.messages || [], e = chatTgt.summarizedCount || 0, s = t.slice(e);
-  if (s.length < 2) return void alert("至少需要2条未总结的消息才能压缩");
-  if (!confirm(`确定要压缩总结 ${s.length} 条消息吗？`)) return;
+  if (s.length < 2) return void alert("Чтобы сжать, нужно не меньше 2 новых сообщений");
+  if (!confirm(`Сжать сводку из ${s.length} сообщений?`)) return;
   smsGen = true, $("chat-compress").disabled = $("chat-in").disabled = $("chat-send").disabled = $("chat-back").disabled = true;
   const o = Req.create("compress");
   Req.set("compress", { tgt: chatTgt }), post("COMPRESS_SMS", { requestId: o, contactName: chatTgt.name, worldbookUid: chatTgt.worldbookUid, messages: t.filter(((t2) => !t2.typing)), summarizedCount: e });
@@ -113,34 +113,34 @@ const chatIn = $("chat-in");
   "Enter" !== t.key || t.shiftKey || (t.preventDefault(), sendMsg());
 }));
 const openInv = (t) => {
-  invTgt = t, selLoc = null, $("inv-t").textContent = `邀请：${t.name}`, $("loc-list").innerHTML = DOMPurify.sanitize(D.maps.outdoor.nodes.map(((t2) => `<div class="loc-i" data-n="${h(t2.name)}"><div class="loc-i-nm">${h(t2.name)}</div><div class="loc-i-info">${h(t2.info || "")}</div></div>`)).join("")), $$("#loc-list .loc-i").forEach(((t2) => t2.onclick = () => {
+  invTgt = t, selLoc = null, $("inv-t").textContent = `Приглашение: ${t.name}`, $("loc-list").innerHTML = DOMPurify.sanitize(D.maps.outdoor.nodes.map(((t2) => `<div class="loc-i" data-n="${h(t2.name)}"><div class="loc-i-nm">${h(t2.name)}</div><div class="loc-i-info">${h(t2.info || "")}</div></div>`)).join("")), $$("#loc-list .loc-i").forEach(((t2) => t2.onclick = () => {
     $$("#loc-list .loc-i").forEach(((t3) => t3.classList.remove("sel"))), t2.classList.add("sel"), selLoc = t2.dataset.n;
   })), openM("m-invite");
 };
 $("inv-ok").onclick = () => {
   if (!selLoc || !invTgt) return;
   const t = $("inv-ok");
-  BtnState.load(t, "询问中...");
+  BtnState.load(t, "Ждём ответ...");
   const e = Req.create("invite"), s = canonicalLoc(selLoc);
   Req.set("invite", { contact: invTgt, loc: s, btn: t }), post("SEND_INVITE", { requestId: e, contactName: invTgt.name, contactUid: invTgt.worldbookUid, targetLocation: s, smsHistory: (invTgt.messages || []).map(((t2) => "sent" === t2.type ? `{{user}}: ${t2.text}` : `${invTgt.name}: ${t2.text}`)).join("\n") });
 };
 let addCtState = { uid: "", name: "", keys: [] };
 const resetAddCt = () => {
-  addCtState = { uid: "", name: "", keys: [] }, $("add-uid").value = "", $("add-name").value = "", $("add-name").innerHTML = '<option value="">-- 请选择 --</option>', $("name-select-group").style.display = "none", $("uid-check-err").classList.remove("vis"), $("add-ct-ok").disabled = true, BtnState.reset($("btn-check-uid"), '<i class="fa-solid fa-search"></i> 检查');
+  addCtState = { uid: "", name: "", keys: [] }, $("add-uid").value = "", $("add-name").value = "", $("add-name").innerHTML = '<option value="">-- Выберите --</option>', $("name-select-group").style.display = "none", $("uid-check-err").classList.remove("vis"), $("add-ct-ok").disabled = true, BtnState.reset($("btn-check-uid"), '<i class="fa-solid fa-search"></i> Проверить');
 }, showUidErr = (t) => {
   $("uid-check-err").textContent = t, $("uid-check-err").classList.add("vis");
 };
 $("btn-check-uid").onclick = () => {
   const t = $("add-uid").value.trim();
-  t ? ($("uid-check-err").classList.remove("vis"), BtnState.load($("btn-check-uid"), "检查中"), $("name-select-group").style.display = "none", $("add-ct-ok").disabled = true, addCtState.uid = t, post("CHECK_WORLDBOOK_UID", { uid: t, requestId: Req.create("uidck") })) : showUidErr("请输入UID");
+  t ? ($("uid-check-err").classList.remove("vis"), BtnState.load($("btn-check-uid"), "Проверка..."), $("name-select-group").style.display = "none", $("add-ct-ok").disabled = true, addCtState.uid = t, post("CHECK_WORLDBOOK_UID", { uid: t, requestId: Req.create("uidck") })) : showUidErr("Введите UID");
 }, $("btn-add-ct").onclick = () => {
   resetAddCt(), openM("m-add-ct");
 }, $("add-ct-ok").onclick = () => {
   const t = addCtState.uid || $("add-uid").value.trim(), e = addCtState.name || $("add-name").value.trim();
-  t && e && (D.contacts.contacts.some(((e2) => e2.worldbookUid === t)) ? showUidErr("该联络人已存在") : (D.contacts.contacts.push({ name: e, avatar: e[0], color: "#" + Math.floor(16777215 * Math.random()).toString(16).padStart(6, "0"), location: "Неизвестно", worldbookUid: t, messages: [] }), saveCt(), closeM("m-add-ct"), render()));
+  t && e && (D.contacts.contacts.some(((e2) => e2.worldbookUid === t)) ? showUidErr("Этот контакт уже существует") : (D.contacts.contacts.push({ name: e, avatar: e[0], color: "#" + Math.floor(16777215 * Math.random()).toString(16).padStart(6, "0"), location: "Неизвестно", worldbookUid: t, messages: [] }), saveCt(), closeM("m-add-ct"), render()));
 };
 const genAddCt = (t, e, s, npcType = "npc") => {
-  BtnState.load(s, "检查中");
+  BtnState.load(s, "Проверка...");
   const o = Req.create("stgwb");
   Req.set("stgwb", { name: t, info: e, btn: s, npcType }), post("CHECK_STRANGER_WORLDBOOK", { requestId: o, strangerName: t });
 };
@@ -154,11 +154,11 @@ $("btn-refresh-strangers").onclick = () => {
   Req.set("extract", { btn: t }), post("EXTRACT_STRANGERS", { requestId: e, existingContacts: D.contacts.contacts, existingStrangers: D.contacts.strangers });
 }, $("world-gen-ok").onclick = () => {
   const t = $("world-gen-ok"), e = $("world-gen-status");
-  BtnState.load(t, "Генерация…"), e.style.display = "block", e.textContent = "正在生成世界数据，请稍候...", post("GENERATE_WORLD", { requestId: Req.create("wgen"), playerRequests: $("world-gen-req").value.trim() });
+  BtnState.load(t, "Генерация…"), e.style.display = "block", e.textContent = "Создаём данные мира, подождите...", post("GENERATE_WORLD", { requestId: Req.create("wgen"), playerRequests: $("world-gen-req").value.trim() });
 }, $("world-sim-ok").onclick = () => {
-  if (!D.meta && !D.timeline && !D.maps?.outdoor) return void alert("请先生成世界数据，再进行推演");
+  if (!D.meta && !D.timeline && !D.maps?.outdoor) return void alert("Сначала создайте данные мира, потом запускайте симуляцию");
   const t = $("world-sim-ok"), e = $("world-sim-status");
-  BtnState.load(t, "推演中"), e.style.display = "block", e.style.color = "var(--ok)", e.textContent = "正在分析玩家行为并推演世界变化...", post("SIMULATE_WORLD", { requestId: Req.create("wsim"), currentData: JSON.stringify({ meta: D.meta, timeline: D.timeline, world: D.world, maps: D.maps }, null, 2) });
+  BtnState.load(t, "Симуляция..."), e.style.display = "block", e.style.color = "var(--ok)", e.textContent = "Анализируем действия игрока и развиваем мир...", post("SIMULATE_WORLD", { requestId: Req.create("wsim"), currentData: JSON.stringify({ meta: D.meta, timeline: D.timeline, world: D.world, maps: D.maps }, null, 2) });
 }, $("btn-deduce").onclick = () => openM("m-world-gen"), $("btn-simulate").onclick = () => openM("m-world-sim"), $("btn-side-menu-toggle").onclick = () => {
   const t = $("side-menu-panel"), e = $("btn-side-menu-toggle");
   t.classList.toggle("show"), e.classList.toggle("act", t.classList.contains("show"));
@@ -173,13 +173,13 @@ const getWaitingContacts = (t) => {
   const s = getWaitingContacts(t);
   s.forEach(((t2) => delete t2.waitingAt)), saveAll(), render(), hideInfo();
   const o = $("goto-task")?.value;
-  let a = `{{user}}离开了${e || "上一地点"}，来到${t}。${o ? "意图：" + o : ""}`;
-  s.length && (a += ` ${s.map(((t2) => t2.name)).join("、")}已经在这里等你了。`), post("EXECUTE_SLASH_COMMAND", { command: `/sendas name="剧情任务" ${a}` });
+  let a = `{{user}} покидает ${e || "предыдущее место"} и приходит в ${t}.${o ? " Намерение: " + o : ""}`;
+  s.length && (a += ` ${s.map(((t2) => t2.name)).join(", ")} уже здесь.`), post("EXECUTE_SLASH_COMMAND", { command: `/sendas name="Сюжетное задание" ${a}` });
 };
 $("goto-ok").onclick = () => {
   if (!curNode) return;
   const t = $("goto-ok"), e = D.maps?.outdoor?.nodes?.find(((t2) => t2.name === playerLocation)), s = { name: playerLocation, info: e?.info || "" }, o = curNode.name, a = D.maps?.indoor?.[o];
-  if (a?.description) return BtnState.reset(t, "确认前往"), closeM("m-goto"), finishTravel(o, s.name), void switchMapView("current");
+  if (a?.description) return BtnState.reset(t, "Подтвердить переход"), closeM("m-goto"), finishTravel(o, s.name), void switchMapView("current");
   let n = "main" === curNode.type ? "main" : "home" === curNode.type ? "home" : "sub";
   const r = Req.create("scene");
   Req.set("scene", { node: curNode, prev: s.name }), BtnState.load(t, "Генерация…"), post("SCENE_SWITCH", { requestId: r, prevLocationName: s.name, prevLocationInfo: s.info, targetLocationName: curNode.name, targetLocationType: n, targetLocationInfo: curNode.data?.info || "", playerAction: $("goto-task").value || "" });
@@ -189,14 +189,14 @@ $("goto-ok").onclick = () => {
   const e = Req.create("localmap");
   Req.set("localmap", { btn: t }), post("GENERATE_LOCAL_MAP", { requestId: e, outdoorDescription: D.maps?.outdoor?.description || "" });
 }, $("btn-refresh-local-map").onclick = () => {
-  if (!playerLocation) return void showResultModal("Примечание", "请先生成世界数据", true);
+  if (!playerLocation) return void showResultModal("Примечание", "Сначала создайте данные мира", true);
   const t = $("btn-refresh-local-map"), e = D.maps?.indoor?.[playerLocation], s = e;
-  if (!s) return void showResultModal("Примечание", "当前区域没有局部地图，请先生成", true);
+  if (!s) return void showResultModal("Примечание", "Для текущей области нет локальной карты — сначала создайте её", true);
   BtnState.load(t, "Обновление…");
   const o = Req.create("localmaprf");
   Req.set("localmaprf", { btn: t, loc: playerLocation }), post("REFRESH_LOCAL_MAP", { requestId: o, locationName: playerLocation, currentLocalMap: s, outdoorDescription: D.maps?.outdoor?.description || "" });
 }, $("btn-gen-local-scene").onclick = () => {
-  if (!playerLocation || "Неизвестно" === playerLocation) return void showResultModal("Примечание", "请先生成世界数据", true);
+  if (!playerLocation || "Неизвестно" === playerLocation) return void showResultModal("Примечание", "Сначала создайте данные мира", true);
   const t = $("btn-gen-local-scene");
   BtnState.load(t, "Генерация…");
   const e = D.maps?.outdoor?.nodes?.find(((t2) => t2.name === playerLocation)), s = D.maps?.indoor?.[playerLocation], o = s?.description || e?.info || e?.data?.info || "", a = Req.create("localscene");
@@ -208,9 +208,9 @@ $("goto-ok").onclick = () => {
   const e = Req.create("newsrf");
   Req.set("newsrf", { btn: t }), post("REFRESH_WORLD_NEWS", { requestId: e });
 };
-const saveAll = () => post("SAVE_ALL_DATA", { allData: { meta: D.meta, world: D.world, outdoor: D.maps.outdoor, indoor: D.maps.indoor, sceneSetup: D.sceneSetup, strangers: D.contacts.strangers, contacts: contactsForSave() }, playerLocation }), dataKeys = [["meta", "План книги", "核心真相、洋葱结构、时间线、用户指南", () => D.meta, (t) => D.meta = t], ["world", "世界资讯", "世界新闻等信息", () => D.world, (t) => D.world = t], ["outdoor", "大地图", "室外区域的地点和路线", () => D.maps.outdoor, (t) => D.maps.outdoor = t], ["indoor", "局部地图", "隐藏的室内/局部场景地图", () => D.maps.indoor, (t) => D.maps.indoor = t], ["sceneSetup", "区域剧情", "当前区域的 Side Story", () => D.sceneSetup, (t) => D.sceneSetup = t], ["characterContactSms", "角色卡短信", "角色卡联络人的短信记录", () => ({ messages: charSmsHistory?.messages || [], summarizedCount: charSmsHistory?.summarizedCount || 0, summaries: charSmsHistory?.summaries || {} }), (t) => {
+const saveAll = () => post("SAVE_ALL_DATA", { allData: { meta: D.meta, world: D.world, outdoor: D.maps.outdoor, indoor: D.maps.indoor, sceneSetup: D.sceneSetup, strangers: D.contacts.strangers, contacts: contactsForSave() }, playerLocation }), dataKeys = [["meta", "План книги", "Основная правда, луковичная структура, хронология, руководство пользователя", () => D.meta, (t) => D.meta = t], ["world", "Новости мира", "Новости мира и прочее", () => D.world, (t) => D.world = t], ["outdoor", "Карта мира", "Места и маршруты открытых зон", () => D.maps.outdoor, (t) => D.maps.outdoor = t], ["indoor", "Локальная карта", "Скрытые карты помещений и локальных сцен", () => D.maps.indoor, (t) => D.maps.indoor = t], ["sceneSetup", "Сюжет области", "Side Story текущей области", () => D.sceneSetup, (t) => D.sceneSetup = t], ["characterContactSms", "SMS карточки персонажа", "История SMS контакта карточки персонажа", () => ({ messages: charSmsHistory?.messages || [], summarizedCount: charSmsHistory?.summarizedCount || 0, summaries: charSmsHistory?.summaries || {} }), (t) => {
   t && "object" == typeof t && (charSmsHistory = { messages: charSmsHistory?.messages || [], summarizedCount: charSmsHistory?.summarizedCount || 0, ...t || {} });
-}], ["strangers", "陌路人", "已遇见但未建立联系的角色", () => D.contacts.strangers, (t) => D.contacts.strangers = t], ["contacts", "联络人", "已添加的联系人", () => contactsForSave(), (t) => {
+}], ["strangers", "Незнакомцы", "Встреченные персонажи, с которыми ещё нет связи", () => D.contacts.strangers, (t) => D.contacts.strangers = t], ["contacts", "Контакты", "Добавленные контакты", () => contactsForSave(), (t) => {
   const e = (D.contacts.contacts || []).find(isCharCardContact);
   D.contacts.contacts = (e ? [e] : []).concat(Array.isArray(t) ? t : []);
 }]];
@@ -223,7 +223,7 @@ const reqSet = () => post("GET_SETTINGS"), renderDataList = () => {
   })), $$("#data-list .data-edit").forEach(((t) => t.onclick = (e) => {
     e.stopPropagation(), openDataEdit(t.dataset.k);
   }));
-}, ADV_PROMPT_ITEMS = [["sms", "短信回复"], ["invite", "邀请回复"], ["npc", "NPC 生成"], ["importantNpc", "重要NPC生成"], ["stranger", "提取陌路人"], ["worldGenStep1", "大纲生成"], ["worldGenStep2", "世界生成"], ["worldSim", "世界推演（故事模式）"], ["worldSimAssist", "世界推演（辅助模式）"], ["worldNewsRefresh", "世界新闻刷新"], ["sceneSwitch", "场景切换"], ["localMapGen", "局部地图生成"], ["localMapRefresh", "局部地图刷新"], ["localSceneGen", "局部剧情生成"], ["summary", "总结压缩"]], advHasJsonTemplate = (t) => {
+}, ADV_PROMPT_ITEMS = [["sms", "Ответ на SMS"], ["invite", "Ответ на приглашение"], ["npc", "Создание NPC"], ["importantNpc", "Создание важного NPC"], ["stranger", "Извлечение незнакомцев"], ["worldGenStep1", "Создание плана мира"], ["worldGenStep2", "Создание мира"], ["worldSim", "Симуляция мира (сюжетный режим)"], ["worldSimAssist", "Симуляция мира (вспомогательный режим)"], ["worldNewsRefresh", "Обновление новостей мира"], ["sceneSwitch", "Смена сцены"], ["localMapGen", "Создание локальной карты"], ["localMapRefresh", "Обновление локальной карты"], ["localSceneGen", "Создание локального сюжета"], ["summary", "Сжатие сводки"]], advHasJsonTemplate = (t) => {
   const e = promptDefaults?.jsonTemplates || {};
   return Object.prototype.hasOwnProperty.call(e, t);
 }, advGetScope = () => "global" === $("adv-scope")?.value ? "global" : "character", advStoreHasKey = (t, e) => {
@@ -287,7 +287,7 @@ const reqSet = () => post("GET_SETTINGS"), renderDataList = () => {
   t && (post("SAVE_PROMPTS", { scope: advGetScope(), key: t, reset: true }), closeM("m-adv-prompts"));
 }, parseJsonLoose = (t) => {
   const e = String(t ?? "").trim();
-  if (!e) throw new Error("空内容");
+  if (!e) throw new Error("Пустое содержимое");
   const candidate = tryParseJson(e);
   if (candidate.ok) return candidate.value;
   const s = e.match(/```[^\n]*\n([\s\S]*?)\n```/);
@@ -308,7 +308,7 @@ const reqSet = () => post("GET_SETTINGS"), renderDataList = () => {
   $("data-edit-title").textContent = t, $("data-edit-ta").value = e, $("data-edit-err").classList.remove("vis"), updateEditPreview(), openM("m-data-edit");
 }, openDataEdit = (t) => {
   const e = dataKeys.find((([e2]) => e2 === t));
-  e && (editCtx = { type: "characterContactSms" === t ? "charSms" : "data", key: t }, setEditContent(`编辑 - ${e[1]}`, JSON.stringify(e[3](), null, 2)));
+  e && (editCtx = { type: "characterContactSms" === t ? "charSms" : "data", key: t }, setEditContent(`Редактирование — ${e[1]}`, JSON.stringify(e[3](), null, 2)));
 };
 $("data-edit-save").onclick = () => {
   if (editCtx) try {
@@ -319,12 +319,12 @@ $("data-edit-save").onclick = () => {
       e[4](t), render(), saveAll();
     } else if ("charSms" === editCtx.type) {
       const e = t?.summaries ?? t;
-      if (!e || "object" != typeof e || Array.isArray(e)) throw new Error("需要 summaries 对象");
+      if (!e || "object" != typeof e || Array.isArray(e)) throw new Error("Требуется объект summaries");
       charSmsHistory.summaries = e, post("SAVE_CHAR_SMS_HISTORY", { summaries: e });
     }
     closeM("m-data-edit"), editCtx = null;
   } catch (t) {
-    $("data-edit-err").textContent = `JSON错误: ${t.message}`, $("data-edit-err").classList.add("vis");
+    $("data-edit-err").textContent = `Ошибка JSON: ${t.message}`, $("data-edit-err").classList.add("vis");
   }
 }, $("data-edit-ta").addEventListener("input", updateEditPreview);
 const showResultModal = (t, e, s = false, o = null) => {
@@ -336,10 +336,10 @@ const showResultModal = (t, e, s = false, o = null) => {
 };
 function render() {
   const t = D.world?.news || [];
-  $("news-list").innerHTML = DOMPurify.sanitize(t.length ? t.map(((t2) => `<div class="fold"><div class="fold-h"><div><div class="news-t">${h(t2.title)}</div><div class="news-time">${h(t2.time || "")}</div></div><i class="fa-solid fa-chevron-down fold-a"></i></div><div class="fold-b news-b"><p>${h(t2.content)}</p></div></div>`)).join("") : '<div class="empty">暂无新闻</div>'), $$("#news-list .fold").forEach(bindFold);
+  $("news-list").innerHTML = DOMPurify.sanitize(t.length ? t.map(((t2) => `<div class="fold"><div class="fold-h"><div><div class="news-t">${h(t2.title)}</div><div class="news-time">${h(t2.time || "")}</div></div><i class="fa-solid fa-chevron-down fold-a"></i></div><div class="fold-b news-b"><p>${h(t2.content)}</p></div></div>`)).join("") : '<div class="empty">Новостей пока нет</div>'), $$("#news-list .fold").forEach(bindFold);
   const e = D.meta?.user_guide;
-  e && ($("ug-state").textContent = e.current_state || "未知状态", $("ug-actions").innerHTML = DOMPurify.sanitize((e.guides || []).map(((t2, e2) => `<div class="user-guide-action" data-idx="${e2}">${e2 + 1}. ${h(t2)}</div>`)).join("") || '<div class="user-guide-action">暂无行动指南</div>'));
-  const s = (t2, e2) => (t2 || []).length ? t2.map(((t3) => `<div class="fold" data-name="${h(t3.name || "")}" data-info="${h(t3.info || "")}" data-uid="${h(t3.worldbookUid || "")}"><div class="fold-h ct-hd fc"><div class="ct-av" style="background:${h(t3.color || "")}">${h(t3.avatar || "")}</div><div class="ct-info"><div class="ct-name">${h(t3.name || "")}</div><div class="ct-st">${t3.online ? "● 在线" : h(t3.location)}</div></div><i class="fa-solid fa-chevron-down fold-a"></i></div><div class="fold-b"><div class="ct-det">${t3.info ? `<div class="ct-info-text">${h(t3.info)}</div>` : ""}<div class="ct-acts">${e2 ? `<button class="btn btn-s btn-p fc add-btn" data-name="${h(t3.name || "")}" data-info="${h(t3.info || "")}" data-npctype="importantNpc"><i class="fa-solid fa-star"></i> 重要</button><button class="btn btn-s fc add-btn" data-name="${h(t3.name || "")}" data-info="${h(t3.info || "")}" data-npctype="npc"><i class="fa-solid fa-user-plus"></i> 背景板</button><button class="btn btn-s fc ignore-btn" data-name="${h(t3.name || "")}"><i class="fa-solid fa-eye-slash"></i> 忽略</button>` : `<button class="btn btn-s fc msg-btn" data-uid="${h(t3.worldbookUid || "")}"><i class="fa-solid fa-message"></i> 短信</button><button class="btn btn-s btn-p fc inv-btn" data-uid="${h(t3.worldbookUid || "")}"><i class="fa-solid fa-paper-plane"></i> 邀请</button>`}</div></div></div></div>`)).join("") : '<div class="empty">暂无</div>';
+  e && ($("ug-state").textContent = e.current_state || "Неизвестное состояние", $("ug-actions").innerHTML = DOMPurify.sanitize((e.guides || []).map(((t2, e2) => `<div class="user-guide-action" data-idx="${e2}">${e2 + 1}. ${h(t2)}</div>`)).join("") || '<div class="user-guide-action">Рекомендуемых действий пока нет</div>'));
+  const s = (t2, e2) => (t2 || []).length ? t2.map(((t3) => `<div class="fold" data-name="${h(t3.name || "")}" data-info="${h(t3.info || "")}" data-uid="${h(t3.worldbookUid || "")}"><div class="fold-h ct-hd fc"><div class="ct-av" style="background:${h(t3.color || "")}">${h(t3.avatar || "")}</div><div class="ct-info"><div class="ct-name">${h(t3.name || "")}</div><div class="ct-st">${t3.online ? "● В сети" : h(t3.location)}</div></div><i class="fa-solid fa-chevron-down fold-a"></i></div><div class="fold-b"><div class="ct-det">${t3.info ? `<div class="ct-info-text">${h(t3.info)}</div>` : ""}<div class="ct-acts">${e2 ? `<button class="btn btn-s btn-p fc add-btn" data-name="${h(t3.name || "")}" data-info="${h(t3.info || "")}" data-npctype="importantNpc"><i class="fa-solid fa-star"></i> 重要</button><button class="btn btn-s fc add-btn" data-name="${h(t3.name || "")}" data-info="${h(t3.info || "")}" data-npctype="npc"><i class="fa-solid fa-user-plus"></i> Фоновый</button><button class="btn btn-s fc ignore-btn" data-name="${h(t3.name || "")}"><i class="fa-solid fa-eye-slash"></i> Игнорировать</button>` : `<button class="btn btn-s fc msg-btn" data-uid="${h(t3.worldbookUid || "")}"><i class="fa-solid fa-message"></i> SMS</button><button class="btn btn-s btn-p fc inv-btn" data-uid="${h(t3.worldbookUid || "")}"><i class="fa-solid fa-paper-plane"></i> Пригласить</button>`}</div></div></div></div>`)).join("") : '<div class="empty">Пока нет</div>';
   if ($("sec-stranger").innerHTML = DOMPurify.sanitize(s(D.contacts.strangers, true)), $("sec-contact").innerHTML = DOMPurify.sanitize(s(D.contacts.contacts, false)), $$(".comm-sec .fold").forEach(bindFold), $$(".add-btn").forEach(((t2) => t2.onclick = (e2) => {
     e2.stopPropagation(), genAddCt(t2.dataset.name, t2.dataset.info || "", t2, t2.dataset.npctype || "npc");
   })), $$(".ignore-btn").forEach(((t2) => t2.onclick = (e2) => {
@@ -441,26 +441,26 @@ window.addEventListener("message", ((t) => {
       charSmsHistory = { messages: Array.isArray(t3.messages) ? t3.messages : [], summarizedCount: t3.summarizedCount || 0, summaries: t3.summaries || {} };
     }
     let t2 = D.contacts.contacts.find(((t3) => "__CHARACTER_CARD__" === t3.worldbookUid));
-    t2 || (t2 = D.contacts.contacts.find(((t3) => !t3.worldbookUid && "炒饭智能" === t3.name)), t2 ? (t2.worldbookUid = "__CHARACTER_CARD__", t2.info = "角色卡联络人", t2.location = "在线", t2.online = true) : (D.contacts.contacts.unshift({ name: e.characterCardName || "{{characterName}}", avatar: "", color: "#555", location: "在线", info: "角色卡联络人", online: true, worldbookUid: "__CHARACTER_CARD__", messages: [], summarizedCount: 0 }), t2 = D.contacts.contacts[0])), t2 && e.characterCardName && (t2.name = e.characterCardName, t2.avatar = (e.characterCardName || "")[0] || t2.avatar || ""), render(), syncSimDueUI(), $("m-settings").classList.contains("act") && ($("set-stage").value = D.stage, $("set-deviation").value = D.deviationScore, $("set-sim-target").value = D.simulationTarget ?? 5, $("set-mode").value = gSet.mode || "story", $("set-history-count").value = commSet.historyCount, $("set-npc-position").value = commSet.npcPosition, $("set-npc-order").value = commSet.npcOrder, renderDataList());
+    t2 || (t2 = D.contacts.contacts.find(((t3) => !t3.worldbookUid && "炒饭智能" === t3.name)), t2 ? (t2.worldbookUid = "__CHARACTER_CARD__", t2.info = "Контакт карточки персонажа", t2.location = "В сети", t2.online = true) : (D.contacts.contacts.unshift({ name: e.characterCardName || "{{characterName}}", avatar: "", color: "#555", location: "В сети", info: "Контакт карточки персонажа", online: true, worldbookUid: "__CHARACTER_CARD__", messages: [], summarizedCount: 0 }), t2 = D.contacts.contacts[0])), t2 && e.characterCardName && (t2.name = e.characterCardName, t2.avatar = (e.characterCardName || "")[0] || t2.avatar || ""), render(), syncSimDueUI(), $("m-settings").classList.contains("act") && ($("set-stage").value = D.stage, $("set-deviation").value = D.deviationScore, $("set-sim-target").value = D.simulationTarget ?? 5, $("set-mode").value = gSet.mode || "story", $("set-history-count").value = commSet.historyCount, $("set-npc-position").value = commSet.npcPosition, $("set-npc-order").value = commSet.npcOrder, renderDataList());
   } else if ("PROMPT_CONFIG_UPDATED" === s) {
     if (e.promptConfig && (promptDefaults = e.promptConfig.defaults || promptDefaults, e.promptConfig.stores ? (promptStores.global = e.promptConfig.stores.global || { jsonTemplates: {}, promptSources: {} }, promptStores.character = e.promptConfig.stores.character || { jsonTemplates: {}, promptSources: {} }) : (promptStores.global = e.promptConfig.current || { jsonTemplates: {}, promptSources: {} }, promptStores.character = promptStores.character || { jsonTemplates: {}, promptSources: {} }), $("m-adv-prompts").classList.contains("act"))) {
       const t2 = $("adv-key")?.value;
       t2 && advApplyToUI(t2, advGetScope());
     }
   } else if ("CHECK_WORLDBOOK_UID_RESULT" === s) {
-    if (BtnState.reset($("btn-check-uid"), '<i class="fa-solid fa-search"></i> 检查'), !Req.match(e.requestId)) return;
+    if (BtnState.reset($("btn-check-uid"), '<i class="fa-solid fa-search"></i> Проверить'), !Req.match(e.requestId)) return;
     if (e.error) return void showUidErr(e.error);
-    if (!e.primaryKeys?.length) return void showUidErr("该条目没有主要关键字");
+    if (!e.primaryKeys?.length) return void showUidErr("У этой записи нет основных ключевых слов");
     addCtState.keys = e.primaryKeys;
     const t2 = $("add-name");
-    t2.innerHTML = DOMPurify.sanitize('<option value="">-- 请选择 --</option>' + e.primaryKeys.map(((t3) => `<option value="${t3}">${t3}</option>`)).join("")), t2.onchange = () => {
+    t2.innerHTML = DOMPurify.sanitize('<option value="">-- Выберите --</option>' + e.primaryKeys.map(((t3) => `<option value="${t3}">${t3}</option>`)).join("")), t2.onchange = () => {
       addCtState.name = t2.value, $("add-ct-ok").disabled = !t2.value;
     }, $("name-select-group").style.display = "block", 1 === e.primaryKeys.length && (addCtState.name = e.primaryKeys[0], t2.value = addCtState.name, $("add-ct-ok").disabled = false);
   } else if ("SMS_RESULT" === s) {
     const t2 = Req.get("sms");
     if (!t2 || t2.id !== e.requestId) return;
     if (Req.clear("sms"), smsGen = false, $("chat-in").disabled = $("chat-send").disabled = $("chat-back").disabled = false, !chatTgt) return;
-    chatTgt.messages = chatTgt.messages.filter(((t3) => !t3.typing)), e.error ? chatTgt.messages.push({ type: "received", text: `[错误] ${e.error}` }) : e.reply && chatTgt.messages.push({ type: "received", text: stripXml(e.reply) }), renderMsgs(), saveCt(), chatTgt.worldbookUid && saveChat(chatTgt);
+    chatTgt.messages = chatTgt.messages.filter(((t3) => !t3.typing)), e.error ? chatTgt.messages.push({ type: "received", text: `[Ошибка] ${e.error}` }) : e.reply && chatTgt.messages.push({ type: "received", text: stripXml(e.reply) }), renderMsgs(), saveCt(), chatTgt.worldbookUid && saveChat(chatTgt);
   } else if ("SMS_STREAM" === s) {
     const t2 = Req.get("sms");
     if (!t2 || t2.id !== e.requestId || !chatTgt) return;
@@ -473,14 +473,14 @@ window.addEventListener("message", ((t) => {
     const t2 = Req.get("compress");
     if (!t2 || t2.id !== e.requestId) return;
     if (Req.clear("compress"), smsGen = false, $("chat-compress").disabled = $("chat-in").disabled = $("chat-send").disabled = $("chat-back").disabled = false, !chatTgt) return;
-    if (e.error) return void alert(`压缩失败: ${e.error}`);
+    if (e.error) return void alert(`Не удалось сжать сводку: ${e.error}`);
     void 0 !== e.newSummarizedCount && (chatTgt.summarizedCount = e.newSummarizedCount, renderMsgs(), saveCt());
   } else if ("CHECK_STRANGER_WORLDBOOK_RESULT" === s) {
     const t2 = Req.get("stgwb");
     if (!t2 || t2.id !== e.requestId) return;
     const { name: s2, info: o, btn: a, npcType: nt } = t2;
     if (Req.clear("stgwb"), e.found && e.worldbookUid) {
-      BtnState.reset(a, nt === "importantNpc" ? '<i class="fa-solid fa-star"></i> 重要' : '<i class="fa-solid fa-user-plus"></i> 背景板');
+      BtnState.reset(a, nt === "importantNpc" ? '<i class="fa-solid fa-star"></i> Важный' : '<i class="fa-solid fa-user-plus"></i> Фоновый');
       const t3 = D.contacts.strangers.findIndex(((t4) => t4.name === s2));
       if (t3 > -1) {
         const s3 = D.contacts.strangers.splice(t3, 1)[0];
@@ -495,25 +495,25 @@ window.addEventListener("message", ((t) => {
     const t2 = Req.get("npcgen");
     if (!t2 || t2.id !== e.requestId) return;
     const { name: s2, btn: o, npcType: nt } = t2;
-    const _resetLbl = nt === "importantNpc" ? '<i class="fa-solid fa-star"></i> 重要' : '<i class="fa-solid fa-user-plus"></i> 背景板';
-    if (Req.clear("npcgen"), BtnState.reset(o, _resetLbl), e.error) return void showResultModal("生成角色失败", "生成 NPC 失败", true, e.error);
+    const _resetLbl = nt === "importantNpc" ? '<i class="fa-solid fa-star"></i> Важный' : '<i class="fa-solid fa-user-plus"></i> Фоновый';
+    if (Req.clear("npcgen"), BtnState.reset(o, _resetLbl), e.error) return void showResultModal("Не удалось создать персонажа", "Не удалось создать NPC", true, e.error);
     if (e.success && e.worldbookUid) {
       const t3 = D.contacts.strangers.findIndex(((t4) => t4.name === s2));
       if (t3 > -1) {
         const o2 = D.contacts.strangers.splice(t3, 1)[0], a = e.npcData || {};
-        D.contacts.contacts.push({ name: a.name || o2.name, avatar: (a.name || o2.name)[0], color: o2.color || "#" + Math.floor(16777215 * Math.random()).toString(16).padStart(6, "0"), location: o2.location || "Неизвестно", info: a.intro || o2.info || "", worldbookUid: e.worldbookUid, messages: [] }), saveCt(), render(), showResultModal("生成成功", `NPC ${s2} 已生成并添加到联络人`, false, e.npcData);
+        D.contacts.contacts.push({ name: a.name || o2.name, avatar: (a.name || o2.name)[0], color: o2.color || "#" + Math.floor(16777215 * Math.random()).toString(16).padStart(6, "0"), location: o2.location || "Неизвестно", info: a.intro || o2.info || "", worldbookUid: e.worldbookUid, messages: [] }), saveCt(), render(), showResultModal("Создано", `NPC ${s2} создан и добавлен в контакты`, false, e.npcData);
       }
     }
   } else if ("EXTRACT_STRANGERS_RESULT" === s) {
     const t2 = Req.get("extract");
     if (!t2 || t2.id !== e.requestId) return;
     const { btn: s2 } = t2;
-    if (Req.clear("extract"), BtnState.reset(s2, '<i class="fa-solid fa-rotate"></i>'), e.error) return void showResultModal("Извлечение не удалось", "提取陌路人失败", true, e.error);
+    if (Req.clear("extract"), BtnState.reset(s2, '<i class="fa-solid fa-rotate"></i>'), e.error) return void showResultModal("Извлечение не удалось", "Не удалось извлечь незнакомцев", true, e.error);
     if (e.success && Array.isArray(e.strangers)) {
-      if (!e.strangers.length) return void showResultModal("提取结果", "没有发现新的陌路人");
+      if (!e.strangers.length) return void showResultModal("Результат извлечения", "Новых незнакомцев не найдено");
       const t3 = [...D.contacts.contacts.map(((t4) => t4.name)), ...D.contacts.strangers.map(((t4) => t4.name))], s3 = e.strangers.filter(((e2) => !t3.includes(e2.name)));
-      if (!s3.length) return void showResultModal("提取结果", "提取到的角色都已存在");
-      D.contacts.strangers = D.contacts.strangers.concat(s3), saveCt(), render(), showResultModal("提取成功", `成功提取 ${s3.length} 个新陌路人`, false, s3);
+      if (!s3.length) return void showResultModal("Результат извлечения", "Все найденные персонажи уже есть");
+      D.contacts.strangers = D.contacts.strangers.concat(s3), saveCt(), render(), showResultModal("Извлечено", `Извлечено новых незнакомцев: ${s3.length}`, false, s3);
     }
   } else if ("GENERATE_WORLD_STATUS" === s) {
     if (!Req.match(e.requestId)) return;
@@ -523,19 +523,19 @@ window.addEventListener("message", ((t) => {
     if (!Req.match(e.requestId)) return;
     Req.clear("wgen");
     const t2 = $("world-gen-ok"), s2 = $("world-gen-status");
-    if (BtnState.reset(t2, '<i class="fa-solid fa-wand-magic-sparkles"></i> 开始生成'), e.error) {
-      if (s2.style.display = "none", showResultModal("Ошибка генерации", "世界生成失败", true, e.error), String(e.error || "").includes("Step 2")) {
+    if (BtnState.reset(t2, '<i class="fa-solid fa-wand-magic-sparkles"></i> Начать создание'), e.error) {
+      if (s2.style.display = "none", showResultModal("Ошибка генерации", "Не удалось создать мир", true, e.error), String(e.error || "").includes("Step 2")) {
         const e2 = $("res-action");
-        e2.style.display = "inline-block", e2.textContent = "重试 Step2", e2.onclick = () => {
+        e2.style.display = "inline-block", e2.textContent = "Повторить Step2", e2.onclick = () => {
           closeM("m-result");
           const e3 = Req.create("wgen");
-          BtnState.load(t2, "重试中"), s2.style.display = "block", s2.style.color = "var(--ok)", s2.textContent = "准备重试 Step 2/2...", post("RETRY_WORLD_GEN_STEP2", { requestId: e3 });
+          BtnState.load(t2, "Повторяем"), s2.style.display = "block", s2.style.color = "var(--ok)", s2.textContent = "Готовимся повторить Step 2/2...", post("RETRY_WORLD_GEN_STEP2", { requestId: e3 });
         };
       }
       return;
     }
     if (e.success && e.worldData) {
-      s2.style.color = "var(--ok)", s2.textContent = "生成成功！正在应用数据...";
+      s2.style.color = "var(--ok)", s2.textContent = "Создание завершено! Применяем данные...";
       const t3 = e.worldData;
       if (t3.meta && (D.meta = t3.meta), t3.world && (D.world = t3.world), t3.maps?.outdoor && (D.maps.outdoor = t3.maps.outdoor), D.stage = 0, D.deviationScore = 0, t3.playerLocation) playerLocation = t3.playerLocation;
       else {
@@ -543,7 +543,7 @@ window.addEventListener("message", ((t) => {
         playerLocation = t4?.name || D.maps?.outdoor?.nodes?.[0]?.name || "Неизвестно";
       }
       t3.maps?.inside && playerLocation && (D.maps.indoor = D.maps.indoor || {}, D.maps.indoor[playerLocation] = t3.maps.inside), selectedMapValue = "current", saveAll(), render(), setTimeout((() => {
-        closeM("m-world-gen"), s2.style.display = "none", $("world-gen-req").value = "", showResultModal("生成成功", "世界数据生成完成！Stage 和 Deviation 已重置为 0", false, e.worldData);
+        closeM("m-world-gen"), s2.style.display = "none", $("world-gen-req").value = "", showResultModal("Создано", "Данные мира созданы! Stage и Deviation сброшены в 0", false, e.worldData);
       }), 500);
     }
   } else if ("SIMULATE_WORLD_RESULT" === s) {
@@ -551,80 +551,80 @@ window.addEventListener("message", ((t) => {
     if (!e.isAuto) {
       Req.clear("wsim");
       const t2 = $("world-sim-ok"), s2 = $("world-sim-status");
-      if (BtnState.reset(t2, '<i class="fa-solid fa-rotate"></i> 开始推演'), e.error) return s2.style.display = "none", void showResultModal("推演失败", "世界推演失败", true, e.error);
+      if (BtnState.reset(t2, '<i class="fa-solid fa-rotate"></i> Начать симуляцию'), e.error) return s2.style.display = "none", void showResultModal("Симуляция не удалась", "Не удалось выполнить симуляцию мира", true, e.error);
     }
     if (e.success && e.simData) {
       if (!e.isAuto) {
         const t3 = $("world-sim-status");
-        t3.style.color = "var(--ok)", t3.textContent = "推演成功！正在应用数据...";
+        t3.style.color = "var(--ok)", t3.textContent = "Симуляция выполнена! Применяем данные...";
       }
       const t2 = e.simData;
       t2.meta && (D.meta = t2.meta), t2.world && (D.world = t2.world), t2.maps?.outdoor && (D.maps.outdoor = t2.maps.outdoor), D.stage = (D.stage || 0) + 1, saveAll(), render(), e.isAuto || setTimeout((() => {
-        closeM("m-world-sim"), $("world-sim-status").style.display = "none", showResultModal("推演成功", `世界推演完成！Stage 已推进到 ${D.stage}`, false, e.simData);
+        closeM("m-world-sim"), $("world-sim-status").style.display = "none", showResultModal("Симуляция выполнена", `Симуляция мира завершена! Новый Stage: ${D.stage}`, false, e.simData);
       }), 500);
     }
   } else if ("REFRESH_WORLD_NEWS_RESULT" === s) {
     const t2 = Req.get("newsrf");
     if (!t2 || t2.id !== e.requestId) return;
     const { btn: s2 } = t2;
-    if (Req.clear("newsrf"), s2 && (s2.disabled = false, s2.innerHTML = DOMPurify.sanitize(s2._o ?? '<i class="fa-solid fa-rotate"></i>')), e.error) return void showResultModal("Не удалось обновить", "世界新闻刷新失败", true, e.error);
-    e.success && Array.isArray(e.news) && (D.world = D.world || {}, D.world.news = e.news, saveAll(), render(), showResultModal("刷新成功", `已更新世界新闻（${e.news.length} 条）`, false, e.news));
+    if (Req.clear("newsrf"), s2 && (s2.disabled = false, s2.innerHTML = DOMPurify.sanitize(s2._o ?? '<i class="fa-solid fa-rotate"></i>')), e.error) return void showResultModal("Не удалось обновить", "Не удалось обновить новости мира", true, e.error);
+    e.success && Array.isArray(e.news) && (D.world = D.world || {}, D.world.news = e.news, saveAll(), render(), showResultModal("Обновлено", `Новости мира обновлены (${e.news.length} шт.)`, false, e.news));
   } else if ("SCENE_SWITCH_RESULT" === s) {
     const t2 = Req.get("scene");
     if (!t2 || t2.id !== e.requestId) return;
     const { node: s2, prev: o } = t2;
-    if (Req.clear("scene"), BtnState.reset($("goto-ok"), "确认前往"), closeM("m-goto"), e.error) return void showResultModal("Ошибка переключения", "场景切换失败", true, e.error);
+    if (Req.clear("scene"), BtnState.reset($("goto-ok"), "Подтвердить переход"), closeM("m-goto"), e.error) return void showResultModal("Ошибка переключения", "Не удалось сменить сцену", true, e.error);
     if (e.success && e.sceneData) {
       const t3 = e.sceneData;
       if ("number" == typeof t3.newScore && (D.deviationScore = t3.newScore), t3.localMap && (D.maps.indoor = D.maps.indoor || {}, D.maps.indoor[s2.name] = t3.localMap), t3.strangers?.length) {
         const e2 = new Set((D.contacts.strangers || []).map(((t4) => t4.name))), s3 = t3.strangers.filter(((t4) => !e2.has(t4.name)));
         D.contacts.strangers = [...D.contacts.strangers || [], ...s3];
       }
-      finishTravel(s2.name, o), 0 !== t3.scoreDelta && showResultModal("切换成功", `场景切换完成！
-偏差值变化: ${t3.scoreDelta > 0 ? "+" : ""}${t3.scoreDelta} (当前: ${t3.newScore})`, false, e.sceneData);
+      finishTravel(s2.name, o), 0 !== t3.scoreDelta && showResultModal("Переход выполнен", `Смена сцены выполнена!
+Изменение отклонения: ${t3.scoreDelta > 0 ? "+" : ""}${t3.scoreDelta} (текущее: ${t3.newScore})`, false, e.sceneData);
     }
   } else if ("REFRESH_LOCAL_MAP_RESULT" === s) {
     const t2 = Req.get("localmaprf");
     if (!t2 || t2.id !== e.requestId) return;
     const { btn: s2, loc: o } = t2;
-    if (Req.clear("localmaprf"), BtnState.reset(s2, '<i class="fa-solid fa-rotate-right"></i>刷新'), e.error) return void showResultModal("Не удалось обновить", "刷新局部地图失败", true, e.error);
+    if (Req.clear("localmaprf"), BtnState.reset(s2, '<i class="fa-solid fa-rotate-right"></i>Обновить'), e.error) return void showResultModal("Не удалось обновить", "Не удалось обновить локальную карту", true, e.error);
     if (e.success && e.localMapData) {
-      const t3 = e.localMapData, s3 = t3.name || o || playerLocation || "当前位置";
-      D.maps.indoor = D.maps.indoor || {}, D.maps.indoor[s3] = t3, playerLocation = s3, selectedMapValue = "current", saveAll(), render(), t3.description && ($("side-desc").innerHTML = DOMPurify.sanitize(`<div class="local-map-title">📍 ${h(s3)}</div>` + parseLinks(t3.description)), bindLinks($("side-desc"))), showResultModal("刷新成功", `局部地图已刷新！当前位置: ${s3}`, false, e.localMapData);
+      const t3 = e.localMapData, s3 = t3.name || o || playerLocation || "Текущее место";
+      D.maps.indoor = D.maps.indoor || {}, D.maps.indoor[s3] = t3, playerLocation = s3, selectedMapValue = "current", saveAll(), render(), t3.description && ($("side-desc").innerHTML = DOMPurify.sanitize(`<div class="local-map-title">📍 ${h(s3)}</div>` + parseLinks(t3.description)), bindLinks($("side-desc"))), showResultModal("Обновлено", `Локальная карта обновлена! Текущее место: ${s3}`, false, e.localMapData);
     }
   } else if ("GENERATE_LOCAL_SCENE_RESULT" === s) {
     const t2 = Req.get("localscene");
     if (!t2 || t2.id !== e.requestId) return;
     const { btn: s2, loc: o } = t2;
-    if (Req.clear("localscene"), BtnState.reset(s2, '<i class="fa-solid fa-feather-pointed"></i>局部剧情'), e.error) return void showResultModal("Ошибка генерации", "局部剧情生成失败", true, e.error);
+    if (Req.clear("localscene"), BtnState.reset(s2, '<i class="fa-solid fa-feather-pointed"></i>Локальный сюжет'), e.error) return void showResultModal("Ошибка генерации", "Не удалось создать локальный сюжет", true, e.error);
     if (e.success && e.sceneSetup) {
       D.sceneSetup = { ...D.sceneSetup || {}, ...e.sceneSetup || {} }, saveAll(), render();
       const t3 = String(e.introduce || "").replace(/^\s*(?:\/?\s*(?:sendas|as)\s+name\s*=\s*(?:"[^"]*"|'[^']*'|\S+)\s+)/i, "").replace(/\s+/g, " ").trim();
-      t3 && post("EXECUTE_SLASH_COMMAND", { command: `/sendas name="剧情任务" ${t3}` }), showResultModal("生成成功", `局部剧情已生成：${o || playerLocation}`, false, e.sceneSetup);
+      t3 && post("EXECUTE_SLASH_COMMAND", { command: `/sendas name="Сюжетное задание" ${t3}` }), showResultModal("Создано", `Локальный сюжет создан: ${o || playerLocation}`, false, e.sceneSetup);
     }
   } else if ("SEND_INVITE_RESULT" === s) {
     const t2 = Req.get("invite");
     if (!t2 || t2.id !== e.requestId) return;
     const { contact: s2, loc: o, btn: a } = t2;
-    if (Req.clear("invite"), BtnState.reset(a, "发送邀请"), e.error) return void showResultModal("邀请失败", "邀请发送失败", true, e.error);
+    if (Req.clear("invite"), BtnState.reset(a, "Отправить приглашение"), e.error) return void showResultModal("Не удалось пригласить", "Не удалось отправить приглашение", true, e.error);
     if (e.success && e.inviteData) {
       const t3 = e.inviteData, a2 = canonicalLoc(t3.targetLocation || o || ""), n = D.contacts.contacts.find(((t4) => t4 && s2 && t4.worldbookUid && s2.worldbookUid && t4.worldbookUid === s2.worldbookUid)) || D.contacts.contacts.find(((t4) => t4 && s2 && t4.name === s2.name)) || s2;
-      if (n.messages = n.messages || [], n.messages.push({ type: "sent", text: `我邀请你前往「${a2}」` }), n.messages.push({ type: "received", text: t3.reply }), t3.accepted) {
+      if (n.messages = n.messages || [], n.messages.push({ type: "sent", text: `Приглашаю тебя в «${a2}»` }), n.messages.push({ type: "received", text: t3.reply }), t3.accepted) {
         const e2 = canonicalLoc(playerLocation);
-        n.location = a2, e2 && a2 && e2 === a2 ? (delete n.waitingAt, post("EXECUTE_SLASH_COMMAND", { command: `/sendas name="剧情任务" ${n.name}过来了。` })) : n.waitingAt = a2, showResultModal("邀请成功", `${n.name} 接受了邀请！
-回复: ${t3.reply}`, false, t3);
-      } else showResultModal("邀请被拒", `${n.name} 拒绝了邀请。
-回复: ${t3.reply}`, false, t3);
+        n.location = a2, e2 && a2 && e2 === a2 ? (delete n.waitingAt, post("EXECUTE_SLASH_COMMAND", { command: `/sendas name="Сюжетное задание" ${n.name} уже на месте.` })) : n.waitingAt = a2, showResultModal("Приглашение отправлено", `${n.name} принимает приглашение!
+Ответ: ${t3.reply}`, false, t3);
+      } else showResultModal("Приглашение отклонено", `${n.name} отклоняет приглашение.
+Ответ: ${t3.reply}`, false, t3);
       saveAll(), n.worldbookUid && saveChat(n), closeM("m-invite"), render(), openChat(n);
     }
   } else if ("GENERATE_LOCAL_MAP_RESULT" === s) {
     const t2 = Req.get("localmap");
     if (!t2 || t2.id !== e.requestId) return;
     const { btn: s2 } = t2;
-    if (Req.clear("localmap"), BtnState.reset(s2, '<i class="fa-solid fa-plus"></i>局部地图'), e.error) return void showResultModal("Ошибка генерации", "局部地图生成失败", true, e.error);
+    if (Req.clear("localmap"), BtnState.reset(s2, '<i class="fa-solid fa-plus"></i>Локальная карта'), e.error) return void showResultModal("Ошибка генерации", "Не удалось создать локальную карту", true, e.error);
     if (e.success && e.localMapData) {
-      const t3 = e.localMapData, s3 = t3.name || "当前位置";
-      D.sceneSetup = null, D.maps.indoor = D.maps.indoor || {}, D.maps.indoor[s3] = t3, playerLocation = s3, selectedMapValue = "current", saveAll(), render(), t3.description && ($("side-desc").innerHTML = DOMPurify.sanitize(`<div class="local-map-title">📍 ${h(s3)}</div>` + parseLinks(t3.description)), bindLinks($("side-desc"))), showResultModal("生成成功", `局部地图生成完成！当前位置: ${s3}`, false, t3);
+      const t3 = e.localMapData, s3 = t3.name || "Текущее место";
+      D.sceneSetup = null, D.maps.indoor = D.maps.indoor || {}, D.maps.indoor[s3] = t3, playerLocation = s3, selectedMapValue = "current", saveAll(), render(), t3.description && ($("side-desc").innerHTML = DOMPurify.sanitize(`<div class="local-map-title">📍 ${h(s3)}</div>` + parseLinks(t3.description)), bindLinks($("side-desc"))), showResultModal("Создано", `Локальная карта создана! Текущее место: ${s3}`, false, t3);
     }
   }
 }));
@@ -646,29 +646,29 @@ function showInfo(t) {
   if (!t?.data) return;
   curNode = t, inner.querySelectorAll(".item").forEach(((t2) => t2.classList.remove("hl"))), $(t.id)?.classList.add("hl");
   const e = t.name === playerLocation;
-  $("btn-goto").classList.toggle("show", !e), e || ($("goto-t").textContent = `前往 ${t.name}`);
+  $("btn-goto").classList.toggle("show", !e), e || ($("goto-t").textContent = `Перейти: ${t.name}`);
   const s = D.maps?.indoor?.[t.name];
-  e && s?.description ? ($("side-desc").innerHTML = DOMPurify.sanitize(`<div class="local-map-title">📍 ${h(t.name)}</div>` + parseLinks(s.description)), bindLinks($("side-desc"))) : ($("side-desc").innerHTML = DOMPurify.sanitize(parseLinks(D.maps?.outdoor?.description || "")), bindLinks($("side-desc"))), isMob() ? ($("mob-info-t").textContent = t.name, $("mob-info-c").textContent = e ? s?.description || t.data.info || "暂无信息..." : t.data.info || "暂无信息...", popup.classList.contains("act") || openPop(1)) : ($("info-t").textContent = t.name, $("info-c").textContent = t.data.info || "暂无信息...", $("tip").classList.add("show"));
+  e && s?.description ? ($("side-desc").innerHTML = DOMPurify.sanitize(`<div class="local-map-title">📍 ${h(t.name)}</div>` + parseLinks(s.description)), bindLinks($("side-desc"))) : ($("side-desc").innerHTML = DOMPurify.sanitize(parseLinks(D.maps?.outdoor?.description || "")), bindLinks($("side-desc"))), isMob() ? ($("mob-info-t").textContent = t.name, $("mob-info-c").textContent = e ? s?.description || t.data.info || "Информации пока нет..." : t.data.info || "Информации пока нет...", popup.classList.contains("act") || openPop(1)) : ($("info-t").textContent = t.name, $("info-c").textContent = t.data.info || "Информации пока нет...", $("tip").classList.add("show"));
 }
 const hideInfo = () => {
   curNode = null, inner.querySelectorAll(".item").forEach(((t) => t.classList.remove("hl"))), $("btn-goto").classList.remove("show"), $("tip").classList.remove("show");
 };
 function renderMapSelector() {
   const t = $("map-lbl-select");
-  t.innerHTML = '<option value="overview">🗺️ 大地图</option>';
+  t.innerHTML = '<option value="overview">🗺️ Карта мира</option>';
   const e = D.maps?.outdoor?.nodes?.findIndex(((t2) => t2.name === playerLocation)), s = D.maps?.indoor && D.maps.indoor[playerLocation];
-  if ((e >= 0 || s) && (t.innerHTML += DOMPurify.sanitize(`<option value="current">📍 ${h(playerLocation)}（你）</option>`)), t.innerHTML += "<option disabled>──────────</option>", D.maps?.outdoor?.nodes?.length && D.maps.outdoor.nodes.forEach(((e2, s2) => {
+  if ((e >= 0 || s) && (t.innerHTML += DOMPurify.sanitize(`<option value="current">📍 ${h(playerLocation)} (вы)</option>`)), t.innerHTML += "<option disabled>──────────</option>", D.maps?.outdoor?.nodes?.length && D.maps.outdoor.nodes.forEach(((e2, s2) => {
     e2.name !== playerLocation && (t.innerHTML += DOMPurify.sanitize(`<option value="node:${s2}">${h(e2.name)}</option>`));
   })), D.maps?.indoor) {
     const e2 = Object.keys(D.maps.indoor).filter(((t2) => t2 !== playerLocation && !D.maps?.outdoor?.nodes?.some(((e3) => e3.name === t2))));
-    e2.length && (t.innerHTML += "<option disabled>── 隐藏地图 ──</option>", e2.forEach(((e3) => t.innerHTML += DOMPurify.sanitize(`<option value="indoor:${h(e3)}">🏠 ${h(e3)}</option>`))));
+    e2.length && (t.innerHTML += "<option disabled>── Скрытая карта ──</option>", e2.forEach(((e3) => t.innerHTML += DOMPurify.sanitize(`<option value="indoor:${h(e3)}">🏠 ${h(e3)}</option>`))));
   }
   t.value = selectedMapValue, updateMapLabel();
 }
 function updateMapLabel() {
   const t = $("map-lbl-select").value;
-  if ("overview" === t) $("map-lbl-t").textContent = "大地图";
-  else if ("current" === t) $("map-lbl-t").textContent = playerLocation + "（你）";
+  if ("overview" === t) $("map-lbl-t").textContent = "Карта мира";
+  else if ("current" === t) $("map-lbl-t").textContent = playerLocation + " (вы)";
   else if (t.startsWith("node:")) {
     const e = parseInt(t.split(":")[1]);
     $("map-lbl-t").textContent = D.maps?.outdoor?.nodes?.[e]?.name || "Неизвестно";
@@ -689,7 +689,7 @@ function switchMapView(t) {
     o && (panTo(o), showInfo(o));
   } else if (t.startsWith("indoor:")) {
     const e = t.replace("indoor:", ""), s = D.maps?.indoor?.[e];
-    e !== playerLocation ? ($("side-desc").innerHTML = DOMPurify.sanitize(parseLinks(D.maps?.outdoor?.description || "")), bindLinks($("side-desc")), curNode = { name: e, type: "sub", data: { info: stripXml(s?.description || "") }, isIndoor: true }, $("btn-goto").classList.add("show"), $("goto-t").textContent = `前往 ${e}`) : ($("btn-goto").classList.remove("show"), s?.description && ($("side-desc").innerHTML = DOMPurify.sanitize(`<div class="local-map-title">🏠 ${h(e)}</div>` + parseLinks(s.description)), bindLinks($("side-desc"))));
+    e !== playerLocation ? ($("side-desc").innerHTML = DOMPurify.sanitize(parseLinks(D.maps?.outdoor?.description || "")), bindLinks($("side-desc")), curNode = { name: e, type: "sub", data: { info: stripXml(s?.description || "") }, isIndoor: true }, $("btn-goto").classList.add("show"), $("goto-t").textContent = `Перейти: ${e}`) : ($("btn-goto").classList.remove("show"), s?.description && ($("side-desc").innerHTML = DOMPurify.sanitize(`<div class="local-map-title">🏠 ${h(e)}</div>` + parseLinks(s.description)), bindLinks($("side-desc"))));
   }
   updateMapLabel();
 }
@@ -738,7 +738,7 @@ mapWrap.onmousedown = (t) => {
 })), $$(".comm-tab").forEach(((t) => t.onclick = () => {
   $$(".comm-tab").forEach(((t2) => t2.classList.remove("act"))), $$(".comm-sec").forEach(((t2) => t2.classList.remove("act"))), t.classList.add("act"), $(`sec-${t.dataset.t}`).classList.add("act");
 })), $("btn-goto").onclick = (t) => {
-  t.stopPropagation(), curNode && ($("goto-d").textContent = `目的地：${curNode.name}`, $("goto-task").value = "", openM("m-goto"));
+  t.stopPropagation(), curNode && ($("goto-d").textContent = `Пункт назначения: ${curNode.name}`, $("goto-task").value = "", openM("m-goto"));
 }, addEventListener("resize", (() => requestAnimationFrame(drawLines))), window.clickTab = (t, e) => {
   const s = t.closest(".settings-modal");
   if (!s) return;

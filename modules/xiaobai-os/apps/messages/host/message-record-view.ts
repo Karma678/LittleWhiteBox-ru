@@ -34,7 +34,7 @@ export function createMessageRecordView(doc: Document) {
     const latest = doc.createElement('button');
     latest.type = 'button';
     latest.className = 'xb-private-latest';
-    latest.textContent = '回到最新';
+    latest.textContent = 'К последним';
     latest.hidden = true;
     panel.append(body, latest);
     details.append(summary, panel);

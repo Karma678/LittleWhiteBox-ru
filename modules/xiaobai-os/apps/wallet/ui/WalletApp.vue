@@ -155,7 +155,7 @@ onBeforeUnmount(() => {
                     </button>
                     <button v-if="requiresConfirmation" type="button" class="wallet-ui-text-button" :disabled="refreshing" @click="confirmingAdopt = true">{{ copy.adopt }}</button>
                     <button v-else-if="errorMessage" type="button" class="wallet-ui-text-button" :disabled="refreshDisabled" @click="refresh">
-                        {{ refreshing ? '正在读取…' : '重新加载' }}
+                        {{ refreshing ? 'Чтение…' : 'Перезагрузить' }}
                     </button>
                 </WalletNotice>
             </div>

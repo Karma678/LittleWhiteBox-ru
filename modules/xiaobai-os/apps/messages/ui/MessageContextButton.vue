@@ -54,7 +54,7 @@ const format = (value: number) => `${(value / 1000).toFixed(1)}k`;
                     <dt>通讯摘要</dt><dd>{{ format(stats.summaryTokens) }}</dd>
                     <dt>通讯原文</dt><dd>{{ format(stats.historyTokens) }}</dd>
                     <dt>提示词与输入</dt><dd>{{ format(stats.promptTokens + draftText) }}</dd>
-                    <template v-if="imageTokens"><dt>图片预留</dt><dd>{{ format(imageTokens) }}</dd></template>
+                    <template v-if="imageTokens"><dt>Резерв под картинки</dt><dd>{{ format(imageTokens) }}</dd></template>
                 </dl>
             </template>
             <p v-if="loading" role="status">{{ state.busy?.stage === 'summarizing' ? '正在总结较早通讯…' : state.busy || state.generationActive ? '本轮结束后更新用量。' : '正在读取…' }}</p>

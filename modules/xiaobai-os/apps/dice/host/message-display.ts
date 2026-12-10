@@ -307,7 +307,7 @@ export function createDiceMessageDisplay(runtime: Runtime, enabled: () => boolea
             if (signal.aborted) { return; }
             const phase = runtime.view()?.phase;
             const replacing = phase?.kind === 'revealing' && phase.placement === 'replace';
-            if (!card?.element.isConnected || !replacing && !showCheckReveal(card.element)) { throw new Error('检定卡片暂时不可见。'); }
+            if (!card?.element.isConnected || !replacing && !showCheckReveal(card.element)) { throw new Error('Карточка проверки сейчас не видна.'); }
             await revealCheckCard(card, signal);
         },
         start() {

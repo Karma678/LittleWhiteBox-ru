@@ -2969,7 +2969,7 @@ async function buildTextSourceTasks(options) {
 function detectNovelPresentCharacters(text, settings) {
     const present = detectPresentCharacters(text, characterLibraryFromSettings(settings), { includeLibraryIdentity: true });
     // LWB-DEBUG: временная диагностика (удалить после разбора).
-    console.log('[LWB-DEBUG] present', present.map(character => ({ name: character.name, id: character.libraryCharacterId })), '| text:', String(text || '').slice(0, 160));
+    console.log('[LWB-DEBUG] present ' + JSON.stringify(present.map(character => ({ name: character.name, id: character.libraryCharacterId || null }))) + ' | text: ' + String(text || '').slice(0, 160));
     return present;
 }
 

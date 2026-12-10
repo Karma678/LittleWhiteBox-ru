@@ -309,10 +309,13 @@ export function compile(scenePlan, generationRecipe) {
     const knownById = new Map((recipe.knownCharacters || []).map(character => [character.id, character]));
     // LWB-DEBUG: временная диагностика выбора референса (удалить после разбора).
     if (typeof console !== 'undefined') {
-        console.log('[LWB-DEBUG] library', (recipe.knownCharacters || []).map(character => ({
-            name: character.name, id: character.id, ref: Boolean(character.novelReferenceFile), strength: character.novelReferenceStrength,
-        })));
-        console.log('[LWB-DEBUG] plan chars', tasks.map(task => (task?.chars || []).map(character => character?.name)));
+        console.log('[LWB-DEBUG] library ' + JSON.stringify((recipe.knownCharacters || []).map(character => ({
+            name: character.name, id: character.id, file: character.novelReferenceFile || null, strength: character.novelReferenceStrength,
+        }))));
+        console.log('[LWB-DEBUG] plan ' + JSON.stringify(tasks.map(task => ({
+            chars: (task?.chars || []).map(character => character?.name),
+            resolvedForms: (task?.resolvedForms || []).map(form => form ? { id: form.libraryCharacterId || null, name: form.name } : null),
+        }))));
     }
     const prepared = tasks.map((task, index) => {
         const promptData = compileNovelPromptForTask(task, recipe);
@@ -320,13 +323,13 @@ export function compile(scenePlan, generationRecipe) {
         const { vibeReferences, characterReferenceFile, characterReferenceStrength } = selectImageReferences(continuityChars, knownById, recipe);
         // LWB-DEBUG: временная диагностика выбора референса (удалить после разбора).
         if (typeof console !== 'undefined') {
-            console.log('[LWB-DEBUG] task', index, {
-                chars: continuityChars.map(character => ({ name: character?.name, libraryCharacterId: character?.libraryCharacterId })),
+            console.log('[LWB-DEBUG] task ' + index + ' ' + JSON.stringify({
+                chars: continuityChars.map(character => ({ name: character?.name, libraryCharacterId: character?.libraryCharacterId || null })),
                 file: characterReferenceFile || null,
                 strength: characterReferenceStrength,
                 enabled: referenceOptions(recipe).enabled,
                 vibes: (referenceOptions(recipe).vibes || []).length,
-            });
+            }));
         }
         const image = compileNovelImageRequest({
             ...promptData, orientation: task.orientation, params: recipe.params, vibeReferences,

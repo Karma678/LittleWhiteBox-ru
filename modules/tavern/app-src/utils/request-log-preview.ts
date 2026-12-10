@@ -274,7 +274,7 @@ export function buildRequestLogPreview(rawJson = '', meta: RequestLogSnapshotMet
         return {
             rawJson: raw,
             parseError: '',
-            chips: ['暂无记录'],
+            chips: ['Записей нет'],
             outerFields: [],
             requestFieldsBeforeMessages: [],
             messages: [],

@@ -68,19 +68,19 @@ const selectedGreetingText = computed(() => {
 const hasMultipleGreetings = computed(() => greetingOptions.value.length > 1);
 const greetingHeaderLabel = computed(() => {
     const total = greetingOptions.value.length;
-    if (!total) {return '开场白';}
+    if (!total) {return 'Пролог';}
     const index = Math.min(Math.max(0, Number(selectedGreetingIndex.value) || 0), total - 1);
-    return `开场白 ${index + 1} / ${total} - ${greetingLabel(index)}`;
+    return `Пролог ${index + 1} / ${total} - ${greetingLabel(index)}`;
 });
 const selectedCharacterSessionCount = computed(() => selectedCharacterSessions.value.length);
 const characterDefinitionFields = computed(() => {
     const character = selectedCharacter.value;
     return [
-        { label: '性格摘要', value: character?.personality || '' },
-        { label: '情景', value: character?.scenario || '' },
-        { label: '角色备注', value: character?.characterDepthPrompt || '' },
-        { label: '制作者备注', value: character?.creatorNotes || '' },
-        { label: '示例对话', value: character?.mesExample || '' },
+        { label: 'Кратко о характере', value: character?.personality || '' },
+        { label: 'Сценарий', value: character?.scenario || '' },
+        { label: 'Заметки о персонаже', value: character?.characterDepthPrompt || '' },
+        { label: 'Заметки автора', value: character?.creatorNotes || '' },
+        { label: 'Пример диалога', value: character?.mesExample || '' },
     ];
 });
 
@@ -91,10 +91,10 @@ const selectedCharacterPreviewLoading = computed(() => (
 
 const characterWorldbookButtonTitle = computed(() => {
     const state = characterWorldbookState.value;
-    if (!state) {return '读取角色世界书';}
-    if (state.boundWorldbookName && state.boundExists) {return `打开 ${state.boundWorldbookName}`;}
-    if (state.hasEmbeddedBook) {return `导入 ${state.embeddedBookName}`;}
-    return '选择一本世界书绑定';
+    if (!state) {return 'Загрузка лорбука персонажа';}
+    if (state.boundWorldbookName && state.boundExists) {return `Открыть ${state.boundWorldbookName}`;}
+    if (state.hasEmbeddedBook) {return `Импортировать ${state.embeddedBookName}`;}
+    return 'Выберите лорбук для привязки';
 });
 const characterWorldbookBound = computed(() => (
     characterWorldbookState.value?.boundExists === true
@@ -111,7 +111,7 @@ const characterArchiveSizeLabel = computed(() => {
 const characterArchivePartLabel = computed(() => {
     const state = characterArchiveSyncState.value;
     if (!state.partIndex && !state.partCount) {return '';}
-    return `分卷 ${state.partIndex || 0}${state.partCount ? ` / ${state.partCount}` : ''}`;
+    return `Часть ${state.partIndex || 0}${state.partCount ? ` / ${state.partCount}` : ''}`;
 });
 
 function scrollSelectedIntoView() {
@@ -149,12 +149,12 @@ function handleArchiveKeydown(event: KeyboardEvent) {
 }
 
 function greetingLabel(index: number) {
-    return index === 0 ? '主开场白' : `备用 ${index}`;
+    return index === 0 ? 'Основной пролог' : `Запасной ${index}`;
 }
 
 function formatSessionTime(value: unknown) {
     const time = Number(value) || 0;
-    if (!time) {return '未知时间';}
+    if (!time) {return 'Время неизвестно';}
     return new Date(time).toLocaleString('zh-CN', {
         month: '2-digit',
         day: '2-digit',
@@ -164,7 +164,7 @@ function formatSessionTime(value: unknown) {
 }
 
 function sessionArchiveTitle(session: TavernSessionRecord) {
-    return String(session.title || session.characterName || selectedCharacter.value?.name || '未命名会话').trim();
+    return String(session.title || session.characterName || selectedCharacter.value?.name || 'Сессия без названия').trim();
 }
 
 function sessionArchiveMeta(session: TavernSessionRecord) {
@@ -224,9 +224,9 @@ async function openGreetingPicker() {
     if (!selectedCharacter.value) {return;}
     if (!hasMultipleGreetings.value) {
         await shell.alertTavernDialog({
-            title: '其他开场',
-            message: '暂无备用开场白。',
-            confirmText: '知道了',
+            title: 'Другие прологи',
+            message: 'Запасных прологов пока нет.',
+            confirmText: 'Понятно',
         });
         return;
     }
@@ -277,7 +277,7 @@ watch(
       v-if="pendingError"
       class="character-select-error"
     >
-      角色列表读取失败：{{ pendingError }}
+      Не удалось прочитать список персонажей: {{ pendingError }}
     </div>
 
     <section
@@ -292,12 +292,12 @@ watch(
             <input
               :value="searchText"
               type="search"
-              placeholder="检索角色特征..."
+              placeholder="Поиск по характеристикам персонажа..."
               @input="handleSearchInput"
             >
           </label>
           <div class="index-meta">
-            {{ visibleCharacters.length }} / {{ filteredCount }} 项
+            {{ visibleCharacters.length }} / {{ filteredCount }} шт.
           </div>
         </div>
 
@@ -305,7 +305,7 @@ watch(
           ref="listRef"
           class="character-card-grid"
           tabindex="0"
-          aria-label="角色卡列表"
+          aria-label="Список карточек персонажей"
           @keydown="handleArchiveKeydown"
         >
           <button
@@ -339,21 +339,21 @@ watch(
                 <strong>{{ character.name }}</strong>
               </span>
               <span class="character-card-desc">
-                {{ shortText(character.description || character.personality || character.scenario || character.firstMessage || '暂无数据存档。', 72) }}
+                {{ shortText(character.description || character.personality || character.scenario || character.firstMessage || 'Нет данных.', 72) }}
               </span>
               <span class="card-status-tags">
                 <small
                   v-if="character.characterKey === liveCharacterKey"
                   class="tag active"
-                >当前</small>
+                >Текущая</small>
                 <small
                   v-if="character.characterKey === pendingCharacterSessionKey"
                   class="tag loading"
-                >打开中</small>
+                >Открывается</small>
                 <small
                   v-else-if="character.characterKey === pendingPreviewCharacterKey"
                   class="tag loading"
-                >读取中</small>
+                >Загрузка</small>
               </span>
             </span>
           </button>
@@ -363,7 +363,7 @@ watch(
             class="archive-load-more character-load-more"
             @click="loadMore"
           >
-            加载更多角色 ({{ Math.min(hiddenCount, batchSize) }})
+            Загрузить ещё персонажей ({{ Math.min(hiddenCount, batchSize) }})
           </button>
         </div>
 
@@ -371,7 +371,7 @@ watch(
           v-if="!visibleCharacters.length"
           class="empty-note"
         >
-          没有匹配的角色。
+          Нет подходящих персонажей.
         </div>
       </aside>
 
@@ -402,8 +402,8 @@ watch(
                 <button
                   type="button"
                   class="os-system-act-btn character-cloud-button"
-                  title="酒馆服务器"
-                  aria-label="酒馆服务器"
+                  title="Сервер SillyTavern"
+                  aria-label="Сервер SillyTavern"
                   @click="openCharacterCloudSync"
                 >
                   ☁
@@ -411,8 +411,8 @@ watch(
                 <button
                   type="button"
                   class="os-system-act-btn character-definition-button"
-                  title="角色卡详情"
-                  aria-label="角色卡详情"
+                  title="Карточка персонажа"
+                  aria-label="Карточка персонажа"
                   @click="openCharacterDefinition"
                 >
                   <svg
@@ -441,7 +441,7 @@ watch(
                   :class="{ 'is-loading': characterWorldbookBusy, 'is-bound': characterWorldbookBound }"
                   :disabled="!!pendingCharacterSessionKey || characterWorldbookBusy"
                   :title="characterWorldbookButtonTitle"
-                  aria-label="角色世界书"
+                  aria-label="Лорбук персонажа"
                   @click="openCharacterWorldbook"
                 >
                   <svg
@@ -463,7 +463,7 @@ watch(
                   :disabled="!!pendingCharacterSessionKey"
                   @click="openSessionArchive"
                 >
-                  会话档案
+                  Архив сессий
                   <span v-if="selectedCharacterSessionCount">{{ selectedCharacterSessionCount }}</span>
                 </button>
                 <button
@@ -473,12 +473,12 @@ watch(
                   :disabled="!!pendingCharacterSessionKey"
                   @click="enterSelected"
                 >
-                  {{ selectedCharacter.characterKey === pendingCharacterSessionKey ? '新建中...' : '新建聊天' }}
+                  {{ selectedCharacter.characterKey === pendingCharacterSessionKey ? 'Создание...' : 'Новый чат' }}
                 </button>
               </div>
             </div>
             <div class="dossier-summary">
-              {{ selectedCharacterPreviewLoading ? '正在读取角色卡...' : selectedCharacter.description || selectedCharacter.personality || selectedCharacter.scenario || '暂无角色描述。' }}
+              {{ selectedCharacterPreviewLoading ? 'Загрузка карточки персонажа...' : selectedCharacter.description || selectedCharacter.personality || selectedCharacter.scenario || 'Описания персонажа пока нет.' }}
             </div>
           </div>
         </div>
@@ -493,7 +493,7 @@ watch(
                   class="greeting-other-button"
                   @click="openGreetingPicker"
                 >
-                  其他开场
+                  Другие прологи
                 </button>
               </dt>
               <dd>
@@ -509,13 +509,13 @@ watch(
                   v-else-if="selectedCharacterPreviewLoading"
                   class="data-block"
                 >
-                  正在读取角色卡...
+                  Загрузка карточки персонажа...
                 </div>
                 <div
                   v-else
                   class="data-block"
                 >
-                  未填写
+                  Не заполнено
                 </div>
               </dd>
             </div>
@@ -528,18 +528,18 @@ watch(
         class="character-cloud-sync-overlay"
         role="dialog"
         aria-modal="true"
-        aria-label="将角色卡会话档案从酒馆服务器备份、恢复"
+        aria-label="Резервное копирование и восстановление архива сессий карточки через сервер SillyTavern"
         @click.self="closeCharacterCloudSync"
       >
         <section class="character-cloud-sync-dialog">
           <header>
             <div>
-              <strong>将角色卡会话档案从酒馆服务器备份、恢复</strong>
+              <strong>Резервное копирование и восстановление архива сессий карточки через сервер SillyTavern</strong>
             </div>
             <button
               type="button"
               class="session-archive-close character-cloud-sync-close"
-              aria-label="关闭角色卡会话档案备份恢复"
+              aria-label="Закрыть резервное копирование архива сессий"
               @click="closeCharacterCloudSync"
             />
           </header>
@@ -550,7 +550,7 @@ watch(
               :disabled="characterArchiveBusy"
               @click="backupCharacterArchive"
             >
-              备份到酒馆服务器
+              Резервная копия на сервер SillyTavern
             </button>
             <button
               type="button"
@@ -558,7 +558,7 @@ watch(
               :disabled="characterArchiveBusy"
               @click="restoreCharacterArchive"
             >
-              从酒馆服务器恢复
+              Восстановить с сервера SillyTavern
             </button>
           </div>
           <div
@@ -567,7 +567,7 @@ watch(
             :class="{ 'has-error': !!characterArchiveSyncState.error }"
           >
             <div class="character-cloud-sync-progress-row">
-              <span>{{ characterArchiveSyncState.phase || '待命' }}</span>
+              <span>{{ characterArchiveSyncState.phase || 'Ожидание' }}</span>
               <strong>{{ characterArchivePercent }}%</strong>
             </div>
             <div class="character-cloud-sync-progress">
@@ -585,7 +585,7 @@ watch(
             </p>
             <dl v-if="characterArchiveSyncState.result">
               <div>
-                <dt>会话</dt>
+                <dt>Сессии</dt>
                 <dd>{{ characterArchiveSyncState.result.counts.sessions }}</dd>
               </div>
               <div>
@@ -601,7 +601,7 @@ watch(
                 <dd>{{ characterArchiveSyncState.result.counts.stateDocuments }}</dd>
               </div>
               <div>
-                <dt>经济</dt>
+                <dt>Экономика</dt>
                 <dd>{{ characterArchiveSyncState.result.counts.economy }}</dd>
               </div>
               <div>
@@ -609,11 +609,11 @@ watch(
                 <dd>{{ characterArchiveSyncState.result.counts.tasks }}</dd>
               </div>
               <div>
-                <dt>商店</dt>
+                <dt>Магазин</dt>
                 <dd>{{ characterArchiveSyncState.result.counts.shop }}</dd>
               </div>
               <div>
-                <dt>银行</dt>
+                <dt>Банк</dt>
                 <dd>{{ characterArchiveSyncState.result.counts.bank }}</dd>
               </div>
             </dl>
@@ -626,18 +626,18 @@ watch(
         class="character-definition-overlay"
         role="dialog"
         aria-modal="true"
-        aria-label="角色卡详情"
+        aria-label="Карточка персонажа"
       >
         <section class="character-definition-dialog">
           <header>
             <div>
-              <strong>角色卡详情</strong>
+              <strong>Карточка персонажа</strong>
               <span>{{ selectedCharacter.name }}</span>
             </div>
             <button
               type="button"
               class="session-archive-close character-definition-close"
-              aria-label="关闭角色卡详情"
+              aria-label="Закрыть детали карточки персонажа"
               @click="closeCharacterDefinition"
             />
           </header>
@@ -649,7 +649,7 @@ watch(
             >
               <dt>{{ field.label }}</dt>
               <dd :class="{ 'is-empty': !field.value }">
-                {{ field.value || (selectedCharacterPreviewLoading ? '正在读取角色卡...' : '未填写') }}
+                {{ field.value || (selectedCharacterPreviewLoading ? 'Загрузка карточки персонажа...' : 'Не заполнено') }}
               </dd>
             </div>
           </dl>
@@ -661,19 +661,19 @@ watch(
         class="character-greeting-overlay"
         role="dialog"
         aria-modal="true"
-        aria-label="其他开场"
+        aria-label="Другие прологи"
         @click.self="closeGreetingPicker"
       >
         <section class="character-greeting-dialog">
           <header>
             <div>
-              <strong>其他开场</strong>
+              <strong>Другие прологи</strong>
               <span>{{ selectedCharacter.name }} · {{ selectedGreetingIndex + 1 }} / {{ greetingOptions.length }}</span>
             </div>
             <button
               type="button"
               class="session-archive-close character-greeting-close"
-              aria-label="关闭其他开场"
+              aria-label="Закрыть другие прологи"
               @click="closeGreetingPicker"
             />
           </header>
@@ -699,18 +699,18 @@ watch(
         class="character-session-archive-overlay"
         role="dialog"
         aria-modal="true"
-        aria-label="会话档案"
+        aria-label="Архив сессий"
       >
         <section class="character-session-archive">
           <header>
             <div>
-              <strong>会话档案</strong>
+              <strong>Архив сессий</strong>
               <span>{{ selectedCharacter.name }}</span>
             </div>
             <button
               type="button"
               class="session-archive-close"
-              aria-label="关闭会话档案"
+              aria-label="Закрыть архив сессий"
               @click="closeSessionArchive"
             />
           </header>
@@ -738,8 +738,8 @@ watch(
               <button
                 type="button"
                 class="session-archive-delete"
-                title="删除会话"
-                aria-label="删除会话"
+                title="Удалить сессию"
+                aria-label="Удалить сессию"
                 @click="deleteArchivedSession(session.id, $event)"
               >
                 <svg
@@ -757,7 +757,7 @@ watch(
             v-else
             class="session-archive-empty"
           >
-            这张角色卡还没有旧会话。
+            У этой карточки персонажа пока нет старых сессий.
           </div>
         </section>
       </div>
@@ -768,7 +768,7 @@ watch(
       >
         <div class="cyber-placeholder">
           <div class="ring" />
-          <span>选择角色</span>
+          <span>Выбрать персонажа</span>
         </div>
       </main>
     </section>
@@ -778,14 +778,14 @@ watch(
       class="character-empty"
     >
       <div class="empty-content">
-        <h2>暂无角色卡</h2>
-        <p>本地缓存在酒馆内未找到可用角色，请在主控端加载后重试。</p>
+        <h2>Карточек персонажей пока нет</h2>
+        <p>В локальном кэше SillyTavern не найдено доступных персонажей. Загрузите их в основной панели и повторите попытку.</p>
         <button
           type="button"
           class="os-sys-button primary"
           @click="refresh"
         >
-          重新唤醒数据
+          Перезагрузить данные
         </button>
       </div>
     </section>

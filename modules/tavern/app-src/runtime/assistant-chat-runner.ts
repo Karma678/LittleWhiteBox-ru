@@ -131,7 +131,7 @@ export function completeInterruptedAssistantProtocol(
                 ok: false,
                 changed: false,
                 error: reason,
-                summary: '本次助手运行已中断，工具未完成或结果未知。',
+                summary: 'Запуск помощника прерван: инструменты не завершены или результат неизвестен.',
             };
             completed.push({
                 role: 'tool',

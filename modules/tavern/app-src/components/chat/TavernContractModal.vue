@@ -53,16 +53,16 @@ const activeCount = computed(() => countActiveTavernSessionContract(props.draftC
       <header class="tavern-contract-head">
         <div class="tavern-contract-heading">
           <h2 id="tavern-contract-title">
-            契约
+            Контракт
           </h2>
           <p class="eyebrow">
-            玩家 — 代理人誓约
+            Игрок — клятва представителя
           </p>
         </div>
         <button
           type="button"
           class="tavern-contract-close"
-          aria-label="关闭契约"
+          aria-label="Закрыть контракт"
           @click="$emit('close')"
         >
           ×
@@ -71,9 +71,7 @@ const activeCount = computed(() => countActiveTavernSessionContract(props.draftC
 
       <div class="tavern-contract-body">
         <p class="tavern-contract-preamble">
-          在故事里，定义你的代理人被允许做什么。
-          每一条封印的授权赋予一项特定权限。
-          别忘记添加可执行工具的分身模型。
+          Определите в истории, что разрешено вашему представителю. Каждое запечатанное полномочие даёт одно особое право. Не забудьте добавить модель-делегата с поддержкой инструментов.
         </p>
 
         <section
@@ -118,10 +116,10 @@ const activeCount = computed(() => countActiveTavernSessionContract(props.draftC
           :disabled="saving || !canSave"
           @click="$emit('save')"
         >
-          {{ saving ? '封印中...' : '封存誓约' }}
+          {{ saving ? 'Запечатываем...' : 'Запечатать клятву' }}
         </button>
         <p class="tavern-contract-note">
-          {{ activeCount }} / {{ TAVERN_CONTRACT_MANDATES.length }} 项授权已启用
+          Активных полномочий: {{ activeCount }} / {{ TAVERN_CONTRACT_MANDATES.length }}
         </p>
         <p
           v-if="errorText"

@@ -35,19 +35,19 @@ const groups = computed(() => {
       class="tavern-shop-notice is-error"
       role="status"
     >
-      <strong>货架暂时打烊</strong>
+      <strong>Витрина закрыта</strong>
       <p>{{ error }}</p>
       <button
         type="button"
         @click="emit('retry')"
       >
-        重新清点
+        Пересчитать
       </button>
     </div>
     <div
       v-else-if="loading"
       class="tavern-shop-loading"
-      aria-label="正在读取货架"
+      aria-label="Читаем витрину"
     >
       <span />
       <span />
@@ -61,7 +61,7 @@ const groups = computed(() => {
     >
       <header>
         <span>{{ group.label }}</span>
-        <i>{{ group.rows.length }} 件</i>
+        <i>Предметов: {{ group.rows.length }}</i>
       </header>
       <div class="tavern-shop-ticket-list">
         <TavernShopItemCard

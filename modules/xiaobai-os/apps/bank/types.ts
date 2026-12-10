@@ -101,7 +101,7 @@ export interface BankActivityPageView {
 
 export interface BankClientState extends BankActivityPageView {
     chatIdentity: string;
-    currency: '小白币';
+    currency: '小白-монет';
     balance: number;
     lockedAmount: number;
     currentTurn: number;

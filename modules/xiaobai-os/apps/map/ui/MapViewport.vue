@@ -120,8 +120,8 @@ onBeforeUnmount(() => {pointerLifetime?.dispose(); resizeObserver?.disconnect();
             @wheel.prevent="zoom($event.deltaY < 0 ? .84 : 1.19, clientToMap($event.clientX, $event.clientY))"
             @pointerdown="onPointerDown" @pointermove="onPointerMove" @pointerup="finishPointer($event.pointerId)" @pointercancel="finishPointer($event.pointerId)" @click.capture="captureClick"
         ><slot :unit-scale="unitScale" /></svg>
-        <div class="map-viewport-controls" aria-label="地图缩放">
-            <button type="button" aria-label="放大地图" @click="zoom(.8)">+</button><button type="button" aria-label="缩小地图" @click="zoom(1.25)">−</button>
+        <div class="map-viewport-controls" aria-label="Масштаб карты">
+            <button type="button" aria-label="Увеличить карту" @click="zoom(.8)">+</button><button type="button" aria-label="Уменьшить карту" @click="zoom(1.25)">−</button>
             <button type="button" class="map-fit" @click="reset">全图</button>
         </div>
     </div>

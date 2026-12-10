@@ -20,7 +20,7 @@ const emit = defineEmits<{
     <div
       v-if="initialLoading"
       class="tavern-wallet-ledger-loading"
-      aria-label="正在读取钱包流水"
+      aria-label="Читаем операции кошелька"
     >
       <span
         v-for="index in 3"
@@ -44,7 +44,7 @@ const emit = defineEmits<{
           :disabled="loadingMore"
           @click="emit('load-more')"
         >
-          {{ loadingMore ? '正在重试…' : '重试载入' }}
+          {{ loadingMore ? 'Повторная попытка…' : 'Повторить загрузку' }}
         </button>
       </div>
       <button
@@ -54,13 +54,13 @@ const emit = defineEmits<{
         :disabled="loadingMore"
         @click="emit('load-more')"
       >
-        {{ loadingMore ? '正在载入…' : '更早流水' }}
+        {{ loadingMore ? 'Загрузка…' : 'Ранние операции' }}
       </button>
       <p
         v-else
         class="tavern-wallet-ledger-end"
       >
-        没有更多流水
+        Больше операций нет
       </p>
     </template>
     <div
@@ -68,7 +68,7 @@ const emit = defineEmits<{
       class="tavern-wallet-empty-state"
     >
       <span aria-hidden="true">◈</span>
-      <strong>暂无流水</strong>
+      <strong>Операций пока нет</strong>
     </div>
   </div>
 </template>

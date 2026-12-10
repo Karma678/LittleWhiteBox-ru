@@ -58,7 +58,7 @@ const emit = defineEmits<{ (event: 'load-more'): void }>();
       :disabled="loadingMore"
       @click="emit('load-more')"
     >
-      {{ loadingMore ? '读取中' : '查看更早记录' }}
+      {{ loadingMore ? 'Загрузка…' : 'Показать ранние записи' }}
     </button>
   </section>
 </template>

@@ -233,7 +233,7 @@ async function handleManagerMessageThoughtToggle(item: Extract<(typeof managerCh
         console.warn('[小白酒馆] 读取助手思考过程失败', error);
         managerMessageThoughtErrors.value = {
             ...managerMessageThoughtErrors.value,
-            [item.key]: '思考过程读取失败。',
+            [item.key]: 'Не удалось прочитать ход размышлений.',
         };
     } finally {
         const next = { ...managerMessageThoughtsLoading.value };
@@ -257,39 +257,39 @@ const managerWorkVisible = computed(() => Boolean(
 const managerWorkHistoryTotal = computed(() => archivedManagerRuns.value.length + hiddenManagerRunCount.value);
 
 function managerRunKindLabel(run: TavernManagerRunRecord | null | undefined) {
-    if (!run) {return '工作记录';}
-    if (['accepted_turn', 'after_turn'].includes(run.trigger)) {return '已接受回合维护';}
-    return '自动维护';
+    if (!run) {return 'Журнал работы';}
+    if (['accepted_turn', 'after_turn'].includes(run.trigger)) {return 'Обслуживание принятого хода';}
+    return 'Автообслуживание';
 }
 
 function managerToolActionLabel(name = '') {
     const toolName = String(name || '').trim();
     if (/^(read|list)/i.test(toolName)) {return 'Читаю данные';}
-    if (/^(write|edit)/i.test(toolName)) {return '正在更新记忆';}
-    if (/status/i.test(toolName)) {return '正在更新状态栏';}
-    if (/map|atlas|scene/i.test(toolName)) {return '正在更新场景地图';}
-    if (/search|tavily/i.test(toolName)) {return '正在搜索资料';}
-    return toolName ? `正在运行 ${toolName}` : '正在处理工具任务';
+    if (/^(write|edit)/i.test(toolName)) {return 'Обновляю память';}
+    if (/status/i.test(toolName)) {return 'Обновляю панель состояния';}
+    if (/map|atlas|scene/i.test(toolName)) {return 'Обновляю карту сцены';}
+    if (/search|tavily/i.test(toolName)) {return 'Ищу данные';}
+    return toolName ? `Запускаю ${toolName}` : 'Обрабатываю задачи инструментов';
 }
 
 function managerWorkTitle(run: TavernManagerRunRecord) {
-    if (isManagerRunRetrying(run)) {return '正在重新维护';}
+    if (isManagerRunRetrying(run)) {return 'Повторное обслуживание';}
     const labels: Record<string, string> = {
-        queued: '等待后台维护',
-        running: '正在维护上一轮剧情',
-        interrupted: '后台维护已中断',
-        completed: '后台维护完成',
-        failed: '后台维护失败',
-        cancelled: '后台维护已停止',
-        superseded: '本次维护已作废',
+        queued: 'Ожидание фонового обслуживания',
+        running: 'Обслуживаю сюжет предыдущего хода',
+        interrupted: 'Фоновое обслуживание прервано',
+        completed: 'Фоновое обслуживание завершено',
+        failed: 'Фоновое обслуживание не удалось',
+        cancelled: 'Фоновое обслуживание остановлено',
+        superseded: 'Это обслуживание отменено',
     };
-    return labels[managerRunDisplayStatus(run)] || '后台维护';
+    return labels[managerRunDisplayStatus(run)] || 'Фоновое обслуживание';
 }
 
 function managerWorkSummaryLine(run: TavernManagerRunRecord) {
-    if (isManagerRunRetrying(run)) {return '正在重新连接后台模型，等待新的处理结果。';}
+    if (isManagerRunRetrying(run)) {return 'Переподключаюсь к фоновой модели и жду новый результат обработки.';}
     const status = managerRunDisplayStatus(run);
-    if (status === 'queued') {return '上一轮剧情已经确认，正在等待后台开始。';}
+    if (status === 'queued') {return 'Предыдущий ход сюжета подтверждён, ждём запуска фоновой обработки.';}
     if (status === 'running') {
         const activeTool = [...currentManagerTraceItems.value]
             .reverse()
@@ -300,23 +300,23 @@ function managerWorkSummaryLine(run: TavernManagerRunRecord) {
                 activeTool.path ? shortText(activeTool.path, 68) : '',
             ].filter(Boolean).join(' · ');
         }
-        if (currentManagerTraceItems.value.length) {return '工具处理完成，正在整理本轮结果。';}
-        return '正在阅读上一轮剧情，判断需要更新哪些内容。';
+        if (currentManagerTraceItems.value.length) {return 'Инструменты обработаны, собираю результат этого хода.';}
+        return 'Читаю сюжет предыдущего хода и определяю, что нужно обновить.';
     }
     if (status === 'completed') {
         const changedFiles = Array.isArray(run.changedFiles) ? run.changedFiles.length : 0;
         const changedStates = Array.isArray(run.changedStates) ? run.changedStates.length : 0;
-        if (changedFiles && changedStates) {return `已更新 ${changedFiles} 项记忆与 ${changedStates} 项世界状态。`;}
-        if (changedFiles) {return `已更新 ${changedFiles} 项记忆。`;}
-        if (changedStates) {return `已更新 ${changedStates} 项世界状态。`;}
-        return '检查完成，没有需要更新的内容。';
+        if (changedFiles && changedStates) {return `Обновлено записей памяти: ${changedFiles}; состояний мира: ${changedStates}.`;}
+        if (changedFiles) {return `Обновлено записей памяти: ${changedFiles}.`;}
+        if (changedStates) {return `Обновлено состояний мира: ${changedStates}.`;}
+        return 'Проверка завершена, обновлять нечего.';
     }
     if (status === 'failed') {
-        return shortText(formatRunIssueLine(run).replace(/^原因：/, ''), 100) || '运行失败，展开可查看原因并重试。';
+        return shortText(formatRunIssueLine(run).replace(/^原因：/, ''), 100) || 'Запуск не удался. Разверните, чтобы увидеть причину и повторить.';
     }
-    if (status === 'cancelled') {return '后台工作已停止，没有采用未完成的结果。';}
-    if (status === 'superseded') {return '剧情内容已经变化，这次旧结果没有采用。';}
-    return formatRunActivityLine(run) || '暂无更多信息。';
+    if (status === 'cancelled') {return 'Фоновая работа остановлена, незавершённый результат не принят.';}
+    if (status === 'superseded') {return 'Сюжет изменился, поэтому старый результат не принят.';}
+    return formatRunActivityLine(run) || 'Больше информации нет.';
 }
 
 const managerWorkBandTone = computed(() => currentManagerWorkRun.value
@@ -324,11 +324,11 @@ const managerWorkBandTone = computed(() => currentManagerWorkRun.value
     : 'neutral');
 const managerWorkBandTitle = computed(() => currentManagerWorkRun.value
     ? managerWorkTitle(currentManagerWorkRun.value)
-    : '后台维护');
+    : 'Фоновое обслуживание');
 const managerWorkBandSummaryLine = computed(() => (
     currentManagerWorkRun.value
         ? managerWorkSummaryLine(currentManagerWorkRun.value)
-        : '当前没有后台工作。'
+        : 'Сейчас фоновой работы нет.'
 ));
 
 watch(
@@ -406,17 +406,17 @@ watch(session.selectedSessionId, () => {
         <button
           type="button"
           class="contract-trigger"
-          title="契约"
-          aria-label="契约"
+          title="Контракт"
+          aria-label="Контракт"
           @click="openContractModal"
         >
-          契约
+          Контракт
         </button>
         <button
           type="button"
           class="chat-flip-trigger"
-          title="角色聊天"
-          aria-label="角色聊天"
+          title="Чат с персонажем"
+          aria-label="Чат с персонажем"
           @click="chatFocus = 'chat'"
         >
           Персонаж
@@ -453,22 +453,22 @@ watch(session.selectedSessionId, () => {
           :aria-busy="isManagerRunRetrying(currentManagerWorkRun) ? 'true' : 'false'"
         >
           <div class="manager-work-section-head">
-            <strong>本次运行</strong>
-            <small>{{ managerRunKindLabel(currentManagerWorkRun) }} · {{ isManagerRunRetrying(currentManagerWorkRun) ? '重试中' : managerStatusLabel(currentManagerWorkRun) }}</small>
+            <strong>Текущий запуск</strong>
+            <small>{{ managerRunKindLabel(currentManagerWorkRun) }} · {{ isManagerRunRetrying(currentManagerWorkRun) ? 'Повторяется' : managerStatusLabel(currentManagerWorkRun) }}</small>
           </div>
           <p class="manager-work-source">
             {{ formatRunInputLine(currentManagerWorkRun) }}
           </p>
           <p>{{ formatRunModelLine(currentManagerWorkRun) }}</p>
           <p class="manager-run-activity">
-            {{ isManagerRunRetrying(currentManagerWorkRun) ? '重试已开始 · 正在等 API/工具返回' : formatRunActivityLine(currentManagerWorkRun) }}
+            {{ isManagerRunRetrying(currentManagerWorkRun) ? 'Повтор начат · ждём ответа API/инструментов' : formatRunActivityLine(currentManagerWorkRun) }}
           </p>
           <div class="manager-work-status-grid">
             <p>{{ formatRunMemoryLine(currentManagerWorkRun) }}</p>
             <p>{{ formatRunMapLine(currentManagerWorkRun) }}</p>
           </div>
           <p v-if="currentManagerWorkRun.outputText">
-            结果：{{ shortText(currentManagerWorkRun.outputText, 180) }}
+            Результат: {{ shortText(currentManagerWorkRun.outputText, 180) }}
           </p>
           <p
             v-if="formatRunIssueLine(currentManagerWorkRun)"
@@ -483,7 +483,7 @@ watch(session.selectedSessionId, () => {
             :disabled="managerBusy || isManagerRunRetrying(currentManagerWorkRun)"
             @click="retryManagerRun(currentManagerWorkRun)"
           >
-            {{ isManagerRunRetrying(currentManagerWorkRun) ? '重试中' : '重试' }}
+            {{ isManagerRunRetrying(currentManagerWorkRun) ? 'Повторяется' : 'Повторить' }}
           </button>
         </section>
         <section
@@ -552,8 +552,8 @@ watch(session.selectedSessionId, () => {
           @toggle="managerWorkDisclosure.setOpenFromEvent(managerDisclosureId('work-history'), $event)"
         >
           <summary>
-            <strong>历史记录</strong>
-            <span>{{ managerWorkHistoryTotal }} 条</span>
+            <strong>История</strong>
+            <span>Записей: {{ managerWorkHistoryTotal }}</span>
           </summary>
           <template v-if="managerWorkDisclosure.isOpen(managerDisclosureId('work-history'))">
             <div
@@ -569,7 +569,7 @@ watch(session.selectedSessionId, () => {
               <span>{{ toolTraceSummary(run.toolTrace, run) || formatRunActivityLine(run) }}</span>
             </div>
             <p v-if="hiddenManagerRunCount">
-              更早 {{ hiddenManagerRunCount }} 条已收起。
+              Более ранних записей скрыто: {{ hiddenManagerRunCount }}.
             </p>
           </template>
         </details>
@@ -598,7 +598,7 @@ watch(session.selectedSessionId, () => {
               {{ managerCompactionOverlay.currentTokens }} / {{ managerCompactionOverlay.triggerTokens || '...' }}
               <span v-if="managerCompactionOverlay.yieldTokens"> → {{ managerCompactionOverlay.yieldTokens }}</span>
               <span v-if="managerCompactionOverlay.fixedTokens">
-                · 固定 {{ managerCompactionOverlay.fixedTokens }} + 对话 {{ managerCompactionOverlay.historyTokens || 0 }}
+                · фикс. {{ managerCompactionOverlay.fixedTokens }} + диалог {{ managerCompactionOverlay.historyTokens || 0 }}
               </span>
             </small>
           </div>
@@ -611,7 +611,7 @@ watch(session.selectedSessionId, () => {
             @keydown.enter.prevent="revealOlderManagerMessages()"
             @keydown.space.prevent="revealOlderManagerMessages()"
           >
-            展开较早记录
+            Показать ранние записи
           </div>
           <template
             v-for="item in managerChatMessageItems"
@@ -624,7 +624,7 @@ watch(session.selectedSessionId, () => {
               :class="item.role === 'user' ? 'manager-message-user' : 'manager-message-assistant'"
             >
               <div class="manager-run-title">
-                <strong>{{ item.role === 'user' ? roleLabel('user') : '助手' }}</strong>
+                <strong>{{ item.role === 'user' ? roleLabel('user') : 'Ассистент' }}</strong>
                 <small>{{ formatMessageTime(item.createdAt) }}</small>
               </div>
               <div
@@ -645,7 +645,7 @@ watch(session.selectedSessionId, () => {
                     :disabled="!isEditingManagerMessageDirty(item)"
                     @click="saveEditManagerMessage(item)"
                   >
-                    {{ item.role === 'user' ? '保存' : '保存修改' }}
+                    {{ item.role === 'user' ? 'Сохранить' : 'Сохранить правки' }}
                   </button>
                   <button
                     v-if="item.role === 'user'"
@@ -653,7 +653,7 @@ watch(session.selectedSessionId, () => {
                     :disabled="!isEditingManagerMessageDirty(item)"
                     @click="saveEditManagerMessage(item, { rerun: true })"
                   >
-                    保存并重发
+                    Сохранить и переотправить
                   </button>
                   <button
                     type="button"
@@ -672,16 +672,16 @@ watch(session.selectedSessionId, () => {
                   :open="assistantChatDisclosure.isOpen(managerDisclosureId('chat-thoughts', item.key))"
                   @toggle="handleManagerMessageThoughtToggle(item, $event)"
                 >
-                  <summary>思考过程 · {{ item.thoughtCount }} 段</summary>
+                  <summary>Ход размышлений · фрагм.: {{ item.thoughtCount }}</summary>
                   <div v-if="assistantChatDisclosure.isOpen(managerDisclosureId('chat-thoughts', item.key))">
-                    <small v-if="managerMessageThoughtsLoading[item.key]">正在读取...</small>
+                    <small v-if="managerMessageThoughtsLoading[item.key]">Чтение...</small>
                     <small v-else-if="managerMessageThoughtErrors[item.key]">{{ managerMessageThoughtErrors[item.key] }}</small>
                     <div
                       v-for="(thought, thoughtIndex) in managerMessageThoughts[item.key] || []"
                       :key="`${item.key}:thought:${thoughtIndex}`"
                       class="chat-thought-block"
                     >
-                      <strong>{{ thought.label || `思考 ${thoughtIndex + 1}` }}</strong>
+                      <strong>{{ thought.label || `Размышление ${thoughtIndex + 1}` }}</strong>
                       <pre>{{ thought.text }}</pre>
                     </div>
                   </div>
@@ -723,8 +723,8 @@ watch(session.selectedSessionId, () => {
                   type="button"
                   :disabled="!canRerunManagerMessage(item)"
                   :class="managerActionFeedback(item, 'rerun')"
-                  title="重 roll 最后一轮"
-                  aria-label="重 roll 最后一轮"
+                  title="Перегенерировать последний ход"
+                  aria-label="Перегенерировать последний ход"
                   @click="rerunFromManagerMessage(item)"
                 >
                   ↻
@@ -760,7 +760,7 @@ watch(session.selectedSessionId, () => {
             @keydown.enter.prevent="revealNewerManagerMessages()"
             @keydown.space.prevent="revealNewerManagerMessages()"
           >
-            返回较新记录
+            К более новым записям
           </div>
 
           <article
@@ -770,7 +770,7 @@ watch(session.selectedSessionId, () => {
           >
             <div class="manager-run-title">
               <strong>{{ roleLabel('user') }}</strong>
-              <small>发送中</small>
+              <small>Отправка</small>
             </div>
             <TavernMessageMarkdown
               :key="`pending-user:${pendingManagerUserRenderState.signature}`"
@@ -788,7 +788,7 @@ watch(session.selectedSessionId, () => {
             :data-manager-anchor-key="`live:${liveManagerToolRound.key}`"
             class="assistant-tool-run assistant-tool-run-live"
           >
-            <header><span>正在处理工具</span><small>{{ liveManagerToolRound.calls.length }} 个工具</small></header>
+            <header><span>Обработка инструментов</span><small>Инструментов: {{ liveManagerToolRound.calls.length }}</small></header>
             <p v-if="liveManagerToolRound.preface">
               {{ shortText(liveManagerToolRound.preface, 180) }}
             </p>
@@ -799,7 +799,7 @@ watch(session.selectedSessionId, () => {
               :class="`is-${call.status}`"
             >
               <span>{{ call.name }}</span>
-              <small>{{ call.status === 'running' ? '运行中' : call.status === 'error' ? '失败' : '已返回' }} · {{ shortText(call.summary, 220) }}</small>
+              <small>{{ call.status === 'running' ? 'Выполняется' : call.status === 'error' ? 'Ошибка' : 'Получено' }} · {{ shortText(call.summary, 220) }}</small>
             </div>
           </section>
 
@@ -816,7 +816,7 @@ watch(session.selectedSessionId, () => {
               v-if="liveManagerAssistantDraft.thoughtCount"
               class="manager-message-thoughts"
             >
-              <small>正在思考 · {{ liveManagerAssistantDraft.thoughtCount }} 段</small>
+              <small>Размышляет · фрагм.: {{ liveManagerAssistantDraft.thoughtCount }}</small>
             </div>
             <div class="xb-tavern-markdown live-manager-draft">
               {{ liveManagerAssistantDraft.content }}
@@ -832,7 +832,7 @@ watch(session.selectedSessionId, () => {
               <strong>Ассистент</strong>
               <small>Обрабатывается</small>
             </div>
-            <p>正在思考...</p>
+            <p>Размышляет...</p>
           </article>
 
           <p
@@ -840,7 +840,7 @@ watch(session.selectedSessionId, () => {
             data-manager-anchor-key="empty"
             class="chat-empty"
           >
-            还没有和助手对话。
+            Переписки с ассистентом пока нет.
           </p>
         </div>
       </div>
@@ -867,7 +867,7 @@ watch(session.selectedSessionId, () => {
             :ref="setManagerComposeTextareaRef"
             v-model="managerInputDraft"
             rows="1"
-            placeholder="和助手说一句话..."
+            placeholder="Напишите ассистенту..."
             @input="handleManagerComposeInput"
             @keydown="handleManagerComposeKeydown"
           />
@@ -884,7 +884,7 @@ watch(session.selectedSessionId, () => {
               {{ isManagerAssistantCancelling ? '...' : isManagerAssistantRunning ? '■' : '➤' }}
             </span>
             <span class="compose-send-label">
-              {{ isManagerAssistantCancelling ? '正在停止' : isManagerAssistantRunning ? '停止' : '发送' }}
+              {{ isManagerAssistantCancelling ? 'Останавливаем' : isManagerAssistantRunning ? 'Остановить' : 'Отправить' }}
             </span>
           </button>
         </form>

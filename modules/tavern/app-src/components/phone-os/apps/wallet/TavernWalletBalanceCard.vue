@@ -24,13 +24,13 @@ const balanceSizeClass = computed(() => {
 
 <template>
   <section class="tavern-wallet-balance-card">
-    <span>可用余额</span>
+    <span>Доступно</span>
     <div class="tavern-wallet-card-balance">
       <strong
         :class="[{ 'is-loading': loading }, balanceSizeClass]"
-        :title="ready ? `${balanceLabel} 小白币` : undefined"
+        :title="ready ? `${balanceLabel} 小白-монет` : undefined"
       >{{ balanceLabel }}</strong>
-      <span>小白币</span>
+      <span>小白-монет</span>
     </div>
     <p
       v-if="error && !ready"

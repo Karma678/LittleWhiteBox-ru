@@ -19,8 +19,8 @@ const giftActions = computed(() => pet.view.value.availableActions.filter((actio
     action.id === 'feed' || action.id === 'toy'
 )));
 const actionGate = computed(() => {
-    if (pet.isChatWaiting.value) {return '它正在想怎么回答你。';}
-    if (pet.busyAction.value) {return '它正把东西收好。';}
+    if (pet.isChatWaiting.value) {return 'Оно думает, что ответить.';}
+    if (pet.busyAction.value) {return 'Оно убирает вещи.';}
     return pet.interactionBlockedReason.value;
 });
 const showChat = computed(() => pet.view.value.existence === 'present');
@@ -37,10 +37,10 @@ const showChatErrorToast = computed(() => (
 ));
 const phaseLabel = computed(() => {
     const view = pet.view.value;
-    if (view.phase === 'egg') {return '蛋';}
-    if (view.phase === 'juvenile') {return '幼体';}
-    if (view.phase === 'adult') {return view.persona?.displayName || '成年';}
-    return '暗室';
+    if (view.phase === 'egg') {return 'Яйцо';}
+    if (view.phase === 'juvenile') {return 'Детёныш';}
+    if (view.phase === 'adult') {return view.persona?.displayName || 'Взрослый';}
+    return 'Тёмная комната';
 });
 
 watch(() => pet.view.value.pendingMoment?.id, (momentId) => {
@@ -90,9 +90,9 @@ async function skipMoment(): Promise<void> {
             <span>{{ phaseLabel }}</span>
             <template v-if="pet.view.value.existence === 'present'">
               <i aria-hidden="true" />
-              <span>肚子 {{ pet.view.value.appetiteLabel }}</span>
+              <span>Сытость: {{ pet.view.value.appetiteLabel }}</span>
               <i aria-hidden="true" />
-              <span>心情 {{ pet.view.value.emotionLabel }}</span>
+              <span>Настроение: {{ pet.view.value.emotionLabel }}</span>
             </template>
           </p>
         </div>
@@ -102,7 +102,7 @@ async function skipMoment(): Promise<void> {
           class="tavern-pet-nest-button"
           @click="pet.openNest"
         >
-          <span>它的窝</span>
+          <span>Логово</span>
           <i aria-hidden="true">›</i>
         </button>
       </header>
@@ -146,7 +146,7 @@ async function skipMoment(): Promise<void> {
               @click="openMoment"
             >
               <span>{{ pet.view.value.guidance.text }}</span>
-              <i aria-hidden="true">看看它怎么了 ›</i>
+              <i aria-hidden="true">Посмотреть, что случилось ›</i>
             </button>
             <p v-else>
               {{ pet.view.value.guidance.text }}
@@ -165,8 +165,8 @@ async function skipMoment(): Promise<void> {
               :title="actionGate || lureAction.reason"
               @click="handleAction('lure')"
             >
-              <span>在碟里放一点吃的</span>
-              <small>10 小白币</small>
+              <span>Положить еды в блюдце</span>
+              <small>10 小白-монет</small>
             </button>
           </section>
         </div>
@@ -180,12 +180,12 @@ async function skipMoment(): Promise<void> {
             class="tavern-pet-provider-gate"
             role="status"
           >
-            <span>还没有配置分身模型</span>
+            <span>Модель двойника не настроена</span>
             <button
               type="button"
               @click="pet.openApiSettings"
             >
-              去配置
+              Настроить
             </button>
           </div>
 
@@ -213,7 +213,7 @@ async function skipMoment(): Promise<void> {
               :disabled="!!actionGate"
               @click="openMoment"
             >
-              它有件事没说
+              Кое-что не сказано
             </button>
           </div>
         </footer>
@@ -241,7 +241,7 @@ async function skipMoment(): Promise<void> {
         role="status"
       >
         <span aria-hidden="true">· · ·</span>
-        <p>暗室正在显影</p>
+        <p>Тёмная комната проявляется</p>
       </div>
 
       <TavernPetMomentSheet
@@ -268,7 +268,7 @@ async function skipMoment(): Promise<void> {
       <TavernPetNamingDialog
         v-model="pet.nameDraft.value"
         :open="pet.namingOpen.value"
-        :specimen-label="pet.view.value.specimenLabel || '实验体编号'"
+        :specimen-label="pet.view.value.specimenLabel || 'Номер образца'"
         :has-custom-name="pet.hasCustomName.value"
         :busy="pet.busyAction.value === 'rename'"
         :error="pet.actionError.value"

@@ -255,13 +255,13 @@ export function useTavernChatRunController(options: TavernChatRunControllerOptio
         const isRerollRun = runOptions.rerollLatestAssistant === true;
         let messageText = String(runOptions.messageText ?? state.currentUserMessage.value ?? '').trim();
         if (isRerollRun && !startingSessionId) {
-            state.runtimeError.value = '当前没有可重 roll 的会话。';
+            state.runtimeError.value = 'Нет диалога, который можно перегенерировать.';
             options.showToast(state.runtimeError.value, { tone: 'info', durationMs: 2200 });
             return;
         }
         if (!isRerollRun && !messageText) {
-            state.runtimeError.value = '先写一句话。';
-            options.showToast('先写一句话。', { tone: 'info', durationMs: 1800 });
+            state.runtimeError.value = 'Сначала напишите сообщение.';
+            options.showToast('Сначала напишите сообщение.', { tone: 'info', durationMs: 1800 });
             return;
         }
         if (options.selectedSessionCharacterError.value) {
@@ -275,7 +275,7 @@ export function useTavernChatRunController(options: TavernChatRunControllerOptio
             } catch (error) {
                 const errorText = options.describeError(error);
                 state.runtimeError.value = errorText;
-                options.showToast(`命令执行失败：${errorText}`, { tone: 'warning', durationMs: 5000 });
+                options.showToast(`Не удалось выполнить команду: ${errorText}`, { tone: 'warning', durationMs: 5000 });
                 return;
             }
         }
@@ -283,7 +283,7 @@ export function useTavernChatRunController(options: TavernChatRunControllerOptio
             return;
         }
         if (String(options.selectedSessionId.value || '').trim() !== startingSessionId) {
-            options.showToast('会话已切换，本次发送已取消。', { tone: 'info', durationMs: 2600 });
+            options.showToast('Сессия переключена; отправка отменена.', { tone: 'info', durationMs: 2600 });
             return;
         }
 
@@ -306,7 +306,7 @@ export function useTavernChatRunController(options: TavernChatRunControllerOptio
             state.runtimePendingUserMessage.value = '';
             state.runtimeProvider.value = '';
             state.runtimeModel.value = '';
-            setRuntimeStatusLabel('同步状态');
+            setRuntimeStatusLabel('Синхронизация');
             await options.resetChatMessageWindowForUserTurn({ rerollLatestAssistant: isRerollRun });
             options.compactLoadedSessionMessageWindow(isRerollRun ? 1 : 2);
 

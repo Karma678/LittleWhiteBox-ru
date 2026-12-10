@@ -24,9 +24,9 @@ const outcome = computed(() => {
     return {
         won,
         headline: detail.outcome === 'busted'
-            ? '踩雷 · 彩池归零'
+            ? 'Бомба · банк обнулён'
             : detail.outcome === 'cleared'
-                ? '清盘 · 全揭开' : '收手落袋',
+                ? 'Всё вскрыто' : 'Забрать банк',
         revealedCoins: detail.revealedCoins,
         netLabel: row.netLabel,
         positive: row.positive,
@@ -67,34 +67,34 @@ function backToFloor() {
         class="tavern-bank-game-back"
         @click="backToFloor"
       >
-        返回牌桌
+        К столу
       </button>
-      <h2>翻倍或收手</h2>
+      <h2>Удвой или забери</h2>
     </header>
 
     <template v-if="game">
       <section class="tavern-bank-push-stage">
         <div class="tavern-bank-push-pot">
-          <small>当前彩池</small>
+          <small>Текущий банк</small>
           <strong>{{ game.cashoutAmount }}</strong>
-          <span>币 · 已揭开 {{ game.revealedCoins }} 张金币</span>
+          <span>монет · открыто золотых карт: {{ game.revealedCoins }}</span>
         </div>
         <dl class="tavern-bank-push-meta">
           <div>
-            <dt>牌堆剩余</dt>
-            <dd>{{ game.remainingCards }} 张</dd>
+            <dt>В колоде</dt>
+            <dd>{{ game.remainingCards }} шт.</dd>
           </div>
           <div>
-            <dt>其中炸雷</dt>
-            <dd>{{ game.remainingBombs }} 张</dd>
+            <dt>Из них бомб</dt>
+            <dd>{{ game.remainingBombs }} шт.</dd>
           </div>
           <div :class="{ 'is-hot': game.nextBombProbabilityBps >= 5000 }">
-            <dt>下一张踩雷</dt>
+            <dt>Взрыв на следующей</dt>
             <dd>{{ bombLabel }}</dd>
           </div>
         </dl>
         <p class="tavern-bank-game-note">
-          入场 {{ game.bet }} 币。再翻一张金币就把彩池垫高；翻到雷，彩池归零。
+          Вход: {{ game.bet }} монет. Каждая золотая карта повышает банк; бомба обнуляет его.
         </p>
       </section>
 
@@ -105,7 +105,7 @@ function backToFloor() {
           :disabled="busy || !canDraw || !!blockedReason"
           @click="draw"
         >
-          再翻一张
+          Открыть ещё
         </button>
         <button
           type="button"
@@ -113,7 +113,7 @@ function backToFloor() {
           :disabled="busy || !canCashOut || !!blockedReason"
           @click="cashOut"
         >
-          收手 · 落袋 {{ game.cashoutAmount }} 币
+          Забрать · {{ game.cashoutAmount }} монет
         </button>
       </div>
 
@@ -138,21 +138,21 @@ function backToFloor() {
           class="tavern-bank-outcome-net"
           :class="{ 'is-positive': outcome.positive, 'is-negative': outcome.negative }"
         >
-          结算 {{ outcome.netLabel }} 币
+          Итог: {{ outcome.netLabel }} монет
         </p>
         <p class="tavern-bank-outcome-detail">
-          共揭开 {{ outcome.revealedCoins }} 张金币。
+          Открыто золотых карт: {{ outcome.revealedCoins }}.
         </p>
       </template>
       <template v-else>
-        <strong>这局已经结算</strong>
-        <p>结果已记进「记录」。再入一场，或回牌桌换个玩法。</p>
+        <strong>Раунд завершён</strong>
+        <p>Результат записан в раздел «Журнал». Начните новый заход или вернитесь к столу за другой игрой.</p>
       </template>
       <button
         type="button"
         @click="backToFloor"
       >
-        返回牌桌
+        К столу
       </button>
     </section>
   </div>

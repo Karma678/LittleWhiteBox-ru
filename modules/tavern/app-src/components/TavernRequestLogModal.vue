@@ -50,10 +50,10 @@ const activeSnapshot = computed<RequestLogSnapshotMeta>(() => props.tab === 'his
     ? props.lastRequestSnapshot || {}
     : { requestKind: 'simulate' });
 const activePreview = computed(() => buildRequestLogPreview(activeRawJson.value, activeSnapshot.value));
-const emptyLogText = computed(() => props.tab === 'history' ? '暂无请求历史。' : '生成后会显示本次模拟请求。');
+const emptyLogText = computed(() => props.tab === 'history' ? 'Истории запросов пока нет.' : 'После формирования здесь появится симулированный запрос.');
 const searchInfo = computed(() => {
     if (!searchText.value.trim()) {return '';}
-    if (!searchMarks.value.length) {return '无结果';}
+    if (!searchMarks.value.length) {return 'Ничего не найдено';}
     return `${Math.max(0, currentSearchIndex.value) + 1}/${searchMarks.value.length}`;
 });
 
@@ -196,12 +196,12 @@ onBeforeUnmount(() => clearSearchMarks());
     >
       <header class="prompt-inspector-head">
         <div class="prompt-inspector-heading">
-          <h2>请求日志</h2>
+          <h2>Журнал запросов</h2>
         </div>
         <button
           type="button"
           class="prompt-inspector-close"
-          aria-label="关闭日志"
+          aria-label="Закрыть журнал"
           @click="$emit('close')"
         >
           Закрыть
@@ -210,7 +210,7 @@ onBeforeUnmount(() => clearSearchMarks());
 
       <div
         class="prompt-inspector-tabs"
-        aria-label="API 请求视图"
+        aria-label="Просмотр запросов API"
       >
         <div class="prompt-tab-group">
           <button
@@ -218,14 +218,14 @@ onBeforeUnmount(() => clearSearchMarks());
             :class="{ active: tab === 'history' }"
             @click="$emit('update:tab', 'history')"
           >
-            上次调用
+            Последний вызов
           </button>
           <button
             type="button"
             :class="{ active: tab === 'simulate' }"
             @click="$emit('update:tab', 'simulate')"
           >
-            模拟发送
+            Симулировать отправку
           </button>
         </div>
         <div class="prompt-inspector-tools">
@@ -235,14 +235,14 @@ onBeforeUnmount(() => clearSearchMarks());
               :class="{ active: displayMode === 'pretty' }"
               @click="displayMode = 'pretty'"
             >
-              美化
+              Оформление
             </button>
             <button
               type="button"
               :class="{ active: displayMode === 'raw' }"
               @click="displayMode = 'raw'"
             >
-              原始
+              Исходный
             </button>
           </div>
           <div class="prompt-log-search">
@@ -250,19 +250,19 @@ onBeforeUnmount(() => clearSearchMarks());
               <input
                 v-model="searchText"
                 type="search"
-                placeholder="搜索"
-                aria-label="搜索请求日志"
+                placeholder="Поиск"
+                aria-label="Поиск по журналу запросов"
               >
               <button
                 type="button"
-                aria-label="上一个搜索结果"
+                aria-label="Предыдущий результат"
                 @click="moveSearch('prev')"
               >
                 ↑
               </button>
               <button
                 type="button"
-                aria-label="下一个搜索结果"
+                aria-label="Следующий результат"
                 @click="moveSearch('next')"
               >
                 ↓
@@ -283,12 +283,12 @@ onBeforeUnmount(() => clearSearchMarks());
             class="prompt-simulate-panel"
           >
             <div>
-              <label for="request-simulate-input">模拟本轮发言</label>
+              <label for="request-simulate-input">Симулировать это сообщение</label>
               <textarea
                 id="request-simulate-input"
                 :value="simulateInput"
                 rows="5"
-                placeholder="写一句要模拟发送的话"
+                placeholder="Введите сообщение для симуляции"
                 @input="handleInput"
               />
             </div>
@@ -296,7 +296,7 @@ onBeforeUnmount(() => clearSearchMarks());
               type="button"
               @click="$emit('simulate')"
             >
-              生成请求
+              Сформировать запрос
             </button>
           </div>
           <p
@@ -333,7 +333,7 @@ onBeforeUnmount(() => clearSearchMarks());
                   v-if="activePreview.parseError"
                   class="prompt-preview-error"
                 >
-                  JSON 解析失败：{{ activePreview.parseError }}
+                  Ошибка разбора JSON: {{ activePreview.parseError }}
                 </p>
               </section>
               <section
@@ -342,7 +342,7 @@ onBeforeUnmount(() => clearSearchMarks());
               >
                 <div class="prompt-preview-parameter-panel">
                   <div class="prompt-preview-parameter-head">
-                    <span>请求参数</span>
+                    <span>Параметры запроса</span>
                     <small>{{ activePreview.outerFields.length + activePreview.requestFieldsBeforeMessages.length }}</small>
                   </div>
                   <div class="prompt-preview-fields is-compact">
@@ -446,14 +446,14 @@ onBeforeUnmount(() => clearSearchMarks());
                   v-else
                   class="prompt-empty-state"
                 >
-                  没有解析到 messages。
+                  Не удалось разобрать messages.
                 </p>
               </section>
               <section
                 v-if="activePreview.requestFieldsAfterMessages.length"
                 class="prompt-preview-section"
               >
-                <h3>附加参数</h3>
+                <h3>Дополнительные параметры</h3>
                 <div class="prompt-preview-fields">
                   <div
                     v-for="field in activePreview.requestFieldsAfterMessages"

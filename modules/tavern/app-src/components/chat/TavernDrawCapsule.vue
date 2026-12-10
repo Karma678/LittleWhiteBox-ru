@@ -43,7 +43,7 @@ const quickSettingsAvailable = computed(() => (
 ));
 const autoEnabled = computed(() => tavernDrawQuickSettings.value.auto === true);
 const statusText = computed(() => tavernDrawCapsuleStatusText.value || (
-    tavernDrawCapsuleIcon.value === '■' ? '绘制中' : tavernDrawCapsuleTitle.value
+    tavernDrawCapsuleIcon.value === '■' ? 'Рисование' : tavernDrawCapsuleTitle.value
 ));
 const capsuleStatusText = computed(() => compactCapsuleStatusText(
     statusText.value,
@@ -56,20 +56,20 @@ const activeLayerCanCancel = computed(() => (
 ));
 const detailVisible = computed(() => !menuOpen.value && detailPinned.value && activeLayerVisible.value);
 const activeLayerTitle = computed(() => (
-    activeLayerCanCancel.value ? tavernDrawCapsuleTitle.value : '查看画图状态'
+    activeLayerCanCancel.value ? tavernDrawCapsuleTitle.value : 'Статус рисования'
 ));
 const detailHeading = computed(() => {
-    if (activeLayerCanCancel.value) {return '画图进行中';}
-    if (tavernDrawCapsuleStatusClass.value.includes('success')) {return '画图完成';}
-    if (tavernDrawCapsuleStatusClass.value.includes('error')) {return '画图失败';}
-    return '画图状态';
+    if (activeLayerCanCancel.value) {return 'Рисование идёт';}
+    if (tavernDrawCapsuleStatusClass.value.includes('success')) {return 'Рисование завершено';}
+    if (tavernDrawCapsuleStatusClass.value.includes('error')) {return 'Ошибка рисования';}
+    return 'Статус рисования';
 });
 const detailSummary = computed(() => {
     const text = statusText.value.trim();
     if (text) {return text;}
     const title = tavernDrawCapsuleTitle.value.trim();
     if (title) {return title;}
-    return '暂无可显示的画图状态';
+    return 'Нет статуса рисования для показа';
 });
 const detailNote = computed(() => {
     const title = tavernDrawCapsuleTitle.value.trim();
@@ -95,18 +95,18 @@ function compactCapsuleStatusText(text = '', statusClass = '', icon = '') {
     const ratio = raw.match(/(\d+)\s*\/\s*(\d+)/);
     if (ratio) {return `${ratio[1]}/${ratio[2]}`;}
     const queueAhead = raw.match(/前方\s*(\d+)/);
-    if (queueAhead) {return Number(queueAhead[1]) > 0 ? `排队${queueAhead[1]}` : 'Очередь';}
+    if (queueAhead) {return Number(queueAhead[1]) > 0 ? `В очереди ${queueAhead[1]}` : 'Очередь';}
     const seconds = raw.match(/(\d+(?:\.\d+)?)\s*s/i);
     if (seconds && /冷却|等待/.test(raw)) {return `${seconds[1]}s`;}
     if (/排队/.test(raw)) {return 'Очередь';}
-    if (/冷却|等待下一张/.test(raw)) {return '冷却';}
+    if (/冷却|等待下一张/.test(raw)) {return 'Кулдаун';}
     if (/分析/.test(raw)) {return 'Анализ';}
     if (/准备/.test(raw)) {return 'Подготовка';}
-    if (/生成|绘制|画图|配图/.test(raw) && icon === '■') {return '绘制';}
+    if (/生成|绘制|画图|配图/.test(raw) && icon === '■') {return 'Рисование';}
     if (/取消/.test(raw)) {return 'Отмена';}
     if (statusClass.includes('success')) {return 'Готово';}
     if (statusClass.includes('error')) {return 'Ошибка';}
-    if (icon === '■') {return '绘制';}
+    if (icon === '■') {return 'Рисование';}
     return raw || 'Состояния';
 }
 
@@ -297,8 +297,8 @@ onBeforeUnmount(() => {
           <button
             type="button"
             class="tavern-draw-menu-button"
-            title="展开画图菜单"
-            aria-label="展开画图菜单"
+            title="Открыть меню рисования"
+            aria-label="Открыть меню рисования"
             :aria-expanded="menuOpen ? 'true' : 'false'"
             @click.stop="toggleMenu"
           >
@@ -357,7 +357,7 @@ onBeforeUnmount(() => {
       :class="popoverClass"
       :style="menuStyle"
       role="menu"
-      aria-label="画图快捷设置"
+      aria-label="Быстрые настройки рисования"
       @keydown.esc.stop.prevent="closeOverlays"
       @pointerdown.stop
       @click.stop
@@ -374,7 +374,7 @@ onBeforeUnmount(() => {
               v-if="!tavernDrawQuickSettings.presets.length"
               value=""
             >
-              暂无预设
+              Пресетов нет
             </option>
             <option
               v-for="preset in tavernDrawQuickSettings.presets"
@@ -397,7 +397,7 @@ onBeforeUnmount(() => {
               v-if="!tavernDrawQuickSettings.sizeOptions.length"
               value=""
             >
-              暂无尺寸
+              Размеров нет
             </option>
             <option
               v-for="size in tavernDrawQuickSettings.sizeOptions"

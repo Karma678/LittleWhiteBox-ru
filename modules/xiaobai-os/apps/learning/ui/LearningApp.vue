@@ -396,7 +396,7 @@ async function exportData() {
                                 <p v-if="!state.completions.length" class="learning-empty-note">还没有完成的课程</p>
                                 <article v-for="completion in harvest" :key="completion.unitId" class="learning-harvest-entry">
                                     <small>{{ new Date(completion.completedAt).toLocaleDateString() }}</small>
-                                    <h2 v-if="completion.rewardStatus !== 'retired'">{{ completion.rewardStatus === 'paid' ? '+' : '' }}{{ completion.amount }}<span>小白币</span></h2><p>{{ completion.summary }}</p>
+                                    <h2 v-if="completion.rewardStatus !== 'retired'">{{ completion.rewardStatus === 'paid' ? '+' : '' }}{{ completion.amount }}<span>小白-монет</span></h2><p>{{ completion.summary }}</p>
                                     <p class="learning-muted">{{ completion.rewardStatus === 'paid' ? LEARNING_REWARD_COPY.paid : completion.rewardStatus === 'retired' ? LEARNING_REWARD_COPY.retired : LEARNING_REWARD_COPY.pending }}</p>
                                     <button v-if="completion.rewardStatus !== 'paid' && completion.rewardStatus !== 'retired'" type="button" :disabled="!writable || state.walletStorage !== 'ready'" @click="request('reward', { unitId: completion.unitId, openWallet: !state.walletOpen })">{{ state.walletOpen ? LEARNING_REWARD_COPY.claim : LEARNING_REWARD_COPY.openWallet }}</button>
                                 </article>

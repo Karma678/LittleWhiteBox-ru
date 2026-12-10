@@ -9,7 +9,7 @@ const records = computed(() => props.history.items.filter(task => props.source =
 </script>
 <template>
     <section class="tasks-page">
-        <header class="tasks-section-heading"><h2>记录</h2></header>
+        <header class="tasks-section-heading"><h2>Журнал</h2></header>
         <div class="tasks-filter" aria-label="记录来源"><button v-for="option in [{ id: 'all', label: 'Все' }, { id: 'received', label: '我接的' }, { id: 'published', label: '我发布的' }] as const" :key="option.id" type="button" :aria-pressed="source === option.id" @click="$emit('filter', option.id)">{{ option.label }}</button></div>
         <div v-if="!records.length" class="tasks-empty"><TaskIcon name="archive" /><h3>{{ history.hasMore ? '已加载的记录中暂无匹配项' : '暂无记录' }}</h3></div>
         <div v-else class="tasks-record-list"><TaskRecordCard v-for="task in records" :key="task.taskId" :task="task" @open="$emit('detail', task.taskId)" /></div>

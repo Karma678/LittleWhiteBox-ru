@@ -165,18 +165,18 @@ const WORLDBOOK_PREVIEW_BATCH_SIZE = 24;
 const REGEX_GROUP_BATCH_SIZE = 60;
 
 const assistantPresetSections: AssistantPresetSectionRow[] = [
-    { key: 'statePrompt', label: '全局记忆', summary: '全局状态输出规则' },
-    { key: 'characterPrompt', label: '人物记忆', summary: '人物长期状态输出规则' },
-    { key: 'statusPrompt', label: '状态栏', summary: '状态面板骨架与更新规则' },
+    { key: 'statePrompt', label: 'Глобальная память', summary: 'Правила вывода глобального состояния' },
+    { key: 'characterPrompt', label: 'Память персонажа', summary: 'Правила вывода долговременного состояния персонажей' },
+    { key: 'statusPrompt', label: '状态栏', summary: 'Каркас панели состояния и правила обновления' },
 ];
 
 const placementLabels: Record<string, string> = {
-    top: '最前面',
-    beforeCharacter: '角色卡前',
-    afterCharacter: '角色卡后',
-    beforeHistory: '历史前',
-    afterHistory: '历史后',
-    assistantPrefill: '回复开头',
+    top: 'В самом начале',
+    beforeCharacter: 'Перед карточкой персонажа',
+    afterCharacter: 'После карточки персонажа',
+    beforeHistory: 'Перед историей',
+    afterHistory: 'После истории',
+    assistantPrefill: 'Начало ответа',
 };
 
 function promptRecord(value: unknown): Record<string, unknown> {
@@ -241,7 +241,7 @@ function normalizeWorldbookPreview(value: unknown): TavernWorldbookPreviewRow {
             const entryRecord = promptRecord(entry);
             return {
                 uid: String(entryRecord.uid || ''),
-                name: String(entryRecord.name || '未命名条目'),
+                name: String(entryRecord.name || 'Запись без названия'),
                 keys: Array.isArray(entryRecord.keys) ? entryRecord.keys.map((item) => String(item || '')).filter(Boolean) : [],
                 secondaryKeys: Array.isArray(entryRecord.secondaryKeys) ? entryRecord.secondaryKeys.map((item) => String(item || '')).filter(Boolean) : [],
                 contentPreview: String(entryRecord.contentPreview || ''),
@@ -329,7 +329,7 @@ function worldbookPreviewEntryFromDraft(draft: TavernWorldbookEntryDraft, fallba
     const comment = String(draft.comment || '').trim();
     return {
         uid: String(draft.uid || fallback?.uid || '').trim(),
-        name: comment || fallback?.name || `条目 ${String(draft.uid || fallback?.uid || '').trim() || '?'}`,
+        name: comment || fallback?.name || `Запись ${String(draft.uid || fallback?.uid || '').trim() || '?'}`,
         keys: normalizeStringList(draft.key),
         secondaryKeys: normalizeStringList(draft.keysecondary).length
             ? normalizeStringList(draft.keysecondary)
@@ -546,7 +546,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
     const apiReadyDetail = computed(() => resolvedProviderConfig.value.readiness.message);
     const apiRuntimeLine = computed(() => {
         const config = resolvedProviderConfig.value;
-        return `预设「${config.currentPresetName || '默认'}」 · ${config.providerLabel} / ${config.model || '未选择模型'}`;
+        return `Пресет «${config.currentPresetName || 'По умолчанию'}» · ${config.providerLabel} / ${config.model || 'Модель не выбрана'}`;
     });
 
     const chatPresetOptions = computed<TavernChatPresetOptionRow[]>(() => {
@@ -682,8 +682,8 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
     const settingsNavItems = computed<TavernSettingsNavItem[]>(() => [
         {
             key: 'characters',
-            label: '角色卡',
-            mobileLabel: '角色卡',
+            label: 'Карточка персонажа',
+            mobileLabel: 'Карточка персонажа',
         },
         {
             key: 'worldbooks',
@@ -692,19 +692,19 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         },
         {
             key: 'chatPreset',
-            label: '聊天预设',
-            mobileLabel: '聊天预设',
+            label: 'Пресеты чата',
+            mobileLabel: 'Пресеты чата',
             badge: presetDirty.value ? 'Не сохранено' : '',
         },
         {
             key: 'assistantPreset',
-            label: '助手预设',
-            mobileLabel: '助手预设',
+            label: 'Пресет ассистента',
+            mobileLabel: 'Пресет ассистента',
             badge: assistantPresetDirty.value ? 'Не сохранено' : '',
         },
         {
             key: 'regex',
-            label: '正则',
+            label: 'Регулярные выражения',
             badge: regexDirty.value ? 'Не сохранено' : '',
         },
         {
@@ -714,8 +714,8 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         },
         {
             key: 'base',
-            label: '基础设定',
-            mobileLabel: '基础设定',
+            label: 'Базовые настройки',
+            mobileLabel: 'Базовые настройки',
         },
     ]);
     const currentTavernUser = computed(() => tavernUsers.value.find((item) => item.id === currentTavernUserId.value) || null);
@@ -818,16 +818,16 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
     const selectedPromptRow = computed(() => promptEditorRows.value.find((row) => row.identifier === selectedPromptIdentifier.value) || promptEditorRows.value[0] || null);
     const activePromptOrderLabel = computed(() => {
         const activeCharacterId = getActivePromptCharacterId();
-        return activeCharacterId ? '当前角色顺序' : '未读取到当前角色顺序';
+        return activeCharacterId ? 'Текущий порядок персонажа' : 'Не удалось прочитать текущий порядок персонажа';
     });
     const presetRows = computed(() => (preset.value.sections || [])
         .map((section, index) => ({
             ...section,
             previewId: section.id || `chat-preset-section-${index}`,
-            previewLabel: section.label || section.source || `提示词 ${index + 1}`,
+            previewLabel: section.label || section.source || `Промпт ${index + 1}`,
             previewPlacement: section.source === 'promptManager'
-                ? (section.marker ? '酒馆标记' : '酒馆顺序')
-                : (placementLabels[section.placement || 'beforeHistory'] || section.placement || '历史前'),
+                ? (section.marker ? 'Метка SillyTavern' : 'Порядок SillyTavern')
+                : (placementLabels[section.placement || 'beforeHistory'] || section.placement || 'Перед историей'),
             sectionIndex: index,
             chars: String(section.content || '').length,
         }))
@@ -944,10 +944,10 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             assistantPreset.value = normalized;
         }
     }
-    function confirmDiscardDraft(label: string, action = '继续？') {
+    function confirmDiscardDraft(label: string, action = 'Продолжить?') {
         return options.confirmDialog({
-            title: '放弃未保存修改',
-            message: `当前${label}有未保存修改，${action}会放弃这些草稿。继续？`,
+            title: 'Отменить несохранённые изменения',
+            message: `В «${label}» есть несохранённые изменения: ${action} и потерять эти черновики. Продолжить?`,
             confirmText: action,
             tone: 'warning',
         });
@@ -1016,7 +1016,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         };
     }
     async function refreshPresets() {
-        if (assistantPresetDirty.value && !await confirmDiscardDraft('助手预设', 'Обновить')) {
+        if (assistantPresetDirty.value && !await confirmDiscardDraft('Пресет ассистента', 'Обновить')) {
             assistantPresetStatus.value = '';
             return;
         }
@@ -1030,7 +1030,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         applyActiveAssistantPreset(loadedAssistantPreset, { replaceDraft: !assistantPresetDirty.value });
     }
     async function syncChatPresetFromHost() {
-        presetStatus.value = '正在同步';
+        presetStatus.value = 'Синхронизация';
         try {
             const result = await options.requestHost('xb-tavern:list-chat-presets');
             const payload = (result.result || result) as Record<string, unknown>;
@@ -1040,7 +1040,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             });
             presetStatus.value = '';
         } catch (error) {
-            presetStatus.value = error instanceof Error ? error.message : String(error || '读取失败');
+            presetStatus.value = error instanceof Error ? error.message : String(error || 'Ошибка чтения');
         }
     }
     async function refreshRuntimeChatPresetFromHost(): Promise<TavernChatPromptPresetBundle> {
@@ -1064,13 +1064,13 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             selectedPresetSourceId.value = currentName;
             return;
         }
-        if (presetDirty.value && !await confirmDiscardDraft('聊天预设', '切换')) {
+        if (presetDirty.value && !await confirmDiscardDraft('Пресеты чата', 'Переключить')) {
             selectedPresetSourceId.value = currentName;
             return;
         }
         chatPresetSaveRequestSerial += 1;
         const requestSerial = ++chatPresetSelectRequestSerial;
-        presetStatus.value = '正在切换';
+        presetStatus.value = 'Переключаю';
         try {
             const result = await options.requestHost('xb-tavern:select-chat-preset', {
                 payload: { promptManagerName: presetName },
@@ -1083,7 +1083,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         } catch (error) {
             if (requestSerial !== chatPresetSelectRequestSerial) {return;}
             selectedPresetSourceId.value = currentName;
-            presetStatus.value = error instanceof Error ? error.message : String(error || '切换失败');
+            presetStatus.value = error instanceof Error ? error.message : String(error || 'Ошибка переключения');
         }
     }
     async function saveCurrentPreset() {
@@ -1091,7 +1091,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             return;
         }
         if (!canEditPromptOrder.value) {
-            completePresetSaveFeedback({ ok: false, error: '未读取到当前角色顺序，请刷新后再保存' });
+            completePresetSaveFeedback({ ok: false, error: 'Текущий порядок персонажа не прочитан, обновите и сохраните снова' });
             return;
         }
         if (!presetDirty.value) {
@@ -1126,7 +1126,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
     async function syncWorldbooksFromHost(syncOptions: TavernWorldbookSyncOptions = {}) {
         const requestSerial = syncOptions.requestSerial || ++worldbookSyncRequestSerial;
         if (requestSerial !== worldbookSyncRequestSerial) {return;}
-        worldbookStatus.value = '正在同步';
+        worldbookStatus.value = 'Синхронизация';
         try {
             const result = await options.requestHost('xb-tavern:list-worldbook-sources', {
                 payload: {
@@ -1156,12 +1156,12 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             observeBackgroundTask(loadSelectedWorldbookPreview(selectedWorldbookName.value), { source: import.meta.url, operation: "syncWorldbooksFromHost" });
         } catch (error) {
             if (requestSerial !== worldbookSyncRequestSerial) {return;}
-            worldbookStatus.value = error instanceof Error ? error.message : String(error || '读取失败');
+            worldbookStatus.value = error instanceof Error ? error.message : String(error || 'Ошибка чтения');
         }
     }
     async function syncGlobalWorldbooksFromHost() {
         const requestSerial = ++globalWorldbookRequestSerial;
-        globalWorldbookStatus.value = '正在同步';
+        globalWorldbookStatus.value = 'Синхронизация';
         try {
             const result = await options.requestHost('xb-tavern:get-global-worldbooks');
             if (requestSerial !== globalWorldbookRequestSerial) {return;}
@@ -1179,7 +1179,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
                 globalWorldbookSavingRequestSerial = 0;
                 globalWorldbookSaving.value = false;
             }
-            globalWorldbookStatus.value = error instanceof Error ? error.message : String(error || '读取失败');
+            globalWorldbookStatus.value = error instanceof Error ? error.message : String(error || 'Ошибка чтения');
         }
     }
     async function saveGlobalWorldbooksToHost(selected: string[] = globalWorldbookSelected.value) {
@@ -1237,7 +1237,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             return;
         }
         const requestName = targetName;
-        worldbookPreviewStatus.value = '正在读取预览';
+        worldbookPreviewStatus.value = 'Чтение предпросмотра';
         try {
             const result = await options.requestHost('xb-tavern:get-worldbook-preview', {
                 payload: {
@@ -1255,7 +1255,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             if (!loadOptions.preserveExistingOnError) {
                 worldbookPreview.value = null;
             }
-            worldbookPreviewStatus.value = error instanceof Error ? error.message : String(error || '预览读取失败');
+            worldbookPreviewStatus.value = error instanceof Error ? error.message : String(error || 'Не удалось прочитать предпросмотр');
         }
     }
     function showMoreWorldbookPreviewEntries() {
@@ -1268,7 +1268,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         const uid = entry?.uid === undefined || entry.uid === null ? '' : String(entry.uid).trim();
         if (!targetName || !uid) {return;}
         const requestKey = worldbookEntryEditKey(entry);
-        if (worldbookEntryDirty.value && worldbookEntryEditingKey.value !== requestKey && !await confirmDiscardDraft('世界书条目', '切换')) {
+        if (worldbookEntryDirty.value && worldbookEntryEditingKey.value !== requestKey && !await confirmDiscardDraft('Запись лорбука', 'Переключить')) {
             return;
         }
         if (worldbookEntryEditingKey.value !== requestKey) {
@@ -1279,7 +1279,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         worldbookEntryLoadRequestSerial += 1;
         const requestToken = `${requestKey}:${worldbookEntryLoadRequestSerial}`;
         worldbookEntryLoadRequestKey = requestToken;
-        worldbookEntryStatus.value = '正在读取条目';
+        worldbookEntryStatus.value = 'Чтение записи';
         try {
             const result = await options.requestHost('xb-tavern:get-worldbook-entry', {
                 payload: { name: targetName, uid },
@@ -1290,7 +1290,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             worldbookEntryStatus.value = '';
         } catch (error) {
             if (worldbookEntryEditingKey.value !== requestKey || worldbookEntryLoadRequestKey !== requestToken) {return;}
-            worldbookEntryStatus.value = error instanceof Error ? error.message : String(error || '条目读取失败');
+            worldbookEntryStatus.value = error instanceof Error ? error.message : String(error || 'Не удалось прочитать запись');
         }
     }
     function cancelWorldbookEntryEdit() {
@@ -1353,7 +1353,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         }
     }
     async function refreshRegexFromHost() {
-        if (regexDirty.value && !await confirmDiscardDraft('正则', 'Обновить')) {
+        if (regexDirty.value && !await confirmDiscardDraft('Регулярные выражения', 'Обновить')) {
             regexStatus.value = '';
             return;
         }
@@ -1372,11 +1372,11 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             regexStatus.value = '';
         } catch (error) {
             if (requestSerial !== regexRefreshRequestSerial || nativeCharacterId !== String(options.regexNativeCharacterId.value || '').trim()) {return;}
-            regexStatus.value = error instanceof Error ? error.message : String(error || '读取失败');
+            regexStatus.value = error instanceof Error ? error.message : String(error || 'Ошибка чтения');
         }
     }
     async function selectRegexScript(row: TavernRegexScriptRow) {
-        if (regexDirty.value && !await confirmDiscardDraft('正则', '切换')) {
+        if (regexDirty.value && !await confirmDiscardDraft('Регулярные выражения', 'Переключить')) {
             return false;
         }
         if (selectedRegexKey.value !== row.key) {
@@ -1393,13 +1393,13 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         regexStatus.value = '';
     }
     async function createRegexScript(group: TavernRegexGroupRow) {
-        if (regexDirty.value && !await confirmDiscardDraft('正则', 'Создать')) {
+        if (regexDirty.value && !await confirmDiscardDraft('Регулярные выражения', 'Создать')) {
             return false;
         }
         regexMutationRequestSerial += 1;
         resetRegexSaveFeedback();
         const draft = normalizeRegexDraft({
-            scriptName: '新正则',
+            scriptName: 'Новое регулярное выражение',
             findRegex: '',
             replaceString: '',
             trimStrings: [],
@@ -1509,19 +1509,19 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         });
     }
     async function deleteRegexScript(row: TavernRegexScriptRow) {
-        if (regexDirty.value && selectedRegexKey.value !== row.key && !await confirmDiscardDraft('正则', 'Удалить')) {
+        if (regexDirty.value && selectedRegexKey.value !== row.key && !await confirmDiscardDraft('Регулярные выражения', 'Удалить')) {
             return;
         }
         const id = String(row?.script.id || '');
         const scriptType = row?.scriptType;
         if (!id || !Number.isFinite(scriptType)) {return;}
         if (!await options.confirmDialog({
-            title: '删除正则脚本',
-            message: '删除这个正则脚本？',
+            title: 'Удалить скрипт регулярного выражения',
+            message: 'Удалить этот скрипт регулярного выражения?',
             confirmText: 'Удалить',
             tone: 'danger',
         })) {return;}
-        regexStatus.value = '正在删除';
+        regexStatus.value = 'Удаление';
         const targetNativeCharacterId = regexDraftNativeCharacterId();
         const mutationSerial = ++regexMutationRequestSerial;
         try {
@@ -1536,7 +1536,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             regexStatus.value = '';
         } catch (error) {
             if (mutationSerial !== regexMutationRequestSerial) {return;}
-            regexStatus.value = error instanceof Error ? error.message : String(error || '删除失败');
+            regexStatus.value = error instanceof Error ? error.message : String(error || 'Ошибка удаления');
         }
     }
     function readDisplaySettingsFromHost(): TavernDisplaySettings {
@@ -1556,7 +1556,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
     async function saveDisplaySettingsToHost(next: TavernDisplaySettings) {
         const requestSerial = ++baseSettingsSaveSerial;
         baseSettingsSaving.value = true;
-        baseSettingsStatus.value = '正在保存显示设置';
+        baseSettingsStatus.value = 'Сохранение настроек отображения';
         applyDisplaySettingsLocally(next);
         try {
             await options.requestHost('xb-tavern:save-display-settings', {
@@ -1564,7 +1564,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             });
             if (requestSerial !== baseSettingsSaveSerial) {return;}
             committedDisplaySettings.value = clonePromptJson(readDisplaySettingsFromHost()) as TavernDisplaySettings;
-            baseSettingsStatus.value = '显示设置已保存';
+            baseSettingsStatus.value = 'Настройки отображения сохранены';
         } catch (error) {
             if (requestSerial !== baseSettingsSaveSerial) {return;}
             applyDisplaySettingsLocally(clonePromptJson(committedDisplaySettings.value) as TavernDisplaySettings);
@@ -1602,7 +1602,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
     async function loadTavernUsers() {
         baseSettingsLoading.value = true;
         if (!switchingTavernUserId.value) {
-            baseSettingsStatus.value = '正在读取 USER 列表';
+            baseSettingsStatus.value = 'Чтение списка USER';
         }
         try {
             const result = await options.requestHost('xb-tavern:list-users');
@@ -1611,7 +1611,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
                 baseSettingsStatus.value = '';
             }
         } catch (error) {
-            baseSettingsStatus.value = error instanceof Error ? error.message : String(error || 'USER 列表读取失败');
+            baseSettingsStatus.value = error instanceof Error ? error.message : String(error || 'Не удалось прочитать список USER');
         } finally {
             baseSettingsLoading.value = false;
         }
@@ -1620,18 +1620,18 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         const targetId = String(userId || '').trim();
         if (!targetId || targetId === currentTavernUserId.value || switchingTavernUserId.value) {return;}
         switchingTavernUserId.value = targetId;
-        baseSettingsStatus.value = '正在切换 USER';
+        baseSettingsStatus.value = 'Переключение USER';
         try {
             const result = await options.requestHost('xb-tavern:switch-user', {
                 payload: { userId: targetId },
             });
             applyTavernUsersPayload(result.result || result);
             baseSettingsStatus.value = currentTavernUser.value
-                ? `已切换到 ${currentTavernUser.value.name}`
-                : 'USER 已切换';
+                ? `Переключено на ${currentTavernUser.value.name}`
+                : 'USER переключён';
             refreshCurrentHostContext();
         } catch (error) {
-            baseSettingsStatus.value = error instanceof Error ? error.message : String(error || '切换失败');
+            baseSettingsStatus.value = error instanceof Error ? error.message : String(error || 'Ошибка переключения');
         } finally {
             switchingTavernUserId.value = '';
         }
@@ -1695,7 +1695,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         const containers = getPromptOrderContainersDraft().map((item) => ({ ...item }));
         const activeCharacterId = String(manager.activeCharacterId ?? '').trim();
         if (!activeCharacterId) {
-            presetStatus.value = '未读取到当前角色顺序，请刷新后再保存';
+            presetStatus.value = 'Текущий порядок персонажа не прочитан, обновите и сохраните снова';
             return;
         }
         let targetIndex = containers.findIndex((item) => String(item.character_id ?? '') === activeCharacterId);
@@ -1725,7 +1725,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
     function updatePromptOrderEntry(identifier: string, patch: Record<string, unknown>) {
         const targetId = String(identifier || '').trim();
         if (!canEditPromptOrder.value) {
-            presetStatus.value = '未读取到当前角色顺序，请刷新后再保存';
+            presetStatus.value = 'Текущий порядок персонажа не прочитан, обновите и сохраните снова';
             return;
         }
         if (!targetId) {return;}
@@ -1739,7 +1739,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
     }
     function movePromptRow(identifier: string, direction: -1 | 1) {
         if (!canEditPromptOrder.value) {
-            presetStatus.value = '未读取到当前角色顺序，请刷新后再保存';
+            presetStatus.value = 'Текущий порядок персонажа не прочитан, обновите и сохраните снова';
             return;
         }
         const rows = promptEditorRows.value;
@@ -1779,11 +1779,11 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
     }
     function regexPlacementLabel(value: number): string {
         const labels: Record<number, string> = {
-            1: '用户输入',
-            2: 'AI 回复',
-            3: '斜杠命令',
+            1: 'Ввод пользователя',
+            2: 'Ответ ИИ',
+            3: 'Команды-слэши',
             5: 'Лорбук',
-            6: '推理内容',
+            6: 'Рассуждения модели',
         };
         return labels[value] || String(value);
     }
@@ -1792,7 +1792,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
     }
     function regexDraftTypeLabel(): string {
         const scriptType = selectedRegexRow.value?.scriptType || Number(selectedRegexKey.value.split(':')[0]);
-        return regexGroupByType(scriptType)?.label || '正则';
+        return regexGroupByType(scriptType)?.label || 'Регулярные выражения';
     }
     function updateAssistantPresetPatch(patch: Partial<TavernAssistantPreset>) {
         assistantPreset.value = {
@@ -1812,7 +1812,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         const targetId = String(presetId || '').trim();
         if (!targetId || targetId === activeAssistantPresetId.value) {return;}
         resetAssistantPresetSaveFeedback();
-        if (assistantPresetDirty.value && !await confirmDiscardDraft('助手预设', '切换')) {
+        if (assistantPresetDirty.value && !await confirmDiscardDraft('Пресет ассистента', 'Переключить')) {
             return;
         }
         assistantPresetSaveRequestSerial += 1;
@@ -1842,7 +1842,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
                 ? {
                     ...assistantPreset.value,
                     id: `assistant-preset-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-                    name: `${assistantPreset.value.name || '助手预设'} 自定义`,
+                    name: `${assistantPreset.value.name || 'Пресет ассистента'} (свой)`,
                 }
                 : { ...assistantPreset.value };
             const record = await saveTavernAssistantPreset(presetForSave);
@@ -1876,7 +1876,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         const record = await saveTavernAssistantPreset({
             ...assistantPreset.value,
             id: `assistant-preset-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-            name: `${assistantPreset.value.name || '助手预设'} 副本`,
+            name: `${assistantPreset.value.name || 'Пресет ассистента'} (копия)`,
         });
         await setActiveTavernAssistantPresetId(record.id);
         activeAssistantPresetId.value = record.id;
@@ -1885,13 +1885,13 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         assistantPresetStatus.value = '';
     }
     async function createAssistantPreset() {
-        if (assistantPresetDirty.value && !await confirmDiscardDraft('助手预设', 'Создать')) {
+        if (assistantPresetDirty.value && !await confirmDiscardDraft('Пресет ассистента', 'Создать')) {
             return;
         }
         const record = await saveTavernAssistantPreset({
             ...createDefaultTavernAssistantPreset(),
             id: `assistant-preset-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-            name: '新助手预设',
+            name: 'Новый пресет ассистента',
             description: '',
         });
         await setActiveTavernAssistantPresetId(record.id);
@@ -1901,7 +1901,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         assistantPresetStatus.value = '';
     }
     async function importAssistantPreset(payload: unknown) {
-        if (assistantPresetDirty.value && !await confirmDiscardDraft('助手预设', 'Импортировать')) {
+        if (assistantPresetDirty.value && !await confirmDiscardDraft('Пресет ассистента', 'Импортировать')) {
             return false;
         }
         const source = payload && typeof payload === 'object'
@@ -1913,7 +1913,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         const record = await saveTavernAssistantPreset({
             ...presetSource,
             id: `assistant-preset-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-            name: String(presetSource.name || source.name || '导入助手预设').trim() || '导入助手预设',
+            name: String(presetSource.name || source.name || 'Импортировать пресет ассистента').trim() || 'Импортировать пресет ассистента',
             description: String(presetSource.description || source.description || '').trim(),
         });
         await setActiveTavernAssistantPresetId(record.id);
@@ -1927,12 +1927,12 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         const targetId = String(activeAssistantPresetId.value || assistantPreset.value.id || '').trim();
         const record = assistantPresets.value.find((item) => item.id === targetId) || null;
         if (!record || record.id === DEFAULT_TAVERN_ASSISTANT_PRESET_ID) {return;}
-        if (assistantPresetDirty.value && !await confirmDiscardDraft('助手预设', 'Удалить')) {
+        if (assistantPresetDirty.value && !await confirmDiscardDraft('Пресет ассистента', 'Удалить')) {
             return;
         }
         if (!await options.confirmDialog({
-            title: '删除助手预设',
-            message: `删除「${record.name || '当前助手预设'}」？`,
+            title: 'Удалить пресет ассистента',
+            message: `Удалить «${record.name || 'текущий пресет ассистента'}»?`,
             confirmText: 'Удалить',
             tone: 'danger',
         })) {return;}
@@ -1970,14 +1970,14 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
         }
         apiConfigSave.value = { status: 'saving', requestId, error: '' };
         apiSettingsPanelState.configSave = apiConfigSave.value;
-        apiConfigStatus.value = '正在保存共享 API 配置...';
+        apiConfigStatus.value = 'Сохранение общей конфигурации API...';
         apiConfigSaveTimeout = window.setTimeout(() => {
             apiConfigSaveTimeout = null;
             if (apiConfigSave.value.requestId !== requestId || apiConfigSave.value.status !== 'saving') {return;}
             apiConfigSave.value = { status: 'error', requestId, error: 'Таймаут сохранения, повторите попытку' };
             apiSettingsPanel?.completePresetSave(requestId, { ok: false });
             apiSettingsPanelState.configSave = apiConfigSave.value;
-            apiConfigStatus.value = '保存失败：保存超时，请重试';
+            apiConfigStatus.value = 'Ошибка сохранения: таймаут, повторите попытку';
             apiConfigSaveResetTimer = window.setTimeout(() => {
                 if (apiConfigSave.value.requestId !== requestId || apiConfigSave.value.status !== 'error') {return;}
                 apiConfigSave.value = { status: 'idle', requestId: '', error: '' };
@@ -2005,7 +2005,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             error: result.error || '',
         };
         apiSettingsPanelState.configSave = apiConfigSave.value;
-        apiConfigStatus.value = result.ok ? '' : `保存失败：${result.error || 'unknown_error'}`;
+        apiConfigStatus.value = result.ok ? '' : `Ошибка сохранения: ${result.error || 'unknown_error'}`;
         const completedStatus = apiConfigSave.value.status;
         apiConfigSaveResetTimer = window.setTimeout(() => {
             if (apiConfigSave.value.requestId !== requestId || apiConfigSave.value.status !== completedStatus) {return;}
@@ -2048,7 +2048,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             showAssistantPermissions: false,
             showDelegateSettings: true,
             activePage: String(apiSettingsPanelState.configPage || 'main'),
-            delegatePresetHint: '记忆整理会复用这里的分身 API；当前聊天仍使用主 API。',
+            delegatePresetHint: 'Обработка памяти использует API делегата; текущий чат по-прежнему работает через основной API.',
             isBusy: options.isRunning.value,
             canDeletePreset: Object.keys((apiSettingsPanelState.config as Record<string, unknown>)?.presets || {}).length > 1,
             configLoadError: agentConfigLoadError.value,
@@ -2118,7 +2118,7 @@ export function useTavernSettingsController(options: TavernSettingsControllerOpt
             }
         } catch (error) {
             if (requestSerial !== worldbookSyncRequestSerial) {return;}
-            bindingStatus = error instanceof Error ? error.message : String(error || '绑定状态读取失败');
+            bindingStatus = error instanceof Error ? error.message : String(error || 'Не удалось прочитать состояние привязки');
         }
         await syncWorldbooksFromHost({ requestSerial });
         if (bindingStatus && requestSerial === worldbookSyncRequestSerial) {

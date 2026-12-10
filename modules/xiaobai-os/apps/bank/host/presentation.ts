@@ -69,13 +69,13 @@ function activityView(
     const products = detail.kind === 'deposit' ? view.products.deposits : view.products.funds;
     const productName = products.find((product) => product.id === detail.productId)?.name || detail.productId;
     const resultLabel = detail.kind === 'deposit'
-        ? detail.outcome === 'matured' ? '到期兑付' : '提前支取'
+        ? detail.outcome === 'matured' ? '到期兑付' : 'Досрочно'
         : `到期收益 ${bpsLabel(detail.resolvedReturnBps)}`;
     return {
         id: activity.id,
         ...(activity.sourceStoryId ? { sourceStoryId: activity.sourceStoryId } : {}),
         kind: detail.kind,
-        kindLabel: detail.kind === 'deposit' ? '定期存单' : '浮动理财',
+        kindLabel: detail.kind === 'deposit' ? 'Срочный вклад' : '浮动理财',
         productName,
         resultLabel,
         amountIn: activity.amountIn,
@@ -147,7 +147,7 @@ export function presentBankState({
     });
     return {
         chatIdentity,
-        currency: '小白币',
+        currency: '小白-монет',
         balance: serviceView.balance,
         lockedAmount: serviceView.lockedAmount,
         currentTurn: serviceView.currentTurn,

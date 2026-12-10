@@ -40,45 +40,45 @@ const worldbookEntryKeywordText = ref('');
 const worldbookEntrySecondaryKeywordText = ref('');
 
 const worldbookPositionOptions = [
-    { value: '0:', label: '↑Char', title: '角色定义前' },
-    { value: '1:', label: '↓Char', title: '角色定义后' },
-    { value: '5:', label: '↑EM', title: '示例消息前' },
-    { value: '6:', label: '↓EM', title: '示例消息后' },
-    { value: '2:', label: '↑AN', title: '作者注释前' },
-    { value: '3:', label: '↓AN', title: '作者注释后' },
-    { value: '4:0', label: '@D ⚙️', title: '按深度注入：系统' },
-    { value: '4:1', label: '@D 👤', title: '按深度注入：用户' },
-    { value: '4:2', label: '@D 🤖', title: '按深度注入：助手' },
+    { value: '0:', label: '↑Char', title: 'Перед описанием персонажа' },
+    { value: '1:', label: '↓Char', title: 'После описания персонажа' },
+    { value: '5:', label: '↑EM', title: 'Перед примерами сообщений' },
+    { value: '6:', label: '↓EM', title: 'После примеров сообщений' },
+    { value: '2:', label: '↑AN', title: 'Перед заметкой автора' },
+    { value: '3:', label: '↓AN', title: 'После заметки автора' },
+    { value: '4:0', label: '@D ⚙️', title: 'Вставка по глубине: система' },
+    { value: '4:1', label: '@D 👤', title: 'Вставка по глубине: пользователь' },
+    { value: '4:2', label: '@D 🤖', title: 'Вставка по глубине: ассистент' },
     { value: '7:', label: 'Outlet', title: 'Outlet' },
 ];
 
 const worldbookLogicOptions = [
-    { value: 0, label: '满足任一' },
-    { value: 3, label: '全部满足' },
-    { value: 1, label: '不全满足' },
-    { value: 2, label: '全部不满足' },
+    { value: 0, label: 'Любое условие' },
+    { value: 3, label: 'Все условия' },
+    { value: 1, label: 'Не все условия' },
+    { value: 2, label: 'Ни одно условие' },
 ];
 
 const worldbookMatchSourceOptions: Array<{ key: keyof TavernWorldbookEntryDraft; label: string }> = [
-    { key: 'matchPersonaDescription', label: '用户设定' },
-    { key: 'matchCharacterDescription', label: '角色描述' },
-    { key: 'matchCharacterPersonality', label: '角色人格' },
-    { key: 'matchCharacterDepthPrompt', label: '角色深度提示' },
+    { key: 'matchPersonaDescription', label: 'Описание пользователя' },
+    { key: 'matchCharacterDescription', label: 'Описание персонажа' },
+    { key: 'matchCharacterPersonality', label: 'Характер персонажа' },
+    { key: 'matchCharacterDepthPrompt', label: 'Глубинный промпт персонажа' },
     { key: 'matchScenario', label: 'Сцена' },
-    { key: 'matchCreatorNotes', label: '作者备注' },
+    { key: 'matchCreatorNotes', label: 'Заметки создателя' },
 ];
 
 const globalWorldbookSummary = computed(() => {
     const count = globalWorldbookSelected.value.length;
     if (!count) {return 'Выключено';}
-    if (count === 1) {return globalWorldbookSelected.value[0] || '1 本';}
-    return `${count} 本`;
+    if (count === 1) {return globalWorldbookSelected.value[0] || '1 книга';}
+    return `Книг: ${count}`;
 });
 
 const globalWorldbookSelectedText = computed(() => (
     globalWorldbookSelected.value.length
         ? globalWorldbookSelected.value.join(' / ')
-        : '没有全局生效的世界书'
+        : 'Нет глобально активных лорбуков'
 ));
 
 function worldbookEntryDisclosureId(entry: { uid?: string | number; name: string; order?: number }) {
@@ -198,8 +198,8 @@ function worldbookEntryStateLabel(entry: { enabled?: boolean; constant?: boolean
 function worldbookEntryStateTitle(entry: { enabled?: boolean; constant?: boolean; vectorized?: boolean }) {
     if (entry.enabled === false) {return 'Закрыть';}
     if (entry.constant) {return 'Постоянная';}
-    if (entry.vectorized) {return '向量化';}
-    return '普通';
+    if (entry.vectorized) {return 'Векторизация';}
+    return 'Обычная';
 }
 
 function worldbookPositionValue(draft: TavernWorldbookEntryDraft) {
@@ -293,7 +293,7 @@ watch(() => {
         <h2>Лорбук</h2>
       </div>
       <div class="panel-pills panel-head-actions">
-        <span class="pill">{{ worldbookOptions.length }} 本</span>
+        <span class="pill">Книг: {{ worldbookOptions.length }}</span>
       </div>
     </div>
     <div
@@ -304,7 +304,7 @@ watch(() => {
     </div>
     <section class="worldbook-section worldbook-global-enable">
       <div class="worldbook-section-head worldbook-global-enable-head">
-        <h3>已启用的全局世界书</h3>
+        <h3>Активные глобальные лорбуки</h3>
       </div>
       <div class="worldbook-global-bar">
         <button
@@ -341,17 +341,17 @@ watch(() => {
         <span
           v-if="!globalWorldbookOptions.length"
           class="worldbook-global-empty"
-        >没有世界书</span>
+        >Нет лорбуков</span>
       </div>
     </section>
     <section class="worldbook-section worldbook-main-section">
       <div class="worldbook-section-head worldbook-main-head">
-        <h3>世界书操作</h3>
+        <h3>Действия с лорбуком</h3>
       </div>
       <div class="preset-command-bar worldbook-command-bar">
         <label class="preset-source-select worldbook-source-select">
           <select
-            aria-label="选择世界书"
+            aria-label="Выбор лорбука"
             :value="selectedWorldbookName"
             @change="selectedWorldbookName = ($event.target as HTMLSelectElement).value"
           >
@@ -363,7 +363,7 @@ watch(() => {
               value=""
               disabled
             >
-              没有世界书
+              Нет лорбуков
             </option>
             <option
               v-for="item in worldbookOptions"
@@ -391,7 +391,7 @@ watch(() => {
               <div class="worldbook-metric-grid">
                 <span>
                   <strong>{{ worldbookPreview.entryCount }}</strong>
-                  <small>条目</small>
+                  <small>Записи</small>
                 </span>
                 <span>
                   <strong>{{ worldbookPreview.enabledCount }}</strong>
@@ -407,7 +407,7 @@ watch(() => {
                 </span>
                 <span>
                   <strong>{{ worldbookPreview.totalChars }}</strong>
-                  <small>正文字符</small>
+                  <small>Символы текста</small>
                 </span>
               </div>
               <div
@@ -444,7 +444,7 @@ watch(() => {
                       >
                         <div class="worldbook-entry-editor-head">
                           <span v-if="worldbookEntryStatus">{{ worldbookEntryStatus }}</span>
-                          <span v-else>编辑条目</span>
+                          <span v-else>Редактирование записи</span>
                           <div class="worldbook-entry-editor-actions">
                             <button
                               type="button"
@@ -466,7 +466,7 @@ watch(() => {
                         <div class="worldbook-entry-core-grid">
                           <div class="worldbook-entry-title-row">
                             <label class="worldbook-entry-title-field">
-                              <span>条目名</span>
+                              <span>Название записи</span>
                               <input
                                 :value="worldbookEntryDraft.comment"
                                 type="text"
@@ -489,18 +489,18 @@ watch(() => {
                               @change="updateWorldbookEntryState"
                             >
                               <option value="constant">
-                                🔵 常驻
+                                🔵 Постоянная
                               </option>
                               <option value="normal">
-                                🟢 普通
+                                🟢 Обычная
                               </option>
                               <option value="vectorized">
-                                🔗 向量化
+                                🔗 Векторизация
                               </option>
                             </select>
                           </label>
                           <label class="worldbook-entry-position-field">
-                            <span>注入位置</span>
+                            <span>Позиция вставки</span>
                             <select
                               :value="worldbookPositionValue(worldbookEntryDraft)"
                               @change="updateWorldbookPosition"
@@ -516,7 +516,7 @@ watch(() => {
                             </select>
                           </label>
                           <label class="worldbook-entry-depth-field">
-                            <span>深度</span>
+                            <span>Глубина</span>
                             <input
                               :value="numberInputValue(worldbookEntryDraft.depth)"
                               type="number"
@@ -528,7 +528,7 @@ watch(() => {
                             >
                           </label>
                           <label class="worldbook-entry-order-field">
-                            <span>排序</span>
+                            <span>Порядок</span>
                             <input
                               :value="worldbookEntryDraft.order"
                               type="number"
@@ -539,7 +539,7 @@ watch(() => {
                             >
                           </label>
                           <label class="worldbook-entry-probability-field">
-                            <span>触发概率</span>
+                            <span>Вероятность срабатывания</span>
                             <input
                               :value="numberInputValue(worldbookEntryDraft.probability)"
                               type="number"
@@ -551,7 +551,7 @@ watch(() => {
                             >
                           </label>
                           <label class="worldbook-entry-scan-depth-field">
-                            <span>扫描深度</span>
+                            <span>Глубина сканирования</span>
                             <input
                               :value="numberInputValue(worldbookEntryDraft.scanDepth)"
                               type="number"
@@ -572,7 +572,7 @@ watch(() => {
                           </label>
                           <div class="worldbook-entry-filter-controls">
                             <label class="worldbook-entry-logic-field">
-                              <span>过滤逻辑</span>
+                              <span>Логика фильтрации</span>
                               <select
                                 :value="worldbookFilterLogicValue(worldbookEntryDraft)"
                                 @change="updateWorldbookFilterLogic"
@@ -591,7 +591,7 @@ watch(() => {
                             </label>
                           </div>
                           <label class="worldbook-entry-editor-lines worldbook-entry-keywords-field">
-                            <span>可选过滤</span>
+                            <span>Дополнительные фильтры</span>
                             <input
                               :value="worldbookEntrySecondaryKeywordText"
                               type="text"
@@ -622,7 +622,7 @@ watch(() => {
                           <template v-if="worldbookDisclosure.isOpen(worldbookAdvancedDisclosureId(worldbookEntryDraft))">
                             <div class="worldbook-entry-advanced-grid">
                               <label>
-                                <span>注入出口</span>
+                                <span>Канал вставки</span>
                                 <input
                                   :value="worldbookEntryDraft.outletName"
                                   type="text"
@@ -630,40 +630,40 @@ watch(() => {
                                 >
                               </label>
                               <label>
-                                <span>区分大小写</span>
+                                <span>Учитывать регистр</span>
                                 <select
                                   :value="triStateValue(worldbookEntryDraft.caseSensitive)"
                                   @change="patchWorldbookEntryField('caseSensitive', triStateFromEvent($event))"
                                 >
-                                  <option value="null">跟随全局</option>
+                                  <option value="null">Как в глобальных</option>
                                   <option value="true">Да</option>
                                   <option value="false">Нет</option>
                                 </select>
                               </label>
                               <label>
-                                <span>全词匹配</span>
+                                <span>Совпадение целых слов</span>
                                 <select
                                   :value="triStateValue(worldbookEntryDraft.matchWholeWords)"
                                   @change="patchWorldbookEntryField('matchWholeWords', triStateFromEvent($event))"
                                 >
-                                  <option value="null">跟随全局</option>
+                                  <option value="null">Как в глобальных</option>
                                   <option value="true">Да</option>
                                   <option value="false">Нет</option>
                                 </select>
                               </label>
                               <label>
-                                <span>分组评分</span>
+                                <span>Оценка группы</span>
                                 <select
                                   :value="triStateValue(worldbookEntryDraft.useGroupScoring)"
                                   @change="patchWorldbookEntryField('useGroupScoring', triStateFromEvent($event))"
                                 >
-                                  <option value="null">跟随全局</option>
+                                  <option value="null">Как в глобальных</option>
                                   <option value="true">Да</option>
                                   <option value="false">Нет</option>
                                 </select>
                               </label>
                               <label>
-                                <span>自动化 ID</span>
+                                <span>ID автоматизации</span>
                                 <input
                                   :value="worldbookEntryDraft.automationId"
                                   type="text"
@@ -671,7 +671,7 @@ watch(() => {
                                 >
                               </label>
                               <label>
-                                <span>包含组</span>
+                                <span>Группа включения</span>
                                 <input
                                   :value="worldbookEntryDraft.group"
                                   type="text"
@@ -679,7 +679,7 @@ watch(() => {
                                 >
                               </label>
                               <label>
-                                <span>分组权重</span>
+                                <span>Вес группы</span>
                                 <input
                                   :value="numberInputValue(worldbookEntryDraft.groupWeight)"
                                   type="number"
@@ -688,7 +688,7 @@ watch(() => {
                                 >
                               </label>
                               <label>
-                                <span>黏着轮数</span>
+                                <span>Ходов закрепления</span>
                                 <input
                                   :value="numberInputValue(worldbookEntryDraft.sticky)"
                                   type="number"
@@ -697,7 +697,7 @@ watch(() => {
                                 >
                               </label>
                               <label>
-                                <span>冷却轮数</span>
+                                <span>Ходов перезарядки</span>
                                 <input
                                   :value="numberInputValue(worldbookEntryDraft.cooldown)"
                                   type="number"
@@ -706,7 +706,7 @@ watch(() => {
                                 >
                               </label>
                               <label>
-                                <span>延迟轮数</span>
+                                <span>Ходов задержки</span>
                                 <input
                                   :value="numberInputValue(worldbookEntryDraft.delay)"
                                   type="number"
@@ -722,7 +722,7 @@ watch(() => {
                                   :checked="worldbookEntryDraft.useProbability"
                                   @change="updateWorldbookUseProbability"
                                 >
-                                <span>启用概率</span>
+                                <span>Использовать вероятность</span>
                               </label>
                               <label>
                                 <input
@@ -730,7 +730,7 @@ watch(() => {
                                   :checked="worldbookEntryDraft.ignoreBudget"
                                   @change="patchWorldbookEntryField('ignoreBudget', ($event.target as HTMLInputElement).checked)"
                                 >
-                                <span>忽略预算</span>
+                                <span>Игнорировать бюджет</span>
                               </label>
                               <label>
                                 <input
@@ -738,7 +738,7 @@ watch(() => {
                                   :checked="worldbookEntryDraft.excludeRecursion"
                                   @change="patchWorldbookEntryField('excludeRecursion', ($event.target as HTMLInputElement).checked)"
                                 >
-                                <span>排除递归</span>
+                                <span>Исключать из рекурсии</span>
                               </label>
                               <label>
                                 <input
@@ -746,7 +746,7 @@ watch(() => {
                                   :checked="worldbookEntryDraft.preventRecursion"
                                   @change="patchWorldbookEntryField('preventRecursion', ($event.target as HTMLInputElement).checked)"
                                 >
-                                <span>阻止递归</span>
+                                <span>Блокировать рекурсию</span>
                               </label>
                               <label>
                                 <input
@@ -754,7 +754,7 @@ watch(() => {
                                   :checked="worldbookEntryDraft.groupOverride"
                                   @change="patchWorldbookEntryField('groupOverride', ($event.target as HTMLInputElement).checked)"
                                 >
-                                <span>分组优先</span>
+                                <span>Приоритет группы</span>
                               </label>
                               <label>
                                 <input
@@ -762,10 +762,10 @@ watch(() => {
                                   :checked="delayUntilRecursionChecked(worldbookEntryDraft.delayUntilRecursion)"
                                   @change="updateDelayUntilRecursionEnabled"
                                 >
-                                <span>递归后延迟</span>
+                                <span>Задержка после рекурсии</span>
                               </label>
                               <label>
-                                <span>递归层级</span>
+                                <span>Уровень рекурсии</span>
                                 <input
                                   :value="delayUntilRecursionLevel(worldbookEntryDraft.delayUntilRecursion)"
                                   type="number"
@@ -776,7 +776,7 @@ watch(() => {
                               </label>
                             </div>
                             <label class="worldbook-entry-editor-lines worldbook-entry-triggers-field">
-                              <span>生成触发</span>
+                              <span>Триггеры генерации</span>
                               <input
                                 :value="commaTextFromList(worldbookEntryDraft.triggers)"
                                 type="text"
@@ -784,7 +784,7 @@ watch(() => {
                               >
                             </label>
                             <div class="worldbook-entry-match-source-list">
-                              <span>额外匹配源</span>
+                              <span>Дополнительные источники совпадений</span>
                               <label
                                 v-for="item in worldbookMatchSourceOptions"
                                 :key="item.key"
@@ -833,14 +833,14 @@ watch(() => {
                   class="native-add-row worldbook-preview-more"
                   @click="showMoreWorldbookPreviewEntries"
                 >
-                  再显示 {{ Math.min(hiddenWorldbookPreviewEntryCount, WORLDBOOK_PREVIEW_BATCH_SIZE) }} 条
+                  Показать ещё записей: {{ Math.min(hiddenWorldbookPreviewEntryCount, WORLDBOOK_PREVIEW_BATCH_SIZE) }}
                 </button>
               </div>
               <div
                 v-else
                 class="empty-note"
               >
-                这本世界书暂无条目。
+                В этом лорбуке пока нет записей.
               </div>
             </template>
           </div>
@@ -848,7 +848,7 @@ watch(() => {
             v-else
             class="empty-note"
           >
-            选择一本世界书后查看预览。
+            Выберите лорбук, чтобы увидеть предпросмотр.
           </div>
         </div>
       </div>

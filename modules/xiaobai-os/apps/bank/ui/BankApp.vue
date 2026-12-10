@@ -272,7 +272,7 @@ onBeforeUnmount(() => {
 <template>
     <main class="bank-app">
         <header class="bank-header">
-            <h1>银行</h1>
+            <h1>Банк</h1>
             <div class="bank-header-balance" aria-label="钱包可用余额"><strong>¤ {{ state.status === 'loading' ? '—' : state.balance.toLocaleString('zh-CN') }}</strong></div>
             <button type="button" class="bank-icon-button" :disabled="refreshDisabled" aria-label="刷新银行" @click="refresh"><BankProductIcon kind="refresh" :class="{ 'is-spinning': refreshing }" /></button>
         </header>
@@ -294,7 +294,7 @@ onBeforeUnmount(() => {
                 <BankRecords v-else :activities="state.activities" :total="state.activityPage.total" :has-more="state.activityPage.hasMore" :loading-more="loadingMore" :error="recordsError" @load-more="loadMore" />
             </div>
             <nav class="bank-navigation" aria-label="银行主导航">
-                <button v-for="item in [{ page: 'vault', label: '总览', icon: 'vault' }, { page: 'deposits', label: '存单', icon: 'deposit' }, { page: 'funds', label: '理财', icon: 'fund' }, { page: 'positions', label: '持有', icon: 'positions' }, { page: 'records', label: '记录', icon: 'records' }] as const" :key="item.page" type="button" :aria-label="item.label" :aria-current="page === item.page ? 'page' : undefined" @click="navigate(item.page)"><span><BankProductIcon :kind="item.icon" /><i v-if="item.page === 'positions' && state.claimableCount" /></span>{{ item.label }}</button>
+                <button v-for="item in [{ page: 'vault', label: '总览', icon: 'vault' }, { page: 'deposits', label: '存单', icon: 'deposit' }, { page: 'funds', label: '理财', icon: 'fund' }, { page: 'positions', label: 'В рюкзаке', icon: 'positions' }, { page: 'records', label: 'Журнал', icon: 'records' }] as const" :key="item.page" type="button" :aria-label="item.label" :aria-current="page === item.page ? 'page' : undefined" @click="navigate(item.page)"><span><BankProductIcon :kind="item.icon" /><i v-if="item.page === 'positions' && state.claimableCount" /></span>{{ item.label }}</button>
             </nav>
         </div>
         <BankActionDialog v-if="pending" :mode="pending.mode" :product="pending.product" :position="pending.position" :balance="state.balance" :busy="actionBusy" :error="dialogError" :claimable-count="state.claimableCount" :disabled-reason="writeDisabledReason" @cancel="closeAction" @confirm="submitAction" />

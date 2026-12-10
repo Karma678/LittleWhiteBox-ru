@@ -48,7 +48,7 @@ defineEmits<{
       >
         <span class="home-enter-desktop">{{ hasSession ? 'ENTER LAST CHAT' : 'OPEN CHARACTER ARCHIVE' }}</span>
         <span class="home-enter-mobile-label">{{ hasSession ? 'RESUME SESSION' : 'OPEN ARCHIVE' }}</span>
-        <span class="home-enter-mobile-title">{{ hasSession ? '继续聊天' : '选择角色' }}</span>
+        <span class="home-enter-mobile-title">{{ hasSession ? 'Продолжить чат' : 'Выбрать персонажа' }}</span>
         <span
           class="home-enter-mobile-arrow"
           aria-hidden="true"
@@ -72,7 +72,7 @@ defineEmits<{
               d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM5 21a7 7 0 0 1 14 0"
             />
           </svg>
-          <strong>角色卡</strong>
+          <strong>Карточка персонажа</strong>
           <span>Character Cards</span>
         </button>
         <button
@@ -112,7 +112,7 @@ defineEmits<{
               d="M5 5h14v10H9l-4 4V5ZM8 9h8M8 12h5"
             />
           </svg>
-          <strong>聊天预设</strong>
+          <strong>Пресеты чата</strong>
           <span>Prompt Presets</span>
         </button>
         <button
@@ -132,7 +132,7 @@ defineEmits<{
               d="M8 6.5A3.5 3.5 0 0 1 15 6a3.5 3.5 0 0 1 1 6.85V19a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-6.15A3.5 3.5 0 0 1 8 6.5ZM8 14h8M10 18h4"
             />
           </svg>
-          <strong>助手预设</strong>
+          <strong>Пресет ассистента</strong>
           <span>Memory Manager</span>
         </button>
         <button
@@ -152,7 +152,7 @@ defineEmits<{
               d="M10 20 14 4M6 8l-4 4 4 4M18 8l4 4-4 4"
             />
           </svg>
-          <strong>正则</strong>
+          <strong>Регулярные выражения</strong>
           <span>Text Filters</span>
         </button>
         <button
@@ -192,7 +192,7 @@ defineEmits<{
               d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm-7 8a7 7 0 0 1 14 0"
             />
           </svg>
-          <strong>基础设定</strong>
+          <strong>Базовые настройки</strong>
           <span>Base Setup</span>
         </button>
         <button
@@ -200,7 +200,7 @@ defineEmits<{
           class="home-menu-item highlight desktop-only"
           @click="$emit('open-about')"
         >
-          <strong>关于界面</strong>
+          <strong>Об интерфейсе</strong>
           <span>About</span>
         </button>
         <div class="home-menu-mobile-footer">
@@ -209,14 +209,14 @@ defineEmits<{
             class="home-menu-item mobile-footer-item"
             @click="$emit('open-settings', 'base')"
           >
-            <strong>基础设定</strong>
+            <strong>Базовые настройки</strong>
           </button>
           <button
             type="button"
             class="home-menu-item mobile-footer-item mobile-footer-about"
             @click="$emit('open-about')"
           >
-            <strong>关于界面</strong>
+            <strong>Об интерфейсе</strong>
           </button>
         </div>
       </div>

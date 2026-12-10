@@ -106,7 +106,7 @@ export interface TavernDrawContext {
     updateTavernDrawQuickSettings: (patch?: Record<string, unknown>) => Promise<void>;
 }
 
-const DRAW_COMPLETION_NOTICE_TEXT = '配图已生成';
+const DRAW_COMPLETION_NOTICE_TEXT = 'Иллюстрация создана';
 const DRAW_COOLDOWN_TICK_MS = 100;
 const DEFAULT_TAVERN_DRAW_QUICK_SETTINGS: TavernDrawQuickSettings = {
     provider: 'disabled',
@@ -149,30 +149,30 @@ function formatDrawProgress(stateName = '', data: Record<string, unknown> = {}) 
     const countText = total ? ` ${current}/${total}` : '';
     switch (stateName) {
         case 'llm':
-            return '正在分析画面';
+            return 'Анализируем изображение';
         case 'gen':
-            return total ? `准备生成 ${total} 张图` : '准备生成图片';
+            return total ? `Готовим генерацию картинок: ${total}` : 'Готовим генерацию картинок';
         case 'queued':
-            return Number(data.ahead) > 0 ? `画图排队中，前方 ${Number(data.ahead)} 个任务` : `Очередь на рисование${countText}`;
+            return Number(data.ahead) > 0 ? `Очередь на рисование; впереди задач: ${Number(data.ahead)}` : `Очередь на рисование${countText}`;
         case 'progress':
-            return `正在生成图片${countText}`;
+            return `Генерируем картинки${countText}`;
         case 'cooldown': {
             const remainingMs = Number.isFinite(Number(data.remainingMs))
                 ? Number(data.remainingMs)
                 : Number(data.duration);
-            if (!Number.isFinite(remainingMs) || remainingMs <= 0) {return '等待画图冷却';}
-            return `等待下一张图片${total ? ` ${data.nextIndex || current}/${total}` : ''}，剩余 ${(remainingMs / 1000).toFixed(1)}s`;
+            if (!Number.isFinite(remainingMs) || remainingMs <= 0) {return 'Ждём кулдаун рисования';}
+            return `Ждём следующую картинку${total ? ` ${data.nextIndex || current}/${total}` : ''}, осталось ${(remainingMs / 1000).toFixed(1)}s`;
         }
         case 'success': {
             const success = Number(data.success) || 0;
             const finalTotal = total || success;
             if (finalTotal > 0 && success === 0) {
-                return `画图结束，${finalTotal} 张都失败`;
+                return `Рисование завершено, не удалось картинок: ${finalTotal}`;
             }
-            return `画图完成 ${success}/${finalTotal}`;
+            return `Рисование завершено ${success}/${finalTotal}`;
         }
         default:
-            return '正在处理画图';
+            return 'Обрабатываем рисование';
     }
 }
 
@@ -263,7 +263,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
             const job = drawJobs.value[key];
             if (!job || job.status !== 'queued') {return;}
             setDrawJob(key, {
-                progressText: index > 0 ? `排队中，前方 ${index} 个任务` : 'В очереди',
+                progressText: index > 0 ? `В очереди; впереди задач: ${index}` : 'В очереди',
                 statusKind: 'running',
             });
         });
@@ -337,8 +337,8 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
             if (statusText) {return statusText;}
             if (tavernDrawCapsuleWorking.value) {return drawMessageTitle(message);}
         }
-        if (!tavernDrawStatus.value.ready) {return '画图模块初始化中';}
-        return message ? '为最新回复画图' : '没有可配图的回复';
+        if (!tavernDrawStatus.value.ready) {return 'Модуль рисования инициализируется';}
+        return message ? 'Нарисовать к последнему ответу' : 'Нет ответа, к которому можно создать иллюстрацию';
     });
     const tavernDrawCapsuleIcon = computed(() => {
         if (tavernDrawCapsuleWorking.value) {return '■';}
@@ -412,7 +412,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
             const result = await options.requestHost('xb-tavern:draw-update-quick-settings', { payload: patch });
             tavernDrawQuickSettings.value = normalizeTavernDrawQuickSettings(result);
         } catch (error) {
-            options.showToast(`画图快捷设置保存失败：${options.describeError(error)}`, { tone: 'warning', durationMs: 3600 });
+            options.showToast(`Не удалось сохранить быстрые настройки рисования: ${options.describeError(error)}`, { tone: 'warning', durationMs: 3600 });
         } finally {
             tavernDrawQuickSettingsLoading.value = false;
         }
@@ -454,28 +454,28 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
     function drawMessageTitle(message: TavernMessageRecord) {
         const job = drawJobForMessage(message);
         if (job?.status === 'queued') {
-            return drawMessageStatusText(message) || '取消画图';
+            return drawMessageStatusText(message) || 'Отменить рисование';
         }
         if (job?.status === 'running') {
-            return drawMessageStatusText(message) || '停止画图';
+            return drawMessageStatusText(message) || 'Остановить рисование';
         }
         if (job?.status === 'awaiting-placement') {
-            return drawMessageStatusText(message) || '取消等待插入';
+            return drawMessageStatusText(message) || 'Отменить ожидание вставки';
         }
         if (!canDrawMessage(message)) {
-            return '这条消息暂不能画图';
+            return 'К этому сообщению пока нельзя создать иллюстрацию';
         }
         if (tavernDrawStatus.value.enabled && tavernDrawStatus.value.ready) {
-            return '为这条消息画图';
+            return 'Нарисовать к этому сообщению';
         }
-        return '为这条消息画图';
+        return 'Нарисовать к этому сообщению';
     }
 
     async function drawLatestAssistantMessage(): Promise<void> {
         if (!tavernDrawCapsuleVisible.value) {return;}
         const message = latestDrawableAssistantMessage.value;
         if (!message) {
-            options.showToast('没有可配图的回复', { tone: 'info', durationMs: 2200 });
+            options.showToast('Нет ответа, к которому можно создать иллюстрацию', { tone: 'info', durationMs: 2200 });
             return;
         }
         if (isDrawingMessage(message)) {
@@ -485,7 +485,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
         if (!tavernDrawStatus.value.ready) {
             const status = await refreshTavernDrawStatus();
             if (!status.ready) {
-                options.showToast('画图模块初始化中', { tone: 'info', durationMs: 2200 });
+                options.showToast('Модуль рисования инициализируется', { tone: 'info', durationMs: 2200 });
                 return;
             }
         }
@@ -497,7 +497,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
             await options.requestHost('xb-tavern:draw-open-settings', {});
             observeBackgroundTask(refreshTavernDrawStatus(), { source: import.meta.url, operation: "openTavernDrawSettings" });
         } catch (error) {
-            options.showToast(`打开画图设置失败：${options.describeError(error)}`, { tone: 'warning', durationMs: 4200 });
+            options.showToast(`Не удалось открыть настройки рисования: ${options.describeError(error)}`, { tone: 'warning', durationMs: 4200 });
         }
     }
 
@@ -519,7 +519,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
             finishDrawJobStatus(key, {
                 status: 'cancelled',
                 statusKind: 'error',
-                progressText: '已取消插入图片',
+                progressText: 'Вставка картинки отменена',
             }, 1800);
             observeBackgroundTask(processNextDrawJob(), { source: import.meta.url, operation: "cancelJob" });
             return;
@@ -527,7 +527,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
         job.controller?.abort();
         clearCooldownTimer();
         setDrawJob(key, {
-            progressText: '正在停止画图',
+            progressText: 'Останавливаем рисование',
             statusKind: 'running',
         });
     }
@@ -609,7 +609,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
         setDrawJob(jobKey, {
             status: 'awaiting-placement',
             statusKind: 'running',
-            progressText: '图片已生成，等待确认插入位置',
+            progressText: 'Картинка создана, ждём подтверждения места вставки',
             controller: undefined,
         });
         observeBackgroundTask(processNextDrawJob(), { source: import.meta.url, operation: "awaitPlacementFallback" });
@@ -620,11 +620,11 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
     }
 
     function validateDrawableMessage(message: TavernMessageRecord | null | undefined, job: TavernDrawJob): string {
-        if (!message) {return '消息已不存在';}
-        if (message.sessionId !== job.sessionId || message.order !== job.order || message.role !== job.role) {return '消息已变化';}
-        if (message.error) {return '错误消息不能画图';}
-        if (!['user', 'assistant'].includes(message.role)) {return '这条消息暂不能画图';}
-        if (!options.stripTavernImageMarkers(message.content || '')) {return '消息正文为空';}
+        if (!message) {return 'Сообщение больше не существует';}
+        if (message.sessionId !== job.sessionId || message.order !== job.order || message.role !== job.role) {return 'Сообщение изменилось';}
+        if (message.error) {return 'К сообщению с ошибкой нельзя создать иллюстрацию';}
+        if (!['user', 'assistant'].includes(message.role)) {return 'К этому сообщению пока нельзя создать иллюстрацию';}
+        if (!options.stripTavernImageMarkers(message.content || '')) {return 'Текст сообщения пуст';}
         return '';
     }
 
@@ -636,7 +636,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
         setDrawJob(jobKey, {
             status: 'running',
             statusKind: 'running',
-            progressText: '正在准备画图',
+            progressText: 'Готовим рисование',
             requestId,
             controller,
             startedAt: Date.now(),
@@ -658,7 +658,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
                 finishDrawJobStatus(jobKey, {
                     status: 'failed',
                     statusKind: 'error',
-                    progressText: '请开启小白X画图模块',
+                    progressText: 'Включите модуль рисования 小白X',
                 }, 3200);
                 options.flashMessageAction(currentMessage!, 'draw', false);
                 return;
@@ -714,10 +714,10 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
             const total = Number(result.total) || images.length;
             if (!insertTavernImageMarkersAtTail('', images).inserted) {
                 const text = total > 0 && success === 0
-                    ? `画图任务结束：${total} 张都失败了，未插入图片。`
+                    ? `Задача рисования завершена: все картинки не удались (${total}), картинка не вставлена.`
                     : success > 0
-                        ? `画图完成 ${success}/${total || success}，但没有返回可用图片占位。`
-                        : '画图任务结束，但没有返回可用图片。';
+                        ? `Рисование завершено ${success}/${total || success}, но пригодный плейсхолдер картинки не получен.`
+                        : 'Задача рисования завершена, но пригодных картинок нет.';
                 finishDrawJobStatus(jobKey, {
                     status: 'failed',
                     statusKind: 'error',
@@ -739,7 +739,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
                     finishDrawJobStatus(jobKey, {
                         status: 'cancelled',
                         statusKind: 'error',
-                        progressText: '正文已变化，图片已生成但未插入',
+                        progressText: 'Текст изменился: картинка создана, но не вставлена',
                     }, 4200);
                     options.flashMessageAction(latestMessage!, 'draw', false);
                     return;
@@ -757,7 +757,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
                         finishDrawJobStatus(jobKey, {
                             status: 'cancelled',
                             statusKind: 'error',
-                            progressText: '图片已生成但未插入正文',
+                            progressText: 'Картинка создана, но не вставлена в текст',
                         }, 4200);
                         options.flashMessageAction(latestMessage!, 'draw', false);
                         return;
@@ -770,7 +770,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
                 finishDrawJobStatus(jobKey, {
                     status: 'success',
                     statusKind: 'success',
-                    progressText: '本次图片已经在正文中',
+                    progressText: 'Эта картинка уже есть в тексте',
                 }, 2600);
                 options.flashMessageAction(latestMessage!, 'draw', true);
                 return;
@@ -791,7 +791,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
                         finishDrawJobStatus(jobKey, {
                             status: 'cancelled',
                             statusKind: 'error',
-                            progressText: '正文已变化，图片已生成但未插入',
+                            progressText: 'Текст изменился: картинка создана, но не вставлена',
                         }, 4200);
                         options.flashMessageAction(updateResult.message, 'draw', false);
                         return;
@@ -811,8 +811,8 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
             }
             if (updateResult.status !== 'updated') {
                 const progressText = updateResult.status === 'missing'
-                    ? '原楼层已删除，图片已生成但未插入'
-                    : '正文仍在变化，图片已生成但未插入';
+                    ? 'Исходное сообщение удалено: картинка создана, но не вставлена'
+                    : 'Текст всё ещё меняется: картинка создана, но не вставлена';
                 finishDrawJobStatus(jobKey, {
                     status: 'cancelled',
                     statusKind: 'error',
@@ -826,14 +826,14 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
                 await options.loadSelectedSessionMessageWindow({ sessionId: latestMessage!.sessionId });
             }
             const allFailed = total > 0 && success === 0;
-            const failureText = total > 0 ? `配图失败：${total} 张都失败了` : '配图失败';
+            const failureText = total > 0 ? `Иллюстрация не удалась: все картинки провалились (${total})` : 'Не удалось создать иллюстрацию';
             finishDrawJobStatus(jobKey, {
                 status: allFailed ? 'failed' : 'success',
                 statusKind: allFailed ? 'error' : 'success',
                 progressText: allFailed
                     ? failureText
                     : insertionAlreadyPresent
-                        ? '本次图片已经在正文中'
+                        ? 'Эта картинка уже есть в тексте'
                         : DRAW_COMPLETION_NOTICE_TEXT,
             }, allFailed ? 4200 : 2600);
             options.flashMessageAction(updated || latestMessage!, 'draw', !allFailed && !!updated);
@@ -851,7 +851,7 @@ export function useTavernDrawController(options: TavernDrawControllerOptions): T
                 finishDrawJobStatus(jobKey, {
                     status: 'failed',
                     statusKind: 'error',
-                    progressText: `配图失败：${text}`,
+                    progressText: `Не удалось создать иллюстрацию: ${text}`,
                 }, 4200);
             }
             if (current) {

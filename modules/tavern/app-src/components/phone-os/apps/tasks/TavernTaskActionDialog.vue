@@ -72,7 +72,7 @@ onBeforeUnmount(() => {
           class="tavern-task-inline-alert"
           role="status"
         >
-          <strong>操作未完成</strong>
+          <strong>Действие не выполнено</strong>
           <p>{{ error }}</p>
         </div>
         <footer>
@@ -89,7 +89,7 @@ onBeforeUnmount(() => {
             :disabled="busy"
             @click="emit('confirm')"
           >
-            {{ busy ? '正在提交' : confirmText }}
+            {{ busy ? 'Отправка…' : confirmText }}
           </button>
         </footer>
       </section>

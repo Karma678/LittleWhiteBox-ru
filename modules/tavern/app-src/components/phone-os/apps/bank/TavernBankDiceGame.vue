@@ -25,7 +25,7 @@ const outcome = computed(() => {
         netLabel: row.netLabel,
         positive: row.positive,
         negative: row.negative,
-        challengerLabel: detail.challenger === 'player' ? '你开牌质疑' : '庄家开牌质疑',
+        challengerLabel: detail.challenger === 'player' ? 'Ты вскрыл ставку' : 'Дилер вскрыл ставку',
         finalBid: detail.finalBid,
         playerDice: detail.playerDice,
         dealerDice: detail.dealerDice,
@@ -108,15 +108,15 @@ function backToFloor() {
         class="tavern-bank-game-back"
         @click="backToFloor"
       >
-        返回牌桌
+        К столу
       </button>
-      <h2>骰局吹牛</h2>
+      <h2>Блеф на костях</h2>
     </header>
 
     <template v-if="game">
       <section class="tavern-bank-game-stage">
         <div class="tavern-bank-dice-row">
-          <span>你的暗骰</span>
+          <span>Твои скрытые кости</span>
           <div class="tavern-bank-dice-pips">
             <b
               v-for="(die, index) in game.playerDice"
@@ -125,36 +125,36 @@ function backToFloor() {
           </div>
         </div>
         <p class="tavern-bank-game-note">
-          庄家的骰子始终扣着。1 点为百搭，可充当任意点数。注额 {{ game.bet }} 币。
+          Кости дилера всегда закрыты. 1 — джокер и заменяет любую грань. Ставка: {{ game.bet }} монет.
         </p>
       </section>
 
       <section class="tavern-bank-dice-history">
-        <header>叫注记录</header>
+        <header>История торгов</header>
         <ol v-if="game.bids.length">
           <li
             v-for="(bid, index) in game.bids"
             :key="index"
             :class="{ 'is-dealer': bid.by === 'dealer' }"
           >
-            <span>{{ bid.by === 'dealer' ? '庄家' : '你' }}</span>
-            <strong>{{ bid.count }} 个 {{ bid.face }}</strong>
+            <span>{{ bid.by === 'dealer' ? 'Дилер' : 'Ты' }}</span>
+            <strong>{{ bid.count }} × {{ bid.face }}</strong>
           </li>
         </ol>
         <p v-else>
-          还没有人叫注。由你开第一口。
+          Ставок ещё нет. Ты открываешь торги.
         </p>
       </section>
 
       <section class="tavern-bank-dice-controls">
         <div class="tavern-bank-dice-picker">
           <label>
-            <span>数量</span>
+            <span>Количество</span>
             <div class="tavern-bank-amount-field">
               <button
                 type="button"
                 :disabled="busy"
-                aria-label="减少数量"
+                aria-label="Уменьшить количество"
                 @click="adjustCount(-1)"
               >
                 -
@@ -163,7 +163,7 @@ function backToFloor() {
               <button
                 type="button"
                 :disabled="busy"
-                aria-label="增加数量"
+                aria-label="Увеличить количество"
                 @click="adjustCount(1)"
               >
                 +
@@ -171,12 +171,12 @@ function backToFloor() {
             </div>
           </label>
           <label>
-            <span>点数</span>
+            <span>Грань</span>
             <div class="tavern-bank-amount-field">
               <button
                 type="button"
                 :disabled="busy"
-                aria-label="减少点数"
+                aria-label="Уменьшить грань"
                 @click="adjustFace(-1)"
               >
                 -
@@ -185,7 +185,7 @@ function backToFloor() {
               <button
                 type="button"
                 :disabled="busy"
-                aria-label="增加点数"
+                aria-label="Увеличить грань"
                 @click="adjustFace(1)"
               >
                 +
@@ -195,15 +195,15 @@ function backToFloor() {
         </div>
 
         <div class="tavern-bank-dice-evidence">
-          <span>手中已知匹配 <strong>{{ bidEvidence.knownMatches }}</strong> 枚</span>
-          <span>庄家至少需要 <strong>{{ bidEvidence.dealerMinimum }}</strong> 枚</span>
+          <span>Известных совпадений: <strong>{{ bidEvidence.knownMatches }}</strong> шт.</span>
+          <span>Дилеру нужно минимум: <strong>{{ bidEvidence.dealerMinimum }}</strong> шт.</span>
         </div>
 
         <p
           v-if="lastBid"
           class="tavern-bank-dice-floor"
         >
-          需高于「{{ lastBid.count }} 个 {{ lastBid.face }}」：先加数量，或同数量抬高点数。
+          Нужно выше «{{ lastBid.count }} × {{ lastBid.face }}»: сначала увеличьте количество или при том же количестве поднимите грань.
         </p>
 
         <div class="tavern-bank-dice-actions">
@@ -213,7 +213,7 @@ function backToFloor() {
             :disabled="busy || !bidValid || !!blockedReason"
             @click="submitBid"
           >
-            叫注 {{ bidCount }} 个 {{ bidFace }}
+            Ставка: {{ bidCount }} × {{ bidFace }}
           </button>
           <button
             type="button"
@@ -221,7 +221,7 @@ function backToFloor() {
             :disabled="busy || !canChallenge || !!blockedReason"
             @click="challenge"
           >
-            开牌质疑
+            Вскрыть
           </button>
         </div>
       </section>
@@ -241,17 +241,17 @@ function backToFloor() {
     >
       <template v-if="outcome">
         <strong :class="outcome.won ? 'is-win' : 'is-loss'">
-          {{ outcome.won ? '你赢下这局' : '庄家赢了这局' }}
+          {{ outcome.won ? 'Ты выиграл раунд' : 'Дилер выиграл раунд' }}
         </strong>
         <p
           class="tavern-bank-outcome-net"
           :class="{ 'is-positive': outcome.positive, 'is-negative': outcome.negative }"
         >
-          结算 {{ outcome.netLabel }} 币
+          Итог: {{ outcome.netLabel }} монет
         </p>
         <div class="tavern-bank-outcome-dice">
           <div>
-            <span>你的骰</span>
+            <span>Твои кости</span>
             <div class="tavern-bank-dice-pips">
               <b
                 v-for="(die, index) in outcome.playerDice"
@@ -260,7 +260,7 @@ function backToFloor() {
             </div>
           </div>
           <div>
-            <span>庄家骰</span>
+            <span>Кости дилера</span>
             <div class="tavern-bank-dice-pips is-dealer">
               <b
                 v-for="(die, index) in outcome.dealerDice"
@@ -270,18 +270,18 @@ function backToFloor() {
           </div>
         </div>
         <p class="tavern-bank-outcome-detail">
-          {{ outcome.challengerLabel }} · 终注「{{ outcome.finalBid.count }} 个 {{ outcome.finalBid.face }}」
+          {{ outcome.challengerLabel }} · финальная ставка «{{ outcome.finalBid.count }} × {{ outcome.finalBid.face }}»
         </p>
       </template>
       <template v-else>
-        <strong>这局已经结算</strong>
-        <p>结果已记进「记录」。再开一局，或回牌桌换个玩法。</p>
+        <strong>Раунд завершён</strong>
+        <p>Результат записан в раздел «Журнал». Начните новый раунд или вернитесь к столу за другой игрой.</p>
       </template>
       <button
         type="button"
         @click="backToFloor"
       >
-        返回牌桌
+        К столу
       </button>
     </section>
   </div>

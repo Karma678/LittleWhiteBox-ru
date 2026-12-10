@@ -9,7 +9,7 @@ const phone = useTavernPhoneContext();
 <template>
   <section class="tavern-phone-app tavern-wallet-app">
     <header class="tavern-phone-app-head tavern-wallet-head">
-      <h2>钱包</h2>
+      <h2>Кошелёк</h2>
     </header>
     <div class="tavern-wallet-scroll">
       <TavernWalletBalanceCard
@@ -20,8 +20,8 @@ const phone = useTavernPhoneContext();
       />
       <section class="tavern-wallet-ledger">
         <header>
-          <h3>流水</h3>
-          <small>{{ phone.wallet.transactions.value.length }} 笔</small>
+          <h3>Операции</h3>
+          <small>Операций: {{ phone.wallet.transactions.value.length }}</small>
         </header>
         <div
           v-if="phone.wallet.error.value"

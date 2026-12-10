@@ -208,14 +208,14 @@ function closeItem() {
         </div>
         <div class="tavern-status-identity">
           <strong>{{ activeSubject.name }}</strong>
-          <span>{{ activeSubject.subtitle || '状态档案' }}</span>
+          <span>{{ activeSubject.subtitle || 'Профиль состояния' }}</span>
         </div>
       </header>
 
       <nav
         v-if="statusDocument.subjects.length > 1"
         class="tavern-status-subjects"
-        aria-label="状态档案"
+        aria-label="Профиль состояния"
       >
         <button
           v-for="subject in statusDocument.subjects"
@@ -231,7 +231,7 @@ function closeItem() {
       <nav
         v-if="activeSubject.tabs.length"
         class="tavern-status-segments"
-        aria-label="状态分页"
+        aria-label="Разделы состояния"
       >
         <button
           v-for="tab in activeSubject.tabs"
@@ -347,7 +347,7 @@ function closeItem() {
                 v-else
                 class="tavern-status-empty-hint"
               >
-                暂无数值
+                Значений пока нет
               </p>
             </div>
 
@@ -369,7 +369,7 @@ function closeItem() {
                 v-else
                 class="tavern-status-empty-hint"
               >
-                暂无状态
+                Состояний пока нет
               </p>
             </div>
 
@@ -399,7 +399,7 @@ function closeItem() {
                 v-else
                 class="tavern-status-empty-hint"
               >
-                背包是空的
+                Инвентарь пуст
               </p>
             </div>
 
@@ -431,7 +431,7 @@ function closeItem() {
                 v-else
                 class="tavern-status-empty-hint"
               >
-                未装备
+                Не надето
               </p>
             </div>
 
@@ -461,7 +461,7 @@ function closeItem() {
       </div>
 
       <footer class="tavern-status-foot">
-        <span>{{ enabled ? '状态已同步' : '角色档案未授权' }}</span>
+        <span>{{ enabled ? 'Состояние синхронизировано' : 'Профиль персонажа не авторизован' }}</span>
         <strong>{{ revisionLabel }}</strong>
       </footer>
 
@@ -495,8 +495,8 @@ function closeItem() {
       class="tavern-status-empty"
     >
       <span class="material-symbols-rounded">{{ iconText('badge', 'ui') }}</span>
-      <strong>状态尚未同步</strong>
-      <p>等待后台助手建立角色档案。</p>
+      <strong>Состояние ещё не синхронизировано</strong>
+      <p>Ожидание, пока фоновый ассистент создаст профиль персонажа.</p>
     </div>
   </section>
 </template>

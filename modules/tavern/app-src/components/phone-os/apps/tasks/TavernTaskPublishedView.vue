@@ -20,13 +20,13 @@ const emit = defineEmits<{
           viewBox="0 0 24 24"
           aria-hidden="true"
         ><path d="M12 5v14M5 12h14" /></svg>
-        发布委托
+        Опубликовать заказ
       </button>
     </div>
     <TavernTaskList
       :tasks="tasks"
-      empty-title="你还没有发布委托"
-      empty-copy="发布后可在这里查看应征与进度。"
+      empty-title="Вы ещё не публиковали заказы"
+      empty-copy="После публикации здесь будут кандидаты и прогресс."
       @open="emit('open', $event)"
     />
   </section>

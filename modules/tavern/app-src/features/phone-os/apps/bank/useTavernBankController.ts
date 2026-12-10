@@ -92,7 +92,7 @@ export function useTavernBankController(options: TavernBankControllerOptions) {
     const currentTurn = computed(() => view.value.currentTurn);
 
     const interactionBlockedReason = computed(() => {
-        if (!currentSessionId()) {return '请先进入一个会话。';}
+        if (!currentSessionId()) {return 'Сначала откройте чат.';}
         if (options.acceptedRollbackBusy.value) {return '剧情楼层正在回滚，银行暂时停止落账。';}
         if (options.memoryEditorMode.value === 'edit') {return '请先退出记忆编辑，再操作银行。';}
         if (options.characterArchiveBusy.value) {return '角色档案正在同步，银行暂时闭门。';}

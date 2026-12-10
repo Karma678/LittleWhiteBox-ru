@@ -92,12 +92,12 @@ function toggleRegexCreateMenu() {
 
 function regexCreateOptionTitle(group: RegexCreateGroup) {
     if (group.key === 'scoped') {
-        return '保存到酒馆本体当前角色';
+        return 'Сохранить для текущего персонажа SillyTavern';
     }
     if (group.key === 'preset') {
-        return '保存到当前酒馆预设';
+        return 'Сохранить в текущий пресет SillyTavern';
     }
-    return '保存到全局正则';
+    return 'Сохранить в глобальные регулярные выражения';
 }
 
 function handleRegexRowKeydown(event: KeyboardEvent, row: RegexRow) {
@@ -122,21 +122,21 @@ watch(activeSettingsWorkspace, (workspace) => {
   >
     <div class="panel-head preset-page-head">
       <div>
-        <h2>正则</h2>
+        <h2>Регулярные выражения</h2>
       </div>
       <div class="panel-pills">
         <span
           v-if="regexDirty"
           class="pill warning"
         >Не сохранено</span>
-        <span class="pill">{{ regexScriptRows.length }} 条</span>
+        <span class="pill">Записей: {{ regexScriptRows.length }}</span>
       </div>
     </div>
     <div class="preset-command-bar regex-command-bar">
       <label class="preset-source-select regex-group-select">
         <select v-model="selectedRegexGroupKey">
           <option value="">
-            全部正则
+            Все регулярные выражения
           </option>
           <option
             v-for="group in regexGroupsForDisplay"
@@ -151,8 +151,8 @@ watch(activeSettingsWorkspace, (workspace) => {
         <input
           v-model="regexSearchText"
           type="search"
-          aria-label="筛选正则"
-          placeholder="名称、匹配式或替换文本"
+          aria-label="Фильтр регулярных выражений"
+          placeholder="Название, шаблон поиска или текст замены"
         >
       </label>
       <div class="settings-toolstrip">
@@ -163,8 +163,8 @@ watch(activeSettingsWorkspace, (workspace) => {
           <button
             type="button"
             class="settings-icon-tool regex-create-trigger"
-            title="新增正则"
-            aria-label="新增正则"
+            title="Добавить регулярное выражение"
+            aria-label="Добавить регулярное выражение"
             :aria-expanded="regexCreateMenuOpen ? 'true' : 'false'"
             @click="toggleRegexCreateMenu"
           >
@@ -208,7 +208,7 @@ watch(activeSettingsWorkspace, (workspace) => {
         >
           <div class="assistant-preset-nav-head">
             <strong>{{ group.label }}</strong>
-            <span>{{ group.allowed === false ? '未允许' : `${group.visibleRows.length} / ${group.filteredCount} / ${group.totalCount} 条` }}</span>
+            <span>{{ group.allowed === false ? 'Не разрешено' : `${group.visibleRows.length} / ${group.filteredCount} / ${group.totalCount} записей` }}</span>
           </div>
           <div
             v-for="row in group.visibleRows"
@@ -220,10 +220,10 @@ watch(activeSettingsWorkspace, (workspace) => {
             @click="openRegexEditor(row)"
             @keydown="handleRegexRowKeydown($event, row)"
           >
-            <span class="regex-row-state">{{ row.script.disabled ? '停' : '用' }}</span>
+            <span class="regex-row-state">{{ row.script.disabled ? 'Выкл' : 'Вкл' }}</span>
             <span class="regex-row-copy">
-              <strong>{{ row.script.scriptName || '未命名正则' }}</strong>
-              <small>{{ row.script.findRegex || '空匹配式' }}</small>
+              <strong>{{ row.script.scriptName || 'Регулярное выражение без названия' }}</strong>
+              <small>{{ row.script.findRegex || 'Пустой шаблон поиска' }}</small>
             </span>
             <span class="regex-row-actions">
               <button
@@ -267,14 +267,14 @@ watch(activeSettingsWorkspace, (workspace) => {
             class="native-add-row"
             @click="expandRegexGroup(group.key)"
           >
-            再显示 {{ Math.min(group.hiddenCount, REGEX_GROUP_BATCH_SIZE) }} 条
+            Показать ещё записей: {{ Math.min(group.hiddenCount, REGEX_GROUP_BATCH_SIZE) }}
           </button>
         </div>
         <div
           v-if="regexSearchText && !activeRegexGroupsForDisplay.length"
           class="inline-empty-note"
         >
-          没有匹配的正则。
+          Подходящих регулярных выражений нет.
         </div>
       </aside>
 
@@ -284,7 +284,7 @@ watch(activeSettingsWorkspace, (workspace) => {
       >
         <template v-if="selectedRegexKey || regexDraft.scriptName">
           <div class="preset-preview-head">
-            <strong>{{ regexDraft.scriptName || '新正则' }}</strong>
+            <strong>{{ regexDraft.scriptName || 'Новое регулярное выражение' }}</strong>
             <span>{{ regexDraftTypeLabel() }}</span>
             <div class="regex-editor-actions">
               <button
@@ -308,7 +308,7 @@ watch(activeSettingsWorkspace, (workspace) => {
           <div class="regex-editor-grid">
             <section class="regex-editor-section regex-pattern-section">
               <div class="regex-section-title">
-                查找与替换
+                Поиск и замена
               </div>
               <div class="native-form-grid regex-editor-meta">
                 <label>
@@ -319,7 +319,7 @@ watch(activeSettingsWorkspace, (workspace) => {
                   >
                 </label>
                 <label>
-                  <span>匹配</span>
+                  <span>Шаблон поиска</span>
                   <input
                     :value="regexDraft.findRegex || ''"
                     spellcheck="false"
@@ -328,7 +328,7 @@ watch(activeSettingsWorkspace, (workspace) => {
                 </label>
               </div>
               <label class="preset-text-field regex-main-field">
-                <span>替换为</span>
+                <span>Заменить на</span>
                 <textarea
                   :value="regexDraft.replaceString || ''"
                   rows="5"
@@ -337,7 +337,7 @@ watch(activeSettingsWorkspace, (workspace) => {
                 />
               </label>
               <label class="preset-text-field regex-support-field">
-                <span>裁剪字符串</span>
+                <span>Обрезать строку</span>
                 <textarea
                   :value="linesFromList(regexDraft.trimStrings)"
                   rows="3"
@@ -349,7 +349,7 @@ watch(activeSettingsWorkspace, (workspace) => {
 
             <section class="regex-editor-section regex-placement-section">
               <div class="regex-section-title">
-                作用范围
+                Область действия
               </div>
               <div class="native-check-row placement-row regex-editor-switches">
                 <label
@@ -369,7 +369,7 @@ watch(activeSettingsWorkspace, (workspace) => {
 
             <section class="regex-editor-section regex-ephemeral-section">
               <div class="regex-section-title">
-                表层替换
+                Поверхностная замена
               </div>
               <div class="native-check-row regex-editor-switches">
                 <label class="inline-check">
@@ -378,7 +378,7 @@ watch(activeSettingsWorkspace, (workspace) => {
                     :checked="regexDraft.markdownOnly === true"
                     @change="updateRegexPatch({ markdownOnly: ($event.target as HTMLInputElement).checked })"
                   >
-                  <span>只改显示</span>
+                  <span>Только отображение</span>
                 </label>
                 <label class="inline-check">
                   <input
@@ -386,14 +386,14 @@ watch(activeSettingsWorkspace, (workspace) => {
                     :checked="regexDraft.promptOnly === true"
                     @change="updateRegexPatch({ promptOnly: ($event.target as HTMLInputElement).checked })"
                   >
-                  <span>只改提示词</span>
+                  <span>Только промпт</span>
                 </label>
               </div>
             </section>
 
             <section class="regex-editor-section regex-options-section">
               <div class="regex-section-title">
-                其他选项
+                Другие параметры
               </div>
               <div class="native-check-row regex-editor-switches">
                 <label class="inline-check">
@@ -410,23 +410,23 @@ watch(activeSettingsWorkspace, (workspace) => {
                     :checked="regexDraft.runOnEdit === true"
                     @change="updateRegexPatch({ runOnEdit: ($event.target as HTMLInputElement).checked })"
                   >
-                  <span>编辑时执行</span>
+                  <span>Выполнять при редактировании</span>
                 </label>
               </div>
               <div class="native-form-grid regex-advanced-grid">
                 <label>
-                  <span>查找宏</span>
+                  <span>Режим подстановки</span>
                   <select
                     :value="regexDraft.substituteRegex ?? 0"
                     @change="updateRegexPatch({ substituteRegex: Number(($event.target as HTMLSelectElement).value) })"
                   >
-                    <option :value="0">不替换</option>
-                    <option :value="1">原样替换</option>
-                    <option :value="2">转义替换</option>
+                    <option :value="0">Без подстановки</option>
+                    <option :value="1">Как есть</option>
+                    <option :value="2">С экранированием</option>
                   </select>
                 </label>
                 <label>
-                  <span>最小深度</span>
+                  <span>Мин. глубина</span>
                   <input
                     type="number"
                     :value="regexDraft.minDepth ?? ''"
@@ -434,7 +434,7 @@ watch(activeSettingsWorkspace, (workspace) => {
                   >
                 </label>
                 <label>
-                  <span>最大深度</span>
+                  <span>Макс. глубина</span>
                   <input
                     type="number"
                     :value="regexDraft.maxDepth ?? ''"
@@ -449,7 +449,7 @@ watch(activeSettingsWorkspace, (workspace) => {
           v-else
           class="empty-note"
         >
-          选择一条正则，或在左侧新建。
+          Выберите регулярное выражение или создайте новое слева.
         </div>
       </section>
     </div>

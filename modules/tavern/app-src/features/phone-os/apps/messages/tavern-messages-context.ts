@@ -112,7 +112,7 @@ export async function buildTavernMessagesRequestMessages(input: {
     getNativeWorldInfoRuntime: TavernGetNativeWorldInfoRuntime;
 }): Promise<XbTavernMessage[]> {
     const session = await getTavernSession(input.sessionId);
-    if (!session) {throw new Error('当前私人消息会话不存在。');}
+    if (!session) {throw new Error('Текущая сессия личных сообщений не существует.');}
     const sessionState = normalizeTavernSessionState(session.state || {});
     const runtime = resolveTavernSessionContractRuntime(normalizeTavernSessionContract(sessionState.contract));
     const incomingMessage = normalizeIncomingMessage(tavernCommunicationPayloadText(input.userMessage.payload));

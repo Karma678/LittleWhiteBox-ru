@@ -46,7 +46,7 @@ interface TavernChatPromptPresetBundle {
 function createFallbackTavernChatPromptPresetBundle(): TavernChatPromptPresetBundle {
     return {
         id: 'sillytavern-current-chat-prompt',
-        name: '酒馆当前聊天预设',
+        name: 'Текущий чат-пресет SillyTavern',
         source: 'sillytavern',
         selected: true,
         sections: [],
@@ -133,17 +133,17 @@ function getSelectedPromptManagerPreset(): Record<string, unknown> {
     const manager = getRequiredPromptManager();
     const promptPresetName = normalizeText(manager?.getSelectedPresetName?.());
     if (!promptPresetName) {
-        throw new Error('聊天预设未同步：酒馆当前未选择 Prompt Manager 预设。');
+        throw new Error('Чат-пресет не синхронизирован: в SillyTavern не выбран пресет Prompt Manager.');
     }
     const preset = asRecord(manager?.getCompletionPresetByName?.(promptPresetName));
     if (!Object.keys(preset).length) {
-        throw new Error(`聊天预设未同步：无法读取酒馆当前预设「${promptPresetName}」。`);
+        throw new Error(`Чат-пресет не синхронизирован: не удалось прочитать текущий пресет SillyTavern «${promptPresetName}».`);
     }
     if (!Array.isArray(preset.prompts)) {
-        throw new Error('聊天预设未同步：当前预设缺少 prompts。');
+        throw new Error('Чат-пресет не синхронизирован: в текущем пресете нет prompts.');
     }
     if (!Array.isArray(preset.prompt_order)) {
-        throw new Error('聊天预设未同步：当前预设缺少 prompt_order。');
+        throw new Error('Чат-пресет не синхронизирован: в текущем пресете нет prompt_order.');
     }
     return cloneJson(preset);
 }
@@ -201,7 +201,7 @@ type PromptPresetManager = {
 function getRequiredPromptManager(): PromptPresetManager {
     const manager = getPresetManager('openai') as PromptPresetManager | null;
     if (!manager) {
-        throw new Error('未读取到酒馆 Prompt Manager。');
+        throw new Error('Не удалось прочитать Prompt Manager SillyTavern.');
     }
     return manager;
 }
@@ -210,14 +210,14 @@ function assertPromptManagerRuntimeReady(targetName = ''): void {
     const selectedName = normalizeText(getPresetManager('openai')?.getSelectedPresetName?.());
     const expectedName = normalizeText(targetName);
     if (expectedName && selectedName !== expectedName) {
-        throw new Error(`聊天预设切换失败：当前仍是「${selectedName || '未选择'}」。`);
+        throw new Error(`Не удалось переключить чат-пресет: сейчас всё ещё «${selectedName || 'не выбран'}».`);
     }
     const serviceSettings = asRecord(promptManager?.serviceSettings);
     if (!Array.isArray(serviceSettings.prompts)) {
-        throw new Error('聊天预设切换失败：未同步 prompts。');
+        throw new Error('Не удалось переключить чат-пресет: prompts не синхронизированы.');
     }
     if (!Array.isArray(serviceSettings.prompt_order)) {
-        throw new Error('聊天预设切换失败：未同步 prompt_order。');
+        throw new Error('Не удалось переключить чат-пресет: prompt_order не синхронизирован.');
     }
 }
 
@@ -225,11 +225,11 @@ function setPromptManagerSelectedPresetName(name = ''): void {
     const manager = getRequiredPromptManager();
     const presetName = normalizeText(name);
     if (!presetName) {
-        throw new Error('聊天预设名称为空。');
+        throw new Error('Название чат-пресета пустое.');
     }
     const value = manager.findPreset?.(presetName);
     if (value === undefined || value === null) {
-        throw new Error(`聊天预设不存在：${presetName}`);
+        throw new Error(`Чат-пресета не существует: ${presetName}`);
     }
     if (typeof manager.selectPreset === 'function') {
         manager.selectPreset(value);
@@ -312,17 +312,17 @@ function assertSavedPromptManagerPreset(
 ): void {
     const saved = asRecord(manager.getCompletionPresetByName?.(name));
     if (!Object.keys(saved).length) {
-        throw new Error(`聊天预设保存后无法读取：${name}`);
+        throw new Error(`Чат-пресет не читается после сохранения: ${name}`);
     }
     if (Array.isArray(patch.prompts) && stableJson(saved.prompts) !== stableJson(patch.prompts)) {
-        throw new Error('聊天预设保存失败：prompts 未写回酒馆。');
+        throw new Error('Не удалось сохранить чат-пресет: prompts не записаны в SillyTavern.');
     }
     if (
         Array.isArray(patch.prompt_order)
         && activeCharacterId
         && stableJson(promptOrderForCharacter(saved.prompt_order, activeCharacterId)) !== stableJson(activeOrder)
     ) {
-        throw new Error('聊天预设保存失败：当前角色 prompt_order 未写回酒馆。');
+        throw new Error('Не удалось сохранить чат-пресет: prompt_order текущего персонажа не записан в SillyTavern.');
     }
 }
 
@@ -330,23 +330,23 @@ async function savePromptManagerPreset(bundle: TavernChatPromptPresetBundle): Pr
     const manager = getRequiredPromptManager();
     const name = normalizeText(bundle.promptManager?.name);
     if (!name) {
-        throw new Error('聊天预设名称为空。');
+        throw new Error('Название чат-пресета пустое.');
     }
     if (typeof manager.savePreset !== 'function') {
-        throw new Error('酒馆 Prompt Manager 不支持保存预设。');
+        throw new Error('Prompt Manager SillyTavern не поддерживает сохранение пресетов.');
     }
     const selectedName = normalizeText(manager.getSelectedPresetName?.());
     if (selectedName && selectedName !== name) {
-        throw new Error('酒馆当前预设已切换，请刷新后再保存。');
+        throw new Error('Текущий пресет SillyTavern сменился. Обновите страницу и сохраните снова.');
     }
     const existing = cloneJson(manager.getCompletionPresetByName?.(name) || {});
     if (!Object.keys(asRecord(existing)).length) {
-        throw new Error(`聊天预设不存在：${name}`);
+        throw new Error(`Чат-пресета не существует: ${name}`);
     }
     const currentActiveCharacterId = getActivePromptManagerCharacterId();
     const submittedActiveCharacterId = normalizeText(bundle.promptManager?.activeCharacterId);
     if (!currentActiveCharacterId || !submittedActiveCharacterId || currentActiveCharacterId !== submittedActiveCharacterId) {
-        throw new Error('未取得当前角色顺序，请刷新后再保存。');
+        throw new Error('Не удалось получить порядок текущего персонажа. Обновите страницу и сохраните снова.');
     }
     const patch: Record<string, unknown> = { ...asRecord(existing) };
     if (Array.isArray(bundle.promptManager?.prompts)) {
@@ -373,16 +373,16 @@ function applyPromptManagerPromptFieldsFromPreset(name = ''): boolean {
     const manager = getRequiredPromptManager();
     const presetName = normalizeText(name);
     if (!presetName) {
-        throw new Error('聊天预设名称为空。');
+        throw new Error('Название чат-пресета пустое.');
     }
     const preset = asRecord(manager.getCompletionPresetByName?.(presetName));
     if (!Object.keys(preset).length) {
-        throw new Error(`聊天预设不存在：${presetName}`);
+        throw new Error(`Чат-пресета не существует: ${presetName}`);
     }
     if (promptManager?.serviceSettings) {
         const promptFields = pickPromptManagerRuntimeFields(preset);
         if (!Array.isArray(promptFields.prompts) || !Array.isArray(promptFields.prompt_order)) {
-            throw new Error(`聊天预设缺少 prompts 或 prompt_order：${presetName}`);
+            throw new Error(`В чат-пресете нет prompts или prompt_order: ${presetName}`);
         }
         Object.assign(promptManager.serviceSettings, promptFields);
     }
@@ -403,7 +403,7 @@ export async function selectTavernChatPresetBundle(input: unknown): Promise<Tave
     const source = asRecord(input);
     const promptManagerName = normalizeText(source.promptManagerName || source.name);
     if (!promptManagerName) {
-        throw new Error('聊天预设名称为空。');
+        throw new Error('Название чат-пресета пустое.');
     }
     applyPromptManagerPromptFieldsFromPreset(promptManagerName);
     saveSettingsDebounced?.();

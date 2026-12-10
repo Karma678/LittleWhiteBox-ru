@@ -113,7 +113,7 @@ export function projectTavernBankDepositWithdrawalQuote(
         matured,
         amount,
         amountLabel: `${amount} 币`,
-        actionLabel: matured ? '领取本息' : '提前支取',
+        actionLabel: matured ? '领取本息' : 'Досрочно',
     };
 }
 
@@ -245,11 +245,11 @@ function activityTitle(detail: TavernBankActivityDetail): string {
         case 'fund':
             return '理财到期';
         case 'dice':
-            return '骰局吹牛';
+            return 'Блеф на костях';
         case 'push':
-            return '翻倍或收手';
+            return 'Удвой или забери';
         case 'ladder':
-            return '风险阶梯';
+            return 'Лестница риска';
         default:
             return '银行活动';
     }
@@ -258,7 +258,7 @@ function activityTitle(detail: TavernBankActivityDetail): string {
 function activityOutcomeLabel(detail: TavernBankActivityDetail): string {
     switch (detail.kind) {
         case 'deposit':
-            return detail.outcome === 'matured' ? '到期兑付' : '提前支取';
+            return detail.outcome === 'matured' ? '到期兑付' : 'Досрочно';
         case 'fund':
             return `回报 ${tavernBankBpsPercentLabel(detail.resolvedReturnBps)}`;
         case 'dice':
@@ -271,12 +271,12 @@ function activityOutcomeLabel(detail: TavernBankActivityDetail): string {
                     : `踩雷 · 揭开 ${detail.revealedCoins} 金币`;
         case 'ladder':
             return detail.outcome === 'cashed-out'
-                ? '落袋为安'
+                ? 'Забрать и уйти'
                 : detail.outcome === 'failed'
                     ? '跌落阶梯'
                     : detail.outcome === 'capped'
                         ? '触顶封顶'
-                        : '登顶清盘';
+                        : 'Вершина · всё забрано';
         default:
             return '';
     }
@@ -310,7 +310,7 @@ function activityEvidenceRows(record: TavernBankActivityRecord): Array<{ label: 
         case 'deposit':
             rows.push(
                 { label: '产品', value: getTavernBankDepositContract(detail.productId).name },
-                { label: '方式', value: detail.outcome === 'matured' ? '到期兑付' : '提前支取' },
+                { label: '方式', value: detail.outcome === 'matured' ? '到期兑付' : 'Досрочно' },
             );
             break;
         case 'fund':

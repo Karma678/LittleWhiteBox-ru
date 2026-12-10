@@ -59,13 +59,13 @@ function closeFromBackdrop(event: MouseEvent): void {
           <div>
             <small>NEST / GLOBAL</small>
             <h3 id="tavern-pet-nest-title">
-              它的窝
+              Логово
             </h3>
           </div>
           <button
             ref="closeRef"
             type="button"
-            aria-label="关闭它的窝"
+            aria-label="Закрыть логово"
             :disabled="mutationBusy"
             @click="requestClose"
           >
@@ -75,18 +75,18 @@ function closeFromBackdrop(event: MouseEvent): void {
 
         <div class="tavern-pet-drawer-scroll">
           <section class="tavern-pet-nest-coins">
-            <span>压在窝底的小白币</span>
+            <span>小白-монеты на дне логова</span>
             <strong>{{ view.nest.coins }}</strong>
-            <p>看得到。拿不出来。</p>
+            <p>Видно, но не достать.</p>
           </section>
 
           <section class="tavern-pet-nest-section">
-            <h4>捡回来的东西</h4>
+            <h4>Принесённое</h4>
             <p
               v-if="!view.nest.curios.length"
               class="tavern-pet-nest-empty"
             >
-              它还什么都没捡回来。
+              Пока ничего не принесено.
             </p>
             <ul
               v-else
@@ -104,14 +104,14 @@ function closeFromBackdrop(event: MouseEvent): void {
 
           <section class="tavern-pet-nest-section">
             <div class="tavern-pet-section-head">
-              <h4>最近留下的痕迹</h4>
+              <h4>Недавние следы</h4>
               <small>{{ journal.length }}</small>
             </div>
             <p
               v-if="!journal.length"
               class="tavern-pet-nest-empty"
             >
-              这里暂时没有新的痕迹。
+              Здесь пока нет новых следов.
             </p>
             <ol
               v-else
@@ -137,7 +137,7 @@ function closeFromBackdrop(event: MouseEvent): void {
               :disabled="modelBusy || mutationBusy"
               @click="emit('rename')"
             >
-              <span>{{ hasCustomName ? '改名字' : '给它一个名字' }}</span>
+              <span>{{ hasCustomName ? 'Переименовать' : 'Дать имя' }}</span>
               <i aria-hidden="true">›</i>
             </button>
             <button
@@ -149,8 +149,8 @@ function closeFromBackdrop(event: MouseEvent): void {
               @click="emit('toggle-interference', !view.interferenceEnabled)"
             >
               <span>
-                <strong>允许它偶尔碰到外面的世界</strong>
-                <small>只会发生很轻的小插曲；关闭后不删除已经发生的痕迹。</small>
+                <strong>Иногда позволяйте питомцу касаться внешнего мира</strong>
+                <small>Случаются лишь лёгкие эпизоды; после отключения уже случившееся не удаляется.</small>
               </span>
               <i aria-hidden="true"><b /></i>
             </button>
@@ -161,8 +161,8 @@ function closeFromBackdrop(event: MouseEvent): void {
               @click="emit('leave')"
             >
               <span>
-                <strong>让它离开</strong>
-                <small>清空它留下的一切，不退款，也无法找回。</small>
+                <strong>Отпустить</strong>
+                <small>Всё, что оставил питомец, будет стёрто: без возврата средств и без возможности восстановления.</small>
               </span>
               <i aria-hidden="true">›</i>
             </button>

@@ -141,7 +141,7 @@ export function useTavernMessagesController(options: TavernPhoneControllerOption
         )
     ));
     const sendBlockedReason = computed(() => {
-        if (!options.selectedSessionId.value) {return '请先进入一个会话。';}
+        if (!options.selectedSessionId.value) {return 'Сначала откройте чат.';}
         if (options.chatRunning.value || options.chatCancelling.value) {return '角色正在回复，暂时不能发送手机消息。';}
         if (options.memoryEditorMode.value === 'edit') {return '请先退出记忆编辑，再发送手机消息。';}
         if (options.characterArchiveBusy.value) {return '角色档案正在同步，暂时不能发送手机消息。';}
@@ -307,7 +307,7 @@ export function useTavernMessagesController(options: TavernPhoneControllerOption
         thread: TavernCommunicationThreadRecord,
     ): TavernPhoneSendTask {
         const sessionId = String(options.selectedSessionId.value || '').trim();
-        if (!sessionId) {throw new Error('当前私人消息会话不存在。');}
+        if (!sessionId) {throw new Error('Текущая сессия личных сообщений не существует.');}
         return {
             sessionId,
             contextSnapshot: cloneSerializable(options.effectiveContext.value || {}),
@@ -400,7 +400,7 @@ export function useTavernMessagesController(options: TavernPhoneControllerOption
             if (completion === null) {throw new Error('communication_reply_completion_not_applied');}
             if (isTaskVisible(task, userMessage.threadId)) {
                 status.value = payload.result === 'unavailable'
-                    ? '暂时无法联系到对方'
+                    ? 'Сейчас связаться не удаётся'
                     : payload.result === 'silent'
                         ? '对方暂时没有回复'
                         : '';
@@ -498,7 +498,7 @@ export function useTavernMessagesController(options: TavernPhoneControllerOption
                 status: 'error',
                 error: timedOut
                     ? '语音准备超时，请重新播放'
-                    : error instanceof Error ? error.message.replace(/^xb-tavern:voice-play:\s*/, '') : '语音播放失败',
+                    : error instanceof Error ? error.message.replace(/^xb-tavern:voice-play:\s*/, '') : 'Не удалось воспроизвести озвучку',
             });
         } finally {
             clearTimeout(timeoutId);

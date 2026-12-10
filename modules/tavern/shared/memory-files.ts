@@ -108,10 +108,10 @@ function now(): number {
 }
 
 function memoryFileTitleFromPath(path = ''): string {
-    if (path === 'memory/state.md') {return '会话记忆';}
+    if (path === 'memory/state.md') {return 'Память сессии';}
     const characterName = getCharacterNameFromMemoryPath(path);
     if (characterName) {return characterName;}
-    return String(path || '').replace(/^memory\//, '').replace(/\.md$/i, '') || '记忆档案';
+    return String(path || '').replace(/^memory\//, '').replace(/\.md$/i, '') || 'Файл памяти';
 }
 
 function normalizeInline(value: unknown = '', limit = 400): string {
@@ -241,7 +241,7 @@ function cloneJson<T>(value: T): T {
 }
 
 export function buildDefaultTavernMemoryStateContent(characterName = ''): string {
-    const name = normalizeInline(characterName, 120) || '当前角色';
+    const name = normalizeInline(characterName, 120) || 'Текущий персонаж';
     return [
         '# 会话记忆',
         '',
@@ -1631,7 +1631,7 @@ function buildChatHistoryEntry(message: TavernMessageRecord, options: { full?: b
     const thoughts = Array.isArray(message.thoughts)
         ? message.thoughts
             .map((thought, index) => ({
-                label: normalizeInline(thought?.label || `思考 ${index + 1}`, 80),
+                label: normalizeInline(thought?.label || `Мысль ${index + 1}`, 80),
                 text: normalizeBody(thought?.text || '', full ? undefined : 8000),
             }))
             .filter((thought) => thought.text)

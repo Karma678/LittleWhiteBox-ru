@@ -61,13 +61,13 @@ const hasKnownRoute = computed(() => (
     v-if="!hasKnownRoute"
     class="tavern-phone-app tavern-phone-route-missing"
   >
-    <strong>信息页面暂时不可用</strong>
-    <p>返回信息首页后再试一次。</p>
+    <strong>Страница сообщений пока недоступна</strong>
+    <p>Вернитесь на главную сообщений и попробуйте снова.</p>
     <button
       type="button"
       @click="phone.showMessageThreads"
     >
-      返回信息
+      К сообщениям
     </button>
   </section>
 </template>

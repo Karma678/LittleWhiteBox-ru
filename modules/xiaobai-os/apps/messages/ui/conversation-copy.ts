@@ -1,5 +1,5 @@
 export const conversationCopy = {
-    back: '返回信息',
+    back: 'К сообщениям',
     details: '联系人详情',
     contextHint: '对话参考角色设定、世界书、近期剧情及可用总结。',
     loadingOlder: 'Чтение…',

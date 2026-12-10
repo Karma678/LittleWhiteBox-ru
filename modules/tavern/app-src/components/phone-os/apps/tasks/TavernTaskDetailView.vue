@@ -44,7 +44,7 @@ const emit = defineEmits<{
       <button
         type="button"
         class="tavern-phone-back-button"
-        aria-label="返回任务列表"
+        aria-label="К списку задач"
         @click="emit('back')"
       >
         <svg
@@ -53,7 +53,7 @@ const emit = defineEmits<{
         ><path d="m15 4-8 8 8 8" /></svg>
       </button>
       <div>
-        <strong>任务详情</strong>
+        <strong>Детали задачи</strong>
       </div>
       <b v-if="task">{{ tavernTaskGradeLabel(task.grade) }}</b>
       <span v-else />
@@ -70,12 +70,12 @@ const emit = defineEmits<{
         </header>
         <div class="tavern-task-formal-summary">
           <div>
-            <span>报酬</span>
+            <span>Награда</span>
             <strong>{{ tavernTaskRewardLabel(task.reward) }} <i>◈</i></strong>
           </div>
           <div v-if="task.issuer.kind === 'player'">
-            <span>执行人</span>
-            <strong>{{ task.assignee?.name || '尚未选定执行人' }}</strong>
+            <span>Исполнитель</span>
+            <strong>{{ task.assignee?.name || 'Исполнитель не выбран' }}</strong>
           </div>
           <div v-else>
             <span>Место</span>
@@ -83,23 +83,23 @@ const emit = defineEmits<{
           </div>
         </div>
         <dl class="tavern-task-formal-fields">
-          <div><dt>目标</dt><dd>{{ task.objective }}</dd></div>
+          <div><dt>Цель</dt><dd>{{ task.objective }}</dd></div>
           <div v-if="task.requirements">
-            <dt>要求</dt><dd>{{ task.requirements }}</dd>
+            <dt>Требования</dt><dd>{{ task.requirements }}</dd>
           </div>
           <div><dt>Место</dt><dd>{{ task.location }}</dd></div>
           <div v-if="task.posture">
-            <dt>介入</dt><dd>{{ task.posture }}</dd>
+            <dt>Вмешательство</dt><dd>{{ task.posture }}</dd>
           </div>
           <div v-if="task.timing">
-            <dt>时机</dt><dd>{{ task.timing }}</dd>
+            <dt>Время</dt><dd>{{ task.timing }}</dd>
           </div>
           <div v-if="task.risk">
-            <dt>风险</dt><dd>{{ task.risk }}</dd>
+            <dt>Риск</dt><dd>{{ task.risk }}</dd>
           </div>
-          <div><dt>当前进度</dt><dd>{{ task.progressSummary || '尚未开始' }}</dd></div>
+          <div><dt>Текущий прогресс</dt><dd>{{ task.progressSummary || 'Ещё не начато' }}</dd></div>
           <div v-if="task.resultSummary">
-            <dt>结算结果</dt><dd>{{ task.resultSummary }}</dd>
+            <dt>Итог</dt><dd>{{ task.resultSummary }}</dd>
           </div>
         </dl>
         <div
@@ -118,13 +118,13 @@ const emit = defineEmits<{
         class="tavern-task-recruitment"
       >
         <header>
-          <strong>应征者</strong>
+          <strong>Кандидаты</strong>
           <button
             type="button"
             :disabled="candidateBusy || actionBusy"
             @click="emit('recruit', task)"
           >
-            {{ candidateBusy ? '招募中' : task.candidates.length ? '重新招募' : '招募应征者' }}
+            {{ candidateBusy ? 'Набор…' : task.candidates.length ? 'Набрать снова' : 'Набрать кандидатов' }}
           </button>
         </header>
         <div
@@ -145,7 +145,7 @@ const emit = defineEmits<{
           :disabled="candidateBusy || actionBusy"
           @click="emit('withdraw', task)"
         >
-          撤回委托并退回报酬
+          Отозвать заказ и вернуть награду
         </button>
       </section>
 
@@ -169,7 +169,7 @@ const emit = defineEmits<{
     <div
       v-else-if="detailLoading"
       class="tavern-task-skeleton-list is-detail"
-      aria-label="正在读取任务"
+      aria-label="Читаем задачу"
     >
       <span /><span /><span />
     </div>
@@ -178,15 +178,15 @@ const emit = defineEmits<{
       class="tavern-task-empty"
       role="status"
     >
-      <strong>任务暂时无法读取</strong>
+      <strong>Задачу пока не удаётся прочитать</strong>
       <p>{{ detailError }}</p>
     </div>
     <div
       v-else-if="detailResolved"
       class="tavern-task-empty"
     >
-      <strong>找不到这份委托</strong>
-      <p>它可能已被其他时间线替换，返回列表重新读取。</p>
+      <strong>Этот заказ не найден</strong>
+      <p>Возможно, его заменила другая линия времени; вернитесь к списку и прочитайте заново.</p>
     </div>
   </section>
 </template>

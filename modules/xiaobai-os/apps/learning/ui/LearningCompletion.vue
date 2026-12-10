@@ -19,7 +19,7 @@ const status = computed(() => {
     <section class="learning-complete" role="status" aria-live="polite">
         <div v-if="!quiet" class="learning-complete-burst" aria-hidden="true"><span v-for="n in 8" :key="n" :style="{ '--i': n }" /></div>
         <p class="learning-complete-title">{{ label }}</p>
-        <p v-if="completion?.rewardStatus !== 'retired'" class="learning-complete-amount"><strong>{{ completion?.rewardStatus === 'paid' ? '+' : '' }}{{ completion?.amount ?? amount }}</strong><span>小白币</span></p>
+        <p v-if="completion?.rewardStatus !== 'retired'" class="learning-complete-amount"><strong>{{ completion?.rewardStatus === 'paid' ? '+' : '' }}{{ completion?.amount ?? amount }}</strong><span>小白-монет</span></p>
         <small>{{ status }}</small>
         <button
             v-if="completion && completion.rewardStatus !== 'paid' && completion.rewardStatus !== 'retired'" type="button" :disabled="disabled || state.walletStorage !== 'ready'"

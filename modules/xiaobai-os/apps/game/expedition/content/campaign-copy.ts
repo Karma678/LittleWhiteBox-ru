@@ -36,7 +36,7 @@ export const FACT_COPY: Record<CourtyardFact, string> = {
     clinic_helped: '旅人与三娘整理诊棚和归还的药材，陪三娘在门边歇了一会儿。',
 };
 export const CAMPAIGN_COPY = Object.freeze({
-    title: '余火', start: '走进檐下', resume: '继续旅程', pause: '菜单', map: '地图', journal: '手记', build: '行囊', wardrobe: '衣装',
+    title: '余火', start: '走进檐下', resume: '继续旅程', pause: '菜单', map: 'Карта', journal: '手记', build: '行囊', wardrobe: '衣装',
     opening: '天刚亮，雾还挂在外墙上。老白拖着伤腿回来了，身后少了扣子和阿念。三娘的诊棚亮了一夜，哨站仍扣着药材和冷却管件。',
     beginning: '与三娘或老白交谈，表明愿意去哨站救人，接下救援。',
     prepare: '准备行装', close: 'Назад', retry: '重试这场战斗',
@@ -73,7 +73,7 @@ export const CAMPAIGN_COPY = Object.freeze({
     narrativeFailed: '人物资料读取失败，请检查扩展文件是否完整。尚未调用对话模型。',
     dataInvalid: '余火存档不符合当前模型，未覆盖原文件。其他小游戏仍可使用。',
     rebuild: '丢弃旧测试旅程，重新开始', rebuildWarning: '这会清除无法读取的余火旅程和人物记录，不能撤销。不迁移旧剧情；共享钱包与账本中已确认的衣装、奖励权益保留。',
-    saveFirst: '先保存当前行动，再继续。', recover: '核对并恢复存档', load: '读取存档', acknowledge: '知道了', noticeTitle: '旅程已暂停',
+    saveFirst: '先保存当前行动，再继续。', recover: '核对并恢复存档', load: '读取存档', acknowledge: 'Понятно', noticeTitle: '旅程已暂停',
     controls: 'WASD / 方向键移动 · 空格闪避 · E 交互或技能 · Esc 暂停。靠近敌方警戒区会进入战斗，武器自动攻击。',
     touchControls: '左侧摇杆移动，靠近人物、机关或出口后点右侧交互。战斗中自动攻击，右侧按钮控制闪避和技能。',
     generation: '酒馆正在生成，旅程已暂停。', sound: '音效', renderError: '场景渲染中断。已暂停，请重新载入画面。', reload: '重新载入画面',

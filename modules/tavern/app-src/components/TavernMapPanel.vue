@@ -300,19 +300,19 @@ const viewBox = computed(() => viewBoxArray.value.join(' '));
 const mapZoomLabel = computed(() => `${Math.round(mapZoom.value * 100)}%`);
 const theme = computed(() => String(activeMapDocument.value?.meta?.theme || 'parchment'));
 const title = computed(() => String(replayMode.value === 'timeline'
-    ? activeMapDocument.value?.meta?.name || selectedDocumentRecord.value?.title || '地图'
-    : selectedDocumentRecord.value?.title || activeMapDocument.value?.meta?.name || '地图'));
+    ? activeMapDocument.value?.meta?.name || selectedDocumentRecord.value?.title || 'Карта'
+    : selectedDocumentRecord.value?.title || activeMapDocument.value?.meta?.name || 'Карта'));
 const digest = computed(() => String(selectedDocumentRecord.value?.digest || ''));
 const revisionLabel = computed(() => activeTimelineFrame.value && replayMode.value === 'timeline'
     ? `revision ${activeTimelineFrame.value.revision}`
     : selectedDocumentRecord.value ? `revision ${selectedDocumentRecord.value.revision}` : 'no map');
-const patchLabel = computed(() => activePatch.value?.summary || (activePatch.value ? `revision ${activePatch.value.revision}` : '等待空间变化'));
+const patchLabel = computed(() => activePatch.value?.summary || (activePatch.value ? `revision ${activePatch.value.revision}` : 'Ожидание изменений пространства'));
 const badgeModeLabel = computed(() => (
     replayMode.value === 'full'
-        ? '完整重绘'
+        ? 'Полная перерисовка'
         : replayMode.value === 'timeline'
-            ? `回合 ${timelineLabel.value}`
-            : '地图更新'
+            ? `Ход ${timelineLabel.value}`
+            : 'Обновление карты'
 ));
 function userFacingDigestLine(line = '') {
     const text = String(line || '').trim();
@@ -1223,7 +1223,7 @@ async function replayTimeline() {
     } catch (error) {
         if (requestSerial === timelineRequestSerial && sourceKey === timelineSourceKey.value) {
             timelinePatches.value = [];
-            timelineError.value = '时间线读取失败，可重试。';
+            timelineError.value = 'Не удалось прочитать таймлайн, можно повторить.';
             console.warn('[小白酒馆] 读取地图时间线失败', error);
         }
         return;
@@ -1345,7 +1345,7 @@ function handleMapWheel(event: WheelEvent) {
           class="tavern-map-select"
           :value="selectedDocumentRecord?.docId || ''"
           :disabled="mapDocuments.length <= 1"
-          aria-label="选择地图"
+          aria-label="Выбор карты"
           @change="handleSelectedDocChange"
         >
           <option
@@ -1353,7 +1353,7 @@ function handleMapWheel(event: WheelEvent) {
             :key="mapDocumentItem.docId"
             :value="mapDocumentItem.docId"
           >
-            {{ mapDocumentItem.active ? '当前 · ' : '' }}{{ mapDocumentItem.title || mapDocumentItem.docId }}
+            {{ mapDocumentItem.active ? 'Текущая · ' : '' }}{{ mapDocumentItem.title || mapDocumentItem.docId }}
           </option>
         </select>
         <button
@@ -1363,7 +1363,7 @@ function handleMapWheel(event: WheelEvent) {
           :disabled="!latestPatch"
           @click="replayLatestPatch"
         >
-          最近回合
+          Последний ход
         </button>
         <button
           type="button"
@@ -1372,7 +1372,7 @@ function handleMapWheel(event: WheelEvent) {
           :disabled="!hasRenderableMap"
           @click="replayFullMap"
         >
-          完整重绘
+          Полная перерисовка
         </button>
         <button
           type="button"
@@ -1381,7 +1381,7 @@ function handleMapWheel(event: WheelEvent) {
           :disabled="!canReplayTimeline"
           @click="replayTimeline"
         >
-          回合回放
+          Воспроизведение ходов
         </button>
       </div>
     </header>
@@ -1413,7 +1413,7 @@ function handleMapWheel(event: WheelEvent) {
           class="tavern-map-select"
           :value="selectedDocumentRecord?.docId || ''"
           :disabled="mapDocuments.length <= 1"
-          aria-label="选择地图"
+          aria-label="Выбор карты"
           @change="handleSelectedDocChange"
         >
           <option
@@ -1421,17 +1421,17 @@ function handleMapWheel(event: WheelEvent) {
             :key="mapDocumentItem.docId"
             :value="mapDocumentItem.docId"
           >
-            {{ mapDocumentItem.active ? '当前 · ' : '' }}{{ mapDocumentItem.title || mapDocumentItem.docId }}
+            {{ mapDocumentItem.active ? 'Текущая · ' : '' }}{{ mapDocumentItem.title || mapDocumentItem.docId }}
           </option>
         </select>
       </div>
       <div
         class="tavern-map-zoom-controls"
-        aria-label="地图缩放"
+        aria-label="Масштаб карты"
       >
         <button
           type="button"
-          aria-label="缩小地图"
+          aria-label="Уменьшить карту"
           :disabled="mapZoom <= 0.5"
           @click="zoomMapBy(-0.25)"
         >
@@ -1440,14 +1440,14 @@ function handleMapWheel(event: WheelEvent) {
         <button
           type="button"
           class="tavern-map-zoom-value"
-          aria-label="重置地图缩放"
+          aria-label="Сбросить масштаб карты"
           @click="resetMapPan"
         >
           {{ mapZoomLabel }}
         </button>
         <button
           type="button"
-          aria-label="放大地图"
+          aria-label="Увеличить карту"
           :disabled="mapZoom >= 4"
           @click="zoomMapBy(0.25)"
         >
@@ -2747,8 +2747,8 @@ function handleMapWheel(event: WheelEvent) {
       <button
         type="button"
         class="tavern-map-redraw-button"
-        title="重绘地图渲染层"
-        aria-label="重绘地图渲染层"
+        title="Перерисовать слой карты"
+        aria-label="Перерисовать слой карты"
         @click="redrawMapRenderLayer"
       >
         ⟳
@@ -2762,8 +2762,8 @@ function handleMapWheel(event: WheelEvent) {
           type="button"
           class="tavern-map-badge-toggle"
           :aria-expanded="mapBadgeExpanded"
-          :title="mapBadgeExpanded ? '收起地图更新提示' : '显示地图更新提示'"
-          aria-label="切换地图更新提示"
+          :title="mapBadgeExpanded ? 'Скрыть подсказку об обновлении карты' : 'Показать подсказку об обновлении карты'"
+          aria-label="Переключить подсказку об обновлении карты"
           @click="toggleMapBadge"
         >
           !
@@ -2772,7 +2772,7 @@ function handleMapWheel(event: WheelEvent) {
           v-if="mapBadgeExpanded"
           type="button"
           class="tavern-map-badge"
-          title="收起地图更新提示"
+          title="Скрыть подсказку об обновлении карты"
           @click="collapseMapBadge"
         >
           <span>{{ badgeModeLabel }}</span>
@@ -2787,13 +2787,13 @@ function handleMapWheel(event: WheelEvent) {
           type="button"
           @click="stepTimeline(-1)"
         >
-          上一回合
+          Предыдущий ход
         </button>
         <button
           type="button"
           @click="stepTimeline(1)"
         >
-          下一回合
+          Следующий ход
         </button>
       </div>
       <div
@@ -2823,7 +2823,7 @@ function handleMapWheel(event: WheelEvent) {
           class="tavern-map-select"
           :value="selectedDocumentRecord?.docId || ''"
           :disabled="mapDocuments.length <= 1"
-          aria-label="选择地图"
+          aria-label="Выбор карты"
           @change="handleSelectedDocChange"
         >
           <option
@@ -2831,12 +2831,12 @@ function handleMapWheel(event: WheelEvent) {
             :key="mapDocumentItem.docId"
             :value="mapDocumentItem.docId"
           >
-            {{ mapDocumentItem.active ? '当前 · ' : '' }}{{ mapDocumentItem.title || mapDocumentItem.docId }}
+            {{ mapDocumentItem.active ? 'Текущая · ' : '' }}{{ mapDocumentItem.title || mapDocumentItem.docId }}
           </option>
         </select>
       </div>
-      <strong>地图待初始化</strong>
-      <span>当前会话已备好种子地图；剧情出现明确空间变化后，后台会激活并维护它。</span>
+      <strong>Карта ждёт инициализации</strong>
+      <span>Стартовая карта для этой сессии уже готова; когда в сюжете появится явное изменение пространства, фон активирует её и начнёт вести.</span>
     </div>
 
     <footer

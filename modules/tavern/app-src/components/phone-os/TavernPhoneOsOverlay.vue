@@ -100,7 +100,7 @@ onUnmounted(() => document.removeEventListener('keydown', handleDocumentKeydown)
       :class="[`is-${phone.os.presentationMode.value}`]"
       role="dialog"
       aria-modal="true"
-      aria-label="手机系统"
+      aria-label="Система телефона"
       tabindex="-1"
       @pointerdown="handleBackdropPointerDown"
     >
@@ -139,13 +139,13 @@ onUnmounted(() => document.removeEventListener('keydown', handleDocumentKeydown)
               key="phone-route-missing"
               class="tavern-phone-app tavern-phone-route-missing"
             >
-              <strong>这个入口暂时不可用</strong>
-              <p>返回手机桌面后再试一次。</p>
+              <strong>Этот раздел пока недоступен</strong>
+              <p>Вернитесь на рабочий стол телефона и попробуйте снова.</p>
               <button
                 type="button"
                 @click="phone.os.home"
               >
-                回到桌面
+                На рабочий стол
               </button>
             </section>
           </Transition>

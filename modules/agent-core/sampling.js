@@ -4,8 +4,8 @@ import { resolveModelFamily } from '../../shared/host-llm/model-family.js';
 export const SAMPLING_PARAMETERS = Object.freeze([
     { key: 'topP', label: 'Top P', value: 1, min: 0, max: 1, step: 0.05 },
     { key: 'topK', label: 'Top K', value: 40, min: 1, step: 1 },
-    { key: 'frequencyPenalty', label: '频率惩罚', value: 0, min: -2, max: 2, step: 0.1 },
-    { key: 'presencePenalty', label: '存在惩罚', value: 0, min: -2, max: 2, step: 0.1 },
+    { key: 'frequencyPenalty', label: 'Штраф за частоту', value: 0, min: -2, max: 2, step: 0.1 },
+    { key: 'presencePenalty', label: 'Штраф за присутствие', value: 0, min: -2, max: 2, step: 0.1 },
     { key: 'repetitionPenalty', label: '重复惩罚', value: 1, min: 0, step: 0.05 },
 ]);
 

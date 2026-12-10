@@ -26,7 +26,7 @@ const activePath = computed(() => (
 const knownRoute = computed(() => TAVERN_BANK_KNOWN_PATHS.includes(activePath.value));
 const onFloorRoute = computed(() => activePath.value.startsWith(TAVERN_BANK_FLOOR_PATH));
 const balanceLabel = computed(() => {
-    if (phone.wallet.balanceLoading.value && !phone.wallet.balanceReady.value) {return '清点中';}
+    if (phone.wallet.balanceLoading.value && !phone.wallet.balanceReady.value) {return 'Пересчёт…';}
     if (!phone.wallet.balanceReady.value) {return 'Недоступен';}
     return String(phone.wallet.balance.value);
 });
@@ -42,11 +42,11 @@ function showPath(path: string) {
     class="tavern-phone-app tavern-bank-app"
   >
     <header class="tavern-bank-head">
-      <h2>银行</h2>
+      <h2>Банк</h2>
       <button
         type="button"
         class="tavern-bank-balance"
-        :title="phone.wallet.balanceError.value || '打开钱包'"
+        :title="phone.wallet.balanceError.value || 'Открыть кошелёк'"
         @click="phone.openWallet"
       >
         <strong>{{ balanceLabel }}</strong>
@@ -55,7 +55,7 @@ function showPath(path: string) {
 
     <nav
       class="tavern-bank-tabs"
-      aria-label="银行页面"
+      aria-label="Страница банка"
     >
       <button
         type="button"
@@ -63,7 +63,7 @@ function showPath(path: string) {
         :aria-current="activePath === TAVERN_BANK_VAULT_PATH ? 'page' : undefined"
         @click="showPath(TAVERN_BANK_VAULT_PATH)"
       >
-        金库
+        Хранилище
       </button>
       <button
         type="button"
@@ -71,7 +71,7 @@ function showPath(path: string) {
         :aria-current="onFloorRoute ? 'page' : undefined"
         @click="showPath(TAVERN_BANK_FLOOR_PATH)"
       >
-        牌局
+        Игры
       </button>
       <button
         type="button"
@@ -79,7 +79,7 @@ function showPath(path: string) {
         :aria-current="activePath === TAVERN_BANK_RECORDS_PATH ? 'page' : undefined"
         @click="showPath(TAVERN_BANK_RECORDS_PATH)"
       >
-        记录
+        Журнал
       </button>
     </nav>
 
@@ -103,13 +103,13 @@ function showPath(path: string) {
     v-else
     class="tavern-phone-app tavern-phone-route-missing"
   >
-    <strong>银行的门牌不见了</strong>
-    <p>回到金库后再试一次。</p>
+    <strong>Табличка банка пропала</strong>
+    <p>Вернитесь в хранилище и попробуйте снова.</p>
     <button
       type="button"
       @click="showPath(TAVERN_BANK_VAULT_PATH)"
     >
-      返回金库
+      В хранилище
     </button>
   </section>
 </template>

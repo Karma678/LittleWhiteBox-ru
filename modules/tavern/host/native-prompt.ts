@@ -554,7 +554,7 @@ function applyChatPresetPromptManager(chatPreset: TavernChatPromptPresetBundle =
     const preset = asRecord(chatPreset.promptManager);
     const rawPreset = asRecord(preset.rawPreset);
     if (!promptManager?.serviceSettings || typeof promptManager.serviceSettings !== 'object') {
-        throw new Error('聊天预设未同步：未读取到 Prompt Manager 设置。');
+        throw new Error('Чат-пресет не синхронизирован: не удалось прочитать настройки Prompt Manager.');
     }
     const serviceSettings = promptManager.serviceSettings as Record<string, unknown>;
     const prompts = Array.isArray(preset.prompts)
@@ -563,7 +563,7 @@ function applyChatPresetPromptManager(chatPreset: TavernChatPromptPresetBundle =
             ? rawPreset.prompts
             : null;
     if (!prompts?.length) {
-        throw new Error('聊天预设未同步：缺少 prompts。');
+        throw new Error('Чат-пресет не синхронизирован: нет prompts.');
     }
     serviceSettings.prompts = cloneJson(prompts);
     let promptOrder = Array.isArray(preset.promptOrder)
@@ -577,7 +577,7 @@ function applyChatPresetPromptManager(chatPreset: TavernChatPromptPresetBundle =
         promptOrder = replacePromptOrderForCharacter(promptOrder, nativeCharacterId, activeOrder);
     }
     if (!Array.isArray(promptOrder)) {
-        throw new Error('聊天预设未同步：缺少 prompt_order。');
+        throw new Error('Чат-пресет не синхронизирован: нет prompt_order.');
     }
     serviceSettings.prompt_order = promptOrder;
 }

@@ -133,9 +133,9 @@ const managerScrollAnchorSignature = computed(() => [
 ].join('|'));
 
 const authorNotePositionOptions = [
-    { value: XBTavernAuthorNotePosition.AFTER_MAIN, label: '主提示词后' },
-    { value: XBTavernAuthorNotePosition.BEFORE_MAIN, label: '主提示词前' },
-    { value: XBTavernAuthorNotePosition.IN_CHAT, label: '聊天内 @ Depth' },
+    { value: XBTavernAuthorNotePosition.AFTER_MAIN, label: 'После основного промпта' },
+    { value: XBTavernAuthorNotePosition.BEFORE_MAIN, label: 'Перед основным промптом' },
+    { value: XBTavernAuthorNotePosition.IN_CHAT, label: 'В чате @ Depth' },
 ];
 const authorNoteRoleOptions = [
     { value: XBTavernPromptRole.SYSTEM, label: 'System' },
@@ -143,13 +143,13 @@ const authorNoteRoleOptions = [
     { value: XBTavernPromptRole.ASSISTANT, label: 'Assistant' },
 ];
 const chatAppMenuItems: Array<{ key: ChatQuickWorkspace; label: string; mobileLabel: string }> = [
-    { key: 'chatPreset', label: '聊天预设', mobileLabel: '聊天预设' },
+    { key: 'chatPreset', label: 'Пресеты чата', mobileLabel: 'Пресеты чата' },
     { key: 'api', label: 'Настройки API', mobileLabel: 'Настройки API' },
     { key: 'worldbooks', label: 'Лорбук', mobileLabel: 'Лорбук' },
-    { key: 'regex', label: '正则', mobileLabel: '正则' },
-    { key: 'characters', label: '角色卡', mobileLabel: '角色卡' },
-    { key: 'assistantPreset', label: '助手预设', mobileLabel: '助手预设' },
-    { key: 'base', label: '基础设置', mobileLabel: '基础设置' },
+    { key: 'regex', label: 'Регулярные выражения', mobileLabel: 'Регулярные выражения' },
+    { key: 'characters', label: 'Карточка персонажа', mobileLabel: 'Карточка персонажа' },
+    { key: 'assistantPreset', label: 'Пресет ассистента', mobileLabel: 'Пресет ассистента' },
+    { key: 'base', label: 'Основные настройки', mobileLabel: 'Основные настройки' },
 ];
 const chatAppMenuCoreItems = chatAppMenuItems.slice(0, 5);
 const chatAppMenuAppItems = chatAppMenuItems.slice(5);
@@ -191,12 +191,12 @@ function closeContractModal() {
 }
 
 const quickSettingsTitle = computed(() => {
-    if (quickSettingsOpen.value === 'characters') {return '角色卡';}
+    if (quickSettingsOpen.value === 'characters') {return 'Карточка персонажа';}
     if (quickSettingsOpen.value === 'worldbooks') {return 'Лорбук';}
-    if (quickSettingsOpen.value === 'chatPreset') {return '聊天预设';}
-    if (quickSettingsOpen.value === 'assistantPreset') {return '助手预设';}
-    if (quickSettingsOpen.value === 'regex') {return '正则';}
-    if (quickSettingsOpen.value === 'base') {return '基础设置';}
+    if (quickSettingsOpen.value === 'chatPreset') {return 'Пресеты чата';}
+    if (quickSettingsOpen.value === 'assistantPreset') {return 'Пресет ассистента';}
+    if (quickSettingsOpen.value === 'regex') {return 'Регулярные выражения';}
+    if (quickSettingsOpen.value === 'base') {return 'Основные настройки';}
     return 'Настройки API';
 });
 
@@ -323,7 +323,7 @@ async function sealContract() {
         }
         contractModalOpen.value = false;
     } catch {
-        contractError.value = '契约保存失败，请重试。';
+        contractError.value = 'Не удалось сохранить контракт. Повторите попытку.';
     } finally {
         contractSaving.value = false;
     }
@@ -411,8 +411,8 @@ onUnmounted(() => {
         type="button"
         class="home-icon-button tavern-phone-launch-button"
         :class="{ 'is-active': phoneOpen }"
-        title="打开手机"
-        aria-label="打开手机"
+        title="Открыть телефон"
+        aria-label="Открыть телефон"
         :disabled="!selectedSessionId"
         @click="openPhone"
       >
@@ -434,8 +434,8 @@ onUnmounted(() => {
       <button
         type="button"
         class="home-icon-button home-theme-button"
-        :title="homeThemeDark ? '切换到白天' : '切换到夜间'"
-        :aria-label="homeThemeDark ? '切换到白天' : '切换到夜间'"
+        :title="homeThemeDark ? 'Переключиться на день' : 'Переключиться на ночь'"
+        :aria-label="homeThemeDark ? 'Переключиться на день' : 'Переключиться на ночь'"
         @click="homeThemeDark = !homeThemeDark"
       >
         <svg
@@ -472,8 +472,8 @@ onUnmounted(() => {
       <button
         type="button"
         class="home-icon-button page-home-button"
-        title="首页"
-        aria-label="首页"
+        title="Главная"
+        aria-label="Главная"
         @click="activeView = 'home'"
       >
         <svg
@@ -494,8 +494,8 @@ onUnmounted(() => {
       <button
         type="button"
         class="home-icon-button chat-app-menu-button chat-app-menu-button-desktop"
-        title="酒馆操作菜单"
-        aria-label="酒馆操作菜单"
+        title="Меню действий таверны"
+        aria-label="Меню действий таверны"
         :aria-expanded="chatAppMenuOpen"
         @click="toggleChatAppMenu"
       >
@@ -512,7 +512,7 @@ onUnmounted(() => {
         v-if="chatAppMenuOpen"
         class="chat-app-menu-popover chat-app-menu-popover-desktop"
         role="menu"
-        aria-label="酒馆操作"
+        aria-label="Действия таверны"
       >
         <button
           v-for="item in chatAppMenuItems"
@@ -535,7 +535,7 @@ onUnmounted(() => {
         <div
           class="chat-mobile-segment"
           role="tablist"
-          aria-label="聊天视图"
+          aria-label="Вид чата"
         >
           <span aria-hidden="true" />
           <button
@@ -574,8 +574,8 @@ onUnmounted(() => {
           <button
             type="button"
             class="chat-mobile-icon-button chat-mobile-utility-button"
-            title="契约"
-            aria-label="契约"
+            title="Контракт"
+            aria-label="Контракт"
             @click="closeMobileChatPanel(); openContractModal()"
           >
             <span
@@ -587,8 +587,8 @@ onUnmounted(() => {
             type="button"
             class="chat-mobile-icon-button chat-mobile-utility-button tavern-phone-launch-button"
             :class="{ 'is-active': phoneOpen }"
-            title="打开手机"
-            aria-label="打开手机"
+            title="Открыть телефон"
+            aria-label="Открыть телефон"
             :disabled="!selectedSessionId"
             @click="closeMobileChatPanel(); openPhone()"
           >
@@ -615,8 +615,8 @@ onUnmounted(() => {
             <button
               type="button"
               class="chat-mobile-icon-button chat-mobile-utility-button chat-app-menu-button"
-              title="酒馆操作菜单"
-              aria-label="酒馆操作菜单"
+              title="Меню действий таверны"
+              aria-label="Меню действий таверны"
               :aria-expanded="chatAppMenuOpen"
               @click="toggleChatAppMenu"
             >
@@ -634,7 +634,7 @@ onUnmounted(() => {
               v-if="chatAppMenuOpen"
               class="chat-app-menu-popover"
               role="menu"
-              aria-label="酒馆操作"
+              aria-label="Действия таверны"
             >
               <button
                 v-for="item in chatAppMenuCoreItems"
@@ -668,8 +668,8 @@ onUnmounted(() => {
                 role="menuitem"
                 @click="homeThemeDark = !homeThemeDark; closeChatAppMenu()"
               >
-                <span class="chat-app-menu-label-full">{{ homeThemeDark ? '切换到白天' : '切换到夜间' }}</span>
-                <span class="chat-app-menu-label-mobile">{{ homeThemeDark ? '白天模式' : '夜间模式' }}</span>
+                <span class="chat-app-menu-label-full">{{ homeThemeDark ? 'Переключиться на день' : 'Переключиться на ночь' }}</span>
+                <span class="chat-app-menu-label-mobile">{{ homeThemeDark ? 'Дневной режим' : 'Ночной режим' }}</span>
               </button>
               <div
                 class="chat-app-menu-divider"
@@ -693,11 +693,11 @@ onUnmounted(() => {
           type="button"
           class="chat-mobile-context-button"
           :class="{ 'is-active': mobileChatPanel === 'workspace' && chatWorkspacePanel === 'map' }"
-          title="地图"
-          aria-label="地图"
+          title="Карта"
+          aria-label="Карта"
           @click="toggleMobileWorkspacePanel('map')"
         >
-          地图
+          Карта
         </button>
         <button
           type="button"
@@ -713,11 +713,11 @@ onUnmounted(() => {
           type="button"
           class="chat-mobile-context-button"
           :class="{ 'is-active': mobileChatPanel === 'workspace' && chatWorkspacePanel === 'status' }"
-          title="档案"
-          aria-label="档案"
+          title="Профиль"
+          aria-label="Профиль"
           @click="toggleMobileWorkspacePanel('status')"
         >
-          档案
+          Профиль
         </button>
       </div>
     </header>
@@ -725,8 +725,8 @@ onUnmounted(() => {
       v-if="isMobileChatViewport && mobileChatPanel !== 'none'"
       type="button"
       class="chat-mobile-sheet-scrim"
-      title="收起面板"
-      aria-label="收起面板"
+      title="Свернуть панель"
+      aria-label="Свернуть панель"
       @click="closeMobileChatPanel"
     />
     <aside
@@ -738,8 +738,8 @@ onUnmounted(() => {
           type="button"
           class="chat-character-card"
           :class="{ active: quickSettingsOpen === 'characters' }"
-          title="角色卡"
-          aria-label="角色卡"
+          title="Карточка персонажа"
+          aria-label="Карточка персонажа"
           @click="openChatAppWorkspace('characters')"
         >
           <span class="chat-character-avatar">
@@ -817,26 +817,26 @@ onUnmounted(() => {
       >
         <header class="compose-author-note-head">
           <div>
-            <strong id="compose-author-note-title">玩家便签</strong>
-            <span>只对当前会话生效。</span>
+            <strong id="compose-author-note-title">Заметка игрока</strong>
+            <span>Действует только в текущей сессии.</span>
           </div>
           <button
             type="button"
             class="compose-author-note-back"
-            aria-label="关闭玩家便签"
+            aria-label="Закрыть заметку игрока"
             @click="closeAuthorNoteModal"
           />
         </header>
         <div class="compose-author-note-body">
           <label class="compose-author-note-field">
-            <span>便签内容</span>
+            <span>Содержимое заметки</span>
             <textarea
               v-model="authorNoteDraft.prompt"
               rows="6"
             />
           </label>
           <div class="compose-author-note-field">
-            <span>插入位置</span>
+            <span>Позиция вставки</span>
             <div class="compose-author-note-segments">
               <button
                 v-for="item in authorNotePositionOptions"
@@ -860,7 +860,7 @@ onUnmounted(() => {
               >
             </label>
             <label class="compose-author-note-field">
-              <span>插入频率</span>
+              <span>Частота вставки</span>
               <input
                 v-model.number="authorNoteDraft.interval"
                 type="number"
@@ -888,16 +888,16 @@ onUnmounted(() => {
               v-model="authorNoteDraft.scan"
               type="checkbox"
             >
-            <span>参与世界书扫描</span>
+            <span>Учитывать при сканировании лорбука</span>
           </label>
         </div>
         <footer class="compose-author-note-actions">
-          <span>{{ authorNoteStatus || '0 禁用，1 每次，N 每 N 次用户输入' }}</span>
+          <span>{{ authorNoteStatus || '0 — выкл., 1 — каждый раз, N — раз в N сообщений' }}</span>
           <button
             type="submit"
             :disabled="authorNoteSaving"
           >
-            {{ authorNoteSaving ? '保存中...' : '保存' }}
+            {{ authorNoteSaving ? 'Сохранение...' : 'Сохранить' }}
           </button>
         </footer>
       </form>

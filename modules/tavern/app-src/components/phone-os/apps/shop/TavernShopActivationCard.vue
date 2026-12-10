@@ -23,7 +23,7 @@ const emit = defineEmits<{
         aria-hidden="true"
       >{{ row.item.icon }}</span>
       <div>
-        <small>{{ row.item.duration.kind === 'permanent' ? '永久生效' : '生效中' }}</small>
+        <small>{{ row.item.duration.kind === 'permanent' ? 'Действует постоянно' : 'Активно' }}</small>
         <h3>{{ row.item.name }}</h3>
       </div>
     </header>
@@ -36,12 +36,12 @@ const emit = defineEmits<{
         v-if="row.canDeactivate"
         type="button"
         :disabled="!!blockedReason || busy"
-        :title="blockedReason || (row.item.id === 'era-gate' ? '返回主时间线' : '关闭效果')"
+        :title="blockedReason || (row.item.id === 'era-gate' ? 'Вернуться в основную линию времени' : 'Отключить эффект')"
         @click="emit('deactivate', row)"
       >
-        {{ busy ? (row.item.id === 'era-gate' ? '返回中' : '关闭中') : row.item.id === 'era-gate' ? '返回' : '关闭' }}
+        {{ busy ? (row.item.id === 'era-gate' ? 'Возврат…' : 'Отключение…') : row.item.id === 'era-gate' ? 'Вернуться' : 'Отключить' }}
       </button>
-      <span v-else>{{ row.finalRound ? '本回合后消退' : '不可手动关闭' }}</span>
+      <span v-else>{{ row.finalRound ? 'Истечёт после этого хода' : 'Нельзя отключить вручную' }}</span>
     </footer>
   </article>
 </template>

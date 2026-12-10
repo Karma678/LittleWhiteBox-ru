@@ -171,21 +171,21 @@ export function tavernPetInteractionUnavailableReason(
 ): string {
     const cost = TAVERN_PET_INTERACTION_COSTS[interactionId];
     if (interactionId === 'lure') {
-        if (state) {return '暗室里已经有住户了';}
-        return playerBalance >= cost ? '' : '小白币不足';
+        if (state) {return 'В тёмной комнате уже есть обитатель';}
+        return playerBalance >= cost ? '' : 'Недостаточно 小白-монет';
     }
-    if (!state) {return '暗室里还没有东西';}
+    if (!state) {return 'В тёмной комнате пока ничего нет';}
     if (interactionId === 'chat') {
-        return state.phase === 'egg' ? '蛋壳还没有裂开' : '';
+        return state.phase === 'egg' ? 'Скорлупа ещё не треснула' : '';
     }
     if (interactionId === 'feed') {
-        return playerBalance >= cost ? '' : '小白币不足';
+        return playerBalance >= cost ? '' : 'Недостаточно 小白-монет';
     }
     if (interactionId === 'toy') {
-        if (state.phase === 'egg') {return '它还没长出能玩玩具的手';}
-        return playerBalance >= cost ? '' : '小白币不足';
+        if (state.phase === 'egg') {return 'Оно ещё не отрастило лапки, чтобы играть с игрушками';}
+        return playerBalance >= cost ? '' : 'Недостаточно 小白-монет';
     }
-    return '现在不能这样做';
+    return 'Сейчас так нельзя';
 }
 
 export function applyTavernPetGift(
@@ -366,7 +366,7 @@ function applyEventEffect(
             direction: 'debit',
             kind: spec.effect.ledgerKind,
             idempotencyKey: `pet:event:${context.sourceSessionId}:${context.sourceTurn}:${eventId}`,
-            title: '住户拿走小白币',
+            title: 'Обитатель забрал 小白-монеты',
             sourceId: eventId,
         };
     } else if (spec.effect.kind === 'hoard') {
@@ -379,7 +379,7 @@ function applyEventEffect(
             direction: 'debit',
             kind: spec.effect.ledgerKind,
             idempotencyKey: `pet:event:${context.sourceSessionId}:${context.sourceTurn}:${eventId}`,
-            title: '住户窝藏小白币',
+            title: 'Обитатель спрятал 小白-монеты',
             sourceId: eventId,
         };
     } else if (spec.effect.kind === 'gift') {
@@ -391,7 +391,7 @@ function applyEventEffect(
             direction: 'credit',
             kind: spec.effect.ledgerKind,
             idempotencyKey: `pet:event:${context.sourceSessionId}:${context.sourceTurn}:${eventId}`,
-            title: spec.effect.ledgerKind === 'pet_find' ? '住户带回小白币' : '住户赠送小白币',
+            title: spec.effect.ledgerKind === 'pet_find' ? 'Обитатель принёс 小白-монеты' : 'Обитатель подарил 小白-монеты',
             sourceId: eventId,
         };
     } else if (spec.effect.kind === 'return-cache') {
@@ -404,7 +404,7 @@ function applyEventEffect(
             direction: 'credit',
             kind: 'pet_return',
             idempotencyKey: `pet:return:${context.sourceSessionId}:${context.sourceTurn}:${eventId}`,
-            title: '住户归还窝藏小白币',
+            title: 'Обитатель вернул спрятанные 小白-монеты',
             sourceId: eventId,
         };
     } else if (spec.effect.kind === 'pocket-change') {
@@ -416,7 +416,7 @@ function applyEventEffect(
             direction: 'credit',
             kind: 'pet_find',
             idempotencyKey: `pet:event:${context.sourceSessionId}:${context.sourceTurn}:${eventId}`,
-            title: '住户捡回小白币',
+            title: 'Обитатель подобрал 小白-монеты',
             sourceId: eventId,
         };
     } else if (spec.effect.kind === 'curio') {
@@ -478,13 +478,13 @@ export function advanceTavernPetTurn(
                     detail: {
                         kind: 'milestone',
                         milestoneId: 'hatch',
-                        renderedText: '壳从里面裂开了。有什么东西抬头看你。',
+                        renderedText: 'Скорлупа трескается изнутри. Что-то поднимает голову и смотрит на вас.',
                         motion: 'bounce',
                         milestonePetTurn: petTurn,
                         milestoneSourceAnchorOrder: context.sourceAnchorOrder,
                     },
                     coinDelta: 0,
-                    notificationText: '住户破壳了。',
+                    notificationText: 'Обитатель вылупился.',
                 },
             },
         };

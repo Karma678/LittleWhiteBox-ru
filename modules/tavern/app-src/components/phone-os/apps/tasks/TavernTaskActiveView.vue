@@ -10,8 +10,8 @@ const emit = defineEmits<{ (event: 'open', task: TavernTaskVersionRecord): void 
   <section class="tavern-task-root-view">
     <TavernTaskList
       :tasks="tasks"
-      empty-title="目前没有进行中的任务"
-      empty-copy="接取或发布的任务会出现在这里。"
+      empty-title="Сейчас нет активных задач"
+      empty-copy="Принятые и опубликованные задачи появятся здесь."
       @open="emit('open', $event)"
     />
   </section>

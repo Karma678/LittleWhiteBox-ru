@@ -31,18 +31,18 @@ const rewardSizeClass = computed(() => {
     <span class="tavern-task-ticket-copy">
       <b class="tavern-task-ticket-title">{{ listing.title }}</b>
       <span class="tavern-task-ticket-meta">
-        <em :class="`is-${listing.posture || 'legacy'}`">{{ listing.posture || '未标注' }}</em>
-        <small>{{ listing.timing || '时机未标注' }}</small>
+        <em :class="`is-${listing.posture || 'legacy'}`">{{ listing.posture || 'Не указано' }}</em>
+        <small>{{ listing.timing || 'Время не указано' }}</small>
       </span>
       <small class="tavern-task-ticket-place">{{ listing.location }}</small>
     </span>
     <span class="tavern-task-ticket-reward">
       <strong
         :class="rewardSizeClass"
-        :title="`${rewardLabel} 小白币`"
+        :title="`${rewardLabel} 小白-монет`"
       >{{ rewardLabel }}</strong>
-      <small>小白币</small>
-      <i v-if="accepted">已接取</i>
+      <small>小白-монет</small>
+      <i v-if="accepted">Принят</i>
     </span>
   </button>
 </template>

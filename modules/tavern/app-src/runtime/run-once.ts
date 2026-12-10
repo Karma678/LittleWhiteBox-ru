@@ -417,12 +417,12 @@ export interface TavernRunStreamSnapshot {
 }
 
 export type TavernRunStatusLabel =
-    | '同步状态'
-    | '整理历史'
-    | '构建请求'
-    | '请求模型'
-    | '接收回复'
-    | '保存回复';
+    | 'Синхронизация'
+    | 'Упорядочивание истории'
+    | 'Сборка запроса'
+    | 'Запрос к модели'
+    | 'Получение ответа'
+    | 'Сохранение ответа';
 
 export interface TavernRunStatusSnapshot {
     label: TavernRunStatusLabel;
@@ -730,7 +730,7 @@ function formatTavernRunErrorMessage(errorText: string): string {
     const text = String(errorText || 'run_failed');
     if (/^\[xb-tavern:provider_chat\]\s*Failed to fetch\b/i.test(text)
         && !/切换酒馆补全源/.test(text)) {
-        return `${text}\n\n可以尝试在 API 配置中切换酒馆补全源。`;
+        return `${text}\n\nПопробуйте переключить источник дополнения SillyTavern в конфигурации API.`;
     }
     return text;
 }
@@ -799,7 +799,7 @@ function resolveSessionContext(
         const fallbackCharacterKey = tavernContextCharacterKey(fallbackContext);
         if (hasUsableTavernContext(fallbackContext)) {
             if (sessionCharacterKey && fallbackCharacterKey && sessionCharacterKey !== fallbackCharacterKey) {
-                throw new Error('会话角色身份不匹配，请重新选择对应角色会话。');
+                throw new Error('Личность персонажа сессии не совпадает. Выберите сессию нужного персонажа заново.');
             }
             if (!sessionCharacterKey || fallbackCharacterKey === sessionCharacterKey) {
                 return fallbackContext || {};
@@ -814,7 +814,7 @@ function resolveSessionContext(
 
 function assertUsableTavernContext(context: XbTavernContext = {}): void {
     if (hasUsableTavernContext(context)) {return;}
-    throw new Error('当前没有可用角色，请先选择角色或刷新当前会话。');
+    throw new Error('Сейчас нет доступных персонажей. Выберите персонажа или обновите текущую сессию.');
 }
 
 function resolveInputChatPreset(input: {
@@ -1591,9 +1591,9 @@ async function ensureRunSession(input: XbTavernRunTurnInput, buildSnapshot?: XbT
     const character = contextSnapshot.character || {};
     const initialRuntimeState = normalizeTavernSessionState(input.runtimeState || {});
     return await createTavernSession({
-        title: String(character.name || '未选择角色'),
+        title: String(character.name || 'Персонаж не выбран'),
         characterKey: String(character.characterKey || ''),
-        characterName: String(character.name || '未选择角色'),
+        characterName: String(character.name || 'Персонаж не выбран'),
         contextSnapshot,
         buildSnapshot,
         chatPresetId: String(chatPreset.id || ''),
@@ -2015,7 +2015,7 @@ async function runTavernActionCheckLoop(input: {
                 continue;
             }
             if (!hasVisibleText(prefaceText) && sawToolExecution) {
-                throw new Error('模型在检定后没有给出有效结论。');
+                throw new Error('Модель не дала допустимого вывода после проверки.');
             }
             finalText += prefaceText;
             finalThoughts = result.thoughts;
@@ -2273,7 +2273,7 @@ export async function waitForQueuedAcceptedTurnManagers(sessionId = ''): Promise
 }
 
 export async function runXbTavernTurn(input: XbTavernRunTurnInput): Promise<XbTavernRunResult> {
-    notifyRunStatus(input.onRuntimeStatus, '同步状态');
+    notifyRunStatus(input.onRuntimeStatus, 'Синхронизация');
     assertNativePromptRuntimeHooks(input);
     const chatPreset = resolveInputChatPreset(input);
     if (!input.sessionId) {
@@ -2303,7 +2303,7 @@ export async function runXbTavernTurn(input: XbTavernRunTurnInput): Promise<XbTa
     } else {
         await saveAcceptedStateSnapshot(baseSession.id);
     }
-    notifyRunStatus(input.onRuntimeStatus, '整理历史');
+    notifyRunStatus(input.onRuntimeStatus, 'Упорядочивание истории');
     const sessionContract = resolveSessionContract(sessionState);
     const sessionContractRuntime = resolveTavernSessionContractRuntime(sessionContract);
     const actionCheckCapabilities = buildActionCheckCapabilities(sessionContractRuntime);
@@ -2414,7 +2414,7 @@ export async function runXbTavernTurn(input: XbTavernRunTurnInput): Promise<XbTa
         },
         history: buildContextHistory(contextWindow.historyMessages, communicationEvents),
     };
-    notifyRunStatus(input.onRuntimeStatus, '构建请求');
+    notifyRunStatus(input.onRuntimeStatus, 'Сборка запроса');
     const nativeContext = await runTavernStage('turn_native_worldbook_runtime', () => injectNativeWorldInfoRuntime({
         getNativeWorldInfoRuntime: input.getNativeWorldInfoRuntime,
         context: contextForBuildRaw,
@@ -2572,7 +2572,7 @@ export async function runXbTavernTurn(input: XbTavernRunTurnInput): Promise<XbTa
     const handleStreamProgress = (snapshot: TavernRunStreamSnapshot) => {
         if (!sawStreamProgress) {
             sawStreamProgress = true;
-            notifyRunStatus(input.onRuntimeStatus, '接收回复');
+            notifyRunStatus(input.onRuntimeStatus, 'Получение ответа');
         }
         if (typeof snapshot.text === 'string') {latestStreamText = snapshot.text;}
         input.onStreamProgress?.(snapshot);
@@ -2638,7 +2638,7 @@ export async function runXbTavernTurn(input: XbTavernRunTurnInput): Promise<XbTa
 
     try {
         const executeRunOnce = input.executeRunOnce || createDefaultTavernRunOnceExecutor(input.agentConfig);
-        notifyRunStatus(input.onRuntimeStatus, '请求模型');
+        notifyRunStatus(input.onRuntimeStatus, 'Запрос к модели');
         const result = sessionContractRuntime.includeActionChecks
             ? await runTavernActionCheckLoop({
                 agentConfig: input.agentConfig,
@@ -2662,7 +2662,7 @@ export async function runXbTavernTurn(input: XbTavernRunTurnInput): Promise<XbTa
                 signal: input.signal,
                 onStreamProgress: handleStreamProgress,
             });
-        notifyRunStatus(input.onRuntimeStatus, '保存回复');
+        notifyRunStatus(input.onRuntimeStatus, 'Сохранение ответа');
         const rawAssistantRuntimeEvents = sessionContractRuntime.includeActionChecks
             ? getActionCheckEvents((result as TavernRunOnceResult & { runtimeEvents?: TavernRuntimeEvent[] }).runtimeEvents)
             : [];
@@ -2712,8 +2712,8 @@ export async function runXbTavernTurn(input: XbTavernRunTurnInput): Promise<XbTa
         const assistantFinishReason = String(result.finishReason || '').trim();
         if (rerollPreparation && ['aborted', 'error'].includes(assistantFinishReason)) {
             throw new Error(assistantFinishReason === 'aborted'
-                ? '已停止重 roll，原回复已保留。'
-                : '重 roll 未完成，原回复已保留。');
+                ? 'Перегенерация остановлена; исходный ответ сохранён.'
+                : 'Перегенерация не завершена; исходный ответ сохранён.');
         }
         const canRunManager = input.runManager === true
             && !['aborted', 'error'].includes(assistantFinishReason);
@@ -2871,7 +2871,7 @@ export async function runXbTavernTurn(input: XbTavernRunTurnInput): Promise<XbTa
             userMessage,
             {
                 role: 'assistant',
-                content: aborted ? '已停止生成。' : errorText,
+                content: aborted ? 'Генерация остановлена.' : errorText,
                 error: true,
                 contextSnapshot: liveContext,
                 buildSnapshot,
@@ -2895,7 +2895,7 @@ export async function runXbTavernTurn(input: XbTavernRunTurnInput): Promise<XbTa
                     lastRequestSnapshot: requestSnapshot,
                     lastProvider: requestSnapshot.provider,
                     lastModel: requestSnapshot.model,
-                    lastError: aborted ? '已停止生成。' : errorText,
+                    lastError: aborted ? 'Генерация остановлена.' : errorText,
                 },
             },
         );
@@ -2913,7 +2913,7 @@ export async function runXbTavernTurn(input: XbTavernRunTurnInput): Promise<XbTa
             finishReason: aborted ? 'aborted' : 'error',
             previewMatchesRequest: buildResult.meta.rawMessagesJson === requestSnapshot.rawMessagesJson,
             nextTurn: Number(sessionState.turn || 0),
-            error: aborted ? '已停止生成。' : errorText,
+            error: aborted ? 'Генерация остановлена.' : errorText,
         };
     }
 }

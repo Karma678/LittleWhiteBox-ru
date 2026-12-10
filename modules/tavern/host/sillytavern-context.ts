@@ -633,8 +633,8 @@ export async function buildTavernContext(options: TavernHostOptions = {}): Promi
         diagnostics: {
             ok: !!character.name,
             message: character.name
-                ? `已同步小白会话角色和 ${worldBooks.length} 本世界书`
-                : '当前没有选中角色，页面会先显示空状态',
+                ? `Синхронизированы персонаж сессии 小白X и лорбуков: ${worldBooks.length}`
+                : 'Сейчас персонаж не выбран; страница сначала покажет пустое состояние',
             worldbookErrors: worldBooks.filter((book) => book.error).map((book) => ({
                 name: normalizeText(book.name),
                 error: normalizeText(book.error),

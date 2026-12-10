@@ -111,7 +111,7 @@ onActivated(async () => {
       <button
         type="button"
         class="tavern-phone-back-button"
-        aria-label="返回消息列表"
+        aria-label="К списку сообщений"
         @click="emit('back')"
       >
         <svg
@@ -157,7 +157,7 @@ onActivated(async () => {
       <div
         v-if="sending"
         class="tavern-phone-typing-row"
-        aria-label="对方正在输入"
+        aria-label="Собеседник печатает"
       >
         <span><i /><i /><i /></span>
       </div>
@@ -166,13 +166,13 @@ onActivated(async () => {
         class="tavern-phone-thread-status is-error"
         role="status"
       >
-        <span>{{ replyRequest.error || '没有取得对方回复' }}</span>
+        <span>{{ replyRequest.error || 'Ответ не получен' }}</span>
         <button
           type="button"
           :disabled="!!retryBlockedReason"
           @click="emit('retry')"
         >
-          重新获取回复
+          Запросить ответ снова
         </button>
         <small v-if="retryBlockedReason">{{ retryBlockedReason }}</small>
       </div>
@@ -180,7 +180,7 @@ onActivated(async () => {
         v-else-if="!sending && (status || lastResult === 'silent' || lastResult === 'unavailable')"
         class="tavern-phone-thread-status"
       >
-        {{ status || (lastResult === 'unavailable' ? '暂时无法联系到对方' : '对方暂时没有回复') }}
+        {{ status || (lastResult === 'unavailable' ? 'Сейчас связаться не удаётся' : 'Собеседник пока не ответил') }}
       </div>
     </div>
     <footer class="tavern-phone-composer">
@@ -190,7 +190,7 @@ onActivated(async () => {
           v-model="draft"
           rows="1"
           maxlength="2000"
-          :placeholder="blockedReason || '发消息…'"
+          :placeholder="blockedReason || 'Написать…'"
           :disabled="!!blockedReason && !sending"
           @input="resizeComposer"
           @keydown="handleKeydown"
@@ -198,7 +198,7 @@ onActivated(async () => {
         <button
           type="button"
           :disabled="!canSend"
-          aria-label="发送消息"
+          aria-label="Отправить сообщение"
           @click="emit('send')"
         >
           <svg

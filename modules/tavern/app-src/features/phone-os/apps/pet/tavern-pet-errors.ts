@@ -34,13 +34,13 @@ export function isTavernPetProviderUnavailable(error: unknown): boolean {
 export function tavernPetUiError(error: unknown, context: 'action' | 'chat' = 'action'): TavernPetUiError {
     if (isTavernPetAbortError(error)) {return { kind: 'abort', message: '' };}
     if (error instanceof TavernPhoneBoundaryError) {
-        return { kind: 'conflict', message: '情况变了。已经替你刷新住户和钱包。' };
+        return { kind: 'conflict', message: 'Ситуация изменилась. Обитатель и кошелёк уже обновлены.' };
     }
     if (error instanceof TavernEconomyError) {
         if (error.code === 'economy_balance_insufficient') {
-            return { kind: 'wallet', message: '小白币不够。' };
+            return { kind: 'wallet', message: 'Недостаточно 小白-монет.' };
         }
-        return { kind: 'wallet', message: '情况变了。已经替你刷新住户和钱包。' };
+        return { kind: 'wallet', message: 'Ситуация изменилась. Обитатель и кошелёк уже обновлены.' };
     }
     if (error instanceof TavernPetError) {
         if (error.code === 'pet_revision_conflict'
@@ -51,24 +51,24 @@ export function tavernPetUiError(error: unknown, context: 'action' | 'chat' = 'a
             return {
                 kind: 'conflict',
                 message: context === 'chat'
-                    ? '它在你等回复的时候变了主意。'
-                    : '情况变了。已经替你刷新住户和钱包。',
+                    ? 'Оно передумало, пока не пришёл ответ.'
+                    : 'Ситуация изменилась. Обитатель и кошелёк уже обновлены.',
             };
         }
         if (error.code === 'pet_interaction_unavailable'
             && error.reason === TAVERN_PET_INSUFFICIENT_FUNDS_REASON
         ) {
-            return { kind: 'wallet', message: '小白币不够。' };
+            return { kind: 'wallet', message: 'Недостаточно 小白-монет.' };
         }
         if (error.code === 'pet_chat_invalid' || error.code === 'pet_chat_unavailable') {
-            return { kind: 'chat', message: '它没听清。' };
+            return { kind: 'chat', message: 'Оно не расслышало.' };
         }
     }
     if (context === 'chat' && isTavernPetProviderUnavailable(error)) {
-        return { kind: 'provider', message: '它没听清。' };
+        return { kind: 'provider', message: 'Оно не расслышало.' };
     }
     return {
         kind: 'generic',
-        message: context === 'chat' ? '它没听清。' : '这次没有碰到它。请再试一次。',
+        message: context === 'chat' ? 'Оно не расслышало.' : 'На этот раз прикоснуться не удалось. Попробуйте ещё раз.',
     };
 }

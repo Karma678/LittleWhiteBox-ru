@@ -16,7 +16,7 @@ import { parseMapDomain } from '../../../domains/map/invariants.js';
 
 export function createMapManagement(map: MapService, player: () => { actorKey: 'player'; displayName: string }): ManagementParticipant {
     const tools = createMapManagementTools();
-    return { id: 'map', label: '地图', prompt: MAP_MANAGEMENT_PROMPT, tools, confirmPending: map.confirmPending,
+    return { id: 'map', label: 'Карта', prompt: MAP_MANAGEMENT_PROMPT, tools, confirmPending: map.confirmPending,
         async open() {
             const saving = createManagementSave(map.confirmPending);
             const inspection = await map.document.read();

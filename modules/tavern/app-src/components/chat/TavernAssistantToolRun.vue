@@ -41,11 +41,11 @@ async function requestDetail() {
         const loaded = await props.loadDetail(props.item);
         if (requestSerial !== detailLoadSerial || !props.open) {return;}
         detail.value = loaded;
-        if (!loaded) {detailError.value = '这段工具过程已不可用。';}
+        if (!loaded) {detailError.value = 'Этот процесс инструмента больше недоступен.';}
     } catch (error) {
         if (requestSerial !== detailLoadSerial || !props.open) {return;}
         console.warn('[小白酒馆] 读取助手工具详情失败', error);
-        detailError.value = '工具过程读取失败。';
+        detailError.value = 'Не удалось прочитать процесс инструмента.';
     } finally {
         if (requestSerial === detailLoadSerial) {detailLoading.value = false;}
     }
@@ -97,8 +97,8 @@ function itemToolCount() {
 }
 
 function turnStatusLabel() {
-    if (props.item.status === 'running') {return '处理中';}
-    if (props.item.status === 'error') {return '部分失败';}
+    if (props.item.status === 'running') {return 'Обработка';}
+    if (props.item.status === 'error') {return 'Частичная ошибка';}
     return 'Выполнено';
 }
 </script>
@@ -112,9 +112,9 @@ function turnStatusLabel() {
   >
     <summary>
       <span>
-        <strong>{{ turnStatusLabel() }} · {{ itemRoundCount() }} 轮 · {{ itemToolCount() }} 个工具</strong>
+        <strong>{{ turnStatusLabel() }} · раундов: {{ itemRoundCount() }} · инструментов: {{ itemToolCount() }}</strong>
         <small>
-          {{ item.toolNames.slice(0, 3).join('、') || '工具过程' }}
+          {{ item.toolNames.slice(0, 3).join('、') || 'Процесс инструмента' }}
           <template v-if="item.summary"> · {{ item.summary }}</template>
         </small>
       </span>
@@ -128,7 +128,7 @@ function turnStatusLabel() {
       class="assistant-tool-run-body"
     >
       <p v-if="detailLoading">
-        正在读取工具过程...
+        Читаем процесс инструмента...
       </p>
       <p v-else-if="detailError">
         {{ detailError }}
@@ -139,21 +139,21 @@ function turnStatusLabel() {
           :key="round.key"
           class="assistant-tool-run-round"
         >
-          <small>第 {{ roundIndex + 1 }} 轮 · {{ round.calls.length }} 个工具</small>
+          <small>Раунд {{ roundIndex + 1 }} · инструментов: {{ round.calls.length }}</small>
           <details
             v-if="round.thoughts.length"
             class="assistant-tool-run-thoughts"
             :open="isThoughtOpen(roundIndex)"
             @toggle="toggleThought(roundIndex, $event)"
           >
-            <summary>思考过程 · {{ round.thoughts.length }} 段</summary>
+            <summary>Ход мыслей · фрагментов: {{ round.thoughts.length }}</summary>
             <div v-if="isThoughtOpen(roundIndex)">
               <div
                 v-for="(thought, thoughtIndex) in round.thoughts"
                 :key="`${round.key}:thought:${thoughtIndex}`"
                 class="chat-thought-block"
               >
-                <strong>{{ thought.label || `思考 ${thoughtIndex + 1}` }}</strong>
+                <strong>{{ thought.label || `Размышление ${thoughtIndex + 1}` }}</strong>
                 <pre>{{ thought.text }}</pre>
               </div>
             </div>
@@ -179,7 +179,7 @@ function turnStatusLabel() {
                 <template v-if="toolElapsedLabel(call.elapsedMs)"> · {{ toolElapsedLabel(call.elapsedMs) }}</template>
               </em>
             </header>
-            <small v-if="call.path">位置 · {{ call.path }}</small>
+            <small v-if="call.path">Путь · {{ call.path }}</small>
             <p>{{ call.summary }}</p>
           </article>
         </section>

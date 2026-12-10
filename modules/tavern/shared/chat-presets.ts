@@ -5,7 +5,7 @@ export const FALLBACK_TAVERN_CHAT_PRESET_ID = 'sillytavern-current-chat-prompt';
 export function createFallbackTavernChatPromptPresetBundle(): TavernChatPromptPresetBundle {
     return {
         id: FALLBACK_TAVERN_CHAT_PRESET_ID,
-        name: '酒馆当前聊天预设',
+        name: 'Текущий чат-пресет SillyTavern',
         source: 'sillytavern',
         selected: true,
         sections: [],

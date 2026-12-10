@@ -68,7 +68,7 @@ const displayThoughts = computed(() => {
 const contentVisible = computed(() => !!String(renderState.value.text || '').trim());
 const thoughtDefaultOpen = computed(() => props.streaming && !contentVisible.value);
 const statusLabel = computed(() => {
-    const label = chat.runtimeStatusLabel.value || '同步状态';
+    const label = chat.runtimeStatusLabel.value || 'Синхронизация';
     const elapsedSeconds = Math.max(0, Math.floor(Number(chat.runtimeStatusElapsedSeconds.value) || 0));
     return `${label} ${elapsedSeconds}s`;
 });
@@ -193,12 +193,12 @@ function deleteMessage() {
             >
             <span v-else>{{ String(bubbleRoleLabel).slice(0, 1) }}</span>
           </span>
-          <span class="bubble-role-name">{{ message?.error ? '错误' : bubbleRoleLabel }}</span>
+          <span class="bubble-role-name">{{ message?.error ? 'Ошибка' : bubbleRoleLabel }}</span>
           <span class="bubble-meta-line">
             <span
               v-show="!!message"
               class="message-floor-label"
-              :title="message ? `第 ${String(Math.max(0, Math.floor(Number(message.order) || 0)))} 楼` : ''"
+              :title="message ? `Сообщение ${String(Math.max(0, Math.floor(Number(message.order) || 0)))}` : ''"
             >
               {{ message ? `#${Math.max(0, Math.floor(Number(message.order) || 0))}` : '' }}
             </span>
@@ -260,8 +260,8 @@ function deleteMessage() {
         type="button"
         :disabled="!canRerun()"
         :class="message ? actionFeedback('rerun') : ''"
-        title="重 roll 最后一轮"
-        aria-label="重 roll 最后一轮"
+        title="Перегенерировать последний ход"
+        aria-label="Перегенерировать последний ход"
         @click="rerunMessage"
       >
         <svg
@@ -280,8 +280,8 @@ function deleteMessage() {
         type="button"
         :disabled="isRunning"
         :class="message ? actionFeedback('delete') : ''"
-        title="从这里删除后续剧情"
-        aria-label="从这里删除后续剧情"
+        title="Удалить продолжение сюжета отсюда"
+        aria-label="Удалить продолжение сюжета отсюда"
         @click="deleteMessage"
       >
         <svg
@@ -333,7 +333,7 @@ function deleteMessage() {
       v-show="!isEditing && !contentVisible"
       class="assistant-thinking-placeholder"
     >
-      {{ streaming ? '正在组织回复...' : '' }}
+      {{ streaming ? 'Формируем ответ...' : '' }}
     </p>
   </div>
 </template>

@@ -24,17 +24,17 @@ const emit = defineEmits<{
     >{{ row.item.icon }}</span>
     <div>
       <h3>{{ row.item.name }}</h3>
-      <p>{{ mode === 'held' ? row.item.description : `已使用 ${row.activationCount} 次` }}</p>
+      <p>{{ mode === 'held' ? row.item.description : `Использований: ${row.activationCount}` }}</p>
     </div>
     <strong v-if="mode === 'held'">×{{ row.quantity }}</strong>
     <button
       v-if="mode === 'held'"
       type="button"
       :disabled="!!blockedReason || busy"
-      :title="blockedReason || `使用${row.item.name}`"
+      :title="blockedReason || `Использовать ${row.item.name}`"
       @click="emit('activate', row)"
     >
-      {{ busy ? '生效中' : '使用' }}
+      {{ busy ? 'Активация…' : 'Использовать' }}
     </button>
   </article>
 </template>

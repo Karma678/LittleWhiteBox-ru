@@ -41,11 +41,11 @@ const outcome = computed(() => {
     return {
         won: detail.outcome !== 'failed',
         headline: detail.outcome === 'failed'
-            ? '跌落阶梯 · 清零'
+            ? 'Падение · ноль'
             : detail.outcome === 'capped'
-                ? '触顶封顶 · 落袋'
+                ? 'Вершина · забрал'
                 : detail.outcome === 'cleared'
-                    ? '登顶清盘' : '落袋为安',
+                    ? 'Вершина · всё забрано' : 'Забрать и уйти',
         netLabel: row.netLabel,
         positive: row.positive,
         negative: row.negative,
@@ -79,44 +79,44 @@ function backToFloor() {
         class="tavern-bank-game-back"
         @click="backToFloor"
       >
-        返回牌桌
+        К столу
       </button>
-      <h2>风险阶梯</h2>
+      <h2>Лестница риска</h2>
     </header>
 
     <template v-if="game">
       <section class="tavern-bank-ladder-stage">
         <div class="tavern-bank-ladder-pot">
-          <small>已累积彩池</small>
+          <small>Накопленный банк</small>
           <strong>{{ game.cashoutAmount }}</strong>
-          <span>币 · 注额 {{ game.bet }} 币</span>
+          <span>монет · ставка {{ game.bet }} монет</span>
         </div>
         <p class="tavern-bank-ladder-progress">
-          第 <b>{{ currentFloor }}</b> / {{ maxFloors }} 层
+          Уровень <b>{{ currentFloor }}</b> / {{ maxFloors }}
         </p>
       </section>
 
       <section class="tavern-bank-ladder-history">
-        <header>五层轨迹</header>
+        <header>Пять уровней</header>
         <ol>
           <li
             v-for="stepRow in ladderTrack"
             :key="stepRow.floor"
             :class="`is-${stepRow.status}`"
           >
-            <span>第 {{ stepRow.floor }} 层</span>
+            <span>Уровень {{ stepRow.floor }}</span>
             <em v-if="stepRow.status === 'completed'">{{ stepRow.choiceLabel }}</em>
-            <em v-else-if="stepRow.status === 'current'">当前层</em>
-            <em v-else>未登</em>
-            <strong v-if="stepRow.status === 'completed'">{{ stepRow.amount }} 币</strong>
-            <strong v-else-if="stepRow.status === 'current'">待选择</strong>
+            <em v-else-if="stepRow.status === 'current'">Текущий</em>
+            <em v-else>Не пройден</em>
+            <strong v-if="stepRow.status === 'completed'">{{ stepRow.amount }} монет</strong>
+            <strong v-else-if="stepRow.status === 'current'">Выбор</strong>
             <strong v-else>-</strong>
           </li>
         </ol>
       </section>
 
       <section class="tavern-bank-ladder-choices">
-        <header>这一层怎么走</header>
+        <header>Как пройти этот уровень</header>
         <button
           v-for="choice in game.nextChoices"
           :key="choice.choice"
@@ -127,8 +127,8 @@ function backToFloor() {
           @click="step(choice.choice)"
         >
           <strong>{{ tavernBankLadderChoiceLabel(choice.choice) }}</strong>
-          <span>成功率 {{ tavernBankProbabilityLabel(choice.successProbabilityBps) }}</span>
-          <em>成功累积至 {{ choice.successAmount }} 币</em>
+          <span>Шанс успеха: {{ tavernBankProbabilityLabel(choice.successProbabilityBps) }}</span>
+          <em>При успехе: до {{ choice.successAmount }} монет</em>
         </button>
       </section>
 
@@ -138,7 +138,7 @@ function backToFloor() {
         :disabled="busy || !game.canCashOut || !!blockedReason"
         @click="cashOut"
       >
-        落袋为安 · {{ game.cashoutAmount }} 币
+        Забрать и уйти · {{ game.cashoutAmount }} монет
       </button>
 
       <div
@@ -162,7 +162,7 @@ function backToFloor() {
           class="tavern-bank-outcome-net"
           :class="{ 'is-positive': outcome.positive, 'is-negative': outcome.negative }"
         >
-          结算 {{ outcome.netLabel }} 币
+          Итог: {{ outcome.netLabel }} монет
         </p>
         <ol class="tavern-bank-outcome-ladder">
           <li
@@ -174,24 +174,24 @@ function backToFloor() {
               'is-idle': !floor.played,
             }"
           >
-            <span>第 {{ floor.floor }} 层</span>
+            <span>Уровень {{ floor.floor }}</span>
             <em v-if="floor.played">{{ floor.choiceLabel }}</em>
-            <em v-else>未登</em>
-            <strong v-if="floor.played && floor.success">累积 {{ floor.amount }} 币</strong>
-            <strong v-else-if="floor.played">失守</strong>
+            <em v-else>Не пройден</em>
+            <strong v-if="floor.played && floor.success">Накоплено: {{ floor.amount }} монет</strong>
+            <strong v-else-if="floor.played">Провал</strong>
             <strong v-else>-</strong>
           </li>
         </ol>
       </template>
       <template v-else>
-        <strong>这局已经结算</strong>
-        <p>结果已记进「记录」。再起一梯，或回牌桌换个玩法。</p>
+        <strong>Раунд завершён</strong>
+        <p>Результат записан в раздел «Журнал». Начните новую лестницу или вернитесь к столу за другой игрой.</p>
       </template>
       <button
         type="button"
         @click="backToFloor"
       >
-        返回牌桌
+        К столу
       </button>
     </section>
   </div>

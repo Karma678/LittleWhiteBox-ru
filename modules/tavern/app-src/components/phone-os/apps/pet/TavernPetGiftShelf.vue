@@ -31,7 +31,7 @@ function choose(actionId: TavernPetGiftId): void {
   <section
     v-if="available.length"
     class="tavern-pet-gifts"
-    aria-label="放点东西"
+    aria-label="Угостить"
   >
     <button
       type="button"
@@ -39,7 +39,7 @@ function choose(actionId: TavernPetGiftId): void {
       :aria-expanded="open"
       @click="open = !open"
     >
-      <span>放点东西</span>
+      <span>Угостить</span>
       <i aria-hidden="true">{{ open ? '−' : '+' }}</i>
     </button>
     <Transition name="tavern-pet-gifts">
@@ -55,8 +55,8 @@ function choose(actionId: TavernPetGiftId): void {
           :title="reason(action)"
           @click="choose(action.id)"
         >
-          <span>{{ action.id === 'feed' ? '食物' : '玩具' }}</span>
-          <small>{{ action.cost }} 小白币</small>
+          <span>{{ action.id === 'feed' ? 'Еда' : 'Игрушка' }}</span>
+          <small>{{ action.cost }} 小白-монет</small>
           <i
             v-if="busyAction === action.id"
             aria-hidden="true"

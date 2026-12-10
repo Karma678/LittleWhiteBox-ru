@@ -2392,7 +2392,7 @@ async function saveSkillWorkspaceFile(args = {}, options = {}) {
                 ok: result?.ok !== false,
                 path: buildMemoryNoteWorkspacePath('worklog', options),
                 filename: getMemoryNoteDisplayName('worklog', options),
-                title: '工作记录',
+                title: 'Журнал работы',
                 noteKind: 'worklog',
             };
         }
@@ -2820,7 +2820,7 @@ async function readSkillsRuntimeData(options = {}) {
                 name: getMemoryNoteDisplayName('worklog', options),
                 filename: getMemoryNoteDisplayName('worklog', options),
                 id: 'assistant-worklog-note',
-                title: '工作记录',
+                title: 'Журнал работы',
                 summary: '助手长期结论、偏好与过程记录。',
                 triggers: [],
                 slashTriggers: [],

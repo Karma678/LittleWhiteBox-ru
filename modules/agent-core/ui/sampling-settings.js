@@ -2,7 +2,7 @@ import { connectionFieldPrefix as prefixFor } from './connection-fields.js';
 import { extensionFolderPath } from '../../../core/constants.js';
 import { SAMPLING_PARAMETERS, normalizeSampling, samplingParametersFor } from '../sampling.js';
 
-const COPY = Object.freeze({ title: '采样参数', temperature: '温度', defaults: '使用接口默认', enable: 'Включить', enabled: 'Включено', disabled: 'Выключено' });
+const COPY = Object.freeze({ title: '采样参数', temperature: 'Температура', defaults: '使用接口默认', enable: 'Включить', enabled: 'Включено', disabled: 'Выключено' });
 const TEMPERATURE = { key: 'temperature', label: COPY.temperature, min: 0, max: 2, step: 0.05, value: 1 };
 const PARAMETERS = [TEMPERATURE, ...SAMPLING_PARAMETERS];
 

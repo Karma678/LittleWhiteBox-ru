@@ -41,19 +41,19 @@ let restoreImagePreviewFocus = false;
 const voiceStatus = computed(() => props.voiceState?.status || 'idle');
 const imageStatus = computed(() => props.imageState?.status || 'idle');
 const voiceLabel = computed(() => {
-    if (voiceStatus.value === 'loading') {return '正在准备';}
-    if (voiceStatus.value === 'playing') {return props.voiceState?.duration ? `${Math.ceil(props.voiceState.duration)} 秒` : '正在播放';}
-    if (voiceStatus.value === 'error') {return '重新播放';}
-    return '播放语音';
+    if (voiceStatus.value === 'loading') {return 'Подготовка';}
+    if (voiceStatus.value === 'playing') {return props.voiceState?.duration ? `${Math.ceil(props.voiceState.duration)} сек` : 'Играет';}
+    if (voiceStatus.value === 'error') {return 'Повторить';}
+    return 'Воспроизвести озвучку';
 });
 const imageProgressLabel = computed(() => {
     if (imageStatus.value === 'queued') {
-        return props.imageState?.queueAhead ? `前方 ${props.imageState.queueAhead} 张` : '已进入生成队列';
+        return props.imageState?.queueAhead ? `Впереди: ${props.imageState.queueAhead}` : 'В очереди на генерацию';
     }
     if (imageStatus.value === 'waiting') {
-        return props.imageState?.waitSeconds ? `${props.imageState.waitSeconds} 秒后继续` : '生成队列冷却中';
+        return props.imageState?.waitSeconds ? `Продолжим через ${props.imageState.waitSeconds} сек` : 'Очередь генерации остывает';
     }
-    return '正在还原图片';
+    return 'Восстанавливаем картинку';
 });
 
 function ensureImage() {
@@ -169,7 +169,7 @@ onBeforeUnmount(() => {
     <button
       type="button"
       class="tavern-phone-voice-control"
-      :aria-label="voiceStatus === 'playing' || voiceStatus === 'loading' ? '停止语音' : '播放语音'"
+      :aria-label="voiceStatus === 'playing' || voiceStatus === 'loading' ? 'Остановить озвучку' : 'Воспроизвести озвучку'"
       @click="emit('toggle-voice', message)"
     >
       <span
@@ -215,7 +215,7 @@ onBeforeUnmount(() => {
       ref="imagePreviewButtonRef"
       type="button"
       class="tavern-phone-image-preview"
-      :aria-label="`查看大图：${message.payload.description}`"
+      :aria-label="`Открыть в полный размер: ${message.payload.description}`"
       @click="openImagePreview"
     >
       <img
@@ -251,7 +251,7 @@ onBeforeUnmount(() => {
       class="tavern-phone-image-failed"
       role="status"
     >
-      <span>{{ imageState?.error || '图片暂时无法生成' }}</span>
+      <span>{{ imageState?.error || 'Картинка пока не может быть создана' }}</span>
       <button
         type="button"
         @click="emit('retry-image', message)"
@@ -273,7 +273,7 @@ onBeforeUnmount(() => {
       <button
         ref="lightboxCloseButtonRef"
         type="button"
-        aria-label="关闭图片预览"
+        aria-label="Закрыть предпросмотр"
         @click="closeImagePreview()"
       >
         <svg

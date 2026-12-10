@@ -291,7 +291,7 @@ function projectToolResult(
         summary: display.summary
             || resultSummary
             || resultError
-            || (status === 'error' ? '工具执行失败。' : '工具已返回。'),
+            || (status === 'error' ? 'Инструмент завершился с ошибкой.' : 'Инструмент вернул результат.'),
     };
 }
 
@@ -349,7 +349,7 @@ export function useTavernAssistantChatLiveController(options: TavernAssistantCha
         activeRunSessionId = id;
         assistantDraft.value = {
             sessionId: id,
-            content: '正在思考...',
+            content: 'Размышляет...',
             thoughtCount: 0,
             revision: 1,
         };
@@ -381,7 +381,7 @@ export function useTavernAssistantChatLiveController(options: TavernAssistantCha
             if (!isActive()) {return;}
             const previous = assistantDraft.value?.sessionId === id
                 ? assistantDraft.value
-                : { sessionId: id, content: '正在思考...', thoughtCount: 0, revision: 0 };
+                : { sessionId: id, content: 'Размышляет...', thoughtCount: 0, revision: 0 };
             assistantDraft.value = {
                 ...previous,
                 ...(typeof patch.content === 'string' ? { content: patch.content } : {}),
@@ -431,14 +431,14 @@ export function useTavernAssistantChatLiveController(options: TavernAssistantCha
                 patch.content = snapshot.text.trim()
                     ? snapshot.text
                     : Array.isArray(snapshot.toolCalls) && snapshot.toolCalls.length
-                        ? '正在准备工具调用...'
-                        : '正在思考...';
+                        ? 'Готовлю вызов инструмента...'
+                        : 'Размышляет...';
             } else if (
                 Array.isArray(snapshot.toolCalls)
                 && snapshot.toolCalls.length
-                && (!currentContent || currentContent === '正在思考...')
+                && (!currentContent || currentContent === 'Размышляет...')
             ) {
-                patch.content = '正在准备工具调用...';
+                patch.content = 'Готовлю вызов инструмента...';
             }
             if (Array.isArray(snapshot.thoughts)) {
                 patch.thoughtCount = thoughtCount(snapshot.thoughts);
@@ -480,7 +480,7 @@ export function useTavernAssistantChatLiveController(options: TavernAssistantCha
                 cancelStreamFlush();
                 if (isActive()) {toolRound.value = null;}
                 commitStreamPatch({
-                    content: String(event.message.content || '').trim() || '没有返回内容。',
+                    content: String(event.message.content || '').trim() || 'Ответ не содержит текста.',
                     thoughtCount: thoughtCount(event.message.thoughts),
                 });
                 return;
@@ -495,7 +495,7 @@ export function useTavernAssistantChatLiveController(options: TavernAssistantCha
                     status: 'running' as const,
                     path: extractToolPath(call.arguments),
                     elapsedMs: 0,
-                    summary: '等待返回。',
+                    summary: 'Ждём результата.',
                 }));
                 pendingProtocolRound = {
                     key,

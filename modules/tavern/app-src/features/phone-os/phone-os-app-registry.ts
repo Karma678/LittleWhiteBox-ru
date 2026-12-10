@@ -46,8 +46,8 @@ export function createTavernPhoneAppRegistry(input: {
     return defineTavernPhoneApps([
         {
             id: TAVERN_PHONE_MESSAGES_APP_ID,
-            name: '信息',
-            shortName: '信息',
+            name: 'Сообщения',
+            shortName: 'Сообщения',
             iconComponent: markRaw(TavernMessagesIcon),
             accent: '#4b78ff',
             rootPath: '/threads',
@@ -58,8 +58,8 @@ export function createTavernPhoneAppRegistry(input: {
         },
         {
             id: TAVERN_PHONE_WALLET_APP_ID,
-            name: '钱包',
-            shortName: '钱包',
+            name: 'Кошелёк',
+            shortName: 'Кошелёк',
             iconComponent: markRaw(TavernWalletIcon),
             accent: '#c68a2c',
             rootPath: '/ledger',
@@ -86,8 +86,8 @@ export function createTavernPhoneAppRegistry(input: {
         },
         {
             id: TAVERN_PHONE_SHOP_APP_ID,
-            name: '商店',
-            shortName: '商店',
+            name: 'Магазин',
+            shortName: 'Магазин',
             iconComponent: markRaw(TavernShopIcon),
             accent: '#98392f',
             rootPath: '/shelf',
@@ -102,8 +102,8 @@ export function createTavernPhoneAppRegistry(input: {
         },
         {
             id: TAVERN_PHONE_BANK_APP_ID,
-            name: '银行',
-            shortName: '银行',
+            name: 'Банк',
+            shortName: 'Банк',
             iconComponent: markRaw(TavernBankIcon),
             accent: '#2f6f5b',
             rootPath: '/vault',

@@ -185,30 +185,30 @@ export async function describeAcceptedStateRollbackImpact(sessionId: string, cha
 }
 
 function rollbackImpactTargetLabel(targetFloor: number): string {
-    return targetFloor >= 0 ? `第 ${targetFloor} 楼后的状态` : '开局前状态';
+    return targetFloor >= 0 ? `Состояние после сообщения ${targetFloor}` : 'Состояние до начала';
 }
 
 function joinRollbackTargets(targets: string[]): string {
     if (targets.length <= 2) {return targets.join('и');}
-    return `${targets.slice(0, -1).join('、')}和${targets[targets.length - 1]}`;
+    return `${targets.slice(0, -1).join('、')} и ${targets[targets.length - 1]}`;
 }
 
 export function rollbackImpactLines(impact: AcceptedStateRollbackImpact): string[] {
     const target = rollbackImpactTargetLabel(impact.targetFloor);
     const lines: string[] = [];
     const restoreTargets: string[] = [];
-    if (impact.memory.changed) {restoreTargets.push('会话记忆');}
+    if (impact.memory.changed) {restoreTargets.push('Память сессии');}
     if (impact.status.changed) {restoreTargets.push('状态栏');}
-    if (impact.communications.changed) {restoreTargets.push('私人消息');}
-    if (impact.tasks.changed) {restoreTargets.push('任务状态');}
-    if (impact.shop.changed) {restoreTargets.push('背包与道具效果');}
-    if (impact.bank.changed) {restoreTargets.push('银行头寸与对局');}
-    if (impact.economy.changed) {restoreTargets.push('钱包流水');}
+    if (impact.communications.changed) {restoreTargets.push('Личные сообщения');}
+    if (impact.tasks.changed) {restoreTargets.push('Состояние задач');}
+    if (impact.shop.changed) {restoreTargets.push('Инвентарь и эффекты предметов');}
+    if (impact.bank.changed) {restoreTargets.push('Позиции в банке и партии');}
+    if (impact.economy.changed) {restoreTargets.push('История кошелька');}
     if (restoreTargets.length) {
-        lines.push(`${joinRollbackTargets(restoreTargets)}会恢复到${target}。`);
+        lines.push(`${joinRollbackTargets(restoreTargets)} — восстановление до состояния «${target}».`);
     }
     if (impact.managers.pendingRuns) {
-        lines.push(`将取消 ${impact.managers.pendingRuns} 个尚未执行的后台维护。`);
+        lines.push(`Будет отменено фоновых обслуживаний, ещё не запущенных: ${impact.managers.pendingRuns}.`);
     }
     return lines;
 }

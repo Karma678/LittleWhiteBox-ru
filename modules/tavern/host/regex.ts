@@ -88,7 +88,7 @@ function normalizeScriptType(value: unknown): number {
     if (label === 'global') {return SCRIPT_TYPES.GLOBAL;}
     if (label === 'scoped' || label === 'character') {return SCRIPT_TYPES.SCOPED;}
     if (label === 'preset') {return SCRIPT_TYPES.PRESET;}
-    throw new Error('未知正则类型。');
+    throw new Error('Неизвестный тип регулярного выражения.');
 }
 
 function createId(): string {
@@ -123,7 +123,7 @@ function normalizePlacementKey(value: unknown): TavernRegexPlacementKey {
     if (key === 'userInput' || key === 'aiOutput' || key === 'worldInfo' || key === 'reasoning') {
         return key;
     }
-    throw new Error('未知正则应用位置。');
+    throw new Error('Неизвестное место применения регулярного выражения.');
 }
 
 function placementToNative(value: TavernRegexPlacementKey): number {
@@ -137,7 +137,7 @@ function placementToNative(value: TavernRegexPlacementKey): number {
         case 'reasoning':
             return regex_placement.REASONING;
         default:
-            throw new Error('未知正则应用位置。');
+            throw new Error('Неизвестное место применения регулярного выражения.');
     }
 }
 
@@ -284,8 +284,8 @@ export async function listTavernRegexScripts(input: unknown = {}): Promise<Recor
     return {
         groups: [
             buildGroup(SCRIPT_TYPES.GLOBAL, 'global', 'Глобально', nativeCharacterId, nativeCharacter),
-            buildGroup(SCRIPT_TYPES.SCOPED, 'scoped', '当前角色', nativeCharacterId, nativeCharacter),
-            buildGroup(SCRIPT_TYPES.PRESET, 'preset', '预设正则', nativeCharacterId, nativeCharacter),
+            buildGroup(SCRIPT_TYPES.SCOPED, 'scoped', 'Текущий персонаж', nativeCharacterId, nativeCharacter),
+            buildGroup(SCRIPT_TYPES.PRESET, 'preset', 'Регулярные выражения пресета', nativeCharacterId, nativeCharacter),
         ],
         placements: {
             userInput: regex_placement.USER_INPUT,
@@ -303,14 +303,14 @@ export async function saveTavernRegexScript(input: unknown): Promise<Record<stri
     const scriptType = normalizeScriptType(source.scriptType);
     const script = normalizeRegexScript(source.script);
     if (scriptType === SCRIPT_TYPES.SCOPED && !nativeCharacterId) {
-        throw new Error('缺少角色身份，无法保存当前角色正则。');
+        throw new Error('Нет данных о персонаже — нельзя сохранить регулярное выражение текущего персонажа.');
     }
     if (!script.scriptName) {
-        throw new Error('正则名称不能为空。');
+        throw new Error('Название регулярного выражения не может быть пустым.');
     }
     const nativeCharacter = scriptType === SCRIPT_TYPES.SCOPED ? await hydrateCharacter(nativeCharacterId) : {};
     if (scriptType === SCRIPT_TYPES.SCOPED && !Object.keys(nativeCharacter).length) {
-        throw new Error('角色卡已不存在，无法保存当前角色正则。');
+        throw new Error('Карточки персонажа больше нет — нельзя сохранить регулярное выражение текущего персонажа.');
     }
     const scripts = readScriptsByType(scriptType, nativeCharacter);
     const index = scripts.findIndex((item) => item.id === script.id);
@@ -342,15 +342,15 @@ export async function deleteTavernRegexScript(input: unknown): Promise<Record<st
     const nativeCharacterId = normalizedNativeCharacterId(source.nativeCharacterId);
     const scriptType = normalizeScriptType(source.scriptType);
     if (scriptType === SCRIPT_TYPES.SCOPED && !nativeCharacterId) {
-        throw new Error('缺少角色身份，无法删除当前角色正则。');
+        throw new Error('Нет данных о персонаже — нельзя удалить регулярное выражение текущего персонажа.');
     }
     const id = text(source.id);
     if (!id) {
-        throw new Error('缺少正则 ID。');
+        throw new Error('Нет ID регулярного выражения.');
     }
     const nativeCharacter = scriptType === SCRIPT_TYPES.SCOPED ? await hydrateCharacter(nativeCharacterId) : {};
     if (scriptType === SCRIPT_TYPES.SCOPED && !Object.keys(nativeCharacter).length) {
-        throw new Error('角色卡已不存在，无法删除当前角色正则。');
+        throw new Error('Карточки персонажа больше нет — нельзя удалить регулярное выражение текущего персонажа.');
     }
     const scripts = readScriptsByType(scriptType, nativeCharacter).filter((item) => item.id !== id);
     if (scriptType === SCRIPT_TYPES.SCOPED) {

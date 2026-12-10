@@ -1308,7 +1308,7 @@ function normalizeAtlasDocumentFromRecord(document: TavernStructuredStateDocumen
 
 function atlasTitle(document: TavernAtlasDocument): string {
     const active = document.locations.find((location) => location.key === document.activeLocationKey);
-    return active ? `世界图：${active.name}` : '世界图';
+    return active ? `世界图：${active.name}` : 'Карта мира';
 }
 
 function resolveMapIntentTarget(atlas: TavernAtlasDocument, args: Record<string, unknown> = {}): TavernMapIntentTarget {

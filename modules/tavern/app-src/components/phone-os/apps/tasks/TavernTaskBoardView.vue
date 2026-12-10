@@ -22,13 +22,13 @@ const emit = defineEmits<{
 <template>
   <section class="tavern-task-root-view tavern-task-board-view">
     <div class="tavern-task-board-status">
-      <strong>{{ board?.listings.length || 0 }} 项委托</strong>
+      <strong>Заказов: {{ board?.listings.length || 0 }}</strong>
       <button
         type="button"
         class="tavern-task-refresh-button"
         :class="{ 'is-refreshing': refreshing }"
         :disabled="refreshing || loading"
-        :aria-label="refreshing ? 'Обновление…' : '刷新委托板'"
+        :aria-label="refreshing ? 'Обновление…' : 'Обновить доску заказов'"
         @click="emit('refresh')"
       >
         <svg
@@ -43,13 +43,13 @@ const emit = defineEmits<{
       class="tavern-task-inline-alert"
       role="status"
     >
-      <strong>暂时无法刷新</strong>
+      <strong>Пока не удаётся обновить</strong>
       <p>{{ error }}</p>
     </div>
     <div
       v-if="loading && !board"
       class="tavern-task-skeleton-list"
-      aria-label="正在读取委托板"
+      aria-label="Читаем доску заказов"
     >
       <span
         v-for="index in 4"
@@ -73,20 +73,20 @@ const emit = defineEmits<{
       class="tavern-task-empty"
     >
       <span aria-hidden="true"><i /><i /><i /></span>
-      <strong>暂无委托</strong>
+      <strong>Заказов пока нет</strong>
       <button
         type="button"
         class="tavern-task-refresh-button"
         :class="{ 'is-refreshing': refreshing }"
         :disabled="refreshing || loading"
-        :aria-label="refreshing ? 'Обновление…' : '刷新委托'"
+        :aria-label="refreshing ? 'Обновление…' : 'Обновить заказы'"
         @click="emit('refresh')"
       >
         <svg
           viewBox="0 0 24 24"
           aria-hidden="true"
         ><path d="M19 8a8 8 0 1 0 1 7M19 4v4h-4" /></svg>
-        <span class="tavern-task-refresh-label">刷新委托</span>
+        <span class="tavern-task-refresh-label">Обновить заказы</span>
       </button>
     </div>
   </section>

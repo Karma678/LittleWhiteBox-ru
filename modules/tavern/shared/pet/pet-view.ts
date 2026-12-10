@@ -14,19 +14,19 @@ import {
 } from './pet-types';
 
 const EMOTION_LABELS = Object.freeze({
-    calm: '平静',
+    calm: 'Спокойствие',
     happy: '高兴',
-    aggrieved: '委屈',
-    resentful: '记着气',
-    excited: '来劲',
-    bored: '没意思',
+    aggrieved: 'Обида',
+    resentful: 'Затаённая злоба',
+    excited: 'Азарт',
+    bored: 'Скука',
 });
 
 function appetiteLabel(appetite: number): string {
-    if (appetite >= 85) {return '吃撑了';}
-    if (appetite >= 55) {return '不饿';}
-    if (appetite >= 25) {return '有点饿';}
-    return '很饿';
+    if (appetite >= 85) {return 'Объелся';}
+    if (appetite >= 55) {return 'Не голоден';}
+    if (appetite >= 25) {return 'Слегка голоден';}
+    return 'Очень голоден';
 }
 
 function emptyView(playerBalance: number): TavernPetView {
@@ -35,10 +35,10 @@ function emptyView(playerBalance: number): TavernPetView {
         revision: 0,
         versionId: '',
         existence: 'undiscovered',
-        displayName: '暗室空着',
+        displayName: 'Тёмная комната пуста',
         guidance: {
             kind: 'arrival',
-            text: '角落里有只空碟。放点什么，也许会有东西闻着味道过来。',
+            text: 'В углу пустое блюдце. Положите что-нибудь — может, кто-то придёт на запах.',
         },
         pendingEvolution: false,
         interferenceEnabled: true,
@@ -47,18 +47,18 @@ function emptyView(playerBalance: number): TavernPetView {
             id: 'lure',
             cost,
             enabled: playerBalance >= cost,
-            reason: playerBalance >= cost ? '' : '小白币不足',
+            reason: playerBalance >= cost ? '' : 'Недостаточно 小白-монет',
         }],
     };
 }
 
 function phaseProgressLabel(companion: TavernPetCompanionRecord): string {
     const { state } = companion;
-    if (state.phase === 'egg') {return '蛋壳里面有很轻的响动。';}
-    if (state.phase === 'juvenile') {return '它正在用自己的方式长大。';}
+    if (state.phase === 'egg') {return 'Внутри скорлупы тихо шевелится.';}
+    if (state.phase === 'juvenile') {return 'Оно растёт по-своему.';}
     return state.pendingEvolution
-        ? '它的轮廓正在慢慢安静下来。'
-        : '它正在过自己的日子。';
+        ? 'Его силуэт постепенно затихает.'
+        : 'Оно живёт своей жизнью.';
 }
 
 function currentFace(companion: TavernPetCompanionRecord): string {
@@ -73,17 +73,17 @@ function currentGuidance(companion: TavernPetCompanionRecord): TavernPetView['gu
     if (state.phase === 'egg') {
         return {
             kind: 'egg',
-            text: '蛋壳偶尔轻轻一响。外面的故事往前走一步，回来时它也许就醒了。',
+            text: 'Скорлупа иногда тихо потрескивает. История снаружи идёт дальше, а когда вы вернётесь, оно, может быть, уже проснётся.',
         };
     }
     if (state.pendingMoment) {
-        return { kind: 'moment', text: '它今天好像有件事没说完。' };
+        return { kind: 'moment', text: 'Сегодня оно будто не договорило что-то.' };
     }
     if (state.lifetimeStats.chatCount === 0) {
-        return { kind: 'first-chat', text: '它刚学会认你的声音，正等着你先开口。' };
+        return { kind: 'first-chat', text: 'Оно только учится узнавать ваш голос и ждёт, когда вы заговорите первым.' };
     }
     if (state.appetite <= 24) {
-        return { kind: 'hunger', text: '它看了眼空碟，又假装没看。' };
+        return { kind: 'hunger', text: 'Оно смотрит на пустое блюдце и тут же делает вид, что не смотрело.' };
     }
     return undefined;
 }
@@ -151,7 +151,7 @@ export function createTavernPetView(input: {
         versionId: companion.versionId,
         existence: 'present',
         phase: state.phase,
-        displayName: state.phase === 'egg' ? '住户' : tavernPetDisplayName(state),
+        displayName: state.phase === 'egg' ? 'Обитатель' : tavernPetDisplayName(state),
         specimenLabel: tavernPetSpecimenLabel(state.origin.specimenNumber),
         currentFace: face,
         ...(persona ? { persona } : {}),

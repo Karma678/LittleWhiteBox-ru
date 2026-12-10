@@ -53,7 +53,7 @@ function appBadge(app: TavernPhoneAppDefinition): number {
           <i
             v-if="appBadge(app)"
             class="tavern-phone-app-badge"
-            :aria-label="`${appBadge(app)} 条未读`"
+            :aria-label="`Непрочитанных: ${appBadge(app)}`"
           >{{ appBadge(app) > 99 ? '99+' : appBadge(app) }}</i>
         </span>
         <strong>{{ app.shortName }}</strong>

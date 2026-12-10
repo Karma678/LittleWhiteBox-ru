@@ -20,7 +20,7 @@ const CATEGORY_LABELS: Readonly<Record<string, string>> = Object.freeze({
 
 function durationLabel(duration: ReturnType<typeof listShopPublishedContracts>[number]['duration']): string {
     if (duration.kind === 'manual') {return '持续至手动关闭';}
-    if (duration.kind === 'permanent') {return '永久生效';}
+    if (duration.kind === 'permanent') {return 'Навсегда';}
     return duration.applications === 1 ? '作用于下一条新回复' : `作用于接下来 ${duration.applications} 条新回复`;
 }
 
@@ -55,7 +55,7 @@ function activationView(
     const state = active ? 'active' : closed ? 'closed' : 'expired';
     const stateLabel = active
         ? remaining === null
-            ? item.duration.kind === 'manual' ? '持续生效中' : '永久生效'
+            ? item.duration.kind === 'manual' ? '持续生效中' : 'Навсегда'
             : `剩余 ${remaining} 条新回复`
         : closed ? 'Выключено' : '已结束';
     return {
@@ -87,7 +87,7 @@ export function presentShopState({
     const shelfIds = new Set(listShopShelfContracts().map(item => item.id));
     return {
         chatIdentity,
-        currency: '小白币',
+        currency: '小白-монет',
         balance: serviceView.balance,
         revision: serviceView.projection.revision,
         eventId: serviceView.projection.eventId,

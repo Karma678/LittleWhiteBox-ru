@@ -18,8 +18,8 @@ const emit = defineEmits<{
   <section class="tavern-task-root-view">
     <TavernTaskList
       :tasks="tasks"
-      empty-title="暂无任务记录"
-      empty-copy="任务结束后，会出现在这里。"
+      empty-title="Записей пока нет"
+      empty-copy="После завершения задач записи появятся здесь."
       @open="emit('open', $event)"
     />
     <p
@@ -36,7 +36,7 @@ const emit = defineEmits<{
       :disabled="loadingMore"
       @click="emit('load-more')"
     >
-      {{ loadingMore ? '正在读取' : '查看更多记录' }}
+      {{ loadingMore ? 'Загрузка…' : 'Показать больше записей' }}
     </button>
   </section>
 </template>

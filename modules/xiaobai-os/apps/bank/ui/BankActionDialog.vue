@@ -11,7 +11,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ cancel: []; confirm: [amount?: number] }>();
 const amount = ref(props.product ? String(props.product.minAmount) : '');
-const title = computed(() => props.mode === 'deposit-open' ? '存入定期' : props.mode === 'fund-open' ? '申购理财' : '提前支取');
+const title = computed(() => props.mode === 'deposit-open' ? '存入定期' : props.mode === 'fund-open' ? '申购理财' : 'Досрочно');
 const amountValue = computed(() => /^\d+$/.test(amount.value.trim()) ? Number(amount.value) : 0);
 const validationMessage = computed(() => {
     if (props.mode === 'withdraw') {return '';}
@@ -50,7 +50,7 @@ function submit(): void {
                 <div class="bank-quick-amounts"><button v-for="value in quickAmounts" :key="value" type="button" :disabled="busy" :aria-pressed="amountValue === value" @click="amount = String(value)">¤ {{ value.toLocaleString('zh-CN') }}</button></div>
             </template>
             <p v-if="validationMessage" class="bank-inline-error" role="status">{{ validationMessage }}</p>
-            <dl v-if="depositProduct" class="bank-dialog-summary"><div><dt>整期收益率</dt><dd>{{ depositProduct.interestLabel }}</dd></div><div v-if="estimatedMaturity !== null"><dt>到期到账（含本金）</dt><dd>¤ {{ estimatedMaturity.toLocaleString('zh-CN') }}</dd></div><div><dt>提前支取</dt><dd>本金 {{ depositProduct.earlyPenaltyLabel }}，无利息</dd></div></dl>
+            <dl v-if="depositProduct" class="bank-dialog-summary"><div><dt>整期收益率</dt><dd>{{ depositProduct.interestLabel }}</dd></div><div v-if="estimatedMaturity !== null"><dt>到期到账（含本金）</dt><dd>¤ {{ estimatedMaturity.toLocaleString('zh-CN') }}</dd></div><div><dt>Досрочно</dt><dd>本金 {{ depositProduct.earlyPenaltyLabel }}，无利息</dd></div></dl>
             <template v-if="fundProduct"><dl class="bank-dialog-summary"><div><dt>整期收益区间</dt><dd>{{ fundProduct.returnLabel }}</dd></div><div><dt>风险等级</dt><dd>{{ fundProduct.riskLabel }}</dd></div></dl><p class="bank-dialog-warning">可能损失本金。申购后不能提前退出，实际收益到期后揭晓。</p></template>
             <template v-if="mode === 'withdraw' && position"><div class="bank-withdraw-amount"><span>现在实际到账</span><strong>¤ {{ position.earlyWithdrawalAmount.toLocaleString('zh-CN') }}</strong></div><dl class="bank-dialog-summary"><div><dt>原存入本金</dt><dd>¤ {{ position.principal.toLocaleString('zh-CN') }}</dd></div><div><dt>提前支取损失</dt><dd class="is-loss">¤ {{ (position.principal - position.earlyWithdrawalAmount).toLocaleString('zh-CN') }}</dd></div></dl><p class="bank-dialog-warning">不再获得到期利息，确认后不可撤销。</p></template>
             <p v-if="claimableCount" class="bank-amount-help">另有 {{ claimableCount }} 笔到期资产，将随本次操作一并兑付至钱包。</p>

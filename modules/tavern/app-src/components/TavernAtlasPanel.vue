@@ -170,8 +170,8 @@ function hasMapDocument(location: TavernAtlasLocation | null | undefined): boole
 
 function mapDocumentLabel(location: TavernAtlasLocation | null | undefined): string {
     const docId = String(location?.mapDocId || '').trim();
-    if (!docId) {return '暂无详细地图';}
-    return mapTitleById.value.get(docId) || `已关联 ${docId}，地图未创建`;
+    if (!docId) {return 'Подробной карты нет';}
+    return mapTitleById.value.get(docId) || `Связано с ${docId}, карта не создана`;
 }
 
 function atlasNodeIcon(location: TavernAtlasLocation | null | undefined) {
@@ -287,16 +287,16 @@ function handleAtlasWheel(event: WheelEvent) {
       v-if="!atlas.locations.length"
       class="tavern-atlas-empty"
     >
-      <strong>世界地图尚未建立</strong>
-      <p>随着剧情展开，AI 会自动记录你去过的地点，以及地点之间的联系。</p>
-      <span>当前场景图：{{ mapTitleById.get(activeMapDocId) || activeMapDocId || 'main' }}</span>
+      <strong>Карта мира ещё не создана</strong>
+      <p>По мере развития сюжета ИИ будет автоматически записывать посещённые вами места и связи между ними.</p>
+      <span>Текущая карта сцены: {{ mapTitleById.get(activeMapDocId) || activeMapDocId || 'main' }}</span>
     </div>
     <template v-else>
       <div
         v-if="showDetail && mapMismatchWarning"
         class="tavern-atlas-warning"
       >
-        当前激活的场景图不是世界当前位置的地图。
+        Активная карта сцены не соответствует текущему положению в мире.
       </div>
       <div
         v-if="showGraph"
@@ -305,11 +305,11 @@ function handleAtlasWheel(event: WheelEvent) {
       >
         <div
           class="tavern-map-zoom-controls tavern-atlas-zoom-controls"
-          aria-label="世界图缩放"
+          aria-label="Масштаб карты мира"
         >
           <button
             type="button"
-            aria-label="缩小世界图"
+            aria-label="Уменьшить карту мира"
             :disabled="atlasZoom <= 0.5"
             @click="zoomAtlasBy(-0.25)"
           >
@@ -318,14 +318,14 @@ function handleAtlasWheel(event: WheelEvent) {
           <button
             type="button"
             class="tavern-map-zoom-value"
-            aria-label="重置世界图缩放"
+            aria-label="Сбросить масштаб карты мира"
             @click="resetAtlasPan"
           >
             {{ atlasZoomLabel }}
           </button>
           <button
             type="button"
-            aria-label="放大世界图"
+            aria-label="Увеличить карту мира"
             :disabled="atlasZoom >= 4"
             @click="zoomAtlasBy(0.25)"
           >
@@ -337,7 +337,7 @@ function handleAtlasWheel(event: WheelEvent) {
           :viewBox="atlasViewBox"
           preserveAspectRatio="xMidYMid meet"
           role="img"
-          aria-label="世界图"
+          aria-label="Карта мира"
           @pointerdown="handleAtlasPointerDown"
           @pointermove="handleAtlasPointerMove"
           @pointerup="handleAtlasPointerEnd"
@@ -438,30 +438,30 @@ function handleAtlasWheel(event: WheelEvent) {
       >
         <header>
           <div>
-            <strong>{{ selectedLocation?.name || '地点' }}</strong>
+            <strong>{{ selectedLocation?.name || 'Место' }}</strong>
             <span>{{ selectedLocation?.key }}</span>
           </div>
-          <em>{{ selectedLocation?.status === 'visited' ? '已探索' : '已知' }}</em>
+          <em>{{ selectedLocation?.status === 'visited' ? 'Исследовано' : 'Известно' }}</em>
         </header>
         <p v-if="selectedLocation?.brief">
           {{ selectedLocation.brief }}
         </p>
         <dl>
           <div>
-            <dt>层级</dt>
+            <dt>Уровень</dt>
             <dd>{{ selectedLocation?.scale || '-' }}</dd>
           </div>
           <div>
-            <dt>上级</dt>
-            <dd>{{ selectedLocation?.parent ? (locationMap.get(selectedLocation.parent)?.name || selectedLocation.parent) : '顶级地点' }}</dd>
+            <dt>Родительское место</dt>
+            <dd>{{ selectedLocation?.parent ? (locationMap.get(selectedLocation.parent)?.name || selectedLocation.parent) : 'Место верхнего уровня' }}</dd>
           </div>
           <div>
-            <dt>场景图</dt>
+            <dt>Карта сцены</dt>
             <dd>{{ mapDocumentLabel(selectedLocation) }}</dd>
           </div>
           <div>
             <dt>Персонажи</dt>
-            <dd>{{ selectedActorLabels.length ? selectedActorLabels.join('、') : '无' }}</dd>
+            <dd>{{ selectedActorLabels.length ? selectedActorLabels.join(', ') : 'Нет' }}</dd>
           </div>
         </dl>
         <div
@@ -475,7 +475,7 @@ function handleAtlasWheel(event: WheelEvent) {
             {{ link.label || link.kind }} · {{ locationMap.get(link.from)?.name || link.from }} → {{ locationMap.get(link.to)?.name || link.to }}
           </span>
         </div>
-        <small v-if="latestPatchSummary">最近更新：{{ latestPatchSummary }}</small>
+        <small v-if="latestPatchSummary">Обновлено: {{ latestPatchSummary }}</small>
       </aside>
     </template>
   </section>

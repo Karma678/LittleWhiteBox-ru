@@ -24,9 +24,9 @@ const activeGame = computed(() => phone.bank.activeGame.value);
 const activeGameLabel = computed(() => {
     const game = activeGame.value;
     if (!game) {return '';}
-    if (game.kind === 'dice') {return '骰局吹牛';}
-    if (game.kind === 'push') {return '翻倍或收手';}
-    return '风险阶梯';
+    if (game.kind === 'dice') {return 'Блеф на костях';}
+    if (game.kind === 'push') {return 'Удвой или забери';}
+    return 'Лестница риска';
 });
 const blockedReason = computed(() => phone.bank.interactionBlockedReason.value);
 const busy = computed(() => !!phone.bank.busyAction.value);
@@ -37,8 +37,8 @@ const canAffordPush = computed(() => walletReady.value && walletBalance.value >=
 const canAffordLadder = computed(() => walletReady.value && walletBalance.value >= ladderBet.value);
 
 function wagerButtonLabel(readyLabel: string, affordable: boolean): string {
-    if (!walletReady.value) {return '余额读取中';}
-    return affordable ? readyLabel : '余额不足';
+    if (!walletReady.value) {return 'Читаем баланс…';}
+    return affordable ? readyLabel : 'Недостаточно средств';
 }
 
 function clampBet(value: number, meta: { min: number; max: number; step: number }): number {
@@ -89,7 +89,7 @@ async function startLadder() {
       v-if="phone.bank.loadError.value"
       class="tavern-bank-notice"
     >
-      <strong>牌桌暂时打不开</strong>
+      <strong>Стол пока не открывается</strong>
       <p>{{ phone.bank.loadError.value }}</p>
       <button
         type="button"
@@ -105,15 +105,15 @@ async function startLadder() {
         class="tavern-bank-floor-resume"
       >
         <div>
-          <small>牌局进行中</small>
+          <small>Игра идёт</small>
           <strong>{{ activeGameLabel }}</strong>
-          <p>同一时间只能有一桌。先回到牌桌把这局收尾，才能另起一局。</p>
+          <p>За одним столом можно играть только в одну игру. Сначала вернитесь к столу и завершите текущую, потом начинайте новую.</p>
         </div>
         <button
           type="button"
           @click="continueActiveGame"
         >
-          回到牌桌
+          Вернуться к столу
         </button>
       </section>
 
@@ -134,17 +134,17 @@ async function startLadder() {
             <span class="tavern-bank-art-die is-right"><i /><i /><i /><i /></span>
           </div>
           <header>
-            <h3>骰局吹牛</h3>
-            <span>庄家暗骰 · 赔率 {{ TAVERN_BANK_DICE_PAYOUT_LABEL }}</span>
+            <h3>Блеф на костях</h3>
+            <span>Скрытые кости дилера · выплата {{ TAVERN_BANK_DICE_PAYOUT_LABEL }}</span>
           </header>
-          <p>各持五枚暗骰，轮流叫注，觉得对方吹牛就开牌。1 点为百搭。</p>
+          <p>У каждого пять скрытых костей; по очереди называйте ставки, а если считаете, что соперник блефует, вскрывайте. 1 — джокер.</p>
           <div class="tavern-bank-floor-bet">
-            <span>注额</span>
+            <span>Ставка</span>
             <div class="tavern-bank-amount-field">
               <button
                 type="button"
                 :disabled="busy || !!activeGame"
-                aria-label="减少注额"
+                aria-label="Уменьшить ставку"
                 @click="nudgeDice(-TAVERN_BANK_DICE_BET_META.step)"
               >
                 -
@@ -153,13 +153,13 @@ async function startLadder() {
               <button
                 type="button"
                 :disabled="busy || !!activeGame"
-                aria-label="增加注额"
+                aria-label="Увеличить ставку"
                 @click="nudgeDice(TAVERN_BANK_DICE_BET_META.step)"
               >
                 +
               </button>
             </div>
-            <small>{{ TAVERN_BANK_DICE_BET_META.min }} ~ {{ TAVERN_BANK_DICE_BET_META.max }} 小白币</small>
+            <small>{{ TAVERN_BANK_DICE_BET_META.min }} ~ {{ TAVERN_BANK_DICE_BET_META.max }} 小白-монет</small>
           </div>
           <button
             type="button"
@@ -167,7 +167,7 @@ async function startLadder() {
             :disabled="busy || !!activeGame || !!blockedReason || !canAffordDice"
             @click="startDice"
           >
-            {{ wagerButtonLabel('开桌', canAffordDice) }}
+            {{ wagerButtonLabel('Открыть стол', canAffordDice) }}
           </button>
         </article>
 
@@ -181,14 +181,14 @@ async function startLadder() {
             <span class="tavern-bank-art-card is-bomb"><i /></span>
           </div>
           <header>
-            <h3>翻倍或收手</h3>
-            <span>固定 {{ TAVERN_BANK_PUSH_BET_META.bet }} 币入场</span>
+            <h3>Удвой или забери</h3>
+            <span>Вход: {{ TAVERN_BANK_PUSH_BET_META.bet }} монет</span>
           </header>
-          <p>牌堆里七金三雷，每翻一张金币就把彩池垫高。见好就收，翻到雷全没。</p>
+          <p>В колоде семь золотых карт и три бомбы: каждая золотая повышает банк. Забирайте вовремя — бомба обнулит всё.</p>
           <div class="tavern-bank-floor-bet is-fixed">
-            <span>注额</span>
+            <span>Ставка</span>
             <strong>{{ TAVERN_BANK_PUSH_BET_META.bet }}</strong>
-            <small>入场即锁定，翻牌途中不可加注</small>
+            <small>Вход фиксирован: во время открытия карт ставку не поднять</small>
           </div>
           <button
             type="button"
@@ -196,7 +196,7 @@ async function startLadder() {
             :disabled="busy || !!activeGame || !!blockedReason || !canAffordPush"
             @click="startPush"
           >
-            {{ wagerButtonLabel('入场', canAffordPush) }}
+            {{ wagerButtonLabel('Войти', canAffordPush) }}
           </button>
         </article>
 
@@ -213,17 +213,17 @@ async function startLadder() {
             <i />
           </div>
           <header>
-            <h3>风险阶梯</h3>
-            <span>{{ TAVERN_BANK_LADDER_BET_META.maxFloors }} 层 · 越高越险</span>
+            <h3>Лестница риска</h3>
+            <span>Уровней: {{ TAVERN_BANK_LADDER_BET_META.maxFloors }} · чем выше, тем опаснее</span>
           </header>
-          <p>每层三选一：稳健、进取、搏命。成功累积彩池，失败跌落清零，随时可落袋。</p>
+          <p>На каждом уровне три варианта: осмотрительный, дерзкий, отчаянный. Успех копит банк, провал обнуляет его; забрать можно в любой момент.</p>
           <div class="tavern-bank-floor-bet">
-            <span>注额</span>
+            <span>Ставка</span>
             <div class="tavern-bank-amount-field">
               <button
                 type="button"
                 :disabled="busy || !!activeGame"
-                aria-label="减少注额"
+                aria-label="Уменьшить ставку"
                 @click="nudgeLadder(-TAVERN_BANK_LADDER_BET_META.step)"
               >
                 -
@@ -232,13 +232,13 @@ async function startLadder() {
               <button
                 type="button"
                 :disabled="busy || !!activeGame"
-                aria-label="增加注额"
+                aria-label="Увеличить ставку"
                 @click="nudgeLadder(TAVERN_BANK_LADDER_BET_META.step)"
               >
                 +
               </button>
             </div>
-            <small>{{ TAVERN_BANK_LADDER_BET_META.min }} ~ {{ TAVERN_BANK_LADDER_BET_META.max }} 小白币</small>
+            <small>{{ TAVERN_BANK_LADDER_BET_META.min }} ~ {{ TAVERN_BANK_LADDER_BET_META.max }} 小白-монет</small>
           </div>
           <button
             type="button"
@@ -246,7 +246,7 @@ async function startLadder() {
             :disabled="busy || !!activeGame || !!blockedReason || !canAffordLadder"
             @click="startLadder"
           >
-            {{ wagerButtonLabel('起步', canAffordLadder) }}
+            {{ wagerButtonLabel('Начать подъём', canAffordLadder) }}
           </button>
         </article>
       </section>

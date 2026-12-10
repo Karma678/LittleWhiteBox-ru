@@ -92,12 +92,12 @@
         <div class="xb-frame-boot-core">
             <div class="xb-frame-boot-meter">
                 <span class="xb-frame-boot-percent">5%</span>
-                <span class="xb-frame-boot-stage">等待启动</span>
+                <span class="xb-frame-boot-stage">Ожидание запуска</span>
             </div>
             <div class="xb-frame-boot-bar" aria-hidden="true">
                 <div class="xb-frame-boot-fill"></div>
             </div>
-            <div class="xb-frame-boot-hint">首次加载需约30s</div>
+            <div class="xb-frame-boot-hint">Около 30 с при первом запуске</div>
         </div>
     </div>
     <script>
@@ -121,22 +121,22 @@
             if (progressHint) progressHint.textContent = message;
         };
         const startupStageLabels = {
-            startup: '等待启动',
-            loadTavernResources: '载入资源',
-            frameReady: '准备界面',
-            buildTavernContext: '读取上下文',
-            buildTavernFrameConfig: '整理配置',
-            loadFrameSettings: '读取设置',
-            buildChatPreset: '整理预设',
-            attachHostHeaders: '读取宿主信息',
-            frameConfigReady: '配置就绪',
-            sendInitialConfigToFrame: '同步配置',
-            applyHostPayload: '应用配置',
-            refreshPresets: '读取预设',
-            refreshSessions: '读取会话',
-            hydrateSessionWorkspace: '读取会话工作区',
-            loadSelectedSessionMessageWindow: '载入消息',
-            enterTavern: '进入酒馆',
+            startup: 'Ожидание запуска',
+            loadTavernResources: 'Загрузка ресурсов',
+            frameReady: 'Подготовка интерфейса',
+            buildTavernContext: 'Чтение контекста',
+            buildTavernFrameConfig: 'Сборка конфигурации',
+            loadFrameSettings: 'Чтение настроек',
+            buildChatPreset: 'Сборка пресета',
+            attachHostHeaders: 'Чтение данных хоста',
+            frameConfigReady: 'Конфигурация готова',
+            sendInitialConfigToFrame: 'Синхронизация конфигурации',
+            applyHostPayload: 'Применение конфигурации',
+            refreshPresets: 'Чтение пресетов',
+            refreshSessions: 'Чтение сессий',
+            hydrateSessionWorkspace: 'Чтение рабочей области сессии',
+            loadSelectedSessionMessageWindow: 'Загрузка сообщений',
+            enterTavern: 'Вход в таверну',
         };
         const applyStartupProgress = (payload = {}) => {
             const rawPercent = Number(payload.percent);
@@ -171,7 +171,7 @@
             revealTavernWhenReady();
             await loadBuildEntry('apps/tavern');
         }).catch(error => {
-            showStartupFailure('界面加载失败，请刷新重试');
+            showStartupFailure('Не удалось загрузить интерфейс. Обновите страницу и повторите попытку.');
             console.error(error);
         });
     </script>

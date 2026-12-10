@@ -40,7 +40,7 @@ export const COPY = {
     weapons: '职业', oaths: '难度与挑战', oathsLocked: '首次通关后开放挑战誓约', oathCount: (n: number) => `${n} 项誓约`,
     wardrobe: '时装与衣橱', wardrobeNote: '永久外观，不影响战斗能力', tryOn: '试穿', purchase: '购买', equip: '穿上', owned: '已拥有',
     rotate: '旋转预览', previewAction: '动作预览', nextRunOutfit: '已启程的远征保留原穿搭，新选择在下次启程生效。', buyOutfit: (name: string, price: number) => `花费 ${price} 小白币，永久拥有「${name}」？`,
-    coins: (n: number) => `${n} 小白币`, noCoins: '小白币不足', wardrobeBought: '已购买，可在衣橱穿上',
+    coins: (n: number) => `${n} 小白币`, noCoins: 'Недостаточно 小白-монет', wardrobeBought: '已购买，可在衣橱穿上',
     upgrade: (rank: number) => `强化至 ${rank} 阶`, rank: (rank: number) => `${rank} 阶`, newRelic: '新遗物',
     upgradeHint: '强化保留格子；下一章开放更高阶。', noOffers: '本次没有可选的遗物，可以继续前行。',
     supply: '购买补给', supplyDetail: (heal: number) => `恢复 ${heal} 生命`, normal: '普通远征',

@@ -23,8 +23,8 @@ const {
     updateDisplaySettingsPatch,
 } = settings;
 
-const currentUserLabel = computed(() => currentTavernUser.value?.name || '未选择 USER');
-const currentUserDescription = computed(() => currentTavernUser.value?.description || '聊天上下文会沿用这位 USER 的身份与头像。');
+const currentUserLabel = computed(() => currentTavernUser.value?.name || 'USER не выбран');
+const currentUserDescription = computed(() => currentTavernUser.value?.description || 'Контекст чата будет использовать личность и аватар этого USER.');
 const currentUserInitial = computed(() => currentTavernUser.value ? userCardInitial(currentTavernUser.value) : 'U');
 const selectedUserId = computed(() => currentTavernUser.value?.id || tavernUsers.value.find((user) => user.active)?.id || '');
 
@@ -51,9 +51,9 @@ function handleLoadBatchInput(value: string) {
 }
 
 const chatFontSizeLabels: Record<TavernChatFontSize, string> = {
-    small: '小',
+    small: 'Маленький',
     medium: 'Среднее',
-    large: '大',
+    large: 'Большой',
 };
 
 function selectChatFontSize(size: TavernChatFontSize) {
@@ -69,7 +69,7 @@ function selectChatFontSize(size: TavernChatFontSize) {
   >
     <div class="panel-head preset-page-head">
       <div>
-        <h2>基础设定</h2>
+        <h2>Базовые настройки</h2>
       </div>
     </div>
     <div
@@ -80,7 +80,7 @@ function selectChatFontSize(size: TavernChatFontSize) {
     </div>
     <div class="base-settings-scroll">
       <section class="base-settings-section">
-        <h3>USER身份切换</h3>
+        <h3>Переключение USER</h3>
         <select
           class="base-user-select"
           :value="selectedUserId"
@@ -91,7 +91,7 @@ function selectChatFontSize(size: TavernChatFontSize) {
             v-if="!tavernUsers.length"
             value=""
           >
-            {{ baseSettingsLoading ? '正在读取 USER 列表' : '没有可切换的 USER' }}
+            {{ baseSettingsLoading ? 'Чтение списка USER' : 'Нет USER для переключения' }}
           </option>
           <option
             v-for="user in tavernUsers"
@@ -118,11 +118,11 @@ function selectChatFontSize(size: TavernChatFontSize) {
       </section>
 
       <section class="base-settings-section">
-        <h3>楼层隐藏</h3>
+        <h3>Скрытие сообщений</h3>
         <div class="base-setting-row">
           <div>
-            <strong>显示楼层</strong>
-            <span>数字外楼层将隐藏</span>
+            <strong>Показывать сообщения</strong>
+            <span>Сообщения вне диапазона будут скрыты</span>
           </div>
           <input
             :value="displaySettings.hiddenOutsideCount"
@@ -136,8 +136,8 @@ function selectChatFontSize(size: TavernChatFontSize) {
         </div>
         <div class="base-setting-row">
           <div>
-            <strong>翻旧楼</strong>
-            <span>每次加载楼数</span>
+            <strong>Подгрузка старых сообщений</strong>
+            <span>Сообщений за загрузку</span>
           </div>
           <input
             :value="displaySettings.loadBatchSize"
@@ -152,15 +152,15 @@ function selectChatFontSize(size: TavernChatFontSize) {
       </section>
 
       <section class="base-settings-section">
-        <h3>字体</h3>
+        <h3>Шрифт</h3>
         <div class="base-setting-row base-setting-row--controller">
           <div>
-            <strong>聊天字体</strong>
-            <span>只影响聊天正文与输入框</span>
+            <strong>Шрифт чата</strong>
+            <span>Влияет только на текст чата и поле ввода</span>
           </div>
           <div
             class="xb-workspace-controller chat-font-size-controller"
-            aria-label="聊天字体"
+            aria-label="Шрифт чата"
           >
             <button
               v-for="size in TAVERN_CHAT_FONT_SIZES"
@@ -178,10 +178,10 @@ function selectChatFontSize(size: TavernChatFontSize) {
       </section>
 
       <section class="base-settings-section">
-        <h3>上下文管理</h3>
+        <h3>Управление контекстом</h3>
         <div class="base-context-block">
-          <strong>当前暂不支持调节</strong>
-          <p>超过 20 楼时触发压缩并保留最近 10 楼；删楼后窗口内不足 5 楼时，回退窗口补到 10 楼；窗口外记忆由契约中的记忆系统处理。</p>
+          <strong>Регулировка пока не поддерживается</strong>
+          <p>Когда сообщений больше 20, запускается сжатие и сохраняются последние 10; если после удаления сообщений в окне осталось меньше 5, окно расширяется до 10; память за пределами окна обрабатывает система памяти из контракта.</p>
         </div>
       </section>
     </div>

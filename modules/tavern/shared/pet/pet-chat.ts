@@ -144,20 +144,20 @@ function appetiteBand(state: TavernPetState): 'stuffed' | 'not-hungry' | 'peckis
 function hungerFeeling(state: TavernPetState): string {
     return {
         stuffed: '吃撑了，想慢慢消化',
-        'not-hungry': '不饿',
-        peckish: '有点饿',
+        'not-hungry': 'Не голоден',
+        peckish: 'Слегка голоден',
         hungry: '很饿，但还能自己待着',
     }[appetiteBand(state)];
 }
 
 function emotionFeeling(emotion: TavernPetEmotion): string {
     return {
-        calm: '平静',
+        calm: 'Спокойствие',
         happy: '高兴',
-        aggrieved: '委屈',
-        resentful: '记着气',
-        excited: '来劲',
-        bored: '没意思',
+        aggrieved: 'Обида',
+        resentful: 'Затаённая злоба',
+        excited: 'Азарт',
+        bored: 'Скука',
     }[emotion];
 }
 

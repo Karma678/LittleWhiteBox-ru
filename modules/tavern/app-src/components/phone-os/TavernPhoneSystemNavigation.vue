@@ -13,7 +13,7 @@ const emit = defineEmits<{
   <footer
     class="tavern-phone-system-navigation"
     :class="{ 'is-home': isHome }"
-    aria-label="手机系统导航"
+    aria-label="Навигация системы телефона"
   >
     <span
       class="tavern-phone-system-navigation-spacer"
@@ -23,7 +23,7 @@ const emit = defineEmits<{
       type="button"
       class="tavern-phone-home-control"
       :class="{ 'is-home': isHome }"
-      :aria-label="isHome ? '当前位于手机桌面' : '回到手机桌面'"
+      :aria-label="isHome ? 'Вы на рабочем столе телефона' : 'Вернуться на рабочий стол'"
       :aria-current="isHome ? 'page' : undefined"
       @click="emit('home')"
     >
@@ -39,8 +39,8 @@ const emit = defineEmits<{
     <button
       type="button"
       class="tavern-phone-dismiss-control"
-      aria-label="收起手机"
-      title="收起手机"
+      aria-label="Свернуть телефон"
+      title="Свернуть телефон"
       @click="emit('close')"
     >
       <svg

@@ -614,9 +614,9 @@ async function runTavernPetPlayerMutation(
 function upkeepPayment(actionId: string, sourceId: 'lure' | TavernPetGiftId): TavernPetPaymentSpec {
     const amount = TAVERN_PET_INTERACTION_COSTS[sourceId];
     const labels: Readonly<Record<'lure' | TavernPetGiftId, { title: string; note: string }>> = {
-        lure: { title: '放下住户食物', note: '在暗室角落放下一点食物。' },
-        feed: { title: '给住户食物', note: '给暗室里的住户一份食物。' },
-        toy: { title: '给住户玩具', note: '给暗室里的住户一个玩具。' },
+        lure: { title: 'Оставить еду обитателю', note: 'Оставить немного еды в углу тёмной комнаты.' },
+        feed: { title: 'Дать обитателю еду', note: 'Дать обитателю тёмной комнаты еду.' },
+        toy: { title: 'Дать обитателю игрушку', note: 'Дать обитателю тёмной комнаты игрушку.' },
     };
     return {
         idempotencyKey: sourceId === 'lure' ? `pet:lure:${actionId}` : `pet:gift:${actionId}`,

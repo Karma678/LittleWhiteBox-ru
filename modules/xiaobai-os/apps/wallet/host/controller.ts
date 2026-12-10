@@ -24,8 +24,8 @@ const WALLET_SOURCE_LABELS: Readonly<Record<string, string>> = Object.freeze({
     economy: '小白OS',
     game: '游戏',
     tasks: 'Задача',
-    bank: '银行',
-    shop: '商店',
+    bank: 'Банк',
+    shop: 'Магазин',
     dice: 'Dice',
     learning: '语伴',
 });
@@ -127,7 +127,7 @@ export function createWalletController({
     function buildState(activationId: string): WalletClientState {
         const next: WalletClientState = {
             activationId,
-            currency: '小白币',
+            currency: '小白-монет',
             balance: economy.getPlayerBalance(),
             transactionCount: economy.getTransactionCount(),
             ...projectPage(economy.listTransactions({ limit: WALLET_PAGE_SIZE })),

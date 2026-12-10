@@ -21,7 +21,7 @@ export const MAP_BROWSE_COPY = {
 } as const;
 export const MAP_NAV_COPY = {
     loading: '正在打开地图…',
-    viewLabel: '地图视图', trailLabel: '当前查看位置',
+    viewLabel: 'Вид карты', trailLabel: '当前查看位置',
     unknownRegion: '所属地区待确认', unknownRegionHint: '地图还没有记录当前位置所属的地区。',
     regionMap: '查看地区地图', sceneMap: '查看场景图',
     cancel: 'Отмена', filters: '到访筛选', searchHint: '试试其他名称或筛选条件。',

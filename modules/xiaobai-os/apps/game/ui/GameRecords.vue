@@ -28,7 +28,7 @@ function formatTime(value: number): string {
     <section class="game-records" aria-labelledby="game-records-title">
         <header class="game-section-heading">
             <div>
-                <h2 id="game-records-title">记录</h2>
+                <h2 id="game-records-title">Журнал</h2>
             </div>
             <small>{{ total }} 局</small>
         </header>

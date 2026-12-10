@@ -8,10 +8,10 @@ import type {
 export const TAVERN_PET_REBUFF_FACE = '(￣ヘ￣)';
 
 const MILESTONE_LABELS = Object.freeze({
-    arrival: '它来了',
-    hatch: '破壳',
-    adulthood: '长成',
-    repattern: '变了模样',
+    arrival: 'Оно появилось',
+    hatch: 'Вылупление',
+    adulthood: 'Выросло',
+    repattern: 'Сменило облик',
 });
 
 export interface TavernPetJournalRow {
@@ -38,12 +38,12 @@ function journalText(entry: TavernPetJournalRecord): string {
 
 function journalLabel(entry: TavernPetJournalRecord): string {
     const { detail } = entry;
-    if (detail.kind === 'chat') {return '它回应了';}
-    if (detail.kind === 'moment') {return detail.choiceId === 'skip' ? '它收回了心事' : '相处片段';}
+    if (detail.kind === 'chat') {return 'Оно ответило';}
+    if (detail.kind === 'moment') {return detail.choiceId === 'skip' ? 'Оно оставило это при себе' : 'Момент вместе';}
     if (detail.kind === 'milestone') {return MILESTONE_LABELS[detail.milestoneId];}
-    if (entry.coinDelta > 0) {return `带回 ${entry.coinDelta} 小白币`;}
-    if (entry.coinDelta < 0) {return `拿走 ${Math.abs(entry.coinDelta)} 小白币`;}
-    return '留下痕迹';
+    if (entry.coinDelta > 0) {return `Принесло ${entry.coinDelta} 小白-монет`;}
+    if (entry.coinDelta < 0) {return `Забрало ${Math.abs(entry.coinDelta)} 小白-монет`;}
+    return 'Оставило след';
 }
 
 function timeLabel(createdAt: number): string {
@@ -65,17 +65,17 @@ export function projectTavernPetJournalRows(journal: readonly TavernPetJournalRe
 }
 
 export function tavernPetStageText(view: TavernPetView): string {
-    if (view.existence === 'undiscovered') {return '这里什么都没有。\n……角落里好像有什么动了一下。';}
+    if (view.existence === 'undiscovered') {return 'Здесь ничего нет.\n…в углу будто что-то шевельнулось.';}
     if (view.latestUtterance?.text) {return view.latestUtterance.text;}
-    if (view.phase === 'egg') {return '蛋壳里面轻轻响了一下。';}
-    return view.phaseProgressLabel || '它正在过自己的日子。';
+    if (view.phase === 'egg') {return 'Внутри скорлупы тихо что-то стукнуло.';}
+    return view.phaseProgressLabel || 'Оно живёт своей жизнью.';
 }
 
 export function tavernPetReadableState(view: TavernPetView): string {
-    if (view.existence === 'undiscovered') {return '暗室里还没有住户。';}
-    const phase = view.phase === 'egg' ? '蛋'
-        : view.phase === 'juvenile' ? '幼体'
-            : view.persona?.displayName || '成年形态';
+    if (view.existence === 'undiscovered') {return 'В тёмной комнате пока нет обитателя.';}
+    const phase = view.phase === 'egg' ? 'Яйцо'
+        : view.phase === 'juvenile' ? 'Детёныш'
+            : view.persona?.displayName || 'Взрослая форма';
     return [view.displayName, phase, view.appetiteLabel || '', view.emotionLabel || ''].filter(Boolean).join('，');
 }
 

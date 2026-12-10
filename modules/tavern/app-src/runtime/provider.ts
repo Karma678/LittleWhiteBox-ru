@@ -4,7 +4,7 @@ import { getProviderLabel } from '../../../agent-core/provider-resolution.js';
 import { vertexConfigFields, type normalizeVertexConfig } from '../../../agent-core/vertex-config.js';
 
 export type XbTavernProviderRole = 'main' | 'delegate';
-export const TAVERN_DELEGATE_REQUIRED_MESSAGE = '请先配置分身模型。';
+export const TAVERN_DELEGATE_REQUIRED_MESSAGE = 'Сначала настройте модель-делегата.';
 
 export interface XbTavernProviderResolveOptions {
     role?: XbTavernProviderRole;
@@ -71,7 +71,7 @@ export function resolveXbTavernProviderConfig(
             },
             readiness: {
                 ok: false,
-                missing: ['分身模型'],
+                missing: ['Модель-делегат'],
                 message: TAVERN_DELEGATE_REQUIRED_MESSAGE,
             },
         };
@@ -87,9 +87,9 @@ export function resolveXbTavernProviderConfig(
     if (!model) {missing.push('Модель');}
     const message = missing.length
         ? role === 'delegate'
-            ? `请先在 API 配置里配置分身模型：缺少 ${missing.join('、')}`
-            : `请先在 API 配置里选择模型：缺少 ${missing.join('、')}`
-        : 'API 配置可用';
+            ? `Сначала настройте модель-делегата в конфигурации API: не хватает ${missing.join('、')}`
+            : `Сначала выберите модель в конфигурации API: не хватает ${missing.join('、')}`
+        : 'Конфигурация API доступна';
     return {
         currentPresetName: String(providerConfig.currentPresetName || ''),
         provider,

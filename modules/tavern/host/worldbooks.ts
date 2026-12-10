@@ -577,7 +577,7 @@ function syncWorldbookOriginalDataEntry(
 
 function previewEntryName(entry: Record<string, unknown>, index: number): string {
     return normalizeText(entry.comment)
-        || `条目 ${index + 1}`;
+        || `Запись ${index + 1}`;
 }
 
 function readHistoryMessages(context: XbTavernContext = {}): XbTavernHistoryMessage[] {
@@ -1005,7 +1005,7 @@ async function prepareCharacterEditorForWorldbookBinding(nativeCharacterId: stri
     const normalizedId = normalizeIdText(nativeCharacterId);
     const numericId = Number(normalizedId);
     if (!Number.isInteger(numericId) || numericId < 0 || !Object.keys(getCharacterRecordById(normalizedId)).length) {
-        throw new Error('当前角色未找到，无法绑定世界书。');
+        throw new Error('Текущий персонаж не найден — нельзя привязать лорбук.');
     }
     select_selected_character(String(numericId), { switchMenu: false });
     await Promise.resolve();
@@ -1124,7 +1124,7 @@ async function bindCharacterWorldbookThroughEditor(nativeCharacterId: string, na
     }
     const state = await readCharacterWorldbookState(nativeCharacterId);
     if (state.boundWorldbookName !== name || state.boundExists !== true) {
-        throw new Error(`角色世界书绑定未保存成功：${name}`);
+        throw new Error(`Не удалось сохранить привязку лорбука персонажа: ${name}`);
     }
     return state;
 }
@@ -1237,11 +1237,11 @@ export async function getTavernWorldbookPreview(input: unknown = {}): Promise<Ta
         const payload = asRecord(input);
         const name = normalizeText(payload.name);
         if (!name) {
-            throw new Error('缺少世界书名称。');
+            throw new Error('Нет названия лорбука.');
         }
         const names = await ensureWorldbookNames();
         if (!names.includes(name)) {
-            throw new Error(`找不到世界书：${name}`);
+            throw new Error(`Лорбук не найден: ${name}`);
         }
         const data = await loadWorldInfo(name);
         const entries = readWorldbookEntries(data);
@@ -1292,19 +1292,19 @@ export async function getTavernWorldbookEntry(input: unknown = {}): Promise<Tave
         const name = normalizeText(payload.name || payload.worldbookName);
         const uid = normalizeIdText(payload.uid);
         if (!name) {
-            throw new Error('缺少世界书名称。');
+            throw new Error('Нет названия лорбука.');
         }
         if (!uid) {
-            throw new Error('缺少世界书条目 UID。');
+            throw new Error('Нет UID записи лорбука.');
         }
         const names = await ensureWorldbookNames();
         if (!names.includes(name)) {
-            throw new Error(`找不到世界书：${name}`);
+            throw new Error(`Лорбук не найден: ${name}`);
         }
         const data = await loadWorldInfo(name);
         const slot = findWorldbookEntrySlot(data, uid);
         if (!slot) {
-            throw new Error(`找不到世界书条目：${uid}`);
+            throw new Error(`Запись лорбука не найдена: ${uid}`);
         }
         return buildWorldbookEntryDraft(name, slot);
     });
@@ -1318,26 +1318,26 @@ export async function saveTavernWorldbookEntry(input: unknown = {}): Promise<Tav
         const entryHash = normalizeText(payload.entryHash || payload.revision);
         const draft = asRecord(payload.draft || payload.entry || payload);
         if (!name) {
-            throw new Error('缺少世界书名称。');
+            throw new Error('Нет названия лорбука.');
         }
         if (!uid) {
-            throw new Error('缺少世界书条目 UID。');
+            throw new Error('Нет UID записи лорбука.');
         }
         if (!entryHash) {
-            throw new Error('缺少世界书条目版本，请重新读取后再保存。');
+            throw new Error('Нет версии записи лорбука. Прочитайте заново и сохраните.');
         }
         const names = await ensureWorldbookNames();
         if (!names.includes(name)) {
-            throw new Error(`找不到世界书：${name}`);
+            throw new Error(`Лорбук не найден: ${name}`);
         }
         const data = await loadWorldInfo(name);
         const slot = findWorldbookEntrySlot(data, uid);
         if (!slot) {
-            throw new Error(`找不到世界书条目：${uid}`);
+            throw new Error(`Запись лорбука не найдена: ${uid}`);
         }
         const currentHash = buildWorldbookEntryHash(slot.entry);
         if (currentHash !== entryHash) {
-            throw new Error('这个世界书条目已经在酒馆里被修改，请重新读取后再保存。');
+            throw new Error('Эта запись лорбука уже изменена в SillyTavern. Прочитайте заново и сохраните.');
         }
         patchWorldbookEntry(slot.entry, draft);
         syncWorldbookOriginalDataEntry(asRecord(data), uid, slot.entry);
@@ -1395,10 +1395,10 @@ export async function bindTavernCharacterWorldbook(input: unknown = {}): Promise
         const state = await readCharacterWorldbookState(nativeCharacterId);
         const name = normalizeText(payload.name);
         if (!name) {
-            throw new Error('缺少要绑定的世界书名称。');
+            throw new Error('Нет названия лорбука для привязки.');
         }
         if (!state.worldbookOptions.includes(name)) {
-            throw new Error(`找不到世界书：${name}`);
+            throw new Error(`Лорбук не найден: ${name}`);
         }
         return bindCharacterWorldbookThroughEditor(nativeCharacterId, name);
     });

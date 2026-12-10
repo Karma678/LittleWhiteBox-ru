@@ -51,10 +51,10 @@ function closeFromBackdrop(event: MouseEvent): void {
       >
         <small>GOODBYE / GLOBAL</small>
         <h3 id="tavern-pet-leave-title">
-          让它离开？
+          Отпустить?
         </h3>
         <p id="tavern-pet-leave-copy">
-          它的身份、成长、窝、聊天和所有痕迹都会被清空；任何会话都不会再看见它。已经花掉的小白币不会退回。
+          Личность, стадия роста, логово, переписка и все следы будут стёрты; ни одна сессия больше не увидит питомца. Потраченные 小白-монеты не вернутся.
         </p>
         <p
           v-if="error"
@@ -69,7 +69,7 @@ function closeFromBackdrop(event: MouseEvent): void {
             :disabled="busy"
             @click="requestClose"
           >
-            留下它
+            Оставить
           </button>
           <button
             ref="confirmRef"
@@ -78,7 +78,7 @@ function closeFromBackdrop(event: MouseEvent): void {
             :disabled="busy"
             @click="emit('confirm')"
           >
-            {{ busy ? '正在离开…' : '确认让它离开' }}
+            {{ busy ? 'Уходит…' : 'Подтвердить уход' }}
           </button>
         </div>
       </section>

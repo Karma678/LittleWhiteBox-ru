@@ -23,7 +23,7 @@ const emit = defineEmits<{
         <h3>{{ row.item.name }}</h3>
       </div>
       <strong class="tavern-shop-price">
-        <i aria-hidden="true">币</i>{{ row.item.price }}
+        <i aria-hidden="true">монет</i>{{ row.item.price }}
       </strong>
     </header>
     <p>{{ row.item.description }}</p>
@@ -32,10 +32,10 @@ const emit = defineEmits<{
       <button
         type="button"
         :disabled="!!blockedReason || busy"
-        :title="blockedReason || `购买${row.item.name}`"
+        :title="blockedReason || `Купить ${row.item.name}`"
         @click="emit('purchase', row)"
       >
-        {{ busy ? '购买中' : row.purchaseLimitReached ? '已拥有' : '购买' }}
+        {{ busy ? 'Покупка…' : row.purchaseLimitReached ? 'Уже есть' : 'Купить' }}
       </button>
     </footer>
     <small

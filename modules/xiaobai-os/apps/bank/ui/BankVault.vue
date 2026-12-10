@@ -12,7 +12,7 @@ defineEmits<{ navigate: [page: BankPage]; settle: [] }>();
             <BankProductIcon kind="check" /><span>{{ claimableCount }} 笔已到期</span><strong>全部领取</strong><BankProductIcon kind="next" />
         </button>
         <div class="bank-vault-portals">
-            <button type="button" class="bank-portal" @click="$emit('navigate', 'deposits')"><span class="bank-portal-mark"><BankProductIcon kind="deposit" /></span><span><strong>定期存单</strong><small>固定收益</small></span><BankProductIcon kind="next" /></button>
+            <button type="button" class="bank-portal" @click="$emit('navigate', 'deposits')"><span class="bank-portal-mark"><BankProductIcon kind="deposit" /></span><span><strong>Срочный вклад</strong><small>固定收益</small></span><BankProductIcon kind="next" /></button>
             <button type="button" class="bank-portal is-fund" @click="$emit('navigate', 'funds')"><span class="bank-portal-mark"><BankProductIcon kind="fund" /></span><span><strong>浮动理财</strong><small>收益浮动，可能损失本金</small></span><BankProductIcon kind="next" /></button>
         </div>
         <details class="bank-timing"><summary>计期与兑付</summary><p>当前第 {{ currentTurn }} 回合。每完成一条剧情回复推进一回合。到期资产可手动领取，也会随下一次银行交易一并结算至钱包。</p></details>

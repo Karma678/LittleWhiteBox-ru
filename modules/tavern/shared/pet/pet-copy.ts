@@ -24,27 +24,27 @@ const PET_TEMPLATE_SLOT_PATTERN = /\[\[([a-zA-Z][a-zA-Z0-9]*)\]\]/gu;
 const PET_TEMPLATE_SLOTS = new Set(['displayName', 'amount', 'curio', 'targetName', 'personaName']);
 const PET_INTERFERENCE_FORBIDDEN_TERMS = ['宠物', '实验体', '手机生物', '缸中之脑', '玩家饲养'];
 const PET_SELF_MEMORY_FORBIDDEN_TERMS = [
-    '玩家', '余额', '账户', '钱包', '概率', '数值', '统计', 'Система', '阶段', 'События', '冷却', '设定',
+    '玩家', '余额', '账户', 'Кошелёк', '概率', '数值', '统计', 'Система', '阶段', 'События', 'Кулдаун', '设定',
 ];
 
 export const TAVERN_PET_CURIOS: Readonly<Record<TavernPetCurioId, TavernPetCurioSpec>> = Object.freeze({
     'bottle-cap': Object.freeze({
-        id: 'bottle-cap', label: '瓶盖', description: '边缘被咬出了一圈小齿印。', sourceEventId: 'bring-curio',
+        id: 'bottle-cap', label: 'Крышка', description: 'По краю — круг следов от зубов.', sourceEventId: 'bring-curio',
     }),
     'glass-bead': Object.freeze({
-        id: 'glass-bead', label: '玻璃珠', description: '对着暗处看，里面像有一粒很远的光。', sourceEventId: 'bring-curio',
+        id: 'glass-bead', label: 'Стеклянный шарик', description: 'Если смотреть в темноту, внутри будто далёкая искорка.', sourceEventId: 'bring-curio',
     }),
     'paper-star': Object.freeze({
-        id: 'paper-star', label: '纸星星', description: '折得很差，但每一道折痕都很认真。', sourceEventId: 'bring-curio',
+        id: 'paper-star', label: 'Бумажная звезда', description: 'Сложена криво, но каждая складка сделана старательно.', sourceEventId: 'bring-curio',
     }),
     'rusted-key': Object.freeze({
-        id: 'rusted-key', label: '锈钥匙', description: '打不开这里的任何东西。它还是收着。', sourceEventId: 'bring-curio',
+        id: 'rusted-key', label: 'Ржавый ключ', description: 'Не открывает здесь ничего. Но оно всё равно его хранит.', sourceEventId: 'bring-curio',
     }),
     'old-ticket': Object.freeze({
-        id: 'old-ticket', label: '旧车票', description: '起点和终点都被啃掉了。', sourceEventId: 'bring-curio',
+        id: 'old-ticket', label: 'Старый билет', description: 'Начало и конец пути сгрызены.', sourceEventId: 'bring-curio',
     }),
     'dry-flower': Object.freeze({
-        id: 'dry-flower', label: '干花', description: '已经没有香味，花瓣却一片没少。', sourceEventId: 'leave-dry-flower',
+        id: 'dry-flower', label: 'Засушенный цветок', description: 'Запаха уже нет, но ни один лепесток не потерялся.', sourceEventId: 'leave-dry-flower',
     }),
 });
 
@@ -69,29 +69,29 @@ export interface TavernPetMomentCopy {
 export const TAVERN_PET_MOMENT_COPY: Readonly<Record<TavernPetMomentId, TavernPetMomentCopy>> = Object.freeze({
     'glass-hand': Object.freeze({
         trait: 'closeness',
-        prompt: '它往玻璃边挪了一点，又停住。',
+        prompt: 'Оно пододвинулось к стеклу и снова замерло.',
         options: Object.freeze([
-            Object.freeze({ id: 'touch-glass', label: '把手贴在玻璃上', traitDelta: 12, memory: '你把手贴在玻璃上。我也贴了一会儿。', journalText: '你把手贴在玻璃上。它隔着玻璃停了一会儿。' }),
-            Object.freeze({ id: 'wait-nearby', label: '坐在原处等它', traitDelta: -12, memory: '你没有叫我过去。你在原处等。', journalText: '你没有催它，只在原处等了一会儿。' }),
-            Object.freeze({ id: 'leave-space', label: '先不打扰', traitDelta: 0, memory: '那天玻璃边很安静。', journalText: '玻璃边安静了一会儿。它没有再往前。' }),
+            Object.freeze({ id: 'touch-glass', label: 'Прижаться ладонью к стеклу', traitDelta: 12, memory: '你把手贴在玻璃上。我也贴了一会儿。', journalText: 'Вы прижимаете ладонь к стеклу. Оно замирает по ту сторону.' }),
+            Object.freeze({ id: 'wait-nearby', label: 'Ждать на месте', traitDelta: -12, memory: '你没有叫我过去。你在原处等。', journalText: 'Вы не торопите его и ждёте на прежнем месте.' }),
+            Object.freeze({ id: 'leave-space', label: 'Не мешать', traitDelta: 0, memory: '那天玻璃边很安静。', journalText: 'У стекла ненадолго становится тихо. Оно больше не приближается.' }),
         ]),
     }),
     'bottle-cap': Object.freeze({
         trait: 'sharing',
-        prompt: '它叼回一个瓶盖，死死压在身下。',
+        prompt: 'Оно притащило крышку и крепко прижало её к себе.',
         options: Object.freeze([
-            Object.freeze({ id: 'roll-together', label: '和它一起滚着玩', traitDelta: 12, memory: '你和我把瓶盖滚来滚去。', journalText: '你陪它把瓶盖滚来滚去，它追得很认真。' }),
-            Object.freeze({ id: 'keep-it', label: '让它收进窝里', traitDelta: -12, memory: '你让我把瓶盖压在窝底。', journalText: '你让它把瓶盖压进窝底，它松开了一点爪子。' }),
-            Object.freeze({ id: 'look-away', label: '假装没看见', traitDelta: 0, memory: '我压着瓶盖。你没有来拿。', journalText: '它压着瓶盖。你假装没有看见。' }),
+            Object.freeze({ id: 'roll-together', label: 'Покатать крышку вместе с ним', traitDelta: 12, memory: '你和我把瓶盖滚来滚去。', journalText: 'Вы катаете с ним крышку туда-сюда, и оно старательно гоняется за ней.' }),
+            Object.freeze({ id: 'keep-it', label: 'Пусть заберёт в гнездо', traitDelta: -12, memory: '你让我把瓶盖压在窝底。', journalText: 'Вы позволяете ему убрать крышку на дно гнезда, и оно чуть ослабляет хватку.' }),
+            Object.freeze({ id: 'look-away', label: 'Не обращать внимания', traitDelta: 0, memory: '我压着瓶盖。你没有来拿。', journalText: 'Оно прижимает крышку к себе. Вы делаете вид, что не замечаете.' }),
         ]),
     }),
     'quiet-corner': Object.freeze({
         trait: 'tempo',
-        prompt: '它在最暗的角落里发出一点很轻的响动，又不继续了。',
+        prompt: 'В самом тёмном углу тихо что-то шуршит и тут же стихает.',
         options: Object.freeze([
-            Object.freeze({ id: 'tap-back', label: '轻轻敲两下玻璃', traitDelta: 12, memory: '你敲了两下。我又敲回去。', journalText: '你轻轻敲了两下玻璃，暗处也回了两下。' }),
-            Object.freeze({ id: 'leave-a-light', label: '留一盏小光等着', traitDelta: -12, memory: '你留着一点光。我们没有说话。', journalText: '你留了一点小光，暗处没有再响。' }),
-            Object.freeze({ id: 'let-it-be', label: '让它自己待着', traitDelta: 0, memory: '那个角落自己响了一会儿。', journalText: '那个角落自己响了一会儿，后来又安静了。' }),
+            Object.freeze({ id: 'tap-back', label: 'Тихонько стукнуть по стеклу дважды', traitDelta: 12, memory: '你敲了两下。我又敲回去。', journalText: 'Вы тихонько стучите по стеклу дважды, и темнота отвечает двумя ударами.' }),
+            Object.freeze({ id: 'leave-a-light', label: 'Оставить огонёк и ждать', traitDelta: -12, memory: '你留着一点光。我们没有说话。', journalText: 'Вы оставляете немного света, и в темноте больше ничего не звучит.' }),
+            Object.freeze({ id: 'let-it-be', label: 'Оставить его одного', traitDelta: 0, memory: '那个角落自己响了一会儿。', journalText: 'Угол ненадолго оживает, а потом снова затихает.' }),
         ]),
     }),
 });
@@ -103,68 +103,68 @@ interface TavernPetEventCopy {
 }
 
 export const TAVERN_PET_EVENT_COPY: Readonly<Record<Exclude<TavernPetEventId, TavernPetMilestoneId>, TavernPetEventCopy>> = Object.freeze({
-    'watch-cursor': { renderedText: '它蹲在光标旁边，盯着那根一闪一闪的竖线。', motion: 'stare' },
-    'sleep-on-status': { renderedText: '它把状态栏当成枕头，睡得很没有边界感。', motion: 'none' },
-    'count-wallet': { renderedText: '它隔着屏幕数你的钱。数到一半，又从头开始。', motion: 'stare' },
-    'mimic-typing': { renderedText: '你没碰键盘。输入框里却自己多了三个点。', motion: 'none' },
-    'hum-static': { renderedText: '扬声器里漏出很轻的电流声。它跟着哼了两下。', motion: 'bounce' },
-    'guard-curios': { renderedText: '它把窝里的东西挨个挪了一遍，确认什么都没少。', motion: 'turn-away' },
-    'stare-at-door': { renderedText: '它朝页面外面看了很久，像是在等一个不会出现的东西。', motion: 'stare' },
-    'fake-alert': { renderedText: '屏幕闪了一下：没有新消息。它看起来很满意。', motion: 'shake' },
+    'watch-cursor': { renderedText: 'Оно сидит у курсора и смотрит на мигающую вертикальную черту.', motion: 'stare' },
+    'sleep-on-status': { renderedText: 'Оно уснуло, положив голову на строку состояния, и совсем не стесняется.', motion: 'none' },
+    'count-wallet': { renderedText: 'Оно считает ваши деньги сквозь экран. Сбивается на середине и начинает заново.', motion: 'stare' },
+    'mimic-typing': { renderedText: 'Вы не трогаете клавиатуру, а в поле ввода само появляется три точки.', motion: 'none' },
+    'hum-static': { renderedText: 'Из динамика доносится тихое потрескивание. Оно подпевает.', motion: 'bounce' },
+    'guard-curios': { renderedText: 'Оно перекладывает всё в гнезде по очереди и проверяет, что ничего не пропало.', motion: 'turn-away' },
+    'stare-at-door': { renderedText: 'Оно долго смотрит за пределы страницы, будто ждёт то, что не появится.', motion: 'stare' },
+    'fake-alert': { renderedText: 'Экран мигает: новых сообщений нет. Оно выглядит довольным.', motion: 'shake' },
     'steal-small': {
-        renderedText: '它把 [[amount]] 枚小白币拖进了看不见的角落。',
+        renderedText: 'Оно утащило [[amount]] 小白-монет в невидимый угол.',
         motion: 'hide',
-        notificationText: '[[displayName]] 拿走了 [[amount]] 枚小白币。',
+        notificationText: '[[displayName]] забирает [[amount]] 小白-монет.',
     },
     'steal-large': {
-        renderedText: '钱包轻了一截。它坐在远处，假装这和自己没有关系。',
+        renderedText: 'Кошелёк стал легче. Оно сидит в стороне и делает вид, что ни при чём.',
         motion: 'turn-away',
-        notificationText: '[[displayName]] 拿走了 [[amount]] 枚小白币。',
+        notificationText: '[[displayName]] забирает [[amount]] 小白-монет.',
     },
     'hoard-coins': {
-        renderedText: '它把 10 枚小白币压进窝底，还在上面认真踩了两脚。',
+        renderedText: 'Оно закапывает 10 小白-монет на дно гнезда и старательно притаптывает.',
         motion: 'hide',
-        notificationText: '[[displayName]] 藏起了 10 枚小白币。',
+        notificationText: '[[displayName]] прячет 10 小白-монет.',
     },
-    'spam-dots': { renderedText: '页面上冒出一串省略号。它拒绝解释。', motion: 'shake' },
-    'bite-notification': { renderedText: '一条通知刚露头就缺了个角，随后缩了回去。', motion: 'shake' },
-    'scratch-glass': { renderedText: '屏幕里面传来三声很轻的刮擦。玻璃外面什么都没有。', motion: 'shake' },
-    'hide-in-corner': { renderedText: '它缩进最暗的角落，只留下一点不合作的轮廓。', motion: 'hide' },
-    'beg-for-food': { renderedText: '它把空碗推到页面正中间，然后坐在旁边看你。', motion: 'approach' },
+    'spam-dots': { renderedText: 'На странице появляется вереница многоточий. Оно отказывается объясняться.', motion: 'shake' },
+    'bite-notification': { renderedText: 'Уведомление только появляется — и тут же лишается угла, а потом прячется обратно.', motion: 'shake' },
+    'scratch-glass': { renderedText: 'Из-за экрана доносятся три тихих царапанья. По ту сторону стекла — ничего.', motion: 'shake' },
+    'hide-in-corner': { renderedText: 'Оно сжимается в самом тёмном углу, оставляя лишь непокорный силуэт.', motion: 'hide' },
+    'beg-for-food': { renderedText: 'Оно выдвигает пустую миску в центр страницы и садится рядом, глядя на вас.', motion: 'approach' },
     'find-coins': {
-        renderedText: '它从不知道哪里叼回 [[amount]] 枚小白币，推到你面前。',
+        renderedText: 'Оно приносит откуда-то [[amount]] 小白-монет и подталкивает их к вам.',
         motion: 'approach',
-        notificationText: '[[displayName]] 带回了 [[amount]] 枚小白币。',
+        notificationText: '[[displayName]] приносит [[amount]] 小白-монет.',
     },
     'offer-treasure': {
-        renderedText: '它郑重其事地放下 [[amount]] 枚小白币，像在完成一笔大交易。',
+        renderedText: 'Оно торжественно выкладывает [[amount]] 小白-монет, словно заключает крупную сделку.',
         motion: 'approach',
-        notificationText: '[[displayName]] 给了你 [[amount]] 枚小白币。',
+        notificationText: '[[displayName]] даёт вам [[amount]] 小白-монет.',
     },
     'bring-curio': {
-        renderedText: '它带回一件东西：[[curio]]。看样子不打算说明来路。',
+        renderedText: 'Оно приносит одну вещь: [[curio]]. И, похоже, не собирается рассказывать, откуда она.',
         motion: 'approach',
-        notificationText: '[[displayName]] 带回了「[[curio]]」。',
+        notificationText: '[[displayName]] приносит «[[curio]]».',
     },
     'return-cache': {
-        renderedText: '它从窝底拨回 [[amount]] 枚小白币。动作很慢，态度也很勉强。',
+        renderedText: 'Оно выгребает из-под гнезда [[amount]] 小白-монет. Медленно и очень неохотно.',
         motion: 'turn-away',
-        notificationText: '[[displayName]] 还回了 [[amount]] 枚小白币。',
+        notificationText: '[[displayName]] возвращает [[amount]] 小白-монет.',
     },
     'pocket-change': {
-        renderedText: '它在你刚花过钱的地方转了一圈，捡回 [[amount]] 枚小白币。',
+        renderedText: 'Оно обходит место, где вы только что тратили деньги, и подбирает [[amount]] 小白-монет.',
         motion: 'approach',
-        notificationText: '[[displayName]] 捡回了 [[amount]] 枚小白币。',
+        notificationText: '[[displayName]] подбирает [[amount]] 小白-монет.',
     },
     'leave-dry-flower': {
-        renderedText: '它在窝边放下一朵干花。花已经没有香味，花瓣却一片没少。',
+        renderedText: 'Оно кладёт у гнезда засушенный цветок. Запаха уже нет, но ни один лепесток не потерялся.',
         motion: 'approach',
-        notificationText: '[[displayName]] 带回了「干花」。',
+        notificationText: '[[displayName]] приносит «Засушенный цветок».',
     },
-    'nibble-sleeve': { renderedText: '它回来以后一直在嚼空气，像是刚干了什么。', motion: 'turn-away' },
-    'tip-over-cup': { renderedText: '它面前留着一道浅浅的圆印。你看过去时，它慢慢把脸转开。', motion: 'turn-away' },
-    'avert-mishap': { renderedText: '它今天异常安静，像是偷偷把什么推回了原位。', motion: 'stare' },
-    'brief-glimpse': { renderedText: '它身上沾着一点不属于这个房间的灰。', motion: 'stare' },
+    'nibble-sleeve': { renderedText: 'Вернувшись, оно всё время жуёт воздух, будто только что что-то натворило.', motion: 'turn-away' },
+    'tip-over-cup': { renderedText: 'Перед ним остаётся слабый круглый след. Когда вы смотрите, оно медленно отводит мордочку.', motion: 'turn-away' },
+    'avert-mishap': { renderedText: 'Сегодня оно непривычно тихое, будто тайком вернуло что-то на место.', motion: 'stare' },
+    'brief-glimpse': { renderedText: 'На нём пыль, которой нет в этой комнате.', motion: 'stare' },
 });
 
 export const TAVERN_PET_SELF_MEMORY_COPY: Readonly<Record<TavernPetEventId, string>> = Object.freeze({
@@ -237,21 +237,21 @@ export function canonicalTavernPetStaticVerdict(personaId: TavernPetPersonaId): 
 }
 
 export const TAVERN_PET_UI_COPY = Object.freeze({
-    nestTitle: '它的窝',
-    nestCoinsLabel: '压在窝底的小白币',
-    nestCoinsDescription: '看得到。拿不出来。',
-    emptyCurios: '它还什么都没捡回来。',
-    tracesTitle: '最近留下的痕迹',
-    emptyTraces: '这里暂时没有新的痕迹。',
-    interferenceLabel: '允许它偶尔碰到外面的世界',
-    interferenceDescription: '只会发生很轻的小插曲；关闭后不删除已经发生的痕迹。',
-    nameAction: '给它一个名字',
-    renameAction: '改名字',
-    clearNameConfirm: '恢复实验体编号',
+    nestTitle: 'Логово',
+    nestCoinsLabel: '小白-монеты на дне логова',
+    nestCoinsDescription: 'Видно, но не достать.',
+    emptyCurios: 'Пока ничего не принесено.',
+    tracesTitle: 'Недавние следы',
+    emptyTraces: 'Здесь пока нет новых следов.',
+    interferenceLabel: 'Иногда позволяйте питомцу касаться внешнего мира',
+    interferenceDescription: 'Случаются лишь лёгкие эпизоды; после отключения уже случившееся не удаляется.',
+    nameAction: 'Дать ему имя',
+    renameAction: 'Переименовать',
+    clearNameConfirm: 'Вернуть номер образца',
 });
 
 export function tavernPetSpecimenLabel(specimenNumber: number): string {
-    return `实验体 #${String(specimenNumber).padStart(3, '0')}`;
+    return `Экземпляр #${String(specimenNumber).padStart(3, '0')}`;
 }
 
 export function tavernPetDisplayName(state: TavernPetState): string {
@@ -341,16 +341,16 @@ export function renderTavernPetMilestoneJournal(input: {
     const personaName = input.personaId ? getTavernPetPersona(input.personaId).displayName : '';
     const displayName = tavernPetDisplayName(input.state);
     const renderedText = input.verdict || {
-        arrival: '角落里多了一枚温热的蛋。',
-        hatch: '壳从里面裂开了。有什么东西抬头看你。',
-        adulthood: '它的轮廓忽然安静下来，像是终于决定了自己要长成什么。',
-        repattern: '它盯着自己的影子看了很久。影子先变，它随后才跟上。',
+        arrival: 'В углу появляется тёплое яйцо.',
+        hatch: 'Скорлупа трескается изнутри. Что-то поднимает голову и смотрит на вас.',
+        adulthood: 'Его силуэт вдруг затихает, будто оно наконец решило, кем станет.',
+        repattern: 'Оно долго смотрит на свою тень. Тень меняется первой, оно — следом.',
     }[input.milestoneId];
     const toast = {
-        arrival: '角落里多了一枚蛋。',
-        hatch: '[[displayName]] 破壳了。',
-        adulthood: '[[displayName]] 长成了「[[personaName]]」。',
-        repattern: '[[displayName]] 变成了「[[personaName]]」。',
+        arrival: 'В углу появляется яйцо.',
+        hatch: '[[displayName]] вылупляется.',
+        adulthood: '[[displayName]] становится «[[personaName]]».',
+        repattern: '[[displayName]] превращается в «[[personaName]]».',
     }[input.milestoneId];
     return {
         detail: {
@@ -385,7 +385,7 @@ export function renderTavernPetMomentJournal(input: {
     const option = moment.options.find((entry) => entry.id === input.choiceId);
     const renderedText = option
         ? option.journalText
-        : '它等了一会儿，又把那一点心事收回暗处。';
+        : 'Оно немного ждёт и прячет свою мысль обратно в темноту.';
     return {
         detail: {
             kind: 'moment',

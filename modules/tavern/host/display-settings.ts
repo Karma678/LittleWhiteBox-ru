@@ -19,7 +19,7 @@ export async function saveTavernDisplaySettings(patch: Record<string, unknown> =
 
     try {
         const saved = await AssistantStorage.setAndSave(SERVER_FILE_KEY, next, { silent });
-        if (!saved) {throw new Error('小白酒馆显示设置保存失败');}
+        if (!saved) {throw new Error('Не удалось сохранить настройки отображения таверны 小白X');}
         return { ok: true, displaySettings: next };
     } catch (error) {
         return {

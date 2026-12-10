@@ -29,7 +29,7 @@ const purchaseReason = computed(() => props.writeDisabledReason || shopPurchaseR
         </div>
         <footer class="shop-detail-checkout">
             <p v-if="purchaseReason" class="shop-checkout-reason" role="status">{{ purchaseReason }}</p>
-            <div><span><small>小白币</small><strong>¤ {{ item.price.toLocaleString('zh-CN') }}</strong></span><button type="button" class="shop-primary-button" :disabled="Boolean(purchaseReason)" @click="$emit('purchase')">{{ item.quantity ? '再买一件' : '购买' }}<ShopIcon name="bag" /></button></div>
+            <div><span><small>小白-монет</small><strong>¤ {{ item.price.toLocaleString('zh-CN') }}</strong></span><button type="button" class="shop-primary-button" :disabled="Boolean(purchaseReason)" @click="$emit('purchase')">{{ item.quantity ? '再买一件' : '购买' }}<ShopIcon name="bag" /></button></div>
             <small>购买后放入背包，不会自动使用</small>
         </footer>
     </section>

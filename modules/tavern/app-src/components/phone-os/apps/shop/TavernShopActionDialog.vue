@@ -23,41 +23,41 @@ const emit = defineEmits<{
 const cancelRef = ref<HTMLButtonElement | null>(null);
 let returnFocus: HTMLElement | null = null;
 const title = computed(() => {
-    if (props.intent.kind === 'purchase') {return `购入「${props.item.name}」？`;}
+    if (props.intent.kind === 'purchase') {return `Купить «${props.item.name}»?`;}
     if (props.intent.kind === 'deactivate') {
-        return props.item.id === 'era-gate' ? '返回主时间线？' : `关闭「${props.item.name}」？`;
+        return props.item.id === 'era-gate' ? 'Вернуться в основную линию времени?' : `Отключить «${props.item.name}»?`;
     }
-    if (props.permanentConfirm) {return '最后确认：永久生效';}
-    return `启用「${props.item.name}」？`;
+    if (props.permanentConfirm) {return 'Последнее подтверждение: навсегда';}
+    return `Включить «${props.item.name}»?`;
 });
 const message = computed(() => {
     if (props.intent.kind === 'purchase') {
-        return `将支付 ${props.item.price} 小白币。购买只会放入背包，不会立刻改变剧情。`;
+        return `К оплате: ${props.item.price} 小白-монет. Покупка только положит предмет в рюкзак и не изменит сюжет сразу.`;
     }
     if (props.intent.kind === 'deactivate') {
         if (props.item.id === 'era-gate') {
-            return '确认后，下一次主剧情回复会回到主时间线；在目标年代的经历仍保留为已经发生的过去。';
+            return 'После подтверждения следующий основной ответ вернёт вас в основную линию времени; события в целевом периоде останутся уже случившимся прошлым.';
         }
-        return '关闭后，从下一次模型请求开始不再注入这条规则。已经生成的内容不会被改写。';
+        return 'После отключения правило перестанет добавляться со следующего запроса к модели. Уже созданное не перезаписывается.';
     }
     if (props.permanentConfirm) {
-        return '这条规则一旦生效便没有关闭按钮，只能回滚到激活前的剧情位置或删除会话解除。';
+        return 'После активации это правило нельзя отключить кнопкой: останется либо откатить сюжет до точки активации, либо удалить сессию.';
     }
     if (props.item.inputs.some((input) => input.key === 'rule')) {
-        return '填写一条最多 50 字的世界运行方式。确认后，它会作为永久规则进入叙事。';
+        return 'Опишите уклад мира — не более 50 символов. После подтверждения это станет постоянным правилом повествования.';
     }
     return props.item.inputs.length
-        ? '填写规则作用的数据。它只会作为数据交给固定的道具规则。'
-        : '确认后，这条规则会从下一次叙事请求开始生效。';
+        ? 'Укажите данные, к которым применяется правило. Они будут переданы фиксированному правилу предмета только как данные.'
+        : 'После подтверждения это правило начнёт действовать со следующего запроса повествования.';
 });
 const confirmText = computed(() => {
-    if (props.busy) {return '正在提交';}
-    if (props.blockedReason) {return '暂不可提交';}
-    if (props.intent.kind === 'purchase') {return `支付 ${props.item.price} 币`;}
-    if (props.intent.kind === 'deactivate') {return props.item.id === 'era-gate' ? '确认返回' : '确认关闭';}
-    if (props.item.duration.kind === 'permanent' && !props.permanentConfirm) {return '继续确认';}
-    if (props.permanentConfirm) {return '永久生效';}
-    return '确认启用';
+    if (props.busy) {return 'Отправка…';}
+    if (props.blockedReason) {return 'Пока нельзя подтвердить';}
+    if (props.intent.kind === 'purchase') {return `Оплатить: ${props.item.price} монет`;}
+    if (props.intent.kind === 'deactivate') {return props.item.id === 'era-gate' ? 'Вернуться' : 'Отключить';}
+    if (props.item.duration.kind === 'permanent' && !props.permanentConfirm) {return 'Продолжить';}
+    if (props.permanentConfirm) {return 'Навсегда';}
+    return 'Включить';
 });
 
 function confirm(): void {
@@ -108,7 +108,7 @@ onBeforeUnmount(() => {
         @submit.prevent="confirm"
       >
         <header>
-          <span>{{ permanentConfirm ? '生效后不可撤' : '使用道具' }}</span>
+          <span>{{ permanentConfirm ? 'После активации не отменить' : 'Использование предмета' }}</span>
           <strong id="tavern-shop-dialog-title">{{ title }}</strong>
         </header>
         <p>{{ message }}</p>
@@ -145,17 +145,13 @@ onBeforeUnmount(() => {
         </div>
         <dl class="tavern-shop-dialog-receipt">
           <div>
-            <dt>道具</dt>
+            <dt>Предмет</dt>
             <dd>{{ item.name }}</dd>
           </div>
           <div>
-            <dt>{{ intent.kind === 'purchase' ? '价格' : '期限' }}</dt>
+            <dt>{{ intent.kind === 'purchase' ? 'Цена' : 'Срок' }}</dt>
             <dd>
-              {{ intent.kind === 'purchase'
-                ? `${item.price} 小白币`
-                : item.duration.kind === 'turns'
-                  ? `${item.duration.rounds} 个主回合`
-                  : item.duration.kind === 'manual' ? '持续至手动关闭' : '永久' }}
+              {{ intent.kind === 'purchase' ? `${item.price} 小白-монет` : item.duration.kind === 'turns' ? `Основных ходов: ${item.duration.rounds}` : item.duration.kind === 'manual' ? 'До ручного отключения' : 'Навсегда' }}
             </dd>
           </div>
           <div
@@ -163,7 +159,7 @@ onBeforeUnmount(() => {
             :key="input.key"
           >
             <dt>{{ input.label }}</dt>
-            <dd>{{ parameters[input.key] || '尚未填写' }}</dd>
+            <dd>{{ parameters[input.key] || 'Не заполнено' }}</dd>
           </div>
         </dl>
         <div

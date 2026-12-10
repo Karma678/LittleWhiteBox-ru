@@ -26,7 +26,7 @@ export const DICE_SESSION_COPY = {
     reroll: '重掷',
     price: `${DICE_REROLL_COST} 币`,
     rerollAccessible: `重掷，花费 ${DICE_REROLL_COST} 小白币`,
-    insufficientFunds: '余额不足',
+    insufficientFunds: 'Недостаточно средств',
     unavailable: '这条检定记录暂时无法显示。',
     rolling: '正在掷骰',
     context: '检定背景',

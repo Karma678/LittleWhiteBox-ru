@@ -61,7 +61,7 @@ function submitOnEnter(event: KeyboardEvent): void {
     <label
       class="tavern-pet-sr-only"
       for="tavern-pet-chat-input"
-    >跟住户说点什么</label>
+    >Скажите что-нибудь жильцу</label>
     <div class="tavern-pet-chatbar-field">
       <input
         id="tavern-pet-chat-input"
@@ -69,7 +69,7 @@ function submitOnEnter(event: KeyboardEvent): void {
         type="text"
         autocomplete="off"
         enterkeyhint="send"
-        :placeholder="egg ? '隔着壳说句话……' : '跟它说句话……'"
+        :placeholder="egg ? 'Сказать сквозь скорлупу…' : 'Сказать что-нибудь…'"
         :disabled="waiting"
         :aria-describedby="disabledReason && !waiting ? 'tavern-pet-chat-reason' : undefined"
         @compositionstart="startComposition"
@@ -83,7 +83,7 @@ function submitOnEnter(event: KeyboardEvent): void {
         class="is-cancel"
         @click="emit('cancel')"
       >
-        停一下
+        Остановить
       </button>
       <button
         v-else
@@ -91,7 +91,7 @@ function submitOnEnter(event: KeyboardEvent): void {
         :disabled="!canSubmit"
         :title="disabledReason"
       >
-        {{ egg ? '敲一下' : '发送' }}
+        {{ egg ? 'Постучать' : 'Отправить' }}
       </button>
     </div>
     <small

@@ -102,8 +102,8 @@ export function buildDeniedAutoManagerToolResult(
         ? (getTavernContractMandateDefinition(moduleKey)?.title || moduleKey)
         : 'Auto Manager';
     const summary = moduleKey
-        ? `契约未授权 ${moduleTitle}，本轮不会执行 ${name || '该工具'}。`
-        : `自动管理员当前不会执行 ${name || '该工具'}。`;
+        ? `Контракт не разрешает ${moduleTitle}; в этом раунде ${name || 'этот инструмент'} не будет выполнен.`
+        : `Автоменеджер сейчас не будет выполнять ${name || 'этот инструмент'}.`;
     if (isStateToolName(name)) {
         return {
             ok: false,

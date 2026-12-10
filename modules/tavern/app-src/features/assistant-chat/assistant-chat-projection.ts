@@ -153,8 +153,8 @@ function normalizeToolDisplay(
             status === 'running'
                 ? 'Инструмент работает, ждём результата.'
                 : status === 'error'
-                    ? '工具执行失败。'
-                    : '工具已返回。'
+                    ? 'Инструмент завершился с ошибкой.'
+                    : 'Инструмент вернул результат.'
         ),
         status,
     };
@@ -245,7 +245,7 @@ function buildToolTurnProjection(
         toolCount: calls.length,
         status,
         toolNames,
-        summary: lastSummary || (calls.length ? `已处理 ${calls.length} 个工具。` : '工具轮已结束。'),
+        summary: lastSummary || (calls.length ? `Обработано инструментов: ${calls.length}.` : 'Раунд инструментов завершён.'),
     };
     if (!includeDetail) {return { unit };}
     return {

@@ -23,7 +23,7 @@ function profile(input: TavernPetDialogueProfile): TavernPetDialogueProfile {
 
 export const TAVERN_PET_JUVENILE_PROFILE = profile({
     id: 'juvenile',
-    displayName: '幼体',
+    displayName: 'Детёныш',
     faces: {
         default: '(｡•ㅅ•｡)',
         happy: '(｡>ㅅ<｡)',
@@ -44,7 +44,7 @@ export const TAVERN_PET_JUVENILE_PROFILE = profile({
 export const TAVERN_PET_PERSONAS: Readonly<Record<TavernPetPersonaId, TavernPetDialogueProfile>> = Object.freeze({
     'sunlet': profile({
         id: 'sunlet',
-        displayName: '晴光团',
+        displayName: 'Солнечный комочек',
         faces: {
             default: '(◕‿◕)', happy: '(≧▽≦)', excited: 'ヽ(>∀<☆)ノ', aggrieved: '(◕︵◕)',
             wary: '(・_・;)', resentful: '(¬_¬)', sleepy: '(-‿-) zZ', thinking: '(◕‿◕)?',
@@ -57,7 +57,7 @@ export const TAVERN_PET_PERSONAS: Readonly<Record<TavernPetPersonaId, TavernPetD
     }),
     'rain-courier': profile({
         id: 'rain-courier',
-        displayName: '雨脚信使',
+        displayName: 'Вестник дождя',
         faces: {
             default: '( ´･ω･)', happy: '( ´ ▽ ｀)', excited: '(ﾉ´ヮ｀)ﾉ', aggrieved: '(´；ω；｀)',
             wary: '( •̀_•́ )', resentful: '(￢_￢)', sleepy: '(－ω－) zZ', thinking: '( ´･ω･)?',
@@ -70,7 +70,7 @@ export const TAVERN_PET_PERSONAS: Readonly<Record<TavernPetPersonaId, TavernPetD
     }),
     'ledger-keeper': profile({
         id: 'ledger-keeper',
-        displayName: '小账房',
+        displayName: 'Маленький счетовод',
         faces: {
             default: '(•̀ᴗ•́)و', happy: '(⌐■_■)', excited: 'Σ(•̀ᴗ•́)', aggrieved: '(•́ へ •̀)',
             wary: '(￢‿￢)', resentful: '(눈_눈)', sleepy: '(－.－) zZ', thinking: '(•̀ᴗ•́)φ',
@@ -83,7 +83,7 @@ export const TAVERN_PET_PERSONAS: Readonly<Record<TavernPetPersonaId, TavernPetD
     }),
     'under-bed-hoarder': profile({
         id: 'under-bed-hoarder',
-        displayName: '床底藏家',
+        displayName: 'Подкроватный скряга',
         faces: {
             default: '(¬‿¬)', happy: '(¬ᴗ¬)', excited: '(☆¬‿¬)', aggrieved: '(¬︿¬)',
             wary: '(¬_¬)', resentful: '(ಠ_ಠ)', sleepy: '(－_－) zZ', thinking: '(¬‿¬)?',
@@ -96,7 +96,7 @@ export const TAVERN_PET_PERSONAS: Readonly<Record<TavernPetPersonaId, TavernPetD
     }),
     'wanderer': profile({
         id: 'wanderer',
-        displayName: '远游种',
+        displayName: 'Странник',
         faces: {
             default: '(￣▽￣)ノ', happy: '(＾▽＾)ノ', excited: 'ᕕ( ᐛ )ᕗ', aggrieved: '(￣へ￣)',
             wary: '(・へ・)', resentful: '(￣^￣)', sleepy: '(￣o￣) zZ', thinking: '(￣～￣;)',
@@ -109,7 +109,7 @@ export const TAVERN_PET_PERSONAS: Readonly<Record<TavernPetPersonaId, TavernPetD
     }),
     'lone-blade': profile({
         id: 'lone-blade',
-        displayName: '独行刃',
+        displayName: 'Одинокий клинок',
         faces: {
             default: '(－‸ლ)', happy: '(－‿－)', excited: '(ง •̀_•́)ง', aggrieved: '(－︿－)',
             wary: '(¬_¬)', resentful: '(눈_눈)', sleepy: '(－_－) zZ', thinking: '(－_－)ゞ',
@@ -122,7 +122,7 @@ export const TAVERN_PET_PERSONAS: Readonly<Record<TavernPetPersonaId, TavernPetD
     }),
     'merry-bandit': profile({
         id: 'merry-bandit',
-        displayName: '笑面盗',
+        displayName: 'Улыбчивый вор',
         faces: {
             default: '(ง ื▿ ื)ว', happy: '(๑˃ᴗ˂)ﻭ', excited: 'ヾ(⌐■_■)ノ', aggrieved: '(ง •̀_•́)ง',
             wary: '(¬‿¬)', resentful: '(ಠ‿ಠ)', sleepy: '(－▽－) zZ', thinking: '(¬‿¬)φ',
@@ -135,7 +135,7 @@ export const TAVERN_PET_PERSONAS: Readonly<Record<TavernPetPersonaId, TavernPetD
     }),
     'abyss-tenant': profile({
         id: 'abyss-tenant',
-        displayName: '深渊住客',
+        displayName: 'Житель бездны',
         faces: {
             default: '(●__●)', happy: '(●__●)', excited: '(◉__◉)', aggrieved: '(◕__◕)',
             wary: '(◔__◔)', resentful: '(⬤__⬤)', sleepy: '(－__－)', thinking: '(●__●)?',
@@ -148,7 +148,7 @@ export const TAVERN_PET_PERSONAS: Readonly<Record<TavernPetPersonaId, TavernPetD
     }),
     'blank': profile({
         id: 'blank',
-        displayName: '空白体',
+        displayName: 'Чистый лист',
         faces: {
             default: '( · )', happy: '( ᵕ )', excited: '( ° )', aggrieved: '( _ )',
             wary: '( . )', resentful: '( – )', sleepy: '(   )', thinking: '( ? )',

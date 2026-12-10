@@ -63,7 +63,7 @@ const reason = computed(
                 :max="maximum"
                 :step="step"
                 aria-label="本局下注"
-            ><span>小白币</span></label>
+            ><span>小白-монет</span></label>
             <p class="game-entry-balance">{{ COPY.balance(balance) }}</p>
             <button
                 type="button"

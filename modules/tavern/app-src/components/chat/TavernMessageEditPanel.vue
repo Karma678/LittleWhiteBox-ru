@@ -144,14 +144,14 @@ onBeforeUnmount(() => {
         :disabled="!dirty"
         @click="save()"
       >
-        仅保存
+        Только сохранить
       </button>
       <button
         type="button"
         :disabled="!dirty"
         @click="save({ rollbackState: true })"
       >
-        回滚保存
+        Сохранить с откатом
       </button>
       <button
         type="button"

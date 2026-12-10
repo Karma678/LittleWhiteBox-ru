@@ -21,7 +21,7 @@ const LWB_VAREVENT_PROMPT_KEY = 'LWB_varevent_display';
 const EDITOR_STYLES_ID = 'lwb-varevent-editor-styles';
 
 const OP_ALIASES = {
-    set: ['set', '记下', '記下', '记录', '記錄', '录入', '錄入', 'record'],
+    set: ['set', '记下', '記下', 'Журнал', '記錄', '录入', '錄入', 'record'],
     push: ['push', '添入', '增录', '增錄', '追加', 'append'],
     bump: ['bump', '推移', '变更', '變更', '调整', '調整', 'adjust'],
     del: ['del', '遗忘', '遺忘', '抹去', 'Удалить', '刪除', 'erase'],

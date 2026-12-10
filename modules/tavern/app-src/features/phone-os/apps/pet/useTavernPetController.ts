@@ -95,7 +95,7 @@ function emptyTavernPetView(): TavernPetView {
         revision: 0,
         versionId: '',
         existence: 'undiscovered',
-        displayName: '暗室空着',
+        displayName: 'Тёмная комната пуста',
         pendingEvolution: false,
         interferenceEnabled: true,
         nest: { coins: 0, curios: [] },
@@ -240,15 +240,15 @@ export function useTavernPetController(options: TavernPetControllerOptions) {
     }
 
     function baseInteractionBlockedReason(): string {
-        if (!currentSessionId()) {return '请先进入一个会话。';}
+        if (!currentSessionId()) {return 'Сначала откройте чат.';}
         if (options.acceptedRollbackBusy.value
             || options.memoryEditorMode.value === 'edit'
             || options.characterArchiveBusy.value
         ) {
-            return '住户的数据正在整理，暂时不能碰它。';
+            return 'Данные обитателя обновляются, пока его нельзя трогать.';
         }
-        if (loading.value) {return '住户的数据还在读取。';}
-        if (loadError.value) {return '住户的数据暂时读不到。';}
+        if (loading.value) {return 'Данные обитателя ещё загружаются.';}
+        if (loadError.value) {return 'Данные обитателя сейчас не удаётся прочитать.';}
         return '';
     }
 
@@ -261,21 +261,21 @@ export function useTavernPetController(options: TavernPetControllerOptions) {
     function actionBlockedReason(action: TavernPetAvailableAction): string {
         const blocked = baseInteractionBlockedReason();
         if (blocked) {return blocked;}
-        if (mutationOwner || busyAction.value) {return '它还在反应……';}
-        if (isChatWaiting.value) {return '它正在想怎么回答你。';}
+        if (mutationOwner || busyAction.value) {return 'Оно ещё реагирует…';}
+        if (isChatWaiting.value) {return 'Оно думает, что ответить.';}
         return action.enabled ? '' : action.reason;
     }
 
     const chatBlockedReason = computed(() => {
         const blocked = baseInteractionBlockedReason();
         if (blocked) {return blocked;}
-        if (isChatWaiting.value) {return '它正在想怎么回答你。';}
-        if (mutationOwner) {return '它还在反应……';}
+        if (isChatWaiting.value) {return 'Оно думает, что ответить.';}
+        if (mutationOwner) {return 'Оно ещё реагирует…';}
         if (view.value.phase === 'egg') {return '';}
-        if (!delegateModelReady.value) {return '还没有配置分身模型。';}
+        if (!delegateModelReady.value) {return 'Модель делегата ещё не настроена.';}
         const action = findAction('chat');
         if (action) {return action.enabled ? '' : action.reason;}
-        return '它还没破壳';
+        return 'Оно ещё не вылупилось';
     });
     const canSubmitChat = computed(() => (
         !chatBlockedReason.value && Boolean(String(chatInput.value || '').trim())
@@ -385,7 +385,7 @@ export function useTavernPetController(options: TavernPetControllerOptions) {
             await options.wallet.refreshAfterEconomyDomainChange();
         } catch {
             if (sessionId !== currentSessionId()) {return;}
-            status.value = '操作已经完成，余额显示稍后刷新。';
+            status.value = 'Действие выполнено, баланс обновится чуть позже.';
             options.showToast?.(status.value, { tone: 'warning', durationMs: 4_200 });
         }
     }
@@ -451,7 +451,7 @@ export function useTavernPetController(options: TavernPetControllerOptions) {
                 return null;
             }
             if (view.value.revision !== expectedRevision || view.value.versionId !== expectedVersionId) {
-                actionError.value = '情况变了。已经替你刷新住户和钱包。';
+                actionError.value = 'Ситуация изменилась. Обитатель и кошелёк уже обновлены.';
                 return null;
             }
             const result = await execute(mutationBoundary(
@@ -492,18 +492,18 @@ export function useTavernPetController(options: TavernPetControllerOptions) {
         const reactions = kind === 'feed'
             ? egg
                 ? [
-                    { face: '(🥚)', text: '壳轻轻晃了一下。像是高兴。', motion: 'bounce' as const },
-                    { face: '(🥚)', text: '里面传出很轻的磕碰声。', motion: 'shake' as const },
+                    { face: '(🥚)', text: 'Скорлупа тихонько качнулась. Похоже, от радости.', motion: 'bounce' as const },
+                    { face: '(🥚)', text: 'Внутри тихо что-то стукнулось.', motion: 'shake' as const },
                 ]
                 : [
-                    { face: current.currentFace || '·', text: '它把食物拖进了角落。', motion: 'approach' as const },
-                    { face: current.currentFace || '·', text: '它把碗底舔出了一个亮圈。', motion: 'stare' as const },
-                    { face: current.currentFace || '·', text: '食物少了三分之一。它什么都没承认。', motion: 'turn-away' as const },
+                    { face: current.currentFace || '·', text: 'Оно утащило еду в угол.', motion: 'approach' as const },
+                    { face: current.currentFace || '·', text: 'Оно вылизало дно миски до блеска.', motion: 'stare' as const },
+                    { face: current.currentFace || '·', text: 'Еды стало на треть меньше. Оно ни в чём не призналось.', motion: 'turn-away' as const },
                 ]
             : [
-                { face: current.currentFace || '·', text: '它把玩具拨来拨去。', motion: 'bounce' as const },
-                { face: current.currentFace || '·', text: '它把玩具压在身下，慢慢推到窝边。', motion: 'approach' as const },
-                { face: current.currentFace || '·', text: '它把玩具藏进了窝里，又拿出来。', motion: 'hide' as const },
+                { face: current.currentFace || '·', text: 'Оно гоняет игрушку туда-сюда.', motion: 'bounce' as const },
+                { face: current.currentFace || '·', text: 'Оно прижало игрушку к себе и медленно подтолкнуло к гнезду.', motion: 'approach' as const },
+                { face: current.currentFace || '·', text: 'Оно спрятало игрушку в гнезде, а потом снова достало.', motion: 'hide' as const },
             ];
         const reaction = reactions[Math.floor(Math.random() * reactions.length)];
         temporaryUtterance.value = {
@@ -541,18 +541,18 @@ export function useTavernPetController(options: TavernPetControllerOptions) {
     function touchStage(): void {
         const current = view.value;
         const reactions = current.existence === 'undiscovered'
-            ? [{ face: '◌', text: '暗室里什么都没有。', motion: 'none' as const }]
+            ? [{ face: '◌', text: 'В тёмной комнате ничего нет.', motion: 'none' as const }]
             : current.phase === 'egg'
                 ? [
                     { face: '(🥚)', text: '……咚。', motion: 'shake' as const },
-                    { face: '(🥚)', text: '（蛋壳里面蹭了一下）', motion: 'bounce' as const },
+                    { face: '(🥚)', text: '(Внутри скорлупы что-то шевельнулось)', motion: 'bounce' as const },
                     { face: '(🥚)', text: '( •̀ _ •́ )?', motion: 'stare' as const },
                 ]
                 : [
-                    { face: current.currentFace || '·', text: '它看了你一眼。', motion: 'stare' as const },
-                    { face: current.currentFace || '·', text: '它往前蹭了一点。', motion: 'approach' as const },
-                    { face: current.currentFace || '·', text: '它把脸藏了一下。', motion: 'hide' as const },
-                    { face: current.currentFace || '·', text: '它轻轻晃了晃。', motion: 'shake' as const },
+                    { face: current.currentFace || '·', text: 'Оно взглянуло на вас.', motion: 'stare' as const },
+                    { face: current.currentFace || '·', text: 'Оно подобралось чуть ближе.', motion: 'approach' as const },
+                    { face: current.currentFace || '·', text: 'Оно на миг спрятало мордочку.', motion: 'hide' as const },
+                    { face: current.currentFace || '·', text: 'Оно легонько качнулось.', motion: 'shake' as const },
                 ];
         const reaction = reactions[Math.floor(Math.random() * reactions.length)];
         temporaryUtterance.value = {
@@ -714,7 +714,7 @@ export function useTavernPetController(options: TavernPetControllerOptions) {
     }
 
     function showEggChatResponse(): void {
-        const replies = ['……咚。', '（蛋壳里面蹭了一下）', '( •̀ _ •́ )?', '它没有听懂，只把壳转了一点。'];
+        const replies = ['……咚。', '(Внутри скорлупы что-то шевельнулось)', '( •̀ _ •́ )?', 'Оно не поняло и лишь чуть повернуло скорлупу.'];
         const text = replies[Math.floor(Math.random() * replies.length)];
         temporaryUtterance.value = {
             key: `pet-egg-reply:${Date.now()}`,
@@ -746,7 +746,7 @@ export function useTavernPetController(options: TavernPetControllerOptions) {
         const playerText = normalizeTavernPetPlayerText(chatInput.value);
         chatInput.value = playerText;
         if (!playerText) {
-            chatError.value = '先跟它说点什么。';
+            chatError.value = 'Сначала скажите ему что-нибудь.';
             return;
         }
         if (view.value.phase === 'egg') {
@@ -767,7 +767,7 @@ export function useTavernPetController(options: TavernPetControllerOptions) {
                 || snapshot.companion.revision !== view.value.revision
                 || snapshot.companion.versionId !== view.value.versionId
             ) {
-                chatError.value = '它在你等回复的时候变了主意。';
+                chatError.value = 'Оно передумало, пока не пришёл ответ.';
                 stateRevision += 1;
                 await refreshPet({ visibleLoading: false });
                 return;

@@ -38,12 +38,12 @@ function initial(name = ''): string {
 }
 
 function previewText(message: TavernCommunicationMessageRecord | null, thread: TavernCommunicationThreadRecord | null): string {
-    if (thread?.replyRequest?.status === 'failed') {return '回复失败 · 轻触进入对话重试';}
-    if (!message) {return '轻触开始对话';}
-    if (message.role === 'user' && thread?.lastResult === 'unavailable') {return '暂时无法联系到对方';}
+    if (thread?.replyRequest?.status === 'failed') {return 'Ошибка ответа · откройте диалог и повторите';}
+    if (!message) {return 'Нажмите, чтобы начать диалог';}
+    if (message.role === 'user' && thread?.lastResult === 'unavailable') {return 'Сейчас связаться не удаётся';}
     const content = tavernCommunicationMessagePreviewText(message);
-    if (message.role === 'user' && thread?.lastResult === 'silent') {return `你：${content} · 未回复`;}
-    return `${message.role === 'user' ? '你：' : ''}${content}`;
+    if (message.role === 'user' && thread?.lastResult === 'silent') {return `Ты: ${content} · без ответа`;}
+    return `${message.role === 'user' ? 'Ты: ' : ''}${content}`;
 }
 
 </script>
@@ -52,7 +52,7 @@ function previewText(message: TavernCommunicationMessageRecord | null, thread: T
   <section class="tavern-phone-app tavern-phone-thread-list">
     <header class="tavern-phone-app-head tavern-phone-messages-head">
       <div>
-        <h2>信息</h2>
+        <h2>Сообщения</h2>
       </div>
     </header>
     <label class="tavern-phone-search">
@@ -66,8 +66,8 @@ function previewText(message: TavernCommunicationMessageRecord | null, thread: T
         type="search"
         enterkeyhint="search"
         autocomplete="off"
-        aria-label="搜索联系人和消息"
-        placeholder="搜索联系人和消息"
+        aria-label="Поиск по контактам и сообщениям"
+        placeholder="Поиск по контактам и сообщениям"
       >
     </label>
     <div
@@ -95,7 +95,7 @@ function previewText(message: TavernCommunicationMessageRecord | null, thread: T
             <i
               v-if="row.thread?.unreadCount"
               class="tavern-phone-unread-badge"
-              :aria-label="`${row.thread.unreadCount} 条未读消息`"
+              :aria-label="`Непрочитанных сообщений: ${row.thread.unreadCount}`"
             >{{ row.thread.unreadCount > 99 ? '99+' : row.thread.unreadCount }}</i>
           </span>
           <span
@@ -120,8 +120,8 @@ function previewText(message: TavernCommunicationMessageRecord | null, thread: T
       >
         <i />
       </span>
-      <strong>剧情中还没有可联系的人</strong>
-      <p>人物档案出现后，会自动来到这里。</p>
+      <strong>В сюжете пока нет тех, кому можно написать</strong>
+      <p>Когда появятся профили персонажей, они сами окажутся здесь.</p>
     </div>
     <div
       v-else
@@ -133,13 +133,13 @@ function previewText(message: TavernCommunicationMessageRecord | null, thread: T
       >
         <i />
       </span>
-      <strong>没有找到相关内容</strong>
-      <p>换个名字或消息关键词试试。</p>
+      <strong>Ничего не найдено</strong>
+      <p>Попробуйте другое имя или ключевое слово.</p>
       <button
         type="button"
         @click="searchQuery = ''"
       >
-        清除搜索
+        Сбросить поиск
       </button>
     </div>
   </section>

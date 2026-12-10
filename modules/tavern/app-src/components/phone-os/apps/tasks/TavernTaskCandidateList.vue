@@ -30,15 +30,15 @@ const emit = defineEmits<{
       </header>
       <p>{{ candidate.pitch }}</p>
       <dl>
-        <div><dt>档案</dt><dd>{{ candidate.description }}</dd></div>
-        <div><dt>风险</dt><dd>{{ candidate.risk }}</dd></div>
+        <div><dt>Профиль</dt><dd>{{ candidate.description }}</dd></div>
+        <div><dt>Риск</dt><dd>{{ candidate.risk }}</dd></div>
       </dl>
       <button
         type="button"
         :disabled="busy"
         @click="emit('select', candidate)"
       >
-        选定执行人
+        Выбрать исполнителя
       </button>
     </article>
   </div>
@@ -46,7 +46,7 @@ const emit = defineEmits<{
     v-else
     class="tavern-task-candidates-empty"
   >
-    <strong>目前没有合适的应征者</strong>
-    <p>稍后可以重新招募。</p>
+    <strong>Сейчас нет подходящих кандидатов</strong>
+    <p>Позже можно набрать снова.</p>
   </div>
 </template>

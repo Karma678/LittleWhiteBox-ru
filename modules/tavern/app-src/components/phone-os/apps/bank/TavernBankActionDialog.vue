@@ -44,38 +44,38 @@ const withdrawalQuote = computed(() => (
 ));
 
 const title = computed(() => {
-    if (props.dialog.kind === 'deposit') {return `存入「${props.dialog.product.product.name}」`;}
-    if (props.dialog.kind === 'fund') {return `买入「${props.dialog.product.product.name}」`;}
+    if (props.dialog.kind === 'deposit') {return `Вклад «${props.dialog.product.product.name}»`;}
+    if (props.dialog.kind === 'fund') {return `Купить «${props.dialog.product.product.name}»`;}
     return withdrawalQuote.value?.matured
-        ? `领取「${props.dialog.deposit.name}」到期本息`
-        : `提前支取「${props.dialog.deposit.name}」？`;
+        ? `Получить «${props.dialog.deposit.name}» с процентами`
+        : `Досрочно снять «${props.dialog.deposit.name}»?`;
 });
 
 const eyebrow = computed(() => {
-    if (props.dialog.kind === 'deposit') {return '定期存单';}
-    if (props.dialog.kind === 'fund') {return '理财份额';}
-    return withdrawalQuote.value?.matured ? '到期领取' : '提前支取';
+    if (props.dialog.kind === 'deposit') {return 'Срочный вклад';}
+    if (props.dialog.kind === 'fund') {return 'Инвестиции';}
+    return withdrawalQuote.value?.matured ? 'По сроку' : 'Досрочно';
 });
 
 const message = computed(() => {
     if (props.dialog.kind === 'deposit') {
-        return '存入后本金锁定到期，主回合推进即视作时间流逝。提前支取会扣除罚息。';
+        return 'После вклада основная сумма заблокирована до погашения; смена основных ходов считается течением времени. Досрочное снятие облагается штрафом.';
     }
     if (props.dialog.kind === 'fund') {
-        return '买入后份额锁定到期，回报在到期时按区间随机结算，过程不可提前赎回。';
+        return 'После покупки доля заблокирована до погашения; доходность в срок рассчитывается случайно в заданном диапазоне, досрочно выкупить нельзя.';
     }
     return withdrawalQuote.value?.matured
-        ? '存单已经到期，本次会按到期本息结算并直接入账。'
-        : '提前支取会立即结算，按当前折损返还，且不再计息。';
+        ? 'Срок вклада истёк: сумма с процентами будет зачислена сразу.'
+        : 'Досрочное снятие рассчитывается сразу с текущим удержанием и без дальнейших процентов.';
 });
 
 const confirmText = computed(() => {
-    if (props.busy) {return '正在落账';}
-    if (props.blockedReason) {return '暂不可提交';}
+    if (props.busy) {return 'Зачисляем…';}
+    if (props.blockedReason) {return 'Пока нельзя подтвердить';}
     if (props.dialog.kind === 'withdraw') {
-        return `${withdrawalQuote.value?.matured ? '领取' : '支取'} ${withdrawalQuote.value?.amount ?? 0} 币`;
+        return `${withdrawalQuote.value?.matured ? 'Получить' : 'Снять'} ${withdrawalQuote.value?.amount ?? 0} монет`;
     }
-    return `支付 ${props.dialog.amount} 币`;
+    return `Оплатить: ${props.dialog.amount} монет`;
 });
 
 const overBalance = computed(() => (
@@ -152,12 +152,12 @@ onBeforeUnmount(() => {
           class="tavern-bank-dialog-amount"
         >
           <label>
-            <span>存入金额</span>
+            <span>Сумма вклада</span>
             <div class="tavern-bank-amount-field">
               <button
                 type="button"
                 :disabled="busy"
-                aria-label="减少金额"
+                aria-label="Уменьшить сумму"
                 @click="nudgeAmount(-dialog.product.product.minAmount)"
               >
                 -
@@ -174,7 +174,7 @@ onBeforeUnmount(() => {
               <button
                 type="button"
                 :disabled="busy"
-                aria-label="增加金额"
+                aria-label="Увеличить сумму"
                 @click="nudgeAmount(dialog.product.product.minAmount)"
               >
                 +
@@ -186,39 +186,39 @@ onBeforeUnmount(() => {
 
         <dl class="tavern-bank-dialog-receipt">
           <div v-if="dialog.kind === 'deposit'">
-            <dt>锁定</dt>
+            <dt>Блокировка</dt>
             <dd>{{ dialog.product.lockLabel }}</dd>
           </div>
           <div v-if="dialog.kind === 'deposit'">
-            <dt>利息</dt>
+            <dt>Проценты</dt>
             <dd>{{ dialog.product.interestLabel }}</dd>
           </div>
           <div v-if="dialog.kind === 'deposit'">
-            <dt>罚息</dt>
+            <dt>Штраф</dt>
             <dd>{{ dialog.product.penaltyLabel }}</dd>
           </div>
           <div v-if="dialog.kind === 'fund'">
-            <dt>锁定</dt>
+            <dt>Блокировка</dt>
             <dd>{{ dialog.product.lockLabel }}</dd>
           </div>
           <div v-if="dialog.kind === 'fund'">
-            <dt>波动</dt>
+            <dt>Волатильность</dt>
             <dd>{{ dialog.product.riskLabel }}</dd>
           </div>
           <div v-if="dialog.kind === 'fund'">
-            <dt>回报</dt>
+            <dt>Доходность</dt>
             <dd>{{ dialog.product.returnLabel }}</dd>
           </div>
           <div v-if="dialog.kind === 'withdraw'">
-            <dt>本金</dt>
-            <dd>{{ dialog.deposit.principal }} 币</dd>
+            <dt>Основная сумма</dt>
+            <dd>{{ dialog.deposit.principal }} монет</dd>
           </div>
           <div v-if="dialog.kind === 'withdraw'">
-            <dt>到期</dt>
-            <dd>{{ dialog.deposit.maturityAmount }} 币</dd>
+            <dt>Погашение</dt>
+            <dd>{{ dialog.deposit.maturityAmount }} монет</dd>
           </div>
           <div v-if="dialog.kind === 'withdraw'">
-            <dt>{{ withdrawalQuote?.matured ? '到期领取' : '现取' }}</dt>
+            <dt>{{ withdrawalQuote?.matured ? 'Выплата в срок' : 'Сейчас' }}</dt>
             <dd>{{ withdrawalQuote?.amountLabel }}</dd>
           </div>
         </dl>
@@ -228,7 +228,7 @@ onBeforeUnmount(() => {
           class="tavern-bank-dialog-error"
           role="status"
         >
-          {{ blockedReason || error || '余额不足以支付这笔存入。' }}
+          {{ blockedReason || error || 'На балансе не хватает на этот вклад.' }}
         </div>
 
         <footer>

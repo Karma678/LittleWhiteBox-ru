@@ -31,7 +31,7 @@ export const COPY = {
     supplies: '建材配给', batch: (round: number) => `第 ${round + 1} / ${SUPPLY_ROUNDS} 批建材`,
     pickTerms: `每批独立随机，${SUPPLY_CHOICES} 选 1；不保证每种房型都有。`, takePack: '选这份',
     stock: (n: number) => `余 ${n}`, cost: (n: number) => `预算 ${n}`, freePath: '免费',
-    commission: '委托详情', minimumTitle: '可以入住', minimumGoals: { bedroom: '卧室', lounge: '客厅', outdoor: '花园／向阳露台' } as const,
+    commission: 'Детали заказа', minimumTitle: '可以入住', minimumGoals: { bedroom: '卧室', lounge: '客厅', outdoor: '花园／向阳露台' } as const,
     bonusTitle: `额外心愿 · 任选 ${PROJECT_WISH_TARGET} 项`, bonusTerms: (tier: Tier) => `交付时满足任意 ${PROJECT_WISH_TARGET} 项，另得 ${TIER_RULES[tier].award - P.habitableAward} 金币。`,
     bonusProgress: (n: number) => `心愿 ${Math.min(n, PROJECT_WISH_TARGET)}/${PROJECT_WISH_TARGET} · 详情`,
     planningHelp: '房间的数字是预算花费，小字是剩余建材。拆下会退回建材和预算。阅读角需要远离门口、侧窗朝外；露台要在楼上，向阳处不受遮挡。建材不必用完，达标后也可继续建造。',

@@ -10,7 +10,7 @@ useAppBack(() => { open.value = false; return true; }, () => open.value);
 const ratio = computed(() => Math.min(1, props.stats.usedTokens / props.stats.limit));
 const format = (value: number) => `${(value / 1000).toFixed(1)}k`;
 const usageLabel = computed(() => `约 ${format(props.stats.usedTokens)} / ${format(props.stats.limit)}`);
-const phases = { counting: '计算中', summarizing: '总结中', saving: '保存中', replying: '回复中' };
+const phases = { counting: '计算中', summarizing: '总结中', saving: 'Сохранение', replying: '回复中' };
 </script>
 
 <template>

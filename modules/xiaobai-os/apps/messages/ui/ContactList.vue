@@ -18,7 +18,7 @@ function time(value: number | null) {
 </script>
 <template>
     <section class="messages-contacts">
-        <header class="messages-home-header"><h1>信息</h1><div class="messages-home-actions"><button class="messages-icon-button" title="Настроить" aria-label="Настроить" @click="$emit('settings')"><MessageIcon name="settings" /></button><button class="messages-icon-button messages-add-contact" aria-label="添加联系人" @click="$emit('add')"><MessageIcon name="plus" /></button></div></header>
+        <header class="messages-home-header"><h1>Сообщения</h1><div class="messages-home-actions"><button class="messages-icon-button" title="Настроить" aria-label="Настроить" @click="$emit('settings')"><MessageIcon name="settings" /></button><button class="messages-icon-button messages-add-contact" aria-label="添加联系人" @click="$emit('add')"><MessageIcon name="plus" /></button></div></header>
         <label class="messages-search"><MessageIcon name="search" /><input v-model="search" type="search" placeholder="搜索联系人" aria-label="搜索联系人"></label>
         <div v-if="!contacts.length" class="messages-empty">
             <MessageIcon name="message" />

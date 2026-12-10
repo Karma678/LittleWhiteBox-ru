@@ -53,7 +53,7 @@ export async function resolveTavernWorldbookAtStoryBoundary(input: {
     getNativeWorldInfoRuntime: TavernGetNativeWorldInfoRuntime;
 }): Promise<TavernAnchoredWorldbookResolution> {
     const session = await getTavernSession(input.sessionId);
-    if (!session) {throw new Error('当前会话不存在。');}
+    if (!session) {throw new Error('Текущей сессии не существует.');}
     const sessionState = normalizeTavernSessionState(session.state || {});
     const throughOrder = Number.isInteger(Number(input.throughOrder))
         ? Number(input.throughOrder)

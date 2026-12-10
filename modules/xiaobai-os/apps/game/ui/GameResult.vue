@@ -9,7 +9,7 @@ const net = computed(() => (props.record.net > 0 ? '+' : '') + props.record.net.
 <template>
     <section class="game-result" :class="'is-' + record.outcomeTone" aria-label="本局结算">
         <h3>{{ record.outcomeLabel }}</h3>
-        <strong class="game-result-net">{{ net }}<small>小白币</small></strong>
+        <strong class="game-result-net">{{ net }}<small>小白-монет</small></strong>
         <p>下注 {{ record.amountIn }} · 拿回 {{ record.payout }}（含返还的本金）</p>
         <p>现在有 {{ balanceAfter.toLocaleString('zh-CN') }} 小白币</p>
         <div>

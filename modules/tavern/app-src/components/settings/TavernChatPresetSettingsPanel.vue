@@ -84,14 +84,14 @@ watch(activeSettingsWorkspace, (workspace) => {
   >
     <div class="panel-head preset-page-head">
       <div>
-        <h2>聊天预设</h2>
+        <h2>Пресеты чата</h2>
       </div>
       <div class="panel-pills">
         <span
           v-if="presetDirty"
           class="pill warning"
         >Не сохранено</span>
-        <span class="pill">{{ presetRows.length }} 条 · {{ presetTotalChars }} 字</span>
+        <span class="pill">Записей: {{ presetRows.length }} · символов: {{ presetTotalChars }}</span>
       </div>
     </div>
     <div class="preset-command-bar">
@@ -104,7 +104,7 @@ watch(activeSettingsWorkspace, (workspace) => {
             v-if="!chatPresetOptions.length"
             value=""
           >
-            没有可用预设
+            Нет доступных пресетов
           </option>
           <option
             v-for="item in chatPresetOptions"
@@ -153,14 +153,14 @@ watch(activeSettingsWorkspace, (workspace) => {
       <section class="preset-edit-main prompt-sequence-panel">
         <div class="preset-form-grid prompt-sequence-summary">
           <label>
-            <span>当前来源</span>
+            <span>Текущий источник</span>
             <input
               :value="preset.promptManager?.name || ''"
               readonly
             >
           </label>
           <label>
-            <span>顺序</span>
+            <span>Порядок</span>
             <input
               :value="activePromptOrderLabel"
               readonly
@@ -169,15 +169,15 @@ watch(activeSettingsWorkspace, (workspace) => {
         </div>
         <div class="archive-toolbar preset-filterbar">
           <label class="archive-search">
-            <span>检索条目</span>
+            <span>Поиск записей</span>
             <input
               v-model="promptSearchText"
               type="search"
-              placeholder="按名称、消息身份或内容搜索"
+              placeholder="Поиск по названию, роли сообщения или содержимому"
             >
           </label>
           <p>
-            显示 {{ Math.min(filteredPromptEditorRows.length, promptVisibleLimit) }} / {{ filteredPromptEditorRows.length }}，共 {{ promptEditorRows.length }} 条
+            Показано {{ Math.min(filteredPromptEditorRows.length, promptVisibleLimit) }} / {{ filteredPromptEditorRows.length }}, всего записей: {{ promptEditorRows.length }}
           </p>
         </div>
         <div class="prompt-manager-list">
@@ -185,7 +185,7 @@ watch(activeSettingsWorkspace, (workspace) => {
             v-if="!visiblePromptEditorRows.length"
             class="inline-empty-note"
           >
-            没有匹配的提示词条目。
+            Подходящих записей промптов нет.
           </div>
           <div
             v-for="row in visiblePromptEditorRows"
@@ -197,7 +197,7 @@ watch(activeSettingsWorkspace, (workspace) => {
             <button
               type="button"
               class="prompt-row-index"
-              title="选择"
+              title="Выбрать"
               @click.stop="selectedPromptIdentifier = row.identifier"
             >
               {{ promptRowIndex(row.identifier) + 1 }}
@@ -231,7 +231,7 @@ watch(activeSettingsWorkspace, (workspace) => {
               </button>
               <button
                 type="button"
-                title="上移"
+                title="Вверх"
                 class="prompt-move-button"
                 :disabled="!canEditPromptOrder || !!promptSearchText || promptRowIndex(row.identifier) === 0"
                 @click.stop="movePromptRow(row.identifier, -1)"
@@ -240,7 +240,7 @@ watch(activeSettingsWorkspace, (workspace) => {
               </button>
               <button
                 type="button"
-                title="下移"
+                title="Вниз"
                 class="prompt-move-button"
                 :disabled="!canEditPromptOrder || !!promptSearchText || promptRowIndex(row.identifier) === promptEditorRows.length - 1"
                 @click.stop="movePromptRow(row.identifier, 1)"
@@ -268,7 +268,7 @@ watch(activeSettingsWorkspace, (workspace) => {
           class="archive-load-more"
           @click="promptVisibleLimit += PROMPT_EDITOR_BATCH_SIZE"
         >
-          再显示 {{ Math.min(hiddenPromptCount, PROMPT_EDITOR_BATCH_SIZE) }} 条
+          Показать ещё записей: {{ Math.min(hiddenPromptCount, PROMPT_EDITOR_BATCH_SIZE) }}
         </button>
       </section>
 
@@ -277,7 +277,7 @@ watch(activeSettingsWorkspace, (workspace) => {
         class="preset-preview-panel prompt-detail-panel prompt-editor-panel"
       >
         <div class="preset-preview-head">
-          <strong>{{ selectedPromptRow?.name || '提示词条目' }}</strong>
+          <strong>{{ selectedPromptRow?.name || 'Запись промпта' }}</strong>
           <span>{{ promptRoleDisplay(String(selectedPromptRow?.role || 'system')) }}</span>
           <button
             v-if="isMobileSettingsViewport"
@@ -308,7 +308,7 @@ watch(activeSettingsWorkspace, (workspace) => {
             >
           </label>
           <label>
-            <span>消息身份</span>
+            <span>Роль сообщения</span>
             <select
               :value="selectedPromptRow.role"
               @change="updatePromptByIdentifier(selectedPromptRow.identifier, { role: ($event.target as HTMLSelectElement).value })"
@@ -332,14 +332,14 @@ watch(activeSettingsWorkspace, (workspace) => {
             v-if="selectedPromptRow.marker"
             class="muted compact"
           >
-            这是酒馆顺序占位条目，不允许编辑。
+            Это служебная запись порядка SillyTavern, её нельзя редактировать.
           </p>
         </div>
         <div
           v-else
           class="empty-note"
         >
-          当前预设没有可编辑条目。
+          В текущем пресете нет записей для редактирования.
         </div>
       </aside>
     </div>

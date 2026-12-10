@@ -56,7 +56,7 @@ useTavernPhoneModal({
       >
         <header>
           <div>
-            <small>它没有说出口</small>
+            <small>Невысказанное</small>
             <h3 id="tavern-pet-moment-title">
               {{ moment.prompt }}
             </h3>
@@ -64,7 +64,7 @@ useTavernPhoneModal({
           <button
             ref="closeRef"
             type="button"
-            aria-label="先放着"
+            aria-label="Отложить"
             :disabled="busy"
             @click="requestClose"
           >
@@ -98,7 +98,7 @@ useTavernPhoneModal({
           :disabled="busy"
           @click="emit('skip')"
         >
-          这次先不回应
+          В этот раз не отвечать
         </button>
       </section>
     </div>

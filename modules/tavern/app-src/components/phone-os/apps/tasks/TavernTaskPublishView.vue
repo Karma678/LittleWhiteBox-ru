@@ -49,7 +49,7 @@ function submit(): void {
       <button
         type="button"
         class="tavern-phone-back-button"
-        aria-label="返回我发布的任务"
+        aria-label="К моим заказам"
         @click="emit('back')"
       >
         <svg
@@ -58,7 +58,7 @@ function submit(): void {
         ><path d="m15 4-8 8 8 8" /></svg>
       </button>
       <div>
-        <strong>发布委托</strong>
+        <strong>Опубликовать заказ</strong>
       </div>
       <span />
     </header>
@@ -67,43 +67,43 @@ function submit(): void {
       @submit.prevent="submit"
     >
       <label>
-        <span>任务标题 *</span>
+        <span>Название задачи *</span>
         <input
           v-model="draft.title"
           type="text"
           maxlength="180"
           autocomplete="off"
-          placeholder="一句话说明要做什么"
+          placeholder="Опишите задачу одной фразой"
           required
         >
       </label>
       <label>
-        <span>目标 *</span>
+        <span>Цель *</span>
         <textarea
           v-model="draft.objective"
           rows="4"
           maxlength="8000"
-          placeholder="写清楚完成条件与交付结果"
+          placeholder="Опишите условия и результат"
           required
         />
       </label>
       <label>
-        <span>要求</span>
+        <span>Требования</span>
         <textarea
           v-model="draft.requirements"
           rows="3"
           maxlength="8000"
-          placeholder="能力、身份、时间或保密要求"
+          placeholder="Навыки, статус, время или конфиденциальность"
         />
       </label>
       <label>
-        <span>地点 *</span>
+        <span>Место *</span>
         <input
           v-model="draft.location"
           type="text"
           maxlength="600"
           autocomplete="off"
-          placeholder="行动地点"
+          placeholder="Место действия"
           required
         >
       </label>
@@ -112,7 +112,7 @@ function submit(): void {
         :class="{ 'is-insufficient': insufficientFunds }"
       >
         <label>
-          <span>报酬</span>
+          <span>Награда</span>
           <span class="tavern-task-reward-input">
             <input
               v-model="draft.reward"
@@ -123,32 +123,32 @@ function submit(): void {
               placeholder="100"
               required
             >
-            <i>小白币</i>
+            <i>小白-монет</i>
           </span>
         </label>
         <div class="tavern-task-balance-result">
-          <span>余额 {{ balanceReady ? formatCoins(balance) : '—' }}</span>
+          <span>Баланс: {{ balanceReady ? formatCoins(balance) : '—' }}</span>
           <strong v-if="balanceReady && escrowAmount && !insufficientFunds">
-            发布后 {{ formatCoins(balanceAfterPayment) }}
+            После публикации: {{ formatCoins(balanceAfterPayment) }}
           </strong>
         </div>
         <p v-if="balanceLoading">
-          正在读取钱包…
+          Читаем кошелёк…
         </p>
         <p v-else-if="balanceError">
           {{ balanceError }}
         </p>
         <p v-else-if="insufficientFunds">
-          还差 {{ formatCoins(missingBalance) }} 小白币
+          Не хватает 小白-монет: {{ formatCoins(missingBalance) }}
         </p>
       </div>
       <label>
-        <span>风险说明</span>
+        <span>Описание рисков</span>
         <textarea
           v-model="draft.risk"
           rows="3"
           maxlength="2000"
-          placeholder="已知风险、禁区与潜在代价"
+          placeholder="Известные риски, запреты и возможная цена"
         />
       </label>
       <label>
@@ -158,7 +158,7 @@ function submit(): void {
           type="text"
           maxlength="320"
           autocomplete="off"
-          placeholder="调查、护送、采购（逗号分隔）"
+          placeholder="Разведка, сопровождение, закупки (через запятую)"
         >
       </label>
       <div
@@ -166,7 +166,7 @@ function submit(): void {
         class="tavern-task-inline-alert"
         role="status"
       >
-        <strong>{{ blockedReason ? '终端锁定' : '无法发布' }}</strong>
+        <strong>{{ blockedReason ? 'Терминал заблокирован' : 'Не удаётся опубликовать' }}</strong>
         <p>{{ blockedReason || error }}</p>
       </div>
       <button
@@ -174,7 +174,7 @@ function submit(): void {
         class="tavern-task-publish-submit"
         :disabled="!canSubmit"
       >
-        {{ busy ? '正在发布' : insufficientFunds ? '余额不足' : !balanceReady ? '等待钱包' : !escrowAmount ? '填写报酬' : '发布委托' }}
+        {{ busy ? 'Публикация…' : insufficientFunds ? 'Недостаточно средств' : !balanceReady ? 'Ждём кошелёк' : !escrowAmount ? 'Укажите награду' : 'Опубликовать заказ' }}
       </button>
     </form>
   </section>

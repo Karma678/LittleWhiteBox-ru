@@ -2,7 +2,7 @@ import type { D20CheckRecord } from '../domain/check-records.js';
 import { createD20 } from './d20.js';
 import { diceSpan } from './card-elements.js';
 
-const OUTCOMES = { critical_failure: '大失败', failure: 'Сбой', success: 'Успешно', critical_success: '大成功' };
+const OUTCOMES = { critical_failure: 'Критический провал', failure: 'Сбой', success: 'Успешно', critical_success: 'Критический успех' };
 
 export function createD20Result(record: D20CheckRecord) {
     const element = diceSpan('xb-dice-hero');
@@ -13,9 +13,9 @@ export function createD20Result(record: D20CheckRecord) {
     const outcome = diceSpan('xb-dice-outcome');
     const comparison = diceSpan('xb-dice-comparison');
     const roll = diceSpan('xb-dice-score');
-    roll.append(diceSpan('xb-dice-score-label', '掷骰'), diceSpan('xb-dice-score-value', String(record.roll)));
+    roll.append(diceSpan('xb-dice-score-label', 'Бросок'), diceSpan('xb-dice-score-value', String(record.roll)));
     const difficulty = diceSpan('xb-dice-score');
-    difficulty.append(diceSpan('xb-dice-score-label', '难度'), diceSpan('xb-dice-score-value', String(record.dc)));
+    difficulty.append(diceSpan('xb-dice-score-label', 'Сложность'), diceSpan('xb-dice-score-value', String(record.dc)));
     comparison.append(roll, difficulty);
     verdict.append(outcome, comparison);
     verdict.hidden = true;

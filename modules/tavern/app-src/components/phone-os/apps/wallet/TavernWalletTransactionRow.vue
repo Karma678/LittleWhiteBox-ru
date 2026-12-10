@@ -48,7 +48,7 @@ const balanceAfter = computed(() => formatTavernWalletCoins(props.transaction.pl
     </span>
     <span class="tavern-wallet-transaction-value">
       <strong>{{ amount }}</strong>
-      <small>余额 {{ balanceAfter }}</small>
+      <small>Баланс: {{ balanceAfter }}</small>
     </span>
   </article>
 </template>

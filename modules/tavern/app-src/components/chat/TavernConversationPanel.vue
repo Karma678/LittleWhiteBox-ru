@@ -289,7 +289,7 @@ watch(isMobileActionTrayViewport, (isMobile) => {
       <div class="chat-head-main">
         <div
           class="xb-workspace-controller chat-layout-controller"
-          aria-label="区域大小"
+          aria-label="Размер области"
         >
           <button
             type="button"
@@ -297,7 +297,7 @@ watch(isMobileActionTrayViewport, (isMobile) => {
             :class="{ 'is-active': chatLayout === 'chat' }"
             @click="chatLayout = 'chat'"
           >
-            聊天
+            Чат
           </button>
           <button
             type="button"
@@ -322,17 +322,17 @@ watch(isMobileActionTrayViewport, (isMobile) => {
         <button
           type="button"
           class="contract-trigger"
-          title="契约"
-          aria-label="契约"
+          title="Контракт"
+          aria-label="Контракт"
           @click="openContractModal"
         >
-          契约
+          Контракт
         </button>
         <button
           type="button"
           class="chat-flip-trigger"
-          title="助手聊天"
-          aria-label="助手聊天"
+          title="Чат с помощником"
+          aria-label="Чат с помощником"
           @click="chatFocus = 'manager'"
         >
           Ассистент
@@ -365,7 +365,7 @@ watch(isMobileActionTrayViewport, (isMobile) => {
             @keydown.enter.prevent="revealOlderChatMessages(true)"
             @keydown.space.prevent="revealOlderChatMessages(true)"
           >
-            展开较早记录 {{ chatMessageWindow.hiddenBefore }} 条
+            Показать более ранние записи: {{ chatMessageWindow.hiddenBefore }}
           </div>
           <div
             v-for="item in chatTimelineItems"
@@ -413,12 +413,12 @@ watch(isMobileActionTrayViewport, (isMobile) => {
                           >
                           <span v-else>{{ String(roleLabel(message.role)).slice(0, 1) }}</span>
                         </span>
-                        <span class="bubble-role-name">{{ message.error ? '错误' : roleLabel(message.role) }}</span>
+                        <span class="bubble-role-name">{{ message.error ? 'Ошибка' : roleLabel(message.role) }}</span>
                         <span class="bubble-meta-line">
                           <span
                             class="message-floor-label"
-                            :title="`第 ${messageFloorLabel(message).slice(1)} 楼`"
-                            :aria-label="`第 ${messageFloorLabel(message).slice(1)} 楼`"
+                            :title="`Сообщение ${messageFloorLabel(message).slice(1)}`"
+                            :aria-label="`Сообщение ${messageFloorLabel(message).slice(1)}`"
                           >
                             {{ messageFloorLabel(message) }}
                           </span>
@@ -479,8 +479,8 @@ watch(isMobileActionTrayViewport, (isMobile) => {
                       type="button"
                       :disabled="!canRerunLatestAssistant()"
                       :class="actionFeedback(message, 'rerun')"
-                      title="重 roll 最后一轮"
-                      aria-label="重 roll 最后一轮"
+                      title="Перегенерировать последний ход"
+                      aria-label="Перегенерировать последний ход"
                       @click="rerollLatestAssistant()"
                     >
                       <svg
@@ -499,8 +499,8 @@ watch(isMobileActionTrayViewport, (isMobile) => {
                       type="button"
                       :disabled="isRunning"
                       :class="actionFeedback(message, 'delete')"
-                      title="从这里删除后续剧情"
-                      aria-label="从这里删除后续剧情"
+                      title="Удалить продолжение сюжета отсюда"
+                      aria-label="Удалить продолжение сюжета отсюда"
                       @click="deleteMessageTurn(message)"
                     >
                       <svg
@@ -588,7 +588,7 @@ watch(isMobileActionTrayViewport, (isMobile) => {
                     </span>
                     <span class="bubble-role-name">{{ roleLabel('user') }}</span>
                     <span class="bubble-meta-line">
-                      <small class="bubble-time-tag">发送中</small>
+                      <small class="bubble-time-tag">Отправка</small>
                     </span>
                   </span>
                 </div>
@@ -611,13 +611,13 @@ watch(isMobileActionTrayViewport, (isMobile) => {
             @keydown.enter.prevent="revealNewerChatMessages(true)"
             @keydown.space.prevent="revealNewerChatMessages(true)"
           >
-            展开较新记录 {{ chatMessageWindow.hiddenAfter }} 条
+            Показать более новые записи: {{ chatMessageWindow.hiddenAfter }}
           </div>
           <p
             v-if="!chatMessages.length && !isRunning"
             class="chat-empty"
           >
-            写一句话，开始。
+            Напишите сообщение, чтобы начать.
           </p>
           <div
             class="chat-compose-spacer"
@@ -642,8 +642,8 @@ watch(isMobileActionTrayViewport, (isMobile) => {
           <button
             type="button"
             class="compose-menu-button"
-            title="聊天操作"
-            aria-label="聊天操作"
+            title="Действия в чате"
+            aria-label="Действия в чате"
             :aria-expanded="composeMenuOpen ? 'true' : 'false'"
             aria-controls="xb-tavern-compose-menu"
             :disabled="isRunning || isCancellingRun"
@@ -675,7 +675,7 @@ watch(isMobileActionTrayViewport, (isMobile) => {
               class="compose-menu-item"
               @click="createSessionFromComposeMenu"
             >
-              新建会话
+              Новая сессия
             </button>
             <button
               type="button"
@@ -683,7 +683,7 @@ watch(isMobileActionTrayViewport, (isMobile) => {
               class="compose-menu-item"
               @click="openSessionArchiveFromComposeMenu"
             >
-              会话档案
+              Архив сессий
             </button>
             <button
               type="button"
@@ -691,7 +691,7 @@ watch(isMobileActionTrayViewport, (isMobile) => {
               class="compose-menu-item"
               @click="branchSessionFromComposeMenu"
             >
-              对话分支
+              Ветка диалога
             </button>
             <button
               type="button"
@@ -699,7 +699,7 @@ watch(isMobileActionTrayViewport, (isMobile) => {
               class="compose-menu-item"
               @click="openAuthorNoteFromComposeMenu"
             >
-              玩家便签
+              Заметка игрока
             </button>
             <button
               type="button"
@@ -707,7 +707,7 @@ watch(isMobileActionTrayViewport, (isMobile) => {
               class="compose-menu-item"
               @click="openRequestLogFromComposeMenu"
             >
-              请求日志
+              Журнал запросов
             </button>
           </div>
         </div>
@@ -719,7 +719,7 @@ watch(isMobileActionTrayViewport, (isMobile) => {
             :ref="setChatComposeTextareaRef"
             v-model="currentUserMessage"
             rows="1"
-            placeholder="对角色说一句话..."
+            placeholder="Напишите персонажу..."
             @input="handleComposeInput"
             @keydown="handleComposeKeydown"
             @focus="closeComposeMenu"
@@ -737,7 +737,7 @@ watch(isMobileActionTrayViewport, (isMobile) => {
               {{ isCancellingRun ? '...' : isRunning ? '■' : '➤' }}
             </span>
             <span class="compose-send-label">
-              {{ isCancellingRun ? '正在停止' : isRunning ? '停止' : '发送' }}
+              {{ isCancellingRun ? 'Останавливаем' : isRunning ? 'Остановить' : 'Отправить' }}
             </span>
           </button>
         </form>
@@ -748,19 +748,19 @@ watch(isMobileActionTrayViewport, (isMobile) => {
       class="character-session-archive-overlay chat-session-archive-overlay"
       role="dialog"
       aria-modal="true"
-      aria-label="会话档案"
+      aria-label="Архив сессий"
       @click.self="closeSessionArchive"
     >
       <section class="character-session-archive chat-session-archive">
         <header>
           <div>
-            <strong>会话档案</strong>
-            <span>{{ currentChatCharacterSessions.length }} 个会话</span>
+            <strong>Архив сессий</strong>
+            <span>Сессий: {{ currentChatCharacterSessions.length }}</span>
           </div>
           <button
             type="button"
             class="session-archive-close"
-            aria-label="关闭会话档案"
+            aria-label="Закрыть архив сессий"
             @click="closeSessionArchive"
           />
         </header>
@@ -779,14 +779,14 @@ watch(isMobileActionTrayViewport, (isMobile) => {
               class="session-archive-open"
               @click="openArchivedSession(archivedSession.id)"
             >
-              <span class="session-archive-item-title">{{ sessionDisplayTitle(archivedSession) || '未命名会话' }}</span>
+              <span class="session-archive-item-title">{{ sessionDisplayTitle(archivedSession) || 'Сессия без названия' }}</span>
               <span class="session-archive-item-meta">{{ sessionFloorLabel(archivedSession) }}</span>
             </button>
             <button
               type="button"
               class="session-archive-delete"
-              title="删除会话"
-              aria-label="删除会话"
+              title="Удалить сессию"
+              aria-label="Удалить сессию"
               @click="deleteArchivedSession(archivedSession.id, $event)"
             >
               <svg
@@ -804,7 +804,7 @@ watch(isMobileActionTrayViewport, (isMobile) => {
           v-else
           class="session-archive-empty"
         >
-          当前角色还没有其他会话。
+          У этого персонажа пока нет других сессий.
         </p>
       </section>
     </div>

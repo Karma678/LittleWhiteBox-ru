@@ -39,9 +39,9 @@ const assistantPresetSaveButtonDisabled = computed(() => (
 ));
 
 async function renameCurrentPreset() {
-    const currentName = String(assistantPreset.value.name || '').trim() || '助手预设';
+    const currentName = String(assistantPreset.value.name || '').trim() || 'Пресет ассистента';
     const nextName = await shell.promptTavernDialog({
-        title: '重命名助手预设',
+        title: 'Переименовать пресет ассистента',
         message: 'Введите название пресета:',
         defaultValue: currentName,
         confirmText: 'Сохранить',
@@ -111,7 +111,7 @@ function exportCurrentPreset() {
   >
     <div class="panel-head preset-page-head">
       <div>
-        <h2>助手预设</h2>
+        <h2>Пресет ассистента</h2>
       </div>
       <div class="panel-pills">
         <span
@@ -130,14 +130,14 @@ function exportCurrentPreset() {
             v-if="!assistantPresets.length"
             value=""
           >
-            没有可用助手预设
+            Нет доступных пресетов ассистента
           </option>
           <option
             v-for="item in assistantPresets"
             :key="item.id"
             :value="item.id"
           >
-            {{ item.name }}{{ item.isBuiltIn ? ' · 内置' : '' }}
+            {{ item.name }}{{ item.isBuiltIn ? ' · встроенный' : '' }}
           </option>
         </select>
       </label>
@@ -250,7 +250,7 @@ function exportCurrentPreset() {
     <div class="assistant-preset-studio">
       <aside class="assistant-preset-item-list archive-item-list">
         <div class="assistant-preset-nav-head">
-          <strong>维护规则</strong>
+          <strong>Правила обслуживания</strong>
         </div>
         <button
           v-for="item in assistantPresetItems"
@@ -261,21 +261,21 @@ function exportCurrentPreset() {
           @click="selectAssistantPresetItem(item.id)"
         >
           <strong>{{ item.label }}</strong>
-          <small>{{ shortText(item.content || '未填写职责。', 54) }}</small>
+          <small>{{ shortText(item.content || 'Обязанности не указаны.', 54) }}</small>
         </button>
       </aside>
 
       <section class="assistant-preset-detail-panel archive-editor-panel">
         <div class="assistant-preset-line-head">
           <div>
-            <strong>{{ selectedAssistantPresetItem?.label || '维护规则' }}</strong>
+            <strong>{{ selectedAssistantPresetItem?.label || 'Правила обслуживания' }}</strong>
           </div>
           <button
             v-if="showStatusPanelHelpButton"
             type="button"
             class="assistant-preset-help-button icon-button"
-            title="状态栏写法说明"
-            aria-label="状态栏写法说明"
+            title="Как описывать панель состояния"
+            aria-label="Как описывать панель состояния"
             @click="openStatusPanelHelp"
           >
             ?
@@ -286,11 +286,11 @@ function exportCurrentPreset() {
           class="assistant-preset-detail-fields"
         >
           <label>
-            <span>职责说明</span>
+            <span>Описание обязанностей</span>
             <textarea
               :value="selectedAssistantPresetItem.content"
               rows="12"
-              placeholder="写这条维护规则应该要求什么、保留什么、避免什么。"
+              placeholder="Что должно требовать это правило обслуживания, что сохранять и чего избегать."
               @input="updateSelectedAssistantPresetItem(($event.target as HTMLTextAreaElement).value)"
             />
           </label>
@@ -301,7 +301,7 @@ function exportCurrentPreset() {
           class="assistant-preset-empty-add"
           disabled
         >
-          没有可编辑规则
+          Нет правил для редактирования
         </button>
       </section>
     </div>
@@ -321,7 +321,7 @@ function exportCurrentPreset() {
       >
         <header class="assistant-preset-help-head">
           <h3 id="assistant-preset-status-help-title">
-            状态栏写法说明
+            Как описывать панель состояния
           </h3>
           <button
             type="button"
@@ -341,29 +341,29 @@ function exportCurrentPreset() {
         </header>
         <div class="assistant-preset-help-body">
           <section>
-            <h4>状态栏是什么</h4>
-            <p>状态栏是小白自动维护的可变 UI 面板。生成后的状态栏会自动注入聊天上下文，类似酒馆变量一样给后续回复使用；但你不需要定义它每轮怎么更新，也不需要定义结构化模板，你需要在这里大白话提要求。</p>
+            <h4>Что такое панель состояния</h4>
+            <p>Панель состояния — это изменяемая UI-панель, которую 小白X обновляет автоматически. Готовая панель автоматически добавляется в контекст чата и используется в следующих ответах как переменные SillyTavern; но вам не нужно описывать, как обновлять её каждый ход, и не нужен структурированный шаблон — просто опишите требования здесь обычными словами.</p>
           </section>
           <section>
-            <h4>这里写什么</h4>
-            <p>这里只写“你希望状态栏长什么样”：分几页、每页有哪些区块、每个区块用什么类型、哪些条目允许动态增加。</p>
+            <h4>Что писать здесь</h4>
+            <p>Здесь описывается только то, «как должна выглядеть панель состояния»: сколько страниц, какие блоки на каждой странице, какой тип у каждого блока и какие пункты можно добавлять динамически.</p>
           </section>
           <section>
-            <h4>类型说明</h4>
-            <p>文本：适合姓名、身份、当前地点、当前目标这类一句话信息。</p>
-            <p>数值：适合力量、体质、好感度、理智、体力这类会变化的数。可以提出范围，也可以提出显示方式：</p>
+            <h4>Описание типов</h4>
+            <p>Текст: подходит для коротких сведений вроде имени, роли, текущего места или цели.</p>
+            <p>Число: подходит для изменяющихся значений вроде силы, телосложения, отношения, рассудка или выносливости. Можно указать диапазон или способ отображения:</p>
             <ul>
-              <li>进度条：适合体力、理智、好感度这类有上下限的数值。</li>
-              <li>百分比：适合成功率、掌控度、污染度这类天然按百分比看的数值。</li>
-              <li>点阵：适合少量格数资源，例如行动点、弹药、护盾层数。</li>
-              <li>普通数字：适合金币、天数、次数这类不适合画条的数值。</li>
+              <li>Шкала: подходит для значений с верхним и нижним пределом вроде выносливости, рассудка или отношения.</li>
+              <li>Процент: подходит для значений, которые естественно выражаются в процентах, — шанс успеха, контроль, загрязнение.</li>
+              <li>Точки: подходят для небольших ресурсов в клетках, например очков действия, патронов или слоёв щита.</li>
+              <li>Обычное число: подходит для значений, которые не стоит изображать шкалой, — золото, дни, количество.</li>
             </ul>
-            <p>标签：适合动态增删的状态，例如受伤、疲惫、恐惧、中毒、隐匿、祝福。标签不需要固定数量。</p>
-            <p>物品：适合装备、背包、线索、钥匙、消耗品。可以要求带数量、部位、用途、来历；也可以要求用列表或格子展示。</p>
+            <p>Теги: подходят для состояний, которые добавляются и удаляются динамически, например ранение, усталость, страх, отравление, скрытность или благословение. Их количество не фиксировано.</p>
+            <p>Предметы: подходят для снаряжения, инвентаря, улик, ключей и расходников. Можно требовать количество, слот, назначение и происхождение; можно просить список или сетку.</p>
           </section>
           <section>
-            <h4>结构变更</h4>
-            <p>分页、区块和类型属于状态栏骨架。修改这些要求后，助手会按当前预设重新构建骨架，并尽量保留仍适用的旧值。日常出现的新 NPC、新状态或新物品，应作为字段加入现有关系、状态或物品区块；不会为每个新 NPC 动态创建分页。</p>
+            <h4>Изменение структуры</h4>
+            <p>Страницы, блоки и типы образуют каркас панели состояния. После изменения этих требований ассистент перестраивает каркас по текущему пресету и по возможности сохраняет старые значения, которые ещё применимы. Новые NPC, состояния или предметы, появляющиеся по ходу игры, следует добавлять как поля в существующие блоки отношений, состояний или предметов; отдельная страница для каждого нового NPC не создаётся.</p>
           </section>
         </div>
       </section>

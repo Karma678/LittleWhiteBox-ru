@@ -33,19 +33,19 @@ const exhaustedOpen = ref(false);
       class="tavern-shop-notice is-error"
       role="status"
     >
-      <strong>背包清点失败</strong>
+      <strong>Не удалось пересчитать рюкзак</strong>
       <p>{{ error }}</p>
       <button
         type="button"
         @click="emit('retry')"
       >
-        重新清点
+        Пересчитать
       </button>
     </div>
     <div
       v-else-if="loading"
       class="tavern-shop-loading"
-      aria-label="正在读取背包"
+      aria-label="Читаем рюкзак"
     >
       <span />
       <span />
@@ -55,7 +55,7 @@ const exhaustedOpen = ref(false);
         <header>
           <div>
             <span class="tavern-shop-live-dot" />
-            <h3>生效中</h3>
+            <h3>Активно</h3>
           </div>
           <small>{{ active.length }}</small>
         </header>
@@ -76,13 +76,13 @@ const exhaustedOpen = ref(false);
           v-else
           class="tavern-shop-empty-copy"
         >
-          暂无正在生效的道具。
+          Нет активных предметов.
         </p>
       </section>
 
       <section class="tavern-shop-inventory-section">
         <header>
-          <div><h3>持有</h3></div>
+          <div><h3>В рюкзаке</h3></div>
           <small>{{ held.length }}</small>
         </header>
         <div
@@ -103,7 +103,7 @@ const exhaustedOpen = ref(false);
           v-else
           class="tavern-shop-empty-copy"
         >
-          背包里还没有待使用的道具。
+          В рюкзаке пока нет предметов для использования.
         </p>
       </section>
 
@@ -117,7 +117,7 @@ const exhaustedOpen = ref(false);
           :aria-expanded="exhaustedOpen"
           @click="exhaustedOpen = !exhaustedOpen"
         >
-          <span>已耗尽</span>
+          <span>Израсходовано</span>
           <small>{{ exhausted.length }}</small>
           <i aria-hidden="true">{{ exhaustedOpen ? '−' : '+' }}</i>
         </button>

@@ -343,7 +343,7 @@ const saveCommSettings = s => setStore(STORAGE_KEYS.comm, s);
 function getCharInfo() {
     const ctx = getContext(), char = ctx.characters?.[ctx.characterId];
     return {
-        name: char?.name || char?.data?.name || char?.avatar || '角色卡',
+        name: char?.name || char?.data?.name || char?.avatar || 'Карточка персонажа',
         desc: String((char?.description ?? char?.data?.description ?? '') || '').trim() || '{{description}}'
     };
 }

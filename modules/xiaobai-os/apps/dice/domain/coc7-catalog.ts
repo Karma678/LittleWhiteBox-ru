@@ -14,7 +14,7 @@ export const COC7_SKILLS = {
     athletics: capability('运动', ['攀爬', '游泳', 'Баланс', '闪避', '骑乘']),
     melee: capability('近战', ['徒手', '近身武器']),
     ranged: capability('远程', ['弓弩', '枪械', '投掷']),
-    awareness: capability('侦察', ['观察', '聆听', '搜索']),
+    awareness: capability('侦察', ['观察', '聆听', 'Поиск']),
     survival: capability('求生', ['辨向', '追踪', '野外生存']),
     medicine: capability('医学', ['急救', '诊断', '治疗']),
     knowledge: capability('学识', ['知识辨识', '资料研究']),

@@ -16,8 +16,8 @@ defineProps<{
       v-else
       class="tavern-phone-app tavern-phone-route-missing"
     >
-      <strong>这个 App 暂时不可用</strong>
-      <p>返回手机桌面后再试一次。</p>
+      <strong>Это приложение пока недоступно</strong>
+      <p>Вернитесь на рабочий стол телефона и попробуйте снова.</p>
     </section>
   </section>
 </template>

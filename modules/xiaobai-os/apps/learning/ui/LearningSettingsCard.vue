@@ -19,7 +19,7 @@ if (props.onboarding && !session.open) { reset(); session.open = true; }
 const languageName = (code: string) => explanationLanguages.find(([value]) => value === code)?.[1] ?? new Intl.DisplayNames(['zh-CN'], { type: 'language' }).of(code) ?? code;
 const languageOptions = computed(() => [...new Set([...explanationLanguages.map(([code]) => code), settings.value?.explanationLanguage ?? 'zh-CN'])]);
 const summary = computed(() => [
-    ['考试', settings.value?.exam || '不备考'], ['水平', settings.value?.level || '不确定'], ['目标', settings.value?.targetLevel || '比现在高一级'],
+    ['考试', settings.value?.exam || '不备考'], ['水平', settings.value?.level || '不确定'], ['Цель', settings.value?.targetLevel || '比现在高一级'],
     ['讲解', languageName(settings.value?.explanationLanguage ?? 'zh-CN')], ['兴趣', settings.value?.interests || '不限'],
 ]);
 function save() {
@@ -36,7 +36,7 @@ function save() {
         <form v-else class="learning-fields" @submit.prevent="save">
             <label>考试<input v-model="form.exam" type="text" maxlength="80" placeholder="不备考（例如 雅思、JLPT N2）"></label>
             <label>现在的水平<input v-model="form.level" type="text" maxlength="80" placeholder="不确定"></label>
-            <label>目标<input v-model="form.targetLevel" type="text" maxlength="80" placeholder="比现在高一级"></label>
+            <label>Цель<input v-model="form.targetLevel" type="text" maxlength="80" placeholder="比现在高一级"></label>
             <details class="learning-settings-optional" :open="!onboarding">
                 <summary>{{ copy.optionalSettings }}</summary>
                 <label>讲解语言<select v-model="form.explanationLanguage"><option v-for="code in languageOptions" :key="code" :value="code">{{ languageName(code) }}</option></select></label>

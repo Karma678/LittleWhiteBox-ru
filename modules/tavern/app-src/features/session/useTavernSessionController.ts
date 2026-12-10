@@ -144,9 +144,9 @@ export function useTavernSessionController(state: TavernSessionState, options: T
 
     function sessionFloorLabel(session?: TavernSessionRecord | null) {
         const id = String(session?.id || '').trim();
-        if (!id || !(id in state.sessionLatestMessageOrders.value)) {return '统计中';}
+        if (!id || !(id in state.sessionLatestMessageOrders.value)) {return 'Подсчёт...';}
         const latestOrder = state.sessionLatestMessageOrders.value[id] ?? -1;
-        return latestOrder >= 0 ? `第 ${latestOrder} 楼` : '暂无剧情';
+        return latestOrder >= 0 ? `Сообщение ${latestOrder}` : 'Сюжета пока нет';
     }
 
     async function refreshSessionLatestMessageOrdersForSessions(targetSessions: TavernSessionRecord[] = []) {
@@ -407,7 +407,7 @@ export function useTavernSessionController(state: TavernSessionState, options: T
                 .slice()
                 .sort((left, right) => sessionUpdatedSortValue(right) - sessionUpdatedSortValue(left))[0]
             : null;
-        const title = options.describeSessionTitle(session) || '这个会话';
+        const title = options.describeSessionTitle(session) || 'Эта сессия';
         if (!await options.confirmDeleteSession(title)) {return;}
         if (isDeletingSelectedSession && options.isRunning.value) {
             options.abortActiveRun();

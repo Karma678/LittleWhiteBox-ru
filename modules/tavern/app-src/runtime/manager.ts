@@ -521,7 +521,7 @@ function normalizeManagerThoughtBlocks(value: unknown): Array<{ label?: string; 
             const text = String(record.text || record.content || record.thinking || '').trim();
             if (!text) {return;}
             thoughts.push({
-                label: String(record.label || record.summary || `思考 ${index + 1}`).trim() || `思考 ${index + 1}`,
+                label: String(record.label || record.summary || `Мысль ${index + 1}`).trim() || `Мысль ${index + 1}`,
                 text,
             });
         });
@@ -957,7 +957,7 @@ export async function runSharedManagerToolLoop(input: {
             } else {
                 toolResult = {
                     ok: false,
-                    summary: `${toolCall.name || 'tool'} 不可用。`,
+                    summary: `${toolCall.name || 'tool'} недоступен.`,
                     changed: false,
                     error: 'manager_tool_not_available',
                 } as TavernMemoryToolResult;
@@ -1086,7 +1086,7 @@ export async function runSharedManagerToolLoop(input: {
         }
     }
 
-    throw new Error(`工具轮次达到上限（${MAX_MANAGER_TOOL_ROUNDS}），已停止。`);
+    throw new Error(`Достигнут предел раундов инструментов (${MAX_MANAGER_TOOL_ROUNDS}), остановлено.`);
 }
 
 async function resolveCurrentManagerSourceMessages(input: XbTavernManagerRunInput): Promise<{
@@ -1429,13 +1429,13 @@ async function runManagerTask(input: {
         const changedStructuredStateCount = changedStates.length;
         const changedCount = changedFiles.length + changedStructuredStateCount + taskActionCount;
         const changedTargets = [
-            changedFiles.length ? `${changedFiles.length} 个记忆文件` : '',
-            changedStructuredStateCount ? `${changedStructuredStateCount} 份结构化状态` : '',
-            taskActionCount ? `${taskActionCount} 次正式任务变更` : '',
+            changedFiles.length ? `Файлов памяти: ${changedFiles.length}` : '',
+            changedStructuredStateCount ? `Структурированных состояний: ${changedStructuredStateCount}` : '',
+            taskActionCount ? `Изменений официальных задач: ${taskActionCount}` : '',
         ].filter(Boolean);
         const defaultOutput = changedCount
-            ? `已维护 ${changedTargets.join('、')}。`
-            : '已检查并回复。';
+            ? `Обслужено: ${changedTargets.join('、')}.`
+            : 'Проверено, ответ отправлен.';
         const completed = await finalizeManagerRun(managerRun, {
             status: input.deferCompletion ? 'running' : 'completed',
             provider: resultProvider,
@@ -1525,7 +1525,7 @@ export async function runXbTavernManagerAfterTurn(input: XbTavernManagerRunInput
         const skipped = input.managerRunId
             ? input.deferCompletion
                 ? await updateTavernManagerRun(input.managerRunId, {
-                    outputText: '契约未授权后台记忆或地图维护，本轮已跳过。',
+                    outputText: 'Контракт не разрешает фоновое обслуживание памяти или карты; этот раунд пропущен.',
                     parsedAction: 'manager_skipped_by_contract',
                     error: '',
                 }, {
@@ -1535,7 +1535,7 @@ export async function runXbTavernManagerAfterTurn(input: XbTavernManagerRunInput
                 })
                 : await transitionTavernManagerRun(input.managerRunId, {
                     status: 'completed',
-                    outputText: '契约未授权后台记忆或地图维护，本轮已跳过。',
+                    outputText: 'Контракт не разрешает фоновое обслуживание памяти или карты; этот раунд пропущен.',
                     parsedAction: 'manager_skipped_by_contract',
                     error: '',
                 }, {
@@ -1552,7 +1552,7 @@ export async function runXbTavernManagerAfterTurn(input: XbTavernManagerRunInput
                 ...sourceIdentity,
                 status: 'completed',
                 inputSummary: 'contract skipped',
-                outputText: '契约未授权后台记忆或地图维护，本轮已跳过。',
+                outputText: 'Контракт не разрешает фоновое обслуживание памяти или карты; этот раунд пропущен.',
                 parsedAction: 'manager_skipped_by_contract',
             });
         return {

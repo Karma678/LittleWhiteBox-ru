@@ -103,7 +103,7 @@ const OVERLAY_ID = 'xiaobaix-tavern-overlay';
 const IFRAME_ID = 'xiaobaix-tavern-iframe';
 const HTML_PATH = `${extensionFolderPath}/modules/tavern/tavern.html`;
 const TAVERN_DRAW_DELETED_ERROR_TYPE = 'deleted';
-const TAVERN_DRAW_DELETED_ERROR_MESSAGE = '图片已删除，点击重试可重新生成';
+const TAVERN_DRAW_DELETED_ERROR_MESSAGE = 'Иллюстрация удалена — нажмите, чтобы повторить генерацию';
 
 let tavernCacheKey = '';
 let frameReady = false;
@@ -528,7 +528,7 @@ async function handleDrawOpenSettings(payload: Record<string, unknown> = {}): Pr
         const provider = String(status.provider || 'disabled');
         const settingsFacade = getDrawProviderSettingsFacade(provider);
         if (typeof settingsFacade?.openSettings !== 'function') {
-            throw new Error('画图设置不可用');
+            throw new Error('Настройки рисования недоступны');
         }
         await settingsFacade.openSettings();
         replyHostResult(requestId, {
@@ -576,7 +576,7 @@ async function handleDrawUpdateQuickSettings(payload: Record<string, unknown> = 
         const provider = String(status.provider || 'disabled');
         const settingsFacade = getDrawProviderSettingsFacade(provider);
         if (typeof settingsFacade?.updateQuickSettings !== 'function') {
-            throw new Error('画图快捷设置不可用');
+            throw new Error('Быстрые настройки рисования недоступны');
         }
         const quickSettings = await settingsFacade.updateQuickSettings(patch);
         replyHostResult(requestId, {
@@ -641,10 +641,10 @@ async function handleInlineImageGenerate(payload: Record<string, unknown> = {}):
         if (!tags) {throw new Error('Недопустимый тег картинки');}
         const status = getDrawStatus();
         if (!status.enabled || !status.ready) {
-            throw new Error('请开启小白X画图模块');
+            throw new Error('Включите модуль рисования 小白X');
         }
         const generateSharedImage = window.xiaobaixDraw?.generateSharedImage;
-        if (typeof generateSharedImage !== 'function') {throw new Error('画图共享运行时未初始化');}
+        if (typeof generateSharedImage !== 'function') {throw new Error('Общий движок рисования не инициализирован');}
         const base64 = await generateSharedImage({
             prompt: tags,
             cacheNamespace: 'tavern',
@@ -693,8 +693,8 @@ async function handleVoicePlay(payload: Record<string, unknown> = {}): Promise<v
     const text = String(payload.text || '').trim();
     const emotion = String(payload.emotion || '').trim();
     try {
-        if (!requestId) {throw new Error('语音请求缺少标识');}
-        if (!text) {throw new Error('语音内容为空');}
+        if (!requestId) {throw new Error('В запросе озвучки отсутствует идентификатор');}
+        if (!text) {throw new Error('Пустой текст для озвучки');}
         if (activeVoiceRequestId) {stopVoiceRequest(activeVoiceRequestId);}
         activeVoiceRequestId = requestId;
         pendingVoiceRequests.set(requestId, { stop: () => {} });
@@ -717,7 +717,7 @@ async function handleVoicePlay(payload: Record<string, unknown> = {}): Promise<v
                 } else if (state === 'error') {
                     settleVoiceRequest(requestId, {
                         ok: false,
-                        error: info.message || '语音播放失败',
+                        error: info.message || 'Не удалось воспроизвести озвучку',
                     });
                 }
             },

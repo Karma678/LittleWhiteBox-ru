@@ -22,7 +22,7 @@ export interface WalletTransactionPageView {
 
 export interface WalletClientState extends WalletTransactionPageView {
     activationId: string;
-    currency: '小白币';
+    currency: '小白-монет';
     balance: number;
     transactionCount: number;
     status: WalletStatus;

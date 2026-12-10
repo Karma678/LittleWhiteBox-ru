@@ -20,7 +20,7 @@ watch(session.selectedSessionId, recordDisclosure.reset);
       v-if="phone.bank.loadError.value"
       class="tavern-bank-notice"
     >
-      <strong>记录读取失败</strong>
+      <strong>Не удалось прочитать журнал</strong>
       <p>{{ phone.bank.loadError.value }}</p>
       <button
         type="button"
@@ -36,14 +36,14 @@ watch(session.selectedSessionId, recordDisclosure.reset);
           class="tavern-bank-records-net"
           :class="{ 'is-positive': summary.netTotal > 0, 'is-negative': summary.netTotal < 0 }"
         >
-          <small>近 {{ rows.length }} 笔盈亏</small>
+          <small>Последних операций: {{ rows.length }}</small>
           <strong>{{ summary.netTotalLabel }}</strong>
-          <span>币</span>
+          <span>монет</span>
         </div>
         <div class="tavern-bank-records-win">
-          <small>游戏胜局</small>
+          <small>Побед в играх</small>
           <strong>{{ summary.winCount }} / {{ summary.gameCount }}</strong>
-          <span>胜率 {{ summary.winRatioLabel }}</span>
+          <span>Доля побед: {{ summary.winRatioLabel }}</span>
         </div>
       </section>
 
@@ -51,7 +51,7 @@ watch(session.selectedSessionId, recordDisclosure.reset);
         v-if="!rows.length"
         class="tavern-bank-empty-copy"
       >
-        还没有任何银行流水。存单到期、理财结算与牌局收尾都会记在这里。
+        В журнале пока нет операций банка. Погашение вкладов, расчёты фондов и итоги игр будут записываться здесь.
       </p>
 
       <ol
@@ -78,7 +78,7 @@ watch(session.selectedSessionId, recordDisclosure.reset);
             :open="recordDisclosure.isOpen(row.record.id)"
             @toggle="recordDisclosure.setOpenFromEvent(row.record.id, $event)"
           >
-            <summary>查看结算凭证</summary>
+            <summary>Посмотреть квитанцию</summary>
             <dl v-if="recordDisclosure.isOpen(row.record.id)">
               <div
                 v-for="detail in row.detailRows"

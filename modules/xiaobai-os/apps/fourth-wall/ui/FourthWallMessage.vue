@@ -211,7 +211,7 @@ onMounted(() => {
             }
             if (payload.state === 'error') {
                 activeMediaIds.delete(String(payload.requestId || ''));
-                media[index] = { status: 'error', message: payload.message || '语音播放失败' };
+                media[index] = { status: 'error', message: payload.message || 'Не удалось воспроизвести озвучку' };
             }
         }
     });

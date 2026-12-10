@@ -289,7 +289,7 @@ const characterArchiveSyncState = ref<TavernCharacterArchiveProgress>(createIdle
 const pendingCharacterGreetingIndex = ref(0);
 const pendingCharacterError = ref('');
 const selectedSessionCharacterError = ref('');
-const statusText = ref('等待读取角色与会话');
+const statusText = ref('Ожидание загрузки персонажа и сессий');
 const historyMode = ref<'raw' | 'squash'>('raw');
 const chatRunState = createTavernChatRunState();
 const {
@@ -523,11 +523,11 @@ function normalizeTavernDialogOptions(
     kind: TavernDialogState['kind'],
 ): Omit<TavernDialogState, 'kind' | 'resolve'> {
     const source = typeof options === 'string' ? { message: options } : (options || {});
-    const title = String(source.title || (kind === 'alert' ? 'Примечание' : kind === 'prompt' ? '输入' : 'Подтверждение действия')).trim();
+    const title = String(source.title || (kind === 'alert' ? 'Примечание' : kind === 'prompt' ? 'Ввод' : 'Подтверждение действия')).trim();
     return {
         title,
         message: String(source.message || '').trim(),
-        confirmText: String(source.confirmText || (kind === 'alert' ? '知道了' : 'Подтверждение')).trim(),
+        confirmText: String(source.confirmText || (kind === 'alert' ? 'Понятно' : 'Подтверждение')).trim(),
         cancelText: String(source.cancelText || 'Отмена').trim(),
         placeholder: String(source.placeholder || '').trim(),
         inputValue: String(source.defaultValue || ''),
@@ -826,7 +826,7 @@ const {
     shortText,
 });
 const effectiveCharacter = computed(() => effectiveContext.value.character || {});
-const characterName = computed(() => displayableTavernName(effectiveCharacter.value.name || '', '未选择角色'));
+const characterName = computed(() => displayableTavernName(effectiveCharacter.value.name || '', 'Персонаж не выбран'));
 const characterAvatar = computed(() => {
     const primaryAvatar = String(effectiveCharacter.value.avatar || '').trim();
     const characterKey = String(effectiveCharacter.value.characterKey || '').trim();
@@ -861,10 +861,10 @@ const drawContext = useTavernDrawController({
     getTavernMessage,
     updateTavernMessageContentIfMatches,
     confirmPlacementFallback: () => confirmTavernDialog({
-        title: '正文已变化',
-        message: '本次图片已经生成。是否改为插到最新正文末尾？不会重新生成，也不会再次消耗额度。',
-        confirmText: '插到末尾',
-        cancelText: '暂不插入',
+        title: 'Текст изменился',
+        message: 'Иллюстрация для этого сообщения уже создана. Вставить её в конец последнего текста? Повторно генерировать и тратить квоту не придётся.',
+        confirmText: 'Вставить в конец',
+        cancelText: 'Не вставлять',
         tone: 'warning',
     }),
     loadSelectedSessionMessageWindow,
@@ -889,8 +889,8 @@ const sessionController = useTavernSessionController(sessionState, {
     cancelAndRollbackManagersForSession: (sessionId) => cancelAndRollbackXbTavernManagersForMessageRange(sessionId, 0),
     cancelDrawJobsForSession: drawContext.cancelJobsForSession,
     confirmDeleteSession: (title) => confirmTavernDialog({
-        title: '删除会话',
-        message: `删除「${title}」？`,
+        title: 'Удалить сессию',
+        message: `Удалить «${title}»?`,
         confirmText: 'Удалить',
         tone: 'danger',
     }),
@@ -921,12 +921,12 @@ function resolveCurrentNativeCharacterId(characterKey = '', options: { optional?
     const key = String(characterKey || '').trim();
     if (!key) {
         if (options.optional) {return '';}
-        throw new Error('缺少角色身份。');
+        throw new Error('Отсутствует идентификатор персонажа.');
     }
     const nativeCharacterId = String(findCharacterByKey(key)?.nativeCharacterId || '').trim();
     if (nativeCharacterId) {return nativeCharacterId;}
     if (options.optional) {return '';}
-    throw new Error('角色卡已不存在或文件名变化，请重新选择角色。');
+    throw new Error('Карточка персонажа больше не существует или имя файла изменилось. Выберите персонажа заново.');
 }
 
 function avatarAvailable(url = '') {
@@ -947,7 +947,7 @@ function normalizeCharacterOption(character: Record<string, unknown>, idFallback
     const characterKey = String(character.characterKey || idFallback || '').trim();
     if (!characterKey) {return null;}
     const nativeCharacterId = String(character.nativeCharacterId || '').trim();
-    const name = String(character.name || '').trim() || `角色 ${characterKey}`;
+    const name = String(character.name || '').trim() || `Персонаж ${characterKey}`;
     const avatar = String(character.avatar || '').trim();
     const shallow = character.shallow === true;
     const description = String(character.description || '').trim();
@@ -1094,12 +1094,12 @@ function sessionDisplayTitle(session?: TavernSessionRecord | null) {
 const selectedSessionTitle = computed(() => (
     sessionDisplayTitle(selectedSession.value)
     || displayableTavernName(effectiveCharacter.value.name || '')
-    || '未选择角色'
+    || 'Персонаж не выбран'
 ));
 const displayCharacterName = computed(() => (
     selectedSessionId.value
         ? selectedSessionTitle.value
-        : (displayableTavernName(characterName.value) || '未选择角色')
+        : (displayableTavernName(characterName.value) || 'Персонаж не выбран')
 ));
 const lastRequestSnapshot = computed(() => selectedSession.value?.state?.lastRequestSnapshot as RequestAuditSnapshot | undefined);
 const lastRequestRawJson = computed(() => String(lastRequestSnapshot.value?.rawRequestJson || lastRequestSnapshot.value?.rawMessagesJson || ''));
@@ -1150,7 +1150,7 @@ function isPhoneSendingForSession(sessionId = selectedSessionId.value): boolean 
     return !!id && phoneContext.messages.isSending.value && phoneContext.messages.sendingSessionId.value === id;
 }
 
-function warnPhoneWorkInProgress(message = '手机消息正在等待回复，请稍后再试。'): void {
+function warnPhoneWorkInProgress(message = 'Телефонное сообщение ждёт ответа. Повторите попытку позже.'): void {
     showTavernToast(message, { tone: 'warning', durationMs: 2600 });
 }
 
@@ -1176,18 +1176,18 @@ const selectedMemoryFile = computed(() => (
 ));
 function memoryFileDisplayName(fileOrPath: TavernMemoryFileListEntry | TavernMemoryFileRecord | string | null | undefined) {
     const path = typeof fileOrPath === 'string' ? fileOrPath : String(fileOrPath?.path || '');
-    if (path === 'memory/state.md') {return '会话记忆';}
+    if (path === 'memory/state.md') {return 'Память сессии';}
     if (path.startsWith('memory/characters/') && path.endsWith('.md')) {
-        return path.replace(/^memory\/characters\//, '').replace(/\.md$/i, '') || '人物记忆';
+        return path.replace(/^memory\/characters\//, '').replace(/\.md$/i, '') || 'Память персонажа';
     }
-    return path.replace(/^memory\//, '').replace(/\.md$/i, '') || '记忆档案';
+    return path.replace(/^memory\//, '').replace(/\.md$/i, '') || 'Файл памяти';
 }
 
 function memoryFileKindLabel(fileOrPath: TavernMemoryFileListEntry | TavernMemoryFileRecord | string | null | undefined) {
     const path = typeof fileOrPath === 'string' ? fileOrPath : String(fileOrPath?.path || '');
-    if (path === 'memory/state.md') {return '当前有效记忆状态';}
-    if (path.startsWith('memory/characters/') && path.endsWith('.md')) {return '人物长期记忆';}
-    return '记忆档案';
+    if (path === 'memory/state.md') {return 'Текущее состояние памяти';}
+    if (path.startsWith('memory/characters/') && path.endsWith('.md')) {return 'Долговременная память персонажа';}
+    return 'Файл памяти';
 }
 
 function memoryFileSortWeight(path = '') {
@@ -1317,9 +1317,9 @@ function handleTaskActionsCommitted(sessionId: string, tasks: TavernTaskVersionR
         .map((task) => [task.taskId, task])).values()];
     if (!completed.length) {return;}
     const details = completed.map((task) => task.assignee?.kind === 'player'
-        ? `《${task.title}》，+${task.reward} 小白币`
-        : `《${task.title}》，已支付 ${task.reward} 小白币`);
-    showTavernToast(`任务完成：${details.join('；')}。`, { durationMs: 5200 });
+        ? `«${task.title}», +${task.reward} 小白币`
+        : `«${task.title}», оплачено ${task.reward} 小白币`);
+    showTavernToast(`Задачи выполнены: ${details.join('；')}.`, { durationMs: 5200 });
 }
 
 function handleManagerProgress(progress: TavernManagerLiveProgress) {
@@ -1338,10 +1338,10 @@ const memoryEditorDirty = computed(() => (
 ));
 const memoryIndexStatusLine = computed(() => {
     const index = memoryIndexState.value;
-    if (!index) {return '还没有可检索记忆';}
-    if (index.status === 'ready') {return '记忆可检索';}
-    if (index.status === 'failed') {return `记忆整理失败：${index.error || 'memory_index_failed'}`;}
-    return '记忆正在整理';
+    if (!index) {return 'Нет памяти для поиска';}
+    if (index.status === 'ready') {return 'Память доступна для поиска';}
+    if (index.status === 'failed') {return `Не удалось упорядочить память: ${index.error || 'memory_index_failed'}`;}
+    return 'Память упорядочивается';
 });
 const visibleChatMarkdownSignature = computed(() => visibleChatMessages.value
     .map((message) => `${message.sessionId}:${message.order}:${message.error ? 1 : 0}:${markdownSignature(message.content)}`)
@@ -1432,8 +1432,8 @@ const managerWorkMarkdownSignature = computed(() => {
     .join('|');
 });
 const chatSubtitle = computed(() => {
-    if (isPhoneSendingForSession()) {return '手机消息正在等待回复，完成后可继续剧情。';}
-    if (!selectedSessionId.value) {return '写一句话后会自动创建独立会话。';}
+    if (isPhoneSendingForSession()) {return 'Телефонное сообщение ждёт ответа — сюжет можно будет продолжить после него.';}
+    if (!selectedSessionId.value) {return 'Напишите сообщение — отдельная сессия создастся автоматически.';}
     return sessionFloorLabel(selectedSession.value);
 });
 const canSendMessage = computed(() => !isCancellingRun.value && (
@@ -2009,9 +2009,9 @@ async function refreshPhoneContextSnapshot(sessionId: string): Promise<XbTavernC
     const session = sessions.value.find((item) => item.id === id)
         || (selectedSession.value?.id === id ? selectedSession.value : null)
         || await getTavernSession(id);
-    if (!session) {throw new Error('当前私人消息会话不存在。');}
+    if (!session) {throw new Error('Текущая сессия личных сообщений не существует.');}
     const characterKey = sessionCharacterKey(session);
-    if (!characterKey) {throw new Error('当前私人消息会话没有绑定角色。');}
+    if (!characterKey) {throw new Error('К текущей сессии личных сообщений не привязан персонаж.');}
     const nativeCharacterId = resolveCurrentNativeCharacterId(characterKey);
     const payload = await getHostContext({
         nativeCharacterId,
@@ -2042,7 +2042,7 @@ function assertContextMatchesCharacterKey(nextContext: XbTavernContext = {}, cha
     if (!expectedKey) {return;}
     const actualKey = String(nextContext.character?.characterKey || '').trim();
     if (actualKey !== expectedKey) {
-        throw new Error('刷新到的角色卡与当前会话不一致，请重新选择角色。');
+        throw new Error('Обновлённая карточка персонажа не совпадает с текущей сессией. Выберите персонажа заново.');
     }
 }
 
@@ -2175,7 +2175,7 @@ async function saveCurrentAuthorNote(note: XbTavernAuthorNote): Promise<void> {
     const sessionId = String(selectedSessionId.value || '').trim();
     const session = selectedSession.value;
     if (!sessionId || !session) {
-        throw new Error('当前没有可保存的会话。');
+        throw new Error('Нет сессии, которую можно сохранить.');
     }
     const normalized = normalizeXbTavernAuthorNote(note);
     const contextBase = buildSessionContextSnapshotBase(session);
@@ -2400,7 +2400,7 @@ function openCharacterSelect() {
 }
 
 async function refreshCharacterList() {
-    statusText.value = '正在读取角色列表';
+    statusText.value = 'Загрузка списка персонажей';
     pendingCharacterError.value = '';
     try {
         const payload = await getHostContext({ includeHistory: false, includeWorldbooks: false });
@@ -2474,9 +2474,9 @@ async function openSelectedCharacterWorldbook() {
             const state = payload.state as TavernCharacterWorldbookState | undefined;
             if (state) {characterWorldbookState.value = state;}
             const shouldOverwrite = name && await confirmTavernDialog({
-                title: '覆盖世界书',
-                message: `世界书「${name}」已存在，导入角色内嵌世界书会覆盖它。继续？`,
-                confirmText: '继续覆盖',
+                title: 'Перезапись лорбука',
+                message: `Лорбук «${name}» уже существует; импорт встроенного лорбука персонажа перезапишет его. Продолжить?`,
+                confirmText: 'Перезаписать',
                 tone: 'warning',
             });
             if (!shouldOverwrite) {
@@ -2559,8 +2559,8 @@ function startCharacterArchiveSync(mode: 'backup' | 'restore') {
         ...createIdleCharacterArchiveSyncState(),
         busy: true,
         mode,
-        phase: mode === 'backup' ? '扫描角色档案' : '读取备份清单',
-        message: mode === 'backup' ? '正在扫描当前角色卡的本地会话档案。' : '正在读取酒馆服务器备份清单。',
+        phase: mode === 'backup' ? 'Сканирование архива персонажа' : 'Чтение списка резервных копий',
+        message: mode === 'backup' ? 'Сканирование локального архива сессий текущей карточки персонажа.' : 'Чтение списка резервных копий на сервере SillyTavern.',
     };
 }
 
@@ -2578,13 +2578,13 @@ function isMissingCharacterArchiveBackupError(error: unknown): boolean {
 function describeCharacterArchiveSyncError(error: unknown): string {
     const message = describeError(error);
     if (message === 'archive_manifest_missing' || /^archive_download_failed_http_404\b/.test(message)) {
-        return '这张角色卡还没有酒馆服务器备份。请先备份后再恢复。';
+        return 'У этой карточки персонажа ещё нет резервной копии на сервере SillyTavern. Сначала создайте копию, затем восстанавливайте.';
     }
     if (message === 'archive_manifest_invalid') {
-        return '酒馆服务器上的备份清单不是有效 JSON，无法恢复。';
+        return 'Список резервных копий на сервере SillyTavern — некорректный JSON, восстановление невозможно.';
     }
     if (message === 'archive_manifest_mismatch' || message === 'archive_character_mismatch') {
-        return '酒馆服务器上的备份清单不属于当前角色卡，已停止恢复。';
+        return 'Список резервных копий на сервере SillyTavern принадлежит другой карточке персонажа; восстановление остановлено.';
     }
     return message;
 }
@@ -2595,14 +2595,14 @@ function failCharacterArchiveSync(error: unknown) {
     characterArchiveSyncState.value = {
         ...current,
         busy: false,
-        phase: missingBackup ? '未找到备份' : 'Сбой',
+        phase: missingBackup ? 'Резервная копия не найдена' : 'Сбой',
         percent: missingBackup ? 0 : current.percent,
         partIndex: missingBackup ? 0 : current.partIndex,
         partCount: missingBackup ? 0 : current.partCount,
         loadedBytes: missingBackup ? 0 : current.loadedBytes,
         totalBytes: missingBackup ? 0 : current.totalBytes,
         error: describeCharacterArchiveSyncError(error),
-        message: missingBackup ? '当前角色卡暂无服务器备份。' : '操作失败。',
+        message: missingBackup ? 'У этой карточки персонажа пока нет резервной копии на сервере.' : 'Не удалось выполнить операцию.',
     };
 }
 
@@ -2619,26 +2619,26 @@ async function getTavernArchiveRequestHeaders(): Promise<Record<string, unknown>
 
 function summarizeArchiveCounts(counts = createEmptyTavernCharacterArchiveCounts()): string {
     return [
-        `${counts.sessions} 个会话`,
-        `${counts.messages} 条消息`,
-        `${counts.memoryFiles} 份记忆`,
-        `${counts.stateDocuments} 份地图/图鉴`,
-        `${Number(counts.communications) || 0} 条通讯数据`,
-        `${Number(counts.economy) || 0} 条经济数据`,
-        `${Number(counts.tasks) || 0} 条任务数据`,
-        `${Number(counts.shop) || 0} 条商店数据`,
-        `${Number(counts.bank) || 0} 条银行数据`,
+        `Сессий: ${counts.sessions}`,
+        `Сообщений: ${counts.messages}`,
+        `Файлов памяти: ${counts.memoryFiles}`,
+        `Документов карты/атласа: ${counts.stateDocuments}`,
+        `Записей коммуникаций: ${Number(counts.communications) || 0}`,
+        `Записей экономики: ${Number(counts.economy) || 0}`,
+        `Записей задач: ${Number(counts.tasks) || 0}`,
+        `Записей магазина: ${Number(counts.shop) || 0}`,
+        `Записей банка: ${Number(counts.bank) || 0}`,
     ].join('，');
 }
 
 async function backupSelectedCharacterArchive() {
     if (characterArchiveSyncState.value.busy) {return;}
     if (managerBusy.value || isManagerAssistantRunning.value) {
-        showTavernToast('档案正在维护，完成后再备份角色档案。', { tone: 'warning', durationMs: 3000 });
+        showTavernToast('Архив обслуживается — создайте резервную копию персонажа позже.', { tone: 'warning', durationMs: 3000 });
         return;
     }
     if (phoneContext.messages.isSending.value) {
-        warnPhoneWorkInProgress('手机消息正在等待回复，稍后再备份角色档案。');
+        warnPhoneWorkInProgress('Телефонное сообщение ждёт ответа — создайте резервную копию архива персонажа позже.');
         return;
     }
     const character = selectedCharacterPreview.value;
@@ -2649,9 +2649,9 @@ async function backupSelectedCharacterArchive() {
         const archiveId = createCharacterArchiveId();
         const characterHash = await buildTavernCharacterArchiveCharacterHash(characterKey);
         updateCharacterArchiveSyncState({
-            phase: '扫描角色档案',
+            phase: 'Сканирование архива персонажа',
             percent: 5,
-            message: `正在扫描「${character.name}」的本地档案。`,
+            message: `Сканирование локального архива «${character.name}».`,
         });
         let uploadedBytes = 0;
         const estimateUploadPercent = (partIndex: number, partLoadedBytes = 0, partTotalBytes = 1): number => {
@@ -2664,23 +2664,23 @@ async function backupSelectedCharacterArchive() {
             filenameForPart: (index) => buildTavernCharacterArchivePartFilename(characterHash, archiveId, index),
             uploadPart: async (part) => {
                 updateCharacterArchiveSyncState({
-                    phase: '上传分卷',
+                    phase: 'Загрузка частей',
                     partIndex: part.index,
                     loadedBytes: uploadedBytes,
                     totalBytes: uploadedBytes + part.bytes.length,
-                    message: `正在上传分卷 ${part.index}。`,
+                    message: `Загрузка части ${part.index}.`,
                     percent: estimateUploadPercent(part.index, 0, part.bytes.length),
                 });
                 await uploadTavernCharacterArchiveFile(part.filename, part.bytes, {
                     headersProvider: getTavernArchiveRequestHeaders,
                     onProgress: (progress) => {
                         updateCharacterArchiveSyncState({
-                            phase: '上传分卷',
+                            phase: 'Загрузка частей',
                             partIndex: part.index,
                             loadedBytes: uploadedBytes + progress.loadedBytes,
                             totalBytes: uploadedBytes + (progress.totalBytes || part.bytes.length),
                             percent: estimateUploadPercent(part.index, progress.loadedBytes, progress.totalBytes || part.bytes.length),
-                            message: `正在上传分卷 ${part.index}。`,
+                            message: `Загрузка части ${part.index}.`,
                         });
                     },
                 });
@@ -2692,7 +2692,7 @@ async function backupSelectedCharacterArchive() {
                     partCount: part.index,
                     loadedBytes: uploadedBytes,
                     totalBytes: uploadedBytes,
-                    message: `分卷 ${part.index} 已上传。`,
+                    message: `Часть ${part.index} загружена.`,
                 });
             },
         });
@@ -2710,11 +2710,11 @@ async function backupSelectedCharacterArchive() {
                     ? progress.sessionIndex / Math.max(progress.sessionCount, 1)
                     : 1;
                 updateCharacterArchiveSyncState({
-                    phase: progress.phase === 'scan' ? '扫描角色档案' : '导出并分卷',
+                    phase: progress.phase === 'scan' ? 'Сканирование архива персонажа' : 'Экспорт по частям',
                     percent: progress.phase === 'scan' ? 10 : 10 + Math.round(sessionRatio * 45),
                     message: progress.table
-                        ? `正在导出 ${progress.table}。`
-                        : '正在扫描当前角色卡会话。',
+                        ? `Экспорт ${progress.table}.`
+                        : 'Сканирование сессий текущей карточки персонажа.',
                 });
             },
         });
@@ -2729,12 +2729,12 @@ async function backupSelectedCharacterArchive() {
             parts: writerResult.parts,
         };
         updateCharacterArchiveSyncState({
-            phase: '写入备份清单',
+            phase: 'Запись списка резервных копий',
             percent: 96,
             partCount: manifest.parts.length,
             loadedBytes: uploadedBytes,
             totalBytes: uploadedBytes,
-            message: '正在写入备份清单。',
+            message: 'Запись списка резервных копий.',
         });
         await uploadTavernCharacterArchiveManifest(manifest, characterHash, {
             headersProvider: getTavernArchiveRequestHeaders,
@@ -2743,7 +2743,7 @@ async function backupSelectedCharacterArchive() {
             busy: false,
             phase: 'Готово',
             percent: 100,
-            message: `已备份：${summarizeArchiveCounts(summary.counts)}。`,
+            message: `Резервная копия создана: ${summarizeArchiveCounts(summary.counts)}.`,
             error: '',
             result: {
                 counts: summary.counts,
@@ -2759,11 +2759,11 @@ async function backupSelectedCharacterArchive() {
 async function restoreSelectedCharacterArchive() {
     if (characterArchiveSyncState.value.busy) {return;}
     if (managerBusy.value || isManagerAssistantRunning.value) {
-        showTavernToast('档案正在维护，完成后再恢复角色档案。', { tone: 'warning', durationMs: 3000 });
+        showTavernToast('Архив обслуживается — восстановите архив персонажа позже.', { tone: 'warning', durationMs: 3000 });
         return;
     }
     if (phoneContext.messages.isSending.value) {
-        warnPhoneWorkInProgress('手机消息正在等待回复，稍后再恢复角色档案。');
+        warnPhoneWorkInProgress('Телефонное сообщение ждёт ответа — восстановите архив персонажа позже.');
         return;
     }
     const character = selectedCharacterPreview.value;
@@ -2776,11 +2776,11 @@ async function restoreSelectedCharacterArchive() {
             headersProvider: getTavernArchiveRequestHeaders,
             onProgress: (progress) => {
                 updateCharacterArchiveSyncState({
-                    phase: '读取备份清单',
+                    phase: 'Чтение списка резервных копий',
                     percent: 10,
                     loadedBytes: progress.loadedBytes,
                     totalBytes: progress.totalBytes,
-                    message: '正在读取备份清单。',
+                    message: 'Чтение списка резервных копий.',
                 });
             },
         });
@@ -2792,9 +2792,9 @@ async function restoreSelectedCharacterArchive() {
             throw new Error('archive_manifest_mismatch');
         }
         const confirmed = await confirmTavernDialog({
-            title: '确认恢复会话档案',
-            message: `将从酒馆服务器恢复「${character.name}」的会话档案，并覆盖当前本地档案。其他角色不会受影响。`,
-            confirmText: '覆盖恢复',
+            title: 'Подтвердите восстановление архива сессий',
+            message: `Архив сессий «${character.name}» будет восстановлен с сервера SillyTavern и перезапишет текущий локальный архив. Другие персонажи не пострадают.`,
+            confirmText: 'Восстановить с перезаписью',
             cancelText: 'Отмена',
             tone: 'warning',
         });
@@ -2802,7 +2802,7 @@ async function restoreSelectedCharacterArchive() {
             characterArchiveSyncState.value = {
                 ...createIdleCharacterArchiveSyncState(),
                 mode: 'restore',
-                message: '已取消恢复，本地档案未修改。',
+                message: 'Восстановление отменено, локальный архив не изменён.',
             };
             return;
         }
@@ -2812,35 +2812,35 @@ async function restoreSelectedCharacterArchive() {
         async function* readRestoreRecordBatches(): AsyncIterable<TavernCharacterArchiveRecord[]> {
             for (const part of manifest.parts) {
                 updateCharacterArchiveSyncState({
-                    phase: '下载分卷',
+                    phase: 'Скачивание частей',
                     partIndex: part.index,
                     partCount: manifest.parts.length,
                     loadedBytes: downloadedBytes,
                     totalBytes: totalCompressedBytes,
                     percent: 10,
-                    message: `正在下载分卷 ${part.index} / ${manifest.parts.length}。`,
+                    message: `Скачивание части ${part.index} / ${manifest.parts.length}.`,
                 });
                 const compressed = await downloadTavernCharacterArchiveFile(part.filename, {
                     headersProvider: getTavernArchiveRequestHeaders,
                     onProgress: (progress) => {
                         updateCharacterArchiveSyncState({
-                            phase: '下载分卷',
+                            phase: 'Скачивание частей',
                             partIndex: part.index,
                             partCount: manifest.parts.length,
                             loadedBytes: downloadedBytes + progress.loadedBytes,
                             totalBytes: totalCompressedBytes || progress.totalBytes,
                             percent: 10 + Math.round(((downloadedBytes + progress.loadedBytes) / Math.max(totalCompressedBytes || progress.totalBytes || 1, 1)) * 35),
-                            message: `正在下载分卷 ${part.index} / ${manifest.parts.length}。`,
+                            message: `Скачивание части ${part.index} / ${manifest.parts.length}.`,
                         });
                     },
                 });
                 downloadedBytes += compressed.length;
                 updateCharacterArchiveSyncState({
-                    phase: '解压校验',
+                    phase: 'Распаковка и проверка',
                     percent: 45 + Math.round((verifiedParts / Math.max(manifest.parts.length, 1)) * 20),
                     loadedBytes: downloadedBytes,
                     totalBytes: totalCompressedBytes,
-                    message: `正在校验分卷 ${part.index}。`,
+                    message: `Проверка части ${part.index}.`,
                 });
                 const digest = await sha256Hex(compressed);
                 if (digest !== part.sha256) {
@@ -2849,9 +2849,9 @@ async function restoreSelectedCharacterArchive() {
                 const raw = await ungzipTavernArchiveBytes(compressed);
                 verifiedParts += 1;
                 updateCharacterArchiveSyncState({
-                    phase: '写入临时恢复区',
+                    phase: 'Запись во временную область восстановления',
                     percent: 65,
-                    message: `正在写入临时恢复区：分卷 ${part.index}。`,
+                    message: `Запись во временную область восстановления: часть ${part.index}.`,
                 });
                 for (const batch of parseTavernCharacterArchiveJsonlBatches(raw, 500)) {
                     yield batch;
@@ -2864,25 +2864,25 @@ async function restoreSelectedCharacterArchive() {
             recordBatches: readRestoreRecordBatches(),
             onProgress: (progress) => {
                 updateCharacterArchiveSyncState({
-                    phase: progress.phase === 'promote' ? '切换为正式档案' : '写入临时恢复区',
+                    phase: progress.phase === 'promote' ? 'Переключение на основной архив' : 'Запись во временную область восстановления',
                     percent: progress.phase === 'promote' ? 95 : 65 + Math.min(20, Math.round((progress.rowCount / Math.max(1, manifest.parts.reduce((total, part) => total + part.rowCount, 0))) * 20)),
                     message: progress.phase === 'promote'
-                        ? '正在切换为正式档案。'
-                        : `正在写入 ${progress.table || '档案'}。`,
+                        ? 'Переключение на основной архив.'
+                        : `Запись ${progress.table || 'архива'}.`,
                 });
             },
         });
         updateCharacterArchiveSyncState({
-            phase: '刷新界面',
+            phase: 'Обновление интерфейса',
             percent: 98,
-            message: '正在刷新角色卡会话列表。',
+            message: 'Обновление списка сессий карточки персонажа.',
         });
         await refreshSessions();
         updateCharacterArchiveSyncState({
             busy: false,
             phase: 'Готово',
             percent: 100,
-            message: `已恢复：${summarizeArchiveCounts(restoreSummary.counts)}。`,
+            message: `Восстановлено: ${summarizeArchiveCounts(restoreSummary.counts)}.`,
             error: '',
             result: {
                 counts: restoreSummary.counts,
@@ -3109,7 +3109,7 @@ async function refreshMemoryProjection(sessionId = selectedSessionId.value) {
     memoryIndexState.value = { status: index.status, error: index.error };
     if (!memoryFiles.value.some((file) => file.path === selectedMemoryFilePath.value)) {
         if (memoryEditorDirty.value && selectedMemoryFilePath.value) {
-            memoryEditorStatus.value = '当前档案已变化，草稿仍保留';
+            memoryEditorStatus.value = 'Архив изменился, черновик сохранён';
             return;
         }
         selectedMemoryFilePath.value = memoryFiles.value[0]?.path || '';
@@ -3264,7 +3264,7 @@ const managerRunSync = useTavernManagerRunSync({
     onTerminalRefreshFailure: (run, error) => {
         console.warn('[小白酒馆] manager 终态领域刷新重试失败', run.id, error);
         if (run.sessionId === selectedSessionId.value) {
-            showTavernToast('后台工作已结束，但页面状态刷新失败；重新进入会话会重新读取。', {
+            showTavernToast('Фоновая работа завершена, но состояние страницы не удалось обновить; при повторном входе в сессию всё перечитается.', {
                 tone: 'warning',
                 durationMs: 6500,
             });
@@ -3400,9 +3400,9 @@ async function createSessionFromContext(options: { includeFirstMessage?: boolean
         diagnostics: diagnostics.value,
     });
     const session = await createTavernSession({
-        title: String(snapshotContext.character?.name || '未选择角色'),
+        title: String(snapshotContext.character?.name || 'Персонаж не выбран'),
         characterKey: String(snapshotContext.character?.characterKey || ''),
-        characterName: String(snapshotContext.character?.name || '未选择角色'),
+        characterName: String(snapshotContext.character?.name || 'Персонаж не выбран'),
         contextSnapshot: snapshotContext,
         buildSnapshot: snapshotBrain.buildSnapshot,
         chatPresetId: String(runtimeChatPreset.value.id || ''),
@@ -3440,11 +3440,11 @@ async function createNewChatSession() {
 }
 
 function getChatSessionBranchBlockedReason(): string {
-    if (!selectedSessionId.value) {return '当前没有会话。';}
-    if (isRunning.value || isCancellingRun.value) {return '正在生成回复，稍后再开启对话分支。';}
-    if (isPhoneSendingForSession()) {return '手机消息正在等待回复，稍后再开启对话分支。';}
+    if (!selectedSessionId.value) {return 'Нет текущей сессии.';}
+    if (isRunning.value || isCancellingRun.value) {return 'Идёт генерация ответа — откройте ветку диалога позже.';}
+    if (isPhoneSendingForSession()) {return 'Телефонное сообщение ждёт ответа — откройте ветку диалога позже.';}
     if (managerBusy.value || isManagerAssistantRunning.value || isManagerAssistantCancelling.value || retryingManagerRunId.value) {
-        return '助手/管理器正在维护档案，稍后再开启对话分支。';
+        return 'Ассистент или менеджер обслуживает архив — откройте ветку диалога позже.';
     }
     return '';
 }
@@ -3457,27 +3457,27 @@ async function branchCurrentChatSession() {
     }
     const sourceSessionId = String(selectedSessionId.value || '').trim();
     const confirmed = await confirmTavernDialog({
-        title: '开启对话分支',
-        message: '会复制当前会话档案，生成一份独立分支。当前聊天不会切换，你可以稍后在会话档案中打开它。',
+        title: 'Открыть ветку диалога',
+        message: 'Будет скопирован архив текущей сессии и создана независимая ветка. Текущий чат не переключится; ветку можно открыть позже в архиве сессий.',
         cancelText: 'Отмена',
-        confirmText: '开启分支',
+        confirmText: 'Открыть ветку',
     });
     if (!confirmed) {return;}
     const blockedAfterConfirm = getChatSessionBranchBlockedReason();
     if (blockedAfterConfirm || selectedSessionId.value !== sourceSessionId) {
-        showTavernToast(blockedAfterConfirm || '当前会话已切换，未开启对话分支。', { tone: 'warning', durationMs: 2600 });
+        showTavernToast(blockedAfterConfirm || 'Текущая сессия переключена — ветка диалога не открыта.', { tone: 'warning', durationMs: 2600 });
         return;
     }
     try {
         const branch = await branchTavernSession(sourceSessionId);
         if (!branch) {throw new Error('branch_session_missing');}
         await refreshSessions();
-        showTavernToast('已创建对话分支', { tone: 'info', durationMs: 2200 });
+        showTavernToast('Ветка диалога создана', { tone: 'info', durationMs: 2200 });
     } catch (error) {
         await alertTavernDialog({
-            title: '开启对话分支失败',
+            title: 'Не удалось открыть ветку диалога',
             message: describeError(error),
-            confirmText: '知道了',
+            confirmText: 'Понятно',
             tone: 'warning',
         });
     }
@@ -3503,7 +3503,7 @@ async function finishPendingCharacterSession() {
     if (currentKey !== targetKey) {return;}
     if (!displayableTavernName(context.value.character?.name || '')) {
         clearPendingCharacterSession();
-        pendingCharacterError.value = '没有读到这张角色卡。';
+        pendingCharacterError.value = 'Не удалось прочитать эту карточку персонажа.';
         return;
     }
     const greetingIndex = pendingCharacterGreetingIndex.value;
@@ -3515,7 +3515,7 @@ async function finishPendingCharacterSession() {
 
 async function selectCharacterAndCreateSession(characterKey: string) {
     if (isRunning.value || isCancellingRun.value) {
-        showTavernToast('角色正在回复，完成或停止后再切换会话', { tone: 'info', durationMs: 2600 });
+        showTavernToast('Персонаж отвечает — переключите сессию после завершения или остановки.', { tone: 'info', durationMs: 2600 });
         return;
     }
     const targetKey = String(characterKey || '').trim();
@@ -3527,7 +3527,7 @@ async function selectCharacterAndCreateSession(characterKey: string) {
     await sessionController.clearSelectedSession({ persist: true, refreshManager: true });
     resetSessionPreviewState();
     pendingCharacterError.value = '';
-    statusText.value = '正在读取角色卡';
+    statusText.value = 'Загрузка карточки персонажа';
     pendingCharacterSessionKey.value = targetKey;
     pendingCharacterGreetingIndex.value = greetingIndex;
     try {
@@ -3541,7 +3541,7 @@ async function selectCharacterAndCreateSession(characterKey: string) {
 
 async function selectSession(sessionId: string) {
     if (isRunning.value || isCancellingRun.value) {
-        showTavernToast('角色正在回复，完成或停止后再切换会话', { tone: 'info', durationMs: 2600 });
+        showTavernToast('Персонаж отвечает — переключите сессию после завершения или остановки.', { tone: 'info', durationMs: 2600 });
         return;
     }
     editingMessageKey.value = '';
@@ -3551,7 +3551,7 @@ async function selectSession(sessionId: string) {
 async function removeSession(sessionId: string, event?: Event) {
     event?.stopPropagation();
     if (isPhoneSendingForSession(sessionId)) {
-        warnPhoneWorkInProgress('这个会话还有手机消息在等待回复，稍后再删除。');
+        warnPhoneWorkInProgress('В этой сессии ещё есть телефонные сообщения без ответа — удалите позже.');
         return;
     }
     await sessionController.removeSession(sessionId);
@@ -3578,13 +3578,13 @@ async function simulateApiRequest() {
     simulateRequestStatus.value = '';
     simulateRequestJson.value = '';
     if (!messageText) {
-        simulateRequestError.value = '先写一句话。';
+        simulateRequestError.value = 'Сначала напишите сообщение.';
         return;
     }
     const requestSequence = simulateRequestSequence + 1;
     simulateRequestSequence = requestSequence;
     const requestSessionId = selectedSessionId.value;
-    simulateRequestStatus.value = '模拟中';
+    simulateRequestStatus.value = 'Симуляция';
     try {
         const runtimeContext = await resolveRuntimeContextForSession(requestSessionId);
         const runtimeApplyRegex = applyTavernRegexForNativeCharacter(runtimeContext.character?.nativeCharacterId);
@@ -3605,7 +3605,7 @@ async function simulateApiRequest() {
         });
         if (requestSequence !== simulateRequestSequence || requestSessionId !== selectedSessionId.value) {return;}
         simulateRequestJson.value = result.requestSnapshot.rawRequestJson || result.requestSnapshot.rawMessagesJson || '';
-        simulateRequestStatus.value = `模拟完成 · ${result.requestSnapshot.providerLabel || result.provider} / ${result.model || '未选择模型'}`;
+        simulateRequestStatus.value = `Симуляция завершена · ${result.requestSnapshot.providerLabel || result.provider} / ${result.model || 'Модель не выбрана'}`;
     } catch (error) {
         if (requestSequence !== simulateRequestSequence || requestSessionId !== selectedSessionId.value) {return;}
         console.error('[小白酒馆] simulate request failed', error);
@@ -3669,7 +3669,7 @@ watch(memoryEditorReadOnly, (readOnly) => {
     const wasDirty = memoryEditorDirty.value;
     discardMemoryDraft();
     if (wasDirty) {
-        showTavernToast('记忆正在维护，未保存修改已放弃', {
+        showTavernToast('Память обслуживается, несохранённые изменения отменены', {
             tone: 'warning',
             durationMs: 4000,
         });
@@ -3680,11 +3680,11 @@ async function retryManagerRun(run: TavernManagerRunRecord) {
     const runId = String(run.id || '');
     if (!runId || !selectedSessionId.value || managerBusy.value || retryingManagerRunId.value) {return;}
     retryingManagerRunId.value = runId;
-    managerActionStatus.value = '记忆正在重试。';
+    managerActionStatus.value = 'Память повторяет попытку.';
     try {
         const queued = await queueAcceptedTurnManagerRetry(run.id);
         if (!queued) {
-            managerActionStatus.value = '这次维护无法重新入队。';
+            managerActionStatus.value = 'Эту задачу обслуживания не удалось снова поставить в очередь.';
             return;
         }
         resumeQueuedAcceptedTurnManagers({
@@ -3696,7 +3696,7 @@ async function retryManagerRun(run: TavernManagerRunRecord) {
             onManagerProgress: handleManagerProgress,
         });
         managerRunSync.acceptSavedRun(queued.sessionId, queued);
-        managerActionStatus.value = '已加入维护队列。';
+        managerActionStatus.value = 'Добавлено в очередь обслуживания.';
     } catch (error) {
         managerActionStatus.value = error instanceof Error ? error.message : String(error || 'manager_retry_failed');
     } finally {
@@ -3728,7 +3728,7 @@ function thoughtBlocks(messageOrThoughts: TavernMessageRecord | Array<{ label?: 
         : Array.isArray(messageOrThoughts?.thoughts) ? messageOrThoughts.thoughts : [];
     return source
         .map((thought, index) => ({
-            label: String(thought?.label || `思考 ${index + 1}`).trim() || `思考 ${index + 1}`,
+            label: String(thought?.label || `Мысль ${index + 1}`).trim() || `Мысль ${index + 1}`,
             text: String(thought?.text || '').trim(),
         }))
         .filter((thought) => thought.text);
@@ -3738,7 +3738,7 @@ function thoughtSummaryLabel(messageOrThoughts: TavernMessageRecord | Array<{ la
     const thoughts = thoughtBlocks(messageOrThoughts);
     if (!thoughts.length) {return '';}
     const prefix = streaming ? 'Думает' : 'Показать блок мыслей';
-    return thoughts.length > 1 ? `${prefix}（${thoughts.length} 段）` : prefix;
+    return thoughts.length > 1 ? `${prefix} (фрагментов: ${thoughts.length})` : prefix;
 }
 
 function formatMessageTime(value: unknown) {
@@ -4042,12 +4042,12 @@ async function saveEditMessage(message: TavernMessageRecord, options: { rollback
         const impact = await describeAcceptedStateRollbackImpact(message.sessionId, message.order);
         if (impact.willRollbackState || impact.willCancelWork) {
             const ok = await confirmTavernDialog({
-                title: '保存楼层编辑',
+                title: 'Сохранить правку сообщения',
                 message: [
-                    '保存后将按这楼重新整理后续状态。',
+                    'После сохранения последующие состояния будут перестроены по этому сообщению.',
                     ...rollbackImpactLines(impact),
                 ].join('\n\n'),
-                confirmText: '回滚保存',
+                confirmText: 'Сохранить с откатом',
                 tone: 'warning',
             });
             if (!ok) {return;}
@@ -4131,7 +4131,7 @@ async function findDeleteOrders(message: TavernMessageRecord) {
 async function deleteMessageTurn(message: TavernMessageRecord) {
     if (isRunning.value) {return;}
     if (isPhoneSendingForSession(message.sessionId)) {
-        warnPhoneWorkInProgress('手机消息正在等待回复，稍后再删除剧情楼层。');
+        warnPhoneWorkInProgress('Телефонное сообщение ждёт ответа — удалите сообщение сюжета позже.');
         return;
     }
     const ordersToDelete = await findDeleteOrders(message);
@@ -4140,12 +4140,12 @@ async function deleteMessageTurn(message: TavernMessageRecord) {
     const impact = await describeAcceptedStateRollbackImpact(message.sessionId, fromOrder);
     const confirmLines = [
         ordersToDelete.length > 1
-            ? `从第 ${floor} 楼开始删除后续剧情？将移除 ${ordersToDelete.length} 楼。`
-            : `删除第 ${floor} 楼？`,
+            ? `Удалить последующий сюжет начиная с сообщения ${floor}? Будет удалено сообщений: ${ordersToDelete.length}.`
+            : `Удалить сообщение ${floor}?`,
         ...rollbackImpactLines(impact),
     ];
     if (!await confirmTavernDialog({
-        title: '删除剧情楼层',
+        title: 'Удалить сообщения сюжета',
         message: confirmLines.filter(Boolean).join('\n\n'),
         confirmText: 'Удалить',
         tone: 'danger',
@@ -4161,7 +4161,7 @@ async function deleteMessageTurn(message: TavernMessageRecord) {
         });
     } catch (error) {
         console.error('[小白酒馆] 删除边界状态解析失败', error);
-        showTavernToast('无法读取删除边界，剧情楼层未删除。', {
+        showTavernToast('Не удалось прочитать границы удаления; сообщения сюжета не удалены.', {
             tone: 'warning',
             durationMs: 7000,
         });
@@ -4214,10 +4214,10 @@ async function deleteManagerMessageTurn(message: TavernAssistantChatMessageUnit)
     if (isManagerAssistantRunning.value) {return;}
     const ordersToDelete = await findManagerDeleteOrders(message);
     const confirmText = message.role === 'user'
-        ? `删除这轮助手对话？将移除 ${ordersToDelete.length} 条记录。`
-        : '删除这条助手回复？';
+        ? `Удалить этот обмен с ассистентом? Будет удалено записей: ${ordersToDelete.length}.`
+        : 'Удалить этот ответ ассистента?';
     if (!await confirmTavernDialog({
-        title: '删除助手记录',
+        title: 'Удалить запись ассистента',
         message: confirmText,
         confirmText: 'Удалить',
         tone: 'danger',
@@ -4249,8 +4249,8 @@ async function rerunFromManagerMessage(
     const ordersToDelete = await listTavernAssistantChatMessageOrdersFrom(managerSessionId, userMessage.order);
     if (ordersToDelete.length > 2) {
         const ok = await confirmTavernDialog({
-            title: '重新询问助手',
-            message: `从这里重新询问助手会移除后面的 ${ordersToDelete.length} 条记录。继续？`,
+            title: 'Спросить ассистента заново',
+            message: `Повторный запрос к ассистенту отсюда удалит записей: ${ordersToDelete.length}. Продолжить?`,
             confirmText: 'Продолжить',
             tone: 'warning',
         });
@@ -4325,7 +4325,7 @@ function updateManagerCompactionOverlay(patch: Partial<NonNullable<typeof manage
         historyTokens: 0,
         yieldTokens: 0,
         triggerTokens: 0,
-        status: '正在释放较早助手对话...',
+        status: 'Освобождение ранних сообщений ассистента...',
         ...previous,
         ...patch,
         visibleSince,
@@ -4378,7 +4378,7 @@ function isTavernWorldbookCacheResetCommand(text: string): boolean {
 async function runManualTavernWorldbookCacheReset(): Promise<void> {
     const sessionId = String(selectedSessionId.value || '').trim();
     if (!sessionId) {
-        throw new Error('当前没有可清理的会话。');
+        throw new Error('Нет сессии, которую можно очистить.');
     }
     const result = await resetTavernWorldbookCache({
         sessionId,
@@ -4403,10 +4403,10 @@ async function runManualTavernWorldbookCacheReset(): Promise<void> {
     await nextTick(() => resetTextareaHeight(chatComposeTextareaRef.value));
     showTavernToast(
         !result.sessions
-            ? '未找到当前会话，未清理任何内容。'
+            ? 'Текущая сессия не найдена, ничего не очищено.'
             : syncError
-                ? `已清理当前会话的世界书运行缓存；重新读取 ST 当前状态失败：${describeError(syncError)}`
-                : '已清理当前会话的世界书运行缓存，并重新读取 ST 当前状态。',
+                ? `Кэш лорбука текущей сессии очищен; не удалось заново прочитать текущее состояние ST: ${describeError(syncError)}`
+                : 'Кэш лорбука текущей сессии очищен, текущее состояние ST прочитано заново.',
         { tone: syncError ? 'warning' : 'info', durationMs: syncError ? 4200 : 2600 },
     );
 }
@@ -4446,7 +4446,7 @@ async function resolveSlashCommandMessageText(messageText: string, options: { re
     if (!pipe) {
         currentUserMessage.value = '';
         observeBackgroundTask(nextTick(() => resetTextareaHeight(chatComposeTextareaRef.value)), { source: import.meta.url, operation: "resolveSlashCommandMessageText" });
-        showTavernToast('命令已执行，没有输出。', { tone: 'info', durationMs: 2200 });
+        showTavernToast('Команда выполнена, вывода нет.', { tone: 'info', durationMs: 2200 });
         return '';
     }
     return pipe;
@@ -4535,7 +4535,7 @@ function cancelActiveRun() {
 
 function handleChatSubmit() {
     if (!isRunning.value && isRoleplayMessageEditing()) {
-        showTavernToast('先保存或取消当前楼层编辑', { tone: 'info', durationMs: 2200 });
+        showTavernToast('Сначала сохраните или отмените правку сообщения', { tone: 'info', durationMs: 2200 });
         return;
     }
     if (!isRunning.value && isPhoneSendingForSession()) {
@@ -4547,7 +4547,7 @@ function handleChatSubmit() {
 
 async function runOnce(options: Parameters<typeof chatRunController.runOnce>[0] = {}) {
     if (!isRunning.value && isRoleplayMessageEditing()) {
-        showTavernToast('先保存或取消当前楼层编辑', { tone: 'info', durationMs: 2200 });
+        showTavernToast('Сначала сохраните или отмените правку сообщения', { tone: 'info', durationMs: 2200 });
         return;
     }
     if (!isRunning.value && isPhoneSendingForSession()) {
@@ -4690,7 +4690,7 @@ async function runManagerQuestion(
             assistantChatBudgetPending.value = false;
         }
         if (!budget.canProceed) {
-            throw new Error('助手上下文超过 258k，当前请求没有发送。');
+            throw new Error('Контекст ассистента превышает 258k — текущий запрос не отправлен.');
         }
         const compactedOrders = budget.removedOrders || [];
         if (replaceOrders.length) {
@@ -4714,7 +4714,7 @@ async function runManagerQuestion(
         }
         if (!userMessage) {throw new Error('assistant_chat_user_message_missing');}
         if (selectedSessionId.value === managerSessionId) {
-            refreshAssistantChatProjectionNonFatal(managerSessionId, '请求记录已保存');
+            refreshAssistantChatProjectionNonFatal(managerSessionId, 'Запись запроса сохранена');
         }
         liveRun = managerAssistantLiveController.startRun(managerSessionId);
         const result = await runXbTavernAssistantChat({
@@ -4734,7 +4734,7 @@ async function runManagerQuestion(
         const changedFiles = [...(result.changedFiles || [])];
         const changedStates = [...(result.changedStates || [])];
         const finalText = String(result.text || '').trim()
-            || (controller.signal.aborted ? '已停止。' : result.error || '没有返回内容。');
+            || (controller.signal.aborted ? 'Остановлено.' : result.error || 'Ответ не содержит текста.');
         await liveRun.persistResult(result.protocolMessages, finalText, {
             provider: result.provider,
             model: result.model,
@@ -4750,8 +4750,8 @@ async function runManagerQuestion(
         if (projectionErrors.length) {
             console.error('[小白酒馆] 助手回复已保存，但页面投影刷新失败', projectionErrors);
             if (ownsManagerUi()) {
-                managerInputStatus.value = '已保存，显示刷新失败';
-                showTavernToast('助手回复已保存，但页面显示刷新失败；重新进入会话会重新读取。', {
+                managerInputStatus.value = 'Сохранено, обновление экрана не удалось';
+                showTavernToast('Ответ ассистента сохранён, но обновить экран не удалось; при повторном входе в сессию всё перечитается.', {
                     tone: 'warning',
                     durationMs: 7000,
                 });
@@ -4764,7 +4764,7 @@ async function runManagerQuestion(
         clearManagerPendingUserMessage(managerSessionId);
         if (protocolResultPersisted) {
             console.error('[小白酒馆] 助手回复已保存，后续处理失败', error);
-            if (ownsManagerUi()) {managerInputStatus.value = '已保存，刷新失败';}
+            if (ownsManagerUi()) {managerInputStatus.value = 'Сохранено, обновление не удалось';}
             return true;
         }
         if (!userMessageAppended && !options.replaceOrders?.length && selectedSessionId.value === managerSessionId && !managerInputDraft.value.trim()) {
@@ -4779,12 +4779,12 @@ async function runManagerQuestion(
             if (controller.signal.aborted) {
                 const stoppedMessage = await appendTavernAssistantChatMessage(managerSessionId, {
                     role: 'assistant',
-                    content: '已停止。',
+                    content: 'Остановлено.',
                     finishReason: 'aborted',
                 });
                 if (selectedSessionId.value === managerSessionId) {
                     appendAssistantChatMessageProjection(stoppedMessage);
-                    refreshAssistantChatProjectionNonFatal(managerSessionId, '停止记录已保存');
+                    refreshAssistantChatProjectionNonFatal(managerSessionId, 'Запись об остановке сохранена');
                 }
                 if (ownsManagerUi()) {managerInputStatus.value = '';}
             } else {
@@ -4797,15 +4797,15 @@ async function runManagerQuestion(
                 });
                 if (selectedSessionId.value === managerSessionId) {
                     appendAssistantChatMessageProjection(failedMessage);
-                    refreshAssistantChatProjectionNonFatal(managerSessionId, '失败记录已保存');
+                    refreshAssistantChatProjectionNonFatal(managerSessionId, 'Запись об ошибке сохранена');
                 }
                 if (ownsManagerUi()) {managerInputStatus.value = 'Сбой';}
             }
         } catch (persistenceError) {
             console.error('[小白酒馆] 助手失败终态记录保存失败', persistenceError);
             if (ownsManagerUi()) {
-                managerInputStatus.value = '失败，记录未保存';
-                showTavernToast('助手运行失败，且失败记录未能保存。', { tone: 'warning', durationMs: 6500 });
+                managerInputStatus.value = 'Ошибка, запись не сохранена';
+                showTavernToast('Ассистент завершился с ошибкой, и запись об ошибке не удалось сохранить.', { tone: 'warning', durationMs: 6500 });
             }
         }
         return true;
@@ -4845,8 +4845,8 @@ async function sendManagerQuestion(
         managerInputDraft.value = question;
         observeBackgroundTask(nextTick(() => resizeManagerComposeTextarea()), { source: import.meta.url, operation: "sendManagerQuestion" });
     }
-    managerInputStatus.value = '助手正在处理上一条消息';
-    showTavernToast('这个会话的助手正在运行，请等它完成后再发送。', { tone: 'info', durationMs: 3500 });
+    managerInputStatus.value = 'Ассистент обрабатывает предыдущее сообщение';
+    showTavernToast('Ассистент в этой сессии уже работает — дождитесь завершения и отправьте снова.', { tone: 'info', durationMs: 3500 });
     return false;
 }
 
@@ -4871,7 +4871,7 @@ async function handleManagerSubmit() {
         return;
     }
     if (isPhoneSendingForSession()) {
-        warnPhoneWorkInProgress('手机消息正在等待回复，稍后再联系助手。');
+        warnPhoneWorkInProgress('Телефонное сообщение ждёт ответа — свяжитесь с ассистентом позже.');
         return;
     }
     const text = managerInputDraft.value.trim();
@@ -4888,8 +4888,8 @@ async function clearAssistantChatHistory() {
     const sessionId = String(selectedSessionId.value || '').trim();
     if (!sessionId || isManagerAssistantRunning.value || (!managerChatItems.value.length && !managerChatHasMore.value)) {return;}
     const confirmed = await confirmTavernDialog({
-        title: '清空助手对话',
-        message: '清空当前会话里的全部助手聊天记录？已经写入的记忆、地图、状态和任务不会撤销。',
+        title: 'Очистить диалог с ассистентом',
+        message: 'Очистить всю переписку с ассистентом в текущей сессии? Уже записанные память, карта, состояние и задачи не отменяются.',
         confirmText: 'Очистить диалог',
         tone: 'danger',
     });
@@ -4911,7 +4911,7 @@ async function clearAssistantChatHistory() {
         cancelEditMessage();
     }
     clearManagerMessageFeedback(sessionId);
-    showTavernToast('助手对话已清空');
+    showTavernToast('Диалог с ассистентом очищен');
     observeBackgroundTask(nextTick(() => scrollManagerToBottom(true)), { source: import.meta.url, operation: "clearAssistantChatHistory" });
 }
 
@@ -5044,7 +5044,7 @@ watch([
 ], async ([sessionId, nextPath]) => {
     if (!nextPath) {
         if (memoryEditorDirty.value) {
-            memoryEditorStatus.value = '当前档案已变化，草稿仍保留';
+            memoryEditorStatus.value = 'Архив изменился, черновик сохранён';
             return;
         }
         invalidateMemoryFileRecordLoad();
@@ -5056,7 +5056,7 @@ watch([
             selectedMemoryFileRecord.value = null;
         }
         if (memoryEditorDirty.value) {
-            memoryEditorStatus.value = '档案已刷新，当前草稿仍保留';
+            memoryEditorStatus.value = 'Архив обновлён, текущий черновик сохранён';
         }
         return;
     }
@@ -5518,7 +5518,7 @@ onUnmounted(() => {
     >
       <section class="character-worldbook-picker">
         <header>
-          <strong>选择角色世界书</strong>
+          <strong>Выбор лорбука персонажа</strong>
           <button
             type="button"
             class="worldbook-picker-close"

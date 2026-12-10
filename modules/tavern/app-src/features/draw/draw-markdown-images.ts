@@ -144,8 +144,8 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
                     const tags = String(sceneInput?.value || '').trim();
                     if (!tags) {
                         await options.alertDialog({
-                            title: '缺少场景 TAG',
-                            message: '场景 TAG 不能为空',
+                            title: 'Нет TAG сцены',
+                            message: 'TAG сцены не может быть пустым',
                         });
                         return;
                     }
@@ -214,7 +214,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
     }
 
     function showTavernImageRefreshError(error: unknown) {
-        options.showToast?.(`重绘失败：${describeTavernImageRefreshError(error)}`, {
+        options.showToast?.(`Не удалось перерисовать: ${describeTavernImageRefreshError(error)}`, {
             tone: 'warning',
             durationMs: 4200,
         });
@@ -315,7 +315,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
             nextButton.disabled = currentIndex <= 0;
             saveButton.textContent = current.saved ? '✓ Сохранено' : 'Сохранить на сервер';
             saveButton.disabled = !!current.saved;
-            info.textContent = `版本 ${previews.length - currentIndex} / ${previews.length}${current.timestamp ? ` · ${new Date(Number(current.timestamp)).toLocaleString()}` : ''}`;
+            info.textContent = `Версия ${previews.length - currentIndex} / ${previews.length}${current.timestamp ? ` · ${new Date(Number(current.timestamp)).toLocaleString()}` : ''}`;
             thumbs.querySelectorAll<HTMLImageElement>('.xb-tavern-image-gallery-thumb').forEach((thumb) => {
                 thumb.classList.toggle('active', Number(thumb.dataset.index) === currentIndex);
             });
@@ -368,7 +368,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
         deleteButton.addEventListener('click', () => {
             observeBackgroundTask((async () => {
                 if (!await options.confirmDialog({
-                    title: '删除图片',
+                    title: 'Удалить картинку',
                     message: 'Удалить эту картинку?',
                     confirmText: 'Удалить',
                     tone: 'danger',
@@ -426,7 +426,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
 
         const desc = document.createElement('span');
         desc.className = 'xb-tavern-image-failed-desc';
-        desc.textContent = errorMessage || (isFailed ? '点击重试' : '');
+        desc.textContent = errorMessage || (isFailed ? 'Нажмите, чтобы повторить' : '');
         if (desc.textContent) {
             wrap.append(desc);
         }
@@ -438,12 +438,12 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
             const retryButton = document.createElement('button');
             retryButton.type = 'button';
             retryButton.dataset.action = 'refresh-image';
-            retryButton.textContent = '⟳ 重新生成';
+            retryButton.textContent = '⟳ Сгенерировать заново';
 
             const editButton = document.createElement('button');
             editButton.type = 'button';
             editButton.dataset.action = 'edit-tags';
-            editButton.textContent = '✐ 编辑TAG';
+            editButton.textContent = '✐ Изменить TAG';
             actions.append(retryButton, editButton);
             wrap.append(actions);
 
@@ -506,7 +506,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
 
         const image = document.createElement('img');
         image.src = url;
-        image.alt = result.tags ? `配图：${String(result.tags)}` : 'Иллюстрация';
+        image.alt = result.tags ? `Иллюстрация: ${String(result.tags)}` : 'Иллюстрация';
         image.loading = 'lazy';
         image.addEventListener('click', () => {
             observeBackgroundTask(openTavernImageGallery(slotId, figure), { source: import.meta.url, operation: "callback" });
@@ -641,7 +641,7 @@ export function createTavernDrawMarkdownImageEnhancer(options: TavernDrawMarkdow
             } else if (action === 'delete-image') {
                 observeBackgroundTask((async () => {
                     if (!await options.confirmDialog({
-                        title: '删除图片',
+                        title: 'Удалить картинку',
                         message: 'Удалить эту картинку?',
                         confirmText: 'Удалить',
                         tone: 'danger',

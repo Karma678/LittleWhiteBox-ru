@@ -129,7 +129,7 @@ const selectedMapTitle = computed(() => String(
     selectedMapDocument.value?.meta?.name
     || selectedMapRecord.value?.title
     || selectedMapRecord.value?.docId
-    || '地图',
+    || 'Карта',
 ));
 const selectedMapIsActive = computed(() => String(selectedMapRecord.value?.docId || '') === String(activeMapDocId.value || 'main'));
 const selectedMapPatches = computed(() => selectedMapIsActive.value ? mapStatePatches.value : []);
@@ -221,20 +221,20 @@ const mapStandaloneLabelNames = computed(() => uniqueMapInfoValues(selectedMapEl
     .filter((element) => element.cat === 'label' && !isSeedLabelId(element.id))
     .map((element) => normalizeMapInfoText(element.text)), 8));
 const mapInfoLines = computed<MapInfoLine[]>(() => [
-    { key: 'actors', label: '出场人物', values: mapActorNames.value },
-    { key: 'exits', label: '出入口', values: mapExitNames.value },
-    { key: 'interactives', label: '设施物件', values: mapInteractiveNames.value },
-    { key: 'areas', label: '空间区域', values: mapAreaNames.value },
-    { key: 'notes', label: '其他标注', values: mapStandaloneLabelNames.value },
+    { key: 'actors', label: 'Персонажи в сцене', values: mapActorNames.value },
+    { key: 'exits', label: 'Проходы', values: mapExitNames.value },
+    { key: 'interactives', label: 'Объекты и предметы', values: mapInteractiveNames.value },
+    { key: 'areas', label: 'Зоны', values: mapAreaNames.value },
+    { key: 'notes', label: 'Прочие метки', values: mapStandaloneLabelNames.value },
 ].filter((line) => line.values.length));
 const mapInfoStats = computed(() => {
     const elements = selectedMapElements.value;
     const countByCat = (cat: string) => elements.filter((element) => element.cat === cat).length;
     return [
-        { label: '元素', value: String(elements.length) },
-        { label: '出场', value: String(countByCat('actor')) },
-        { label: '出入口', value: String(elements.filter((element) => isMapExitSemantic(element.cat, element.kind)).length) },
-        { label: '标注', value: String(countByCat('label') + countByCat('marker')) },
+        { label: 'Элементы', value: String(elements.length) },
+        { label: 'Появления', value: String(countByCat('actor')) },
+        { label: 'Проходы', value: String(elements.filter((element) => isMapExitSemantic(element.cat, element.kind)).length) },
+        { label: 'Метки', value: String(countByCat('label') + countByCat('marker')) },
     ];
 });
 const memoryDirectoryButtonLabel = computed(() => (
@@ -284,8 +284,8 @@ function selectDirectoryMemoryFile(path: string) {
       type="button"
       class="chat-mobile-sheet-handle"
       :class="{ 'is-dragging': sheetHandleDragging }"
-      title="收起面板"
-      aria-label="收起面板"
+      title="Свернуть панель"
+      aria-label="Свернуть панель"
       @click="closeMobileChatPanel"
       @pointercancel="handleSheetHandlePointerCancel"
       @pointerdown="handleSheetHandlePointerDown"
@@ -298,7 +298,7 @@ function selectDirectoryMemoryFile(path: string) {
         :class="{ active: chatWorkspacePanel === 'map' }"
         @click="chatWorkspacePanel = 'map'"
       >
-        地图
+        Карта
       </button>
       <button
         type="button"
@@ -326,7 +326,7 @@ function selectDirectoryMemoryFile(path: string) {
         <div
           class="tavern-map-inline-switcher"
           role="tablist"
-          aria-label="地图视图"
+          aria-label="Вид карты"
         >
           <button
             type="button"
@@ -335,7 +335,7 @@ function selectDirectoryMemoryFile(path: string) {
             :class="{ active: mapWorkspaceView === 'scene' }"
             @click="mapWorkspaceView = 'scene'"
           >
-            场景图
+            Карта сцены
           </button>
           <button
             type="button"
@@ -344,7 +344,7 @@ function selectDirectoryMemoryFile(path: string) {
             :class="{ active: mapWorkspaceView === 'world' }"
             @click="mapWorkspaceView = 'world'"
           >
-            世界图
+            Карта мира
           </button>
         </div>
         <TavernMapPanel
@@ -379,8 +379,8 @@ function selectDirectoryMemoryFile(path: string) {
           v-else
           class="tavern-map-current-empty"
         >
-          <strong>{{ atlasActiveLocation?.name || '当前地点' }}</strong>
-          <p>{{ currentLocationHasNoMap ? '当前地点暂无详细地图。' : '暂无地图信息。' }}</p>
+          <strong>{{ atlasActiveLocation?.name || 'Текущее место' }}</strong>
+          <p>{{ currentLocationHasNoMap ? 'Для текущего места нет подробной карты.' : 'Карта пока недоступна.' }}</p>
         </div>
       </div>
       <article
@@ -405,7 +405,7 @@ function selectDirectoryMemoryFile(path: string) {
         >
           <header class="tavern-map-info-head">
             <strong>{{ selectedMapTitle }}</strong>
-            <em>{{ selectedMapIsActive ? '当前场景' : '地图档案' }}</em>
+            <em>{{ selectedMapIsActive ? 'Текущая сцена' : 'Архив карт' }}</em>
           </header>
           <dl class="tavern-map-info-grid">
             <div
@@ -434,7 +434,7 @@ function selectDirectoryMemoryFile(path: string) {
           v-else
           class="tavern-map-info-empty"
         >
-          暂无地图信息。
+          Карта пока недоступна.
         </div>
       </article>
     </section>
@@ -464,13 +464,13 @@ function selectDirectoryMemoryFile(path: string) {
         :disabled="!memoryFiles.length"
         :aria-expanded="memoryDirectoryOpen ? 'true' : 'false'"
         aria-controls="xb-tavern-memory-directory"
-        title="选择记忆文档"
-        aria-label="选择记忆文档"
+        title="Выбрать документ памяти"
+        aria-label="Выбрать документ памяти"
         @click="toggleMemoryDirectory"
       >
-        <span>记忆文档</span>
-        <strong>{{ memoryDirectoryButtonLabel || '选择记忆档案' }}</strong>
-        <em>{{ activeMemoryFiles.length }} 个</em>
+        <span>Документ памяти</span>
+        <strong>{{ memoryDirectoryButtonLabel || 'Выбрать архив памяти' }}</strong>
+        <em>Файлов: {{ activeMemoryFiles.length }}</em>
         <i aria-hidden="true" />
       </button>
       <aside
@@ -484,7 +484,7 @@ function selectDirectoryMemoryFile(path: string) {
           <input
             v-model="memoryFileSearchText"
             type="search"
-            placeholder="检索档案"
+            placeholder="Поиск по архиву"
           >
         </label>
         <div
@@ -513,7 +513,7 @@ function selectDirectoryMemoryFile(path: string) {
                 class="memory-file memory-file-more"
                 @click="expandMemoryFileGroup(group.key)"
               >
-                <span class="memory-file-main">再显示 {{ Math.min(group.hiddenCount, group.key === 'turns' ? MEMORY_TURN_BATCH_SIZE : MEMORY_FILE_BATCH_SIZE) }} 个</span>
+                <span class="memory-file-main">Показать ещё: {{ Math.min(group.hiddenCount, group.key === 'turns' ? MEMORY_TURN_BATCH_SIZE : MEMORY_FILE_BATCH_SIZE) }}</span>
               </button>
             </div>
           </div>
@@ -521,14 +521,14 @@ function selectDirectoryMemoryFile(path: string) {
             v-if="memoryFileSearchText && !memoryDirectoryGroups.length"
             class="muted compact"
           >
-            没有匹配的记忆档案。
+            Подходящих архивов памяти нет.
           </p>
         </div>
         <p
           v-else
           class="muted compact"
         >
-          还没有记忆档案。
+          Архивов памяти пока нет.
         </p>
       </aside>
       <TavernMemoryEditor

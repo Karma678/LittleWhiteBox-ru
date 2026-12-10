@@ -31,7 +31,7 @@ export function useTavernMemoryWorkspace(options: TavernMemoryWorkspaceOptions) 
     let memoryFileLoadToken = 0;
 
     function memoryFileStatusLabel(status = '') {
-        return status === 'stale' ? '过期' : 'Доступен';
+        return status === 'stale' ? 'Устарел' : 'Доступен';
     }
 
     function memoryFileContentLength(file: TavernMemoryFileListEntry | TavernMemoryFileRecord | null | undefined): number {
@@ -43,7 +43,7 @@ export function useTavernMemoryWorkspace(options: TavernMemoryWorkspaceOptions) 
     }
 
     function formatMemoryFileMeta(file: TavernMemoryFileListEntry | TavernMemoryFileRecord) {
-        return `${memoryFileStatusLabel(file.status)} · ${memoryFileContentLength(file)} 字`;
+        return `${memoryFileStatusLabel(file.status)} · ${memoryFileContentLength(file)} симв.`;
     }
 
     function loadMemoryFileIntoEditor(file: TavernMemoryFileRecord | null | undefined) {
@@ -80,9 +80,9 @@ export function useTavernMemoryWorkspace(options: TavernMemoryWorkspaceOptions) 
         const nextPath = String(path || '').trim();
         if (!nextPath || nextPath === options.selectedMemoryFilePath.value) {return false;}
         if (options.memoryEditorDirty.value && !await options.confirmDialog({
-            title: '切换记忆档案',
-            message: '当前记忆档案有未保存修改，切换后会放弃这份草稿。继续切换？',
-            confirmText: '继续切换',
+            title: 'Переключить архив памяти',
+            message: 'В текущем архиве памяти есть несохранённые изменения; при переключении черновик будет потерян. Переключить?',
+            confirmText: 'Переключить',
             tone: 'warning',
         })) {
             return false;
@@ -94,7 +94,7 @@ export function useTavernMemoryWorkspace(options: TavernMemoryWorkspaceOptions) 
     async function saveSelectedMemoryFile() {
         const file = options.selectedMemoryFileEntry.value;
         if (!options.selectedSessionId.value || !file || options.memoryEditorReadOnly.value) {return;}
-        options.memoryEditorStatus.value = '保存中';
+        options.memoryEditorStatus.value = 'Сохранение';
         try {
             const userAcceptedAnchorOrder = (await getLatestTavernUserMessageAtOrBefore(
                 options.selectedSessionId.value,

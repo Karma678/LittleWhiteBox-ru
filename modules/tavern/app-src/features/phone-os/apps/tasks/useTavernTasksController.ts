@@ -146,7 +146,7 @@ export function useTavernTasksController(options: TavernTasksControllerOptions) 
         task.status === 'completed' || task.status === 'failed' || task.status === 'cancelled'
     ))));
     const interactionBlockedReason = computed(() => {
-        if (!currentSessionId()) {return '请先进入一个会话。';}
+        if (!currentSessionId()) {return 'Сначала откройте чат.';}
         if (options.chatRunning.value || options.chatCancelling.value) {return '角色正在回复，任务终端暂时锁定。';}
         if (options.memoryEditorMode.value === 'edit') {return '请先退出记忆编辑，再操作任务终端。';}
         if (options.characterArchiveBusy.value) {return '角色档案正在同步，任务终端暂时锁定。';}

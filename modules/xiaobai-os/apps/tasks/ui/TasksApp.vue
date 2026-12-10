@@ -90,7 +90,7 @@ const recruitmentTask = computed(() => [...publishedRecords.value, ...state.valu
 const listing = computed(() => state.value.board?.boardId === selectedListing.value?.boardId
     ? state.value.board?.listings.find(item => item.listingId === selectedListing.value?.listingId) ?? null : null);
 const isMainPage = computed(() => ['board', 'active', 'published', 'history'].includes(page.value));
-const pageTitle = computed(() => ({ board: 'Задача', active: 'Задача', published: 'Задача', history: 'Задача', settings: '任务设置', publish: '发布委托', detail: '委托详情', listing: '委托详情', recruit: '招募执行者' })[page.value]);
+const pageTitle = computed(() => ({ board: 'Задача', active: 'Задача', published: 'Задача', history: 'Задача', settings: '任务设置', publish: 'Опубликовать заказ', detail: 'Детали заказа', listing: 'Детали заказа', recruit: '招募执行者' })[page.value]);
 let detailRequest = 0;
 const boardBusy = computed(() => state.value.generation.state === 'running' && state.value.generation.kind === 'board');
 const candidateBusyTaskId = computed(() => (
@@ -499,7 +499,7 @@ onBeforeUnmount(() => {
                 <button type="button" aria-label="发现委托" :aria-current="page === 'board' ? 'page' : undefined" @click="go('board')"><span><TaskIcon name="compass" /></span>发现</button>
                 <button type="button" aria-label="我接的" :aria-current="page === 'active' ? 'page' : undefined" @click="go('active')"><span><TaskIcon name="ticket" /></span>我接的</button>
                 <button type="button" aria-label="我发布" :aria-current="page === 'published' ? 'page' : undefined" @click="go('published')"><span><TaskIcon name="send" /><i v-if="state.commissions.some(item => item.task.status === 'recruiting' && item.scopeId === state.currentScopeId)" /></span>我发布</button>
-                <button type="button" aria-label="记录" :aria-current="page === 'history' ? 'page' : undefined" @click="go('history')"><span><TaskIcon name="archive" /></span>记录</button>
+                <button type="button" aria-label="Журнал" :aria-current="page === 'history' ? 'page' : undefined" @click="go('history')"><span><TaskIcon name="archive" /></span>Журнал</button>
             </nav>
         </div>
         <TaskConfirmDialog v-if="confirmation" :title="confirmation.kind === 'publish' ? '确认发布' : confirmation.kind === 'cancel' ? (cancellingReceived ? '放弃任务？' : '取消委托？') : '确认执行者'" :confirm-label="confirmation.kind === 'publish' ? '托管并发布' : confirmation.kind === 'cancel' ? (cancellingReceived ? '确认放弃' : '取消并退款') : '确认委托'" :busy="writeBusy" :disabled-reason="confirmation.kind === 'cancel' && confirmation.scopeId !== state.currentScopeId ? commissionDisabledReason : writeDisabledReason" :error="errorMessage" @close="confirmation = null; errorMessage = ''" @confirm="confirmAction">

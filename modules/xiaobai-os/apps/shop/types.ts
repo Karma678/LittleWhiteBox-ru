@@ -38,7 +38,7 @@ export interface ShopActivationView {
 
 export interface ShopClientState {
     chatIdentity: string;
-    currency: '小白币';
+    currency: '小白-монет';
     balance: number;
     revision: number;
     eventId: string;

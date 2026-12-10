@@ -43,10 +43,10 @@ type TaskDialogState =
 const phone = useTavernPhoneContext();
 const dialog = ref<TaskDialogState | null>(null);
 const rootTabs: Array<{ path: TavernTaskRootPath; label: string; count: () => number }> = [
-    { path: TAVERN_TASK_BOARD_PATH, label: '委托', count: () => phone.tasks.board.value?.listings.length || 0 },
+    { path: TAVERN_TASK_BOARD_PATH, label: 'Заказы', count: () => phone.tasks.board.value?.listings.length || 0 },
     { path: TAVERN_TASK_ACTIVE_PATH, label: 'Выполняется', count: () => phone.tasks.activeTasks.value.length },
-    { path: TAVERN_TASK_PUBLISHED_PATH, label: '发布', count: () => phone.tasks.publishedTasks.value.length },
-    { path: TAVERN_TASK_HISTORY_PATH, label: '记录', count: () => phone.tasks.historyTasks.value.length },
+    { path: TAVERN_TASK_PUBLISHED_PATH, label: 'Публикация', count: () => phone.tasks.publishedTasks.value.length },
+    { path: TAVERN_TASK_HISTORY_PATH, label: 'Журнал', count: () => phone.tasks.historyTasks.value.length },
 ];
 
 const activePath = computed(() => (
@@ -65,16 +65,16 @@ const knownRoute = computed(() => (
 ));
 const dialogBusy = computed(() => !!phone.tasks.actionKey.value);
 const dialogTitle = computed(() => {
-    if (dialog.value?.kind === 'accept') {return '接取这份委托？';}
-    if (dialog.value?.kind === 'publish') {return '发布并冻结报酬？';}
-    if (dialog.value?.kind === 'select') {return `选定 ${dialog.value.candidate.name}？`;}
-    return '撤回这份委托？';
+    if (dialog.value?.kind === 'accept') {return 'Принять этот заказ?';}
+    if (dialog.value?.kind === 'publish') {return 'Опубликовать и заморозить награду?';}
+    if (dialog.value?.kind === 'select') {return `Выбрать ${dialog.value.candidate.name}?`;}
+    return 'Отозвать этот заказ?';
 });
 const dialogMessage = computed(() => {
-    if (dialog.value?.kind === 'accept') {return '接取后，这份委托会进入你的进行中任务。';}
-    if (dialog.value?.kind === 'publish') {return '确认后任务进入招募中，报酬会由钱包托管，直到任务结算或撤回。';}
-    if (dialog.value?.kind === 'select') {return '选定后任务立刻进入进行中，不能再撤回取回托管报酬。';}
-    return '只有尚未选定执行人的任务可以撤回，全部托管报酬会退回钱包。';
+    if (dialog.value?.kind === 'accept') {return 'После принятия заказ появится среди активных задач.';}
+    if (dialog.value?.kind === 'publish') {return 'После подтверждения задача перейдёт в набор; награда будет храниться в кошельке до расчёта или отзыва.';}
+    if (dialog.value?.kind === 'select') {return 'После выбора задача сразу станет активной; отозвать её и вернуть награду из эскроу будет нельзя.';}
+    return 'Отозвать можно только задачу без исполнителя; вся награда из эскроу вернётся в кошелёк.';
 });
 const dialogDetails = computed(() => {
     const current = dialog.value;
@@ -82,28 +82,28 @@ const dialogDetails = computed(() => {
     if (current.kind === 'accept') {
         return [
             current.listing.title,
-            `地点：${current.listing.location}`,
-            `时机：${current.listing.timing || '未标注'}`,
-            `托管报酬：${tavernTaskRewardLabel(current.listing.reward)} 小白币`,
+            `Место: ${current.listing.location}`,
+            `Время: ${current.listing.timing || 'Не указано'}`,
+            `Награда в эскроу: ${tavernTaskRewardLabel(current.listing.reward)} 小白-монет`,
         ];
     }
     if (current.kind === 'publish') {
         return [
-            phone.tasks.publishDraft.value.title || '未命名委托',
-            `地点：${phone.tasks.publishDraft.value.location || '未填写'}`,
-            `冻结报酬：${tavernTaskRewardLabel(Number(phone.tasks.publishDraft.value.reward))} 小白币`,
+            phone.tasks.publishDraft.value.title || 'Заказ без названия',
+            `Место: ${phone.tasks.publishDraft.value.location || 'Не указано'}`,
+            `Замороженная награда: ${tavernTaskRewardLabel(Number(phone.tasks.publishDraft.value.reward))} 小白-монет`,
         ];
     }
     if (current.kind === 'select') {
-        return [current.task.title, current.candidate.capability, `托管报酬：${tavernTaskRewardLabel(current.task.reward)} 小白币`];
+        return [current.task.title, current.candidate.capability, `Награда в эскроу: ${tavernTaskRewardLabel(current.task.reward)} 小白-монет`];
     }
-    return [current.task.title, `退款：${tavernTaskRewardLabel(current.task.reward)} 小白币`];
+    return [current.task.title, `Возврат: ${tavernTaskRewardLabel(current.task.reward)} 小白-монет`];
 });
 const dialogConfirmText = computed(() => {
-    if (dialog.value?.kind === 'accept') {return '确认接取';}
-    if (dialog.value?.kind === 'publish') {return '发布并托管';}
-    if (dialog.value?.kind === 'select') {return '确认选定';}
-    return '撤回并退款';
+    if (dialog.value?.kind === 'accept') {return 'Принять';}
+    if (dialog.value?.kind === 'publish') {return 'Опубликовать и заморозить';}
+    if (dialog.value?.kind === 'select') {return 'Выбрать';}
+    return 'Отозвать и вернуть';
 });
 const dialogTone = computed<'default' | 'danger' | 'warning'>(() => (
     dialog.value?.kind === 'withdraw' ? 'danger' : dialog.value?.kind === 'publish' ? 'warning' : 'default'
@@ -190,7 +190,7 @@ watch(dialog, (current) => {
       </header>
       <nav
         class="tavern-task-tabs"
-        aria-label="任务页面"
+        aria-label="Страница задач"
       >
         <button
           v-for="tab in rootTabs"
@@ -209,7 +209,7 @@ watch(dialog, (current) => {
         class="tavern-task-inline-alert tavern-task-root-alert"
         role="status"
       >
-        <strong>任务记录读取失败</strong>
+        <strong>Не удалось прочитать журнал задач</strong>
         <p>{{ phone.tasks.dataError.value }}</p>
       </div>
       <div class="tavern-task-content">
@@ -302,13 +302,13 @@ watch(dialog, (current) => {
       key="task-route-missing"
       class="tavern-phone-app tavern-phone-route-missing"
     >
-      <strong>任务页面暂时不可用</strong>
-      <p>返回委托板后再试一次。</p>
+      <strong>Страница задач пока недоступна</strong>
+      <p>Вернитесь к доске заказов и попробуйте снова.</p>
       <button
         type="button"
         @click="showRoot(TAVERN_TASK_BOARD_PATH)"
       >
-        返回委托板
+        К доске заказов
       </button>
     </section>
   </Transition>

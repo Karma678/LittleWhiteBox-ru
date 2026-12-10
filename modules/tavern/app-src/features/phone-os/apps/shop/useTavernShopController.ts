@@ -82,7 +82,7 @@ export function useTavernShopController(options: TavernShopControllerOptions) {
         (options.knownTargetNames?.value || []).map((name) => String(name || '').trim()).filter(Boolean),
     )]);
     const interactionBlockedReason = computed(() => {
-        if (!currentSessionId()) {return '请先进入一个会话。';}
+        if (!currentSessionId()) {return 'Сначала откройте чат.';}
         if (options.chatRunning.value || options.chatCancelling.value) {return '角色正在回复，商店暂时打烊。';}
         if (options.phoneSending.value) {return '私人消息正在等待回复，暂时不能改变生效规则。';}
         if (options.memoryEditorMode.value === 'edit') {return '请先退出记忆编辑，再操作商店。';}

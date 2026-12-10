@@ -146,7 +146,7 @@ onBeforeUnmount(() => {
                 :aria-current="page === 'records' ? 'page' : undefined"
                 @click="leave('records')"
             >
-                记录
+                Журнал
             </button>
         </nav>
         <aside v-if="!standaloneRoom && (state.message || error || state.generationActive)" class="game-notice" role="status">

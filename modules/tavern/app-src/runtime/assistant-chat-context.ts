@@ -308,7 +308,7 @@ export async function ensureTavernAssistantChatBudget(input: EnsureTavernAssista
         fixedTokens,
         historyTokens,
         triggerTokens: TAVERN_ASSISTANT_CHAT_SUMMARY_TRIGGER_TOKENS,
-        status: '正在释放较早助手对话，只保留最近聊天上下文...',
+        status: 'Освобождаем ранний диалог с помощником, оставляем только свежий контекст...',
     });
     const turns = splitTavernAssistantChatMessagesIntoTurns(history);
     const preservedCandidates = [...new Set([
@@ -330,8 +330,8 @@ export async function ensureTavernAssistantChatBudget(input: EnsureTavernAssista
             triggerTokens: TAVERN_ASSISTANT_CHAT_SUMMARY_TRIGGER_TOKENS,
             preservedTurns,
             status: preservedTurns > 0
-                ? `正在验证只保留最近 ${preservedTurns} 轮助手对话是否可用...`
-                : '正在验证仅保留本轮固定上下文是否可用...',
+                ? `Проверяем, можно ли оставить только последние ${preservedTurns} раундов диалога с помощником...`
+                : 'Проверяем, можно ли оставить только фиксированный контекст этого раунда...',
         });
         const candidateContext = await estimateAssistantChatContext({
             sessionId,
@@ -345,9 +345,9 @@ export async function ensureTavernAssistantChatBudget(input: EnsureTavernAssista
         const nextTokens = candidateContext.tokens;
         const status = nextTokens <= TAVERN_ASSISTANT_CHAT_SUMMARY_TRIGGER_TOKENS
             ? (preservedTurns > 0
-                ? `已确认只保留最近 ${preservedTurns} 轮助手对话。`
-                : '已确认清除较早助手对话后可继续。')
-            : `候选上下文仍高于自动目标（${nextTokens} / ${TAVERN_ASSISTANT_CHAT_SUMMARY_TRIGGER_TOKENS}）。`;
+                ? `Подтверждено: оставляем только последние ${preservedTurns} раундов диалога с помощником.`
+                : 'Подтверждено: после очистки раннего диалога с помощником можно продолжать.')
+            : `Кандидатный контекст всё ещё выше автоцели (${nextTokens} / ${TAVERN_ASSISTANT_CHAT_SUMMARY_TRIGGER_TOKENS}).`;
         input.onCompactionProgress?.({
             currentTokens: nextTokens,
             fixedTokens,
@@ -393,8 +393,8 @@ export async function ensureTavernAssistantChatBudget(input: EnsureTavernAssista
         const keptOrders = new Set(hardLimitFallback.history.map((message) => message.order));
         const removedOrders = history.filter((message) => !keptOrders.has(message.order)).map((message) => message.order);
         const status = removedOrders.length
-            ? `已收缩到最大上下文上限内（${hardLimitFallback.currentTokens} / ${TAVERN_ASSISTANT_CHAT_MAX_CONTEXT_TOKENS}）。`
-            : `当前上下文高于自动目标，但仍在最大上限内（${hardLimitFallback.currentTokens} / ${TAVERN_ASSISTANT_CHAT_MAX_CONTEXT_TOKENS}），保留原历史。`;
+            ? `Сжато до предела максимального контекста (${hardLimitFallback.currentTokens} / ${TAVERN_ASSISTANT_CHAT_MAX_CONTEXT_TOKENS}).`
+            : `Текущий контекст выше автоцели, но в пределах максимума (${hardLimitFallback.currentTokens} / ${TAVERN_ASSISTANT_CHAT_MAX_CONTEXT_TOKENS}); история сохранена.`;
         if (removedOrders.length) {
             input.onCompactionComplete?.({
                 currentTokens: hardLimitFallback.currentTokens,
@@ -431,7 +431,7 @@ export async function ensureTavernAssistantChatBudget(input: EnsureTavernAssista
         fixedTokens,
         historyTokens: Math.max(0, currentTokens - fixedTokens),
         triggerTokens: TAVERN_ASSISTANT_CHAT_SUMMARY_TRIGGER_TOKENS,
-        status: `即使清空较早助手对话仍超过最大上下文（${TAVERN_ASSISTANT_CHAT_MAX_CONTEXT_TOKENS}），未删除任何历史。`,
+        status: `Даже после очистки раннего диалога с помощником контекст превышает максимум (${TAVERN_ASSISTANT_CHAT_MAX_CONTEXT_TOKENS}); история не удалена.`,
     });
     return { compacted: false, canProceed: false, currentTokens, history, messages: initialContext.messages, removedOrders: [] };
 }

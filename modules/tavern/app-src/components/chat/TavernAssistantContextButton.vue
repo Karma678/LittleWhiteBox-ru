@@ -25,9 +25,9 @@ const fillStyle = computed<Record<string, string>>(() => ({
     '--assistant-context-fill': `${Math.round(normalizedUsage.value * 100)}%`,
 }));
 const buttonTitle = computed(() => {
-    if (props.busy) {return `${props.label} · 助手运行中，暂不能清空对话`;}
-    if (!props.canClear) {return `${props.label} · 暂无可清空的助手对话`;}
-    return `${props.label} · 点击清空助手对话`;
+    if (props.busy) {return `${props.label} · Помощник работает, очистить диалог пока нельзя`;}
+    if (!props.canClear) {return `${props.label} · Нет диалога помощника для очистки`;}
+    return `${props.label} · Нажмите, чтобы очистить диалог помощника`;
 });
 </script>
 

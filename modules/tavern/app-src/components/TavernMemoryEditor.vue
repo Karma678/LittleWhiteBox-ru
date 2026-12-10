@@ -55,7 +55,7 @@ function handleDraftInput(event: Event) {
           :disabled="!documentAvailable"
           @click="$emit('discard')"
         >
-          放弃
+          Сбросить
         </button>
         <button
           v-if="dirty"
@@ -87,13 +87,13 @@ function handleDraftInput(event: Event) {
         v-else
         class="tavern-editor-empty"
       >
-        选择一份记忆档案。
+        Выберите файл памяти.
       </div>
     </div>
     <footer class="tavern-editor-foot xb-editor-foot">
-      <span v-if="readOnly || dirty">{{ readOnly ? '只读' : '有未保存修改' }}</span>
+      <span v-if="readOnly || dirty">{{ readOnly ? 'Только чтение' : 'Есть несохранённые изменения' }}</span>
       <span v-if="status">{{ status }}</span>
-      <span v-if="!hasSelectedFile && loadedPath">原档案暂不可用</span>
+      <span v-if="!hasSelectedFile && loadedPath">Исходный файл недоступен</span>
       <span v-if="hasSelectedFile">{{ fileMeta }}</span>
     </footer>
   </aside>

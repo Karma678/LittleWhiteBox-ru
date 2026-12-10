@@ -29,8 +29,8 @@ const emit = defineEmits<{
       v-if="includeChatPreset"
       type="button"
       class="home-icon-button page-chat-preset-button"
-      title="聊天预设"
-      aria-label="聊天预设"
+      title="Пресеты чата"
+      aria-label="Пресеты чата"
       @click="emit('chatPreset')"
     >
       <svg
@@ -98,8 +98,8 @@ const emit = defineEmits<{
       <button
         type="button"
         class="home-icon-button page-home-button"
-        title="首页"
-        aria-label="首页"
+        title="Главная"
+        aria-label="Главная"
         @click="emit('home')"
       >
         <svg
@@ -121,8 +121,8 @@ const emit = defineEmits<{
     <button
       type="button"
       class="home-icon-button home-theme-button"
-      :title="dark ? '切换到白天' : '切换到夜间'"
-      :aria-label="dark ? '切换到白天' : '切换到夜间'"
+      :title="dark ? 'Переключить на светлую тему' : 'Переключить на тёмную тему'"
+      :aria-label="dark ? 'Переключить на светлую тему' : 'Переключить на тёмную тему'"
       @click="emit('toggleTheme')"
     >
       <svg
@@ -160,8 +160,8 @@ const emit = defineEmits<{
       <button
         type="button"
         class="home-icon-button page-home-button"
-        title="首页"
-        aria-label="首页"
+        title="Главная"
+        aria-label="Главная"
         @click="emit('home')"
       >
         <svg

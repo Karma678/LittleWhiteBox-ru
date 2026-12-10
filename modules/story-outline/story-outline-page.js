@@ -573,7 +573,7 @@ window.addEventListener("message", ((t) => {
     const t2 = Req.get("scene");
     if (!t2 || t2.id !== e.requestId) return;
     const { node: s2, prev: o } = t2;
-    if (Req.clear("scene"), BtnState.reset($("goto-ok"), "确认前往"), closeM("m-goto"), e.error) return void showResultModal("切换失败", "场景切换失败", true, e.error);
+    if (Req.clear("scene"), BtnState.reset($("goto-ok"), "确认前往"), closeM("m-goto"), e.error) return void showResultModal("Ошибка переключения", "场景切换失败", true, e.error);
     if (e.success && e.sceneData) {
       const t3 = e.sceneData;
       if ("number" == typeof t3.newScore && (D.deviationScore = t3.newScore), t3.localMap && (D.maps.indoor = D.maps.indoor || {}, D.maps.indoor[s2.name] = t3.localMap), t3.strangers?.length) {

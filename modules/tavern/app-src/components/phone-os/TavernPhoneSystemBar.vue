@@ -27,8 +27,8 @@ const walletBalanceLabel = computed(() => {
     <button
       type="button"
       class="tavern-phone-wallet-status"
-      :aria-label="walletReady ? `钱包余额 ${walletBalanceLabel} 小白币` : '打开钱包'"
-      title="打开钱包"
+      :aria-label="walletReady ? `Баланс кошелька: ${walletBalanceLabel} 小白-монет` : 'Открыть кошелёк'"
+      title="Открыть кошелёк"
       @click="emit('wallet')"
     >
       <span aria-hidden="true">◈</span>

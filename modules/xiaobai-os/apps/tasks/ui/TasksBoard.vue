@@ -14,7 +14,7 @@ defineEmits<{ refresh: []; detail: [boardId: string, listingId: string] }>();
             <button v-for="listing in board.listings" :key="listing.listingId" :data-navigation-id="`listing:${listing.listingId}`" type="button" class="tasks-ticket" :class="{ 'is-accepted': listing.accepted }" @click="$emit('detail', board.boardId, listing.listingId)">
                 <span class="tasks-ticket-top"><span class="tasks-grade" :data-grade="listing.grade" :aria-label="`等级 ${listing.grade}`">{{ listing.grade }}</span><span class="tasks-ticket-tags">{{ listing.tags.slice(0, 2).join(' · ') }}</span><span class="tasks-reward" :aria-label="`报酬 ${taskMoney(listing.reward)} 小白币`"><small>¤</small> {{ taskMoney(listing.reward) }}</span></span>
                 <strong class="tasks-ticket-title">{{ listing.title }}</strong><span class="tasks-ticket-hook">{{ listing.hook }}</span>
-                <span class="tasks-ticket-foot"><span class="tasks-ticket-location"><TaskIcon name="pin" />{{ listing.location }}</span><span v-if="listing.accepted" class="tasks-accepted"><TaskIcon name="check" />已接取</span><TaskIcon v-else name="next" /></span>
+                <span class="tasks-ticket-foot"><span class="tasks-ticket-location"><TaskIcon name="pin" />{{ listing.location }}</span><span v-if="listing.accepted" class="tasks-accepted"><TaskIcon name="check" />Принят</span><TaskIcon v-else name="next" /></span>
             </button>
         </div>
         <p v-if="board?.listings.length" class="tasks-footnote">任务终端出资 · 换一批将调用模型</p>

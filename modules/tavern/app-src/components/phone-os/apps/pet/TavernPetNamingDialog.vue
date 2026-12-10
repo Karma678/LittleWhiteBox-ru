@@ -56,10 +56,10 @@ function closeFromBackdrop(event: MouseEvent): void {
       >
         <small>IDENTITY / LOCAL</small>
         <h3 id="tavern-pet-name-title">
-          {{ hasCustomName ? '改名字' : '给它一个名字' }}
+          {{ hasCustomName ? 'Переименовать' : 'Дать имя' }}
         </h3>
-        <p>没有名字时，它仍会使用 {{ specimenLabel }}。</p>
-        <label for="tavern-pet-name-input">名字</label>
+        <p>Без имени оно всё равно использует {{ specimenLabel }}.</p>
+        <label for="tavern-pet-name-input">Имя</label>
         <input
           id="tavern-pet-name-input"
           ref="nameInputRef"
@@ -67,7 +67,7 @@ function closeFromBackdrop(event: MouseEvent): void {
           type="text"
           maxlength="12"
           autocomplete="off"
-          placeholder="1–12 个可见字符"
+          placeholder="1–12 видимых символов"
           :disabled="busy"
           @input="updateValue"
         >
@@ -92,7 +92,7 @@ function closeFromBackdrop(event: MouseEvent): void {
             :disabled="busy"
             @click="emit('restore')"
           >
-            恢复实验体编号
+            Вернуть номер образца
           </button>
           <button
             type="submit"

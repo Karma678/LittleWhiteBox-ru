@@ -89,7 +89,7 @@ watch(deposits, (nextDeposits) => {
       v-else-if="phone.bank.loadError.value"
       class="tavern-bank-notice"
     >
-      <strong>金库状态读取失败</strong>
+      <strong>Не удалось прочитать состояние хранилища</strong>
       <p>{{ phone.bank.loadError.value }}</p>
       <button
         type="button"
@@ -102,15 +102,15 @@ watch(deposits, (nextDeposits) => {
     <template v-else>
       <section class="tavern-bank-section">
         <header>
-          <span>我的持仓</span>
-          <i>{{ positionCount }} 笔</i>
+          <span>Мои вклады</span>
+          <i>Записей: {{ positionCount }}</i>
         </header>
 
         <p
           v-if="!positionCount"
           class="tavern-bank-empty-copy"
         >
-          还没有存单或理财。从下方产品开一笔，本金会随主回合推进走向到期。
+          Вкладов и инвестиций пока нет. Откройте продукт ниже — основная сумма будет идти к погашению по мере смены основных ходов.
         </p>
 
         <div
@@ -128,23 +128,23 @@ watch(deposits, (nextDeposits) => {
             >
               <header>
                 <div>
-                  <small>定期存单</small>
+                  <small>Срочный вклад</small>
                   <h3>{{ position.deposit.name }}</h3>
                 </div>
-                <strong>{{ position.deposit.principal }} 币</strong>
+                <strong>{{ position.deposit.principal }} монет</strong>
               </header>
               <dl>
                 <div>
-                  <dt>到期返还</dt>
-                  <dd>{{ position.deposit.maturityAmount }} 币</dd>
+                  <dt>К возврату</dt>
+                  <dd>{{ position.deposit.maturityAmount }} монет</dd>
                 </div>
                 <div>
-                  <dt>剩余</dt>
-                  <dd>{{ position.remainingRounds > 0 ? `${position.remainingRounds} 回合` : '已到期' }}</dd>
+                  <dt>Осталось</dt>
+                  <dd>{{ position.remainingRounds > 0 ? `Ходов: ${position.remainingRounds}` : 'Срок истёк' }}</dd>
                 </div>
               </dl>
               <footer>
-                <span>{{ position.quote.matured ? '到期可领' : '现取' }} {{ position.quote.amountLabel }}</span>
+                <span>{{ position.quote.matured ? 'Можно получить' : 'Снять сейчас' }} {{ position.quote.amountLabel }}</span>
                 <button
                   type="button"
                   :disabled="!!phone.bank.busyAction.value"
@@ -161,20 +161,20 @@ watch(deposits, (nextDeposits) => {
             >
               <header>
                 <div>
-                  <small>理财份额</small>
+                  <small>Инвестиции</small>
                   <h3>{{ position.fund.name }}</h3>
                 </div>
-                <strong>{{ position.fund.principal }} 币</strong>
+                <strong>{{ position.fund.principal }} монет</strong>
               </header>
               <p>{{ position.fund.description }}</p>
               <dl>
                 <div>
-                  <dt>剩余</dt>
-                  <dd>{{ position.remainingRounds > 0 ? `${position.remainingRounds} 回合` : '待结算' }}</dd>
+                  <dt>Осталось</dt>
+                  <dd>{{ position.remainingRounds > 0 ? `Ходов: ${position.remainingRounds}` : 'Ожидает расчёта' }}</dd>
                 </div>
                 <div>
                   <dt>Состояния</dt>
-                  <dd>锁定至到期</dd>
+                  <dd>Заблокировано до погашения</dd>
                 </div>
               </dl>
             </article>
@@ -184,8 +184,8 @@ watch(deposits, (nextDeposits) => {
 
       <section class="tavern-bank-section">
         <header>
-          <span>定期存单</span>
-          <i>到期计息</i>
+          <span>Срочный вклад</span>
+          <i>Проценты к сроку</i>
         </header>
         <div class="tavern-bank-product-list">
           <article
@@ -207,7 +207,7 @@ watch(deposits, (nextDeposits) => {
               :disabled="!!phone.bank.busyAction.value"
               @click="openDepositDialog(row)"
             >
-              存入
+              Вложить
             </button>
           </article>
         </div>
@@ -215,8 +215,8 @@ watch(deposits, (nextDeposits) => {
 
       <section class="tavern-bank-section">
         <header>
-          <span>理财份额</span>
-          <i>到期随机结算</i>
+          <span>Инвестиции</span>
+          <i>Случайный расчёт в срок</i>
         </header>
         <div class="tavern-bank-product-list">
           <article
@@ -239,7 +239,7 @@ watch(deposits, (nextDeposits) => {
               :disabled="!!phone.bank.busyAction.value"
               @click="openFundDialog(row)"
             >
-              买入
+              Купить
             </button>
           </article>
         </div>

@@ -168,7 +168,7 @@ export function presentGameState({
 }): GameClientState {
     return {
         chatIdentity,
-        currency: '小白币',
+        currency: '小白-монет',
         balance: serviceView.balance,
         lockedAmount: serviceView.lockedAmount,
         revision: serviceView.revision,

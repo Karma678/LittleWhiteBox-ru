@@ -21,8 +21,8 @@ const emit = defineEmits<{
       v-if="mode === 'desktop-device'"
       type="button"
       class="tavern-phone-side-button tavern-phone-side-button-power"
-      aria-label="收起手机"
-      title="收起手机"
+      aria-label="Свернуть телефон"
+      title="Свернуть телефон"
       @click="emit('close')"
     />
     <span

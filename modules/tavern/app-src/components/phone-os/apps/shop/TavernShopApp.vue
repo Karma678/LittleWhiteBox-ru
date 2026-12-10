@@ -37,7 +37,7 @@ const activePath = computed(() => (
 const knownRoute = computed(() => [SHOP_SHELF_PATH, SHOP_INVENTORY_PATH].includes(activePath.value));
 const inventoryCount = computed(() => phone.shop.heldItems.value.reduce((sum, row) => sum + row.quantity, 0));
 const balanceLabel = computed(() => {
-    if (phone.wallet.balanceLoading.value && !phone.wallet.balanceReady.value) {return '清点中';}
+    if (phone.wallet.balanceLoading.value && !phone.wallet.balanceReady.value) {return 'Пересчёт…';}
     if (!phone.wallet.balanceReady.value) {return 'Недоступен';}
     return String(phone.wallet.balance.value);
 });
@@ -105,11 +105,11 @@ watch(() => session.selectedSessionId.value, closeDialog);
     class="tavern-phone-app tavern-shop-app"
   >
     <header class="tavern-shop-head">
-      <h2>商店</h2>
+      <h2>Магазин</h2>
       <button
         type="button"
         class="tavern-shop-balance"
-        :title="phone.wallet.balanceError.value || '打开钱包'"
+        :title="phone.wallet.balanceError.value || 'Открыть кошелёк'"
         @click="phone.openWallet"
       >
         <strong>{{ balanceLabel }}</strong>
@@ -118,7 +118,7 @@ watch(() => session.selectedSessionId.value, closeDialog);
 
     <nav
       class="tavern-shop-tabs"
-      aria-label="道具商店页面"
+      aria-label="Страница магазина предметов"
     >
       <button
         type="button"
@@ -126,7 +126,7 @@ watch(() => session.selectedSessionId.value, closeDialog);
         :aria-current="activePath === SHOP_SHELF_PATH ? 'page' : undefined"
         @click="showPath(SHOP_SHELF_PATH)"
       >
-        货架
+        Витрина
       </button>
       <button
         type="button"
@@ -134,7 +134,7 @@ watch(() => session.selectedSessionId.value, closeDialog);
         :aria-current="activePath === SHOP_INVENTORY_PATH ? 'page' : undefined"
         @click="showPath(SHOP_INVENTORY_PATH)"
       >
-        背包
+        Рюкзак
         <i v-if="inventoryCount">{{ inventoryCount > 99 ? '99+' : inventoryCount }}</i>
       </button>
     </nav>
@@ -176,13 +176,13 @@ watch(() => session.selectedSessionId.value, closeDialog);
     v-else
     class="tavern-phone-app tavern-phone-route-missing"
   >
-    <strong>商店页面不见了</strong>
-    <p>返回货架后再试一次。</p>
+    <strong>Страница магазина пропала</strong>
+    <p>Вернитесь на витрину и попробуйте снова.</p>
     <button
       type="button"
       @click="showPath(SHOP_SHELF_PATH)"
     >
-      返回货架
+      На витрину
     </button>
   </section>
 

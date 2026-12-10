@@ -116,7 +116,7 @@ export interface GameRecordPageView {
 
 export interface GameClientState extends GameRecordPageView {
     chatIdentity: string;
-    currency: '小白币';
+    currency: '小白-монет';
     balance: number;
     lockedAmount: number;
     revision: number;

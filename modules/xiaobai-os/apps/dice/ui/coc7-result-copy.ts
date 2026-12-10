@@ -1,8 +1,8 @@
 import { COC7_DIFFICULTIES, type Coc7Difficulty } from '../domain/coc7-request.js';
 import type { Coc7Resolution } from '../domain/coc7-record.js';
 
-const difficulties: Record<Coc7Difficulty, string> = { easy: '简单', regular: '普通', hard: '困难', extreme: '极难' };
-const levels = { critical: '大成功', extreme: '极难成功', hard: '困难成功', regular: '普通成功', easy: '简单成功', failure: 'Сбой', fumble: '大失败' };
+const difficulties: Record<Coc7Difficulty, string> = { easy: 'Лёгкая', regular: 'Обычная', hard: 'Сложная', extreme: 'Очень сложная' };
+const levels = { critical: 'Критический успех', extreme: '极难成功', hard: '困难成功', regular: '普通成功', easy: '简单成功', failure: 'Сбой', fumble: 'Критический провал' };
 export const COC7_RESULT_COPY = {
     levels,
     verdicts: { achieved: 'Успешно', not_achieved: 'Сбой' },

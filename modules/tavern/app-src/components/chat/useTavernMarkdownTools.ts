@@ -548,7 +548,7 @@ export function useTavernMarkdownTools(options: TavernMarkdownToolsOptions) {
     async function loadTavernExternalHtmlUrl(iframe: HTMLIFrameElement, url: string) {
         try {
             if (!isActiveTavernHtmlIframe(iframe)) {return;}
-            iframe.srcdoc = '<!DOCTYPE html><html><body style="display:flex;justify-content:center;align-items:center;height:100px;color:#888;font-family:sans-serif;background:transparent">加载中...</body></html>';
+            iframe.srcdoc = '<!DOCTYPE html><html><body style="display:flex;justify-content:center;align-items:center;height:100px;color:#888;font-family:sans-serif;background:transparent">Загрузка...</body></html>';
 
             let html = await fetchTavernExternalHtml(url);
             if (!isActiveTavernHtmlIframe(iframe)) {return;}
@@ -848,15 +848,15 @@ export function useTavernMarkdownTools(options: TavernMarkdownToolsOptions) {
         const ahead = Math.max(0, Math.floor(Number(payload.ahead) || 0));
         const cooldownSeconds = Math.max(0, Math.floor(Number(payload.delay) || 0));
         if (status === 'queued') {
-            return ahead > 0 ? `排队中，前面还有 ${ahead} 张` : 'В очереди';
+            return ahead > 0 ? `В очереди; впереди картинок: ${ahead}` : 'В очереди';
         }
         if (status === 'generating') {
-            return '正在生成';
+            return 'Идёт генерация';
         }
         if (status === 'waiting') {
-            return cooldownSeconds > 0 ? `等待冷却 ${cooldownSeconds}s` : '等待冷却';
+            return cooldownSeconds > 0 ? `Ждём кулдаун ${cooldownSeconds}s` : 'Ждём кулдаун';
         }
-        return '检查缓存...';
+        return 'Проверяем кеш...';
     }
 
     function updateInlineImageProgress(payload: Record<string, unknown> = {}) {
@@ -878,7 +878,7 @@ export function useTavernMarkdownTools(options: TavernMarkdownToolsOptions) {
         slot.dataset.tags = encodeInlineImageTags(normalizedTags);
         slot.dataset.loading = '1';
         slot.dataset.loaded = '';
-        setInlineImageSlotStatus(slot, '检查缓存...', 'loading');
+        setInlineImageSlotStatus(slot, 'Проверяем кеш...', 'loading');
         try {
             const response = await options.requestHost('xb-tavern:inline-image-generate', {
                 payload: { tags: normalizedTags },
@@ -914,7 +914,7 @@ export function useTavernMarkdownTools(options: TavernMarkdownToolsOptions) {
         const slot = document.createElement('span');
         slot.className = 'xb-tavern-inline-image';
         slot.dataset.tags = encodeInlineImageTags(tags);
-        setInlineImageSlotStatus(slot, '滚动加载', 'idle');
+        setInlineImageSlotStatus(slot, 'Загрузка при прокрутке', 'idle');
         return slot;
     }
 
@@ -1003,9 +1003,9 @@ export function useTavernMarkdownTools(options: TavernMarkdownToolsOptions) {
     }
 
     function actionCheckOutcomeLabel(event: TavernActionCheckRuntimeEvent) {
-        if (event.outcome === 'criticalSuccess') {return '大成功';}
-        if (event.outcome === 'criticalFailure') {return '大失败';}
-        return event.success ? '判定成功' : '判定失败';
+        if (event.outcome === 'criticalSuccess') {return 'Критический успех';}
+        if (event.outcome === 'criticalFailure') {return 'Критический провал';}
+        return event.success ? 'Проверка успешна' : 'Проверка провалена';
     }
 
     function actionCheckOutcomeClass(event: TavernActionCheckRuntimeEvent) {
@@ -1015,12 +1015,12 @@ export function useTavernMarkdownTools(options: TavernMarkdownToolsOptions) {
     }
 
     function actionCheckDifficultyLabel(event: TavernActionCheckRuntimeEvent) {
-        if (event.difficultyLabel === 'easy') {return '简单';}
-        if (event.difficultyLabel === 'ordinary') {return '普通';}
-        if (event.difficultyLabel === 'hard') {return '困难';}
-        if (event.difficultyLabel === 'very_hard') {return '极难';}
-        if (event.difficultyLabel === 'nearly_impossible') {return '几乎不可能';}
-        return String(event.difficulty || '普通');
+        if (event.difficultyLabel === 'easy') {return 'Лёгкая';}
+        if (event.difficultyLabel === 'ordinary') {return 'Обычная';}
+        if (event.difficultyLabel === 'hard') {return 'Сложная';}
+        if (event.difficultyLabel === 'very_hard') {return 'Очень сложная';}
+        if (event.difficultyLabel === 'nearly_impossible') {return 'Почти невозможно';}
+        return String(event.difficulty || 'Обычная');
     }
 
     function actionCheckNumberLabel(value: unknown): string {
@@ -1044,13 +1044,13 @@ export function useTavernMarkdownTools(options: TavernMarkdownToolsOptions) {
         const isStatusGauge = event.mode === 'statusGauge';
         const title = actionCheckTitle(event);
         return [
-            `行动判定：${title}。`,
+            `Проверка действия: ${title}.`,
             isStatusGauge
-                ? `掷骰 ${event.roll}，难度${actionCheckDifficultyLabel(event)}。`
-                : `掷骰 ${event.roll} 对抗难度 ${event.difficulty}。`,
+                ? `Бросок ${event.roll}, сложность: ${actionCheckDifficultyLabel(event)}.`
+                : `Бросок ${event.roll} против сложности ${event.difficulty}.`,
             `${outcome}。`,
-            action ? `行动意图：${action}。` : '',
-            stakes ? `风险：${stakes}。` : '',
+            action ? `Намерение действия: ${action}.` : '',
+            stakes ? `Риск: ${stakes}.` : '',
         ].filter(Boolean).join(' ');
     }
 
@@ -1077,11 +1077,11 @@ export function useTavernMarkdownTools(options: TavernMarkdownToolsOptions) {
         const isStatusGauge = event.mode === 'statusGauge';
         [{
             className: 'action-check-card-roll',
-            label: '掷骰',
+            label: 'Бросок',
             value: String(event.roll),
         }, {
             className: 'action-check-card-dc',
-            label: '难度',
+            label: 'Сложность',
             value: isStatusGauge ? actionCheckDifficultyLabel(event) : String(event.difficulty),
         }].forEach((item) => {
             const cell = document.createElement('span');

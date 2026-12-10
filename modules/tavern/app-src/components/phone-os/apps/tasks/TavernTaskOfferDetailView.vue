@@ -21,7 +21,7 @@ const emit = defineEmits<{
       <button
         type="button"
         class="tavern-phone-back-button"
-        aria-label="返回委托板"
+        aria-label="К доске заказов"
         @click="emit('back')"
       >
         <svg
@@ -30,7 +30,7 @@ const emit = defineEmits<{
         ><path d="m15 4-8 8 8 8" /></svg>
       </button>
       <div>
-        <strong>委托详情</strong>
+        <strong>Детали заказа</strong>
       </div>
       <b v-if="listing">{{ listing.grade }}</b>
       <span v-else />
@@ -47,11 +47,11 @@ const emit = defineEmits<{
         </header>
         <div class="tavern-task-dossier-grid">
           <section>
-            <span>目标</span>
+            <span>Цель</span>
             <p>{{ listing.objective }}</p>
           </section>
           <section v-if="listing.requirements">
-            <span>要求</span>
+            <span>Требования</span>
             <p>{{ listing.requirements }}</p>
           </section>
           <section>
@@ -59,15 +59,15 @@ const emit = defineEmits<{
             <p>{{ listing.location }}</p>
           </section>
           <section v-if="listing.posture">
-            <span>介入</span>
+            <span>Вмешательство</span>
             <p>{{ listing.posture }}</p>
           </section>
           <section v-if="listing.timing">
-            <span>时机</span>
+            <span>Время</span>
             <p>{{ listing.timing }}</p>
           </section>
           <section v-if="listing.risk">
-            <span>风险</span>
+            <span>Риск</span>
             <p>{{ listing.risk }}</p>
           </section>
         </div>
@@ -81,7 +81,7 @@ const emit = defineEmits<{
           >{{ tag }}</i>
         </div>
         <footer>
-          <span>托管报酬</span>
+          <span>Награда в эскроу</span>
           <strong>{{ tavernTaskRewardLabel(listing.reward) }} <small>◈</small></strong>
         </footer>
       </article>
@@ -90,7 +90,7 @@ const emit = defineEmits<{
         class="tavern-task-inline-alert"
         role="status"
       >
-        <strong>操作未完成</strong>
+        <strong>Действие не выполнено</strong>
         <p>{{ error }}</p>
       </div>
     </div>
@@ -98,8 +98,8 @@ const emit = defineEmits<{
       v-else
       class="tavern-task-empty"
     >
-      <strong>这张委托票据已经失效</strong>
-      <p>返回委托板，读取当前仍有效的内容。</p>
+      <strong>Этот талон заказа больше не действует</strong>
+      <p>Вернитесь к доске заказов и прочитайте актуальное.</p>
     </div>
     <footer
       v-if="listing"
@@ -110,7 +110,7 @@ const emit = defineEmits<{
         :disabled="accepted || busy"
         @click="emit('accept', listing)"
       >
-        {{ accepted ? '已经接取' : busy ? '正在提交' : '接取这份委托' }}
+        {{ accepted ? 'Уже принят' : busy ? 'Отправка…' : 'Принять заказ' }}
       </button>
     </footer>
   </section>

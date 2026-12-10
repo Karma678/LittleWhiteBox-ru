@@ -259,8 +259,8 @@ onBeforeUnmount(() => {
         </div>
         <nav class="shop-navigation" aria-label="商店主导航">
             <button type="button" :aria-current="page === 'shelf' ? 'page' : undefined" aria-label="逛店" @click="navigate('shelf')"><span><ShopIcon name="shop" /></span>逛店</button>
-            <button type="button" :aria-current="page === 'inventory' ? 'page' : undefined" aria-label="背包" @click="navigate('inventory')"><span><ShopIcon name="bag" /><i v-if="quantity">{{ quantity }}</i></span>背包</button>
-            <button type="button" :aria-current="page === 'effects' ? 'page' : undefined" aria-label="生效中" @click="navigate('effects')"><span><ShopIcon name="spark" /><i v-if="activeCount">{{ activeCount }}</i></span>生效中</button>
+            <button type="button" :aria-current="page === 'inventory' ? 'page' : undefined" aria-label="Рюкзак" @click="navigate('inventory')"><span><ShopIcon name="bag" /><i v-if="quantity">{{ quantity }}</i></span>Рюкзак</button>
+            <button type="button" :aria-current="page === 'effects' ? 'page' : undefined" aria-label="Активно" @click="navigate('effects')"><span><ShopIcon name="spark" /><i v-if="activeCount">{{ activeCount }}</i></span>Активно</button>
         </nav>
         <ShopActionDialog v-if="pending && pendingItem" :mode="pending.mode" :item="pendingItem" :activation="pendingActivation" :balance="state.balance" :busy="actionBusy" :error="dialogError" :disabled-reason="pendingDisabledReason" @cancel="closeAction" @confirm="submitAction" />
     </main>

@@ -123,6 +123,22 @@ test('saving a Vibe library retains its originals and encodings, and a preset sh
     assert.equal(parsePresetData(exported, () => 'import-id').preset.vibe.preferCharacterReference, true);
 });
 
+// Acceptance: a redraw task carries only saved character names, not resolved library ids,
+// yet the reference still has to apply by name/alias. Cost: redraws silently lose the photo.
+test('redraw tasks without resolvedForms match the reference by stored character name', () => {
+    const redraw = { scene: 'portrait', orientation: 'portrait', placement: { mode: 'existing' },
+        chars: [{ name: 'Ace', appear: 'silver hair', costume: '', action: '' }] };
+    const batch = compile([redraw], { ...recipe, seeds: [1] });
+    assert.equal(batch.items[0].request.characterReferenceFile, first);
+    assert.equal(batch.items[0].request.characterReferenceStrength, undefined);
+    const twoReferenced = { ...redraw, chars: [{ name: 'Alice' }, { name: 'Bea' }] };
+    assert.equal(compile([twoReferenced], { ...recipe, seeds: [1] }).items[0].request.characterReferenceFile, undefined);
+    assert.deepEqual(getSelectedNovelReferenceFiles([redraw], recipe), [first]);
+    // A freshly planned task must not bind by name alone: only resolved library ids count there.
+    const planned = { ...redraw, placement: { mode: 'source' } };
+    assert.equal(compile([planned], { ...recipe, seeds: [1] }).items[0].request.characterReferenceFile, undefined);
+});
+
 // Acceptance: the per-character Strength slider reaches the request and is clamped by model.
 // Cost: rejected paid requests (V4.5 > 1) or a slider that silently does nothing.
 test('reference strength travels with the character and clamps per model', () => {

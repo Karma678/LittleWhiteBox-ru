@@ -1,6 +1,8 @@
 import { isNovelFixedDrawSize } from '../../shared/draw-size.js';
 import { createIdentifier as createVibeCacheKey } from '../../../../shared/common/identifier.js';
 import { assembleCharacterPrompts, joinTags } from '../../shared/character-prompts.js';
+import { expandCharacterForms } from '../../shared/character-forms.js';
+import { findEnabledCharacterForm } from '../../shared/character-selection.js';
 import { getNovelModelCapability, isNovelV5Model, supportsNovelCharacterReference } from './novel-model-capabilities.js';
 import { resolveNovelAIBackendImageApi, resolveNovelAIImageApi } from './novel-request-config.js';
 import { buildNovelV5RequestBody } from './novel-v5-request.js';
@@ -242,10 +244,19 @@ export function compileNovelImageRequest(request, generationRecipe, seed) {
     };
 }
 
-function withLibraryIdentity(task) {
-    if (!task.resolvedForms) return structuredClone(task.chars || []);
-    return (task.chars || []).map((character, index) => {
-        const libraryCharacterId = task.resolvedForms[index]?.libraryCharacterId;
+// 计划里的角色带着 resolvedForms（解析时的库 id）；重绘任务只有保存下来的角色名。
+// 所以「已存在槽位」的重绘任务（placement.mode === 'existing'）没有 resolvedForms 时，
+// 按 name/form/别名再和当前角色库对一次，重绘也能带上参考图。
+function withLibraryIdentity(task, knownCharacters = null) {
+    const chars = Array.isArray(task?.chars) ? task.chars : [];
+    const canMatchByName = !task?.resolvedForms
+        && task?.placement?.mode === 'existing'
+        && Array.isArray(knownCharacters);
+    const expanded = canMatchByName ? expandCharacterForms(knownCharacters) : null;
+    return chars.map((character, index) => {
+        const resolvedId = task?.resolvedForms?.[index]?.libraryCharacterId;
+        const libraryCharacterId = resolvedId
+            || (expanded ? findEnabledCharacterForm(character?.name, character?.form, expanded)?.id : undefined);
         return { ...structuredClone(character), ...(libraryCharacterId ? { libraryCharacterId } : {}) };
     });
 }
@@ -284,7 +295,7 @@ function selectImageReferences(continuityChars, knownById, recipe) {
 
 export function getSelectedNovelReferenceFiles(tasks, recipe) {
     const knownById = new Map((recipe.knownCharacters || []).map(character => [character.id, character]));
-    return [...new Set(tasks.map(task => selectImageReferences(withLibraryIdentity(task), knownById, recipe).characterReferenceFile).filter(Boolean))];
+    return [...new Set(tasks.map(task => selectImageReferences(withLibraryIdentity(task, recipe.knownCharacters), knownById, recipe).characterReferenceFile).filter(Boolean))];
 }
 
 export function compile(scenePlan, generationRecipe) {
@@ -309,7 +320,7 @@ export function compile(scenePlan, generationRecipe) {
     const knownById = new Map((recipe.knownCharacters || []).map(character => [character.id, character]));
     const prepared = tasks.map((task, index) => {
         const promptData = compileNovelPromptForTask(task, recipe);
-        const continuityChars = withLibraryIdentity(task);
+        const continuityChars = withLibraryIdentity(task, recipe.knownCharacters);
         const { vibeReferences, characterReferenceFile, characterReferenceStrength } = selectImageReferences(continuityChars, knownById, recipe);
         const image = compileNovelImageRequest({
             ...promptData, orientation: task.orientation, params: recipe.params, vibeReferences,

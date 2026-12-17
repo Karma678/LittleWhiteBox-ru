@@ -1,5 +1,5 @@
 {
-  "buildId": "63b1ced6c3e6273ddff1",
+  "buildId": "4853ccc1bffaf1961ff5",
   "entries": {
     "apps/assistant": {
       "file": "apps/assistant-Bjifmf0h.js",
@@ -353,7 +353,7 @@
         "shared/var-commands-DuPx8Rtp.js",
         "shared/service-DNuSmc2e.js",
         "shared/service-DEoCeDBm.js",
-        "shared/novel-draw-DAsfMMy_.js",
+        "shared/novel-draw-DuQF7t39.js",
         "shared/compiler-C59fCF9r.js",
         "shared/agent-settings-surface-DaHitwST.js",
         "shared/sd-draw-B_RcKZ19.js",
@@ -1233,7 +1233,7 @@
       "dynamicImports": [],
       "css": []
     },
-    "shared/floating-panel-DksnDQV2.js": {
+    "shared/floating-panel-K2QstBuz.js": {
       "imports": [
         "shared/async-errors-C4kfchr9.js",
         "shared/panel-escape-Barfg0x2.js",
@@ -1241,7 +1241,7 @@
         "shared/plan-contract-BY06fYP7.js",
         "shared/draw-common-BlXj7bs6.js",
         "shared/floor-image-job-Cqx467lC.js",
-        "shared/novel-draw-DAsfMMy_.js",
+        "shared/novel-draw-DuQF7t39.js",
         "shared/message-toolbar-DqDV3oLB.js",
         "shared/draw-run-ui-state-CzGt6WDk.js"
       ],
@@ -1577,7 +1577,7 @@
       "dynamicImports": [],
       "css": []
     },
-    "shared/novel-draw-DAsfMMy_.js": {
+    "shared/novel-draw-DuQF7t39.js": {
       "imports": [
         "shared/rolldown-runtime-W-g5d7YK.js",
         "shared/preload-helper-BdDHxvum.js",
@@ -1610,7 +1610,7 @@
         "shared/request-contract-Cwg-5ElW.js"
       ],
       "dynamicImports": [
-        "shared/floating-panel-DksnDQV2.js",
+        "shared/floating-panel-K2QstBuz.js",
         "shared/msgpack-EEcozSlQ.js",
         "shared/gallery-cache-D1lVSYnt.js"
       ],

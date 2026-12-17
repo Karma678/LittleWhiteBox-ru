@@ -3982,21 +3982,21 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/novel-draw-page.js",
       "relativePath": "modules/draw/providers/novelai/novel-draw-page.js",
       "extension": ".js",
-      "sizeBytes": 332709
+      "sizeBytes": 333303
     },
     {
       "source": "littlewhitebox",
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/novel-draw.html",
       "relativePath": "modules/draw/providers/novelai/novel-draw.html",
       "extension": ".html",
-      "sizeBytes": 143728
+      "sizeBytes": 144936
     },
     {
       "source": "littlewhitebox",
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/novel-draw.js",
       "relativePath": "modules/draw/providers/novelai/novel-draw.js",
       "extension": ".js",
-      "sizeBytes": 270671
+      "sizeBytes": 271983
     },
     {
       "source": "littlewhitebox",
@@ -4955,7 +4955,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/shared/draw-settings.js",
       "relativePath": "modules/draw/shared/draw-settings.js",
       "extension": ".js",
-      "sizeBytes": 13031
+      "sizeBytes": 13054
     },
     {
       "source": "littlewhitebox",
@@ -5456,6 +5456,13 @@
     },
     {
       "source": "littlewhitebox",
+      "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/shared/previous-messages.js",
+      "relativePath": "modules/draw/shared/previous-messages.js",
+      "extension": ".js",
+      "sizeBytes": 3041
+    },
+    {
+      "source": "littlewhitebox",
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/shared/prompt-layout-editor.css",
       "relativePath": "modules/draw/shared/prompt-layout-editor.css",
       "extension": ".css",
@@ -5662,7 +5669,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/shared/scene-planner-frame.js",
       "relativePath": "modules/draw/shared/scene-planner-frame.js",
       "extension": ".js",
-      "sizeBytes": 10352
+      "sizeBytes": 10548
     },
     {
       "source": "littlewhitebox",
@@ -5718,7 +5725,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/shared/scene-planner.js",
       "relativePath": "modules/draw/shared/scene-planner.js",
       "extension": ".js",
-      "sizeBytes": 23510
+      "sizeBytes": 23968
     },
     {
       "source": "littlewhitebox",
@@ -6419,6 +6426,13 @@
       "relativePath": "modules/draw/shared/tests/preset-order.test.js",
       "extension": ".js",
       "sizeBytes": 2143
+    },
+    {
+      "source": "littlewhitebox",
+      "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/shared/tests/previous-messages.test.js",
+      "relativePath": "modules/draw/shared/tests/previous-messages.test.js",
+      "extension": ".js",
+      "sizeBytes": 2437
     },
     {
       "source": "littlewhitebox",

@@ -1537,6 +1537,14 @@ button.nd-vibe-badge:disabled { cursor: default; }
                                 <p class="form-hint" style="margin-left:44px;margin-top:4px;">После генерации показывать всплывающее сообщение с именем персонажа и силой референса (только если референс действительно ушёл в запрос)</p>
                             </div>
                             <div class="auto-learn-section" style="margin-bottom:12px;">
+                                <div class="planner-retry-row" style="margin:0;">
+                                    <label for="nd_context_messages">Сколько последних сообщений передавать агенту:</label>
+                                    <input id="nd_context_messages" type="number" class="input" min="1" max="20" step="1" value="1" inputmode="numeric">
+                                    <span>(1 — только текущее)</span>
+                                </div>
+                                <p class="form-hint" style="margin-left:44px;margin-top:4px;">Агент сцены получает текущее сообщение; при значении N он дополнительно видит N−1 предыдущих сообщений (с теми же правилами фильтрации, только как контекст — картинки для них не планируются). Длинные сообщения обрезаются, общий лимит около 8000 символов.</p>
+                            </div>
+                            <div class="auto-learn-section" style="margin-bottom:12px;">
                                 <div class="auto-learn-toggle-row">
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="nd_continuity_enabled">

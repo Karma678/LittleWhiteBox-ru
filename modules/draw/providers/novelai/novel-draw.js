@@ -227,6 +227,7 @@ import { IMAGE_SAVE_COPY, setAutoSaveImages } from '../../shared/image-save-core
 import { autoSaveDeliveredImage, imageFilePrefix } from '../../shared/image-autosave.js';
 import { replaceSceneSlotElements } from "../../shared/scene-slot-dom.js";
 import { createSceneSource, normalizeMessageSceneSourceText } from "../../shared/scene-source.js";
+import { collectPreviousMessagesText, normalizeContextMessages } from "../../shared/previous-messages.js";
 import { createDrawImageSlotRegex, stripDrawImageSlots } from "../../shared/image-marker-syntax.js";
 import { ScenePlacementError, bindScenePlanSource } from "../../shared/scene-placement.js";
 import { retryScenePlanning } from "../../shared/planner-retry.js";
@@ -452,6 +453,7 @@ const DEFAULT_SETTINGS = {
     autoLearnMode: 'new_only',
     autoLearnGroupId: '',
     referenceNotice: false,
+    contextMessages: 1,
     overrideSize: 'default',
     overrideMaxImages: null,
     showFloorButton: true,
@@ -1044,6 +1046,7 @@ function normalizeSettings(saved = {}) {
         autoLearnMode: source.autoLearnMode,
         autoLearnGroupId: String(source.autoLearnGroupId || ''),
         referenceNotice: source.referenceNotice === true,
+        contextMessages: normalizeContextMessages(source.contextMessages),
         overrideSize: String(source.overrideSize || 'default'),
         overrideMaxImages: normalizeMaxImagesOverride(source.overrideMaxImages),
         showFloorButton: source.showFloorButton !== false,
@@ -1099,6 +1102,7 @@ function normalizeSettings(saved = {}) {
 
     merged.autoLearnCharacters = !!merged.autoLearnCharacters;
     merged.referenceNotice = !!merged.referenceNotice;
+    merged.contextMessages = normalizeContextMessages(merged.contextMessages);
     merged.danbooruLocalDB = !!merged.danbooruLocalDB;
     merged.autoLearnMode = ['new_only', 'auto_update'].includes(merged.autoLearnMode)
         ? merged.autoLearnMode : 'new_only';
@@ -2915,6 +2919,7 @@ async function buildNovelScenePlannerOptions({
     onStateChange,
     continuityText = '',
     continuityRecords = null,
+    previousText = '',
 }) {
     let worldbookEntries = null;
     const customPrompts = getActivePromptPreset(settings) || DEFAULT_PROMPT_CONFIG;
@@ -2935,6 +2940,7 @@ async function buildNovelScenePlannerOptions({
         sceneSource,
         presentCharacters,
         continuityText,
+        previousText,
         // 规划解析完之后的收尾（补没写的衣着、去重）：随规划数据一起送出，浏览器和后台 Draw Run 都在共用的执行函数里做。
         refine: {
             dedupe: true,
@@ -3276,6 +3282,12 @@ async function generateAndInsertImages({
                 bodyText: sceneSource.content,
                 maxEntries: settings.continuityMaxEntries,
             });
+        // 前文消息只作上下文：条数来自设置，过滤规则与当前正文一致。
+        const previousTextFor = (chat) => collectPreviousMessagesText(chat, messageId, {
+            count: settings.contextMessages,
+            filterRules,
+        });
+        const previousText = previousTextFor(ctx.chat);
 
         if (!manualSlots && isNovelImageBackendJobEnabled(settings)) {
             job.phase = 'submitting';
@@ -3307,6 +3319,7 @@ async function generateAndInsertImages({
                             onStateChange,
                             continuityText,
                             continuityRecords,
+                            previousText,
                         }),
                         maxPlanImages,
                     });
@@ -3356,6 +3369,7 @@ async function generateAndInsertImages({
                     onStateChange,
                     continuityText,
                     continuityRecords,
+                    previousText: previousTextFor(getContext().chat || []),
                 }));
                 if (signal.aborted) throw new NovelDrawError('Отменено', ErrorType.ABORTED);
                 await maybeAutoLearnFromTasks(planned, settings);
@@ -4688,6 +4702,15 @@ async function handleFrameMessage(event) {
             await updateSettingsPersistent((settings) => {
                 settings.referenceNotice = enabled;
             }, enabled ? 'Уведомление о референсе включено' : 'Уведомление о референсе выключено');
+            observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
+            break;
+        }
+
+        case 'SAVE_CONTEXT_MESSAGES': {
+            const value = normalizeContextMessages(data.value);
+            await updateSettingsPersistent((settings) => {
+                settings.contextMessages = value;
+            }, value > 1 ? `В контекст агента: сообщений — ${value}` : 'В контекст агента: только текущее сообщение');
             observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
             break;
         }

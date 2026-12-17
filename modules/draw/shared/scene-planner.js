@@ -238,6 +238,7 @@ async function buildScenePlannerRequest(options = {}) {
         modelGuide = null,
         plannerProfile = null,
         continuityText = '',
+        previousText = '',
     } = options;
     const profile = normalizeScenePlannerProfile(plannerProfile);
     const centerMode = profile.promptStyle === 'natural' ? 'none' : profile.centerMode === 'normalized' ? 'normalized' : 'grid';
@@ -267,7 +268,7 @@ async function buildScenePlannerRequest(options = {}) {
     // A template preview neither executes host macros nor initializes user tools.
     const preview = options.preview === true;
     const runtime = preview ? {} : await resolveExpansionRuntime(options.expansionOptions);
-    const slots = createPromptSlots(['worldInfo', 'characterInfo', 'continuity', 'lastMessage']);
+    const slots = createPromptSlots(['worldInfo', 'characterInfo', 'continuity', 'previousMessages', 'lastMessage']);
 
     try {
         // Every dynamic value is expanded exactly once, then spliced literally into the
@@ -288,12 +289,16 @@ async function buildScenePlannerRequest(options = {}) {
             runtime,
         );
         const continuityBlock = String(continuityText || '').trim();
+        const previousBlock = String(previousText || '').trim();
         const expandedCharacterInfo = await expandScenePromptText(
             buildCharacterInfoForLLM(presentCharacters, { hasContinuity: Boolean(continuityBlock), includeExclusions: profile.promptStyle === 'natural' }),
             runtime,
         );
         const expandedContinuity = continuityBlock
             ? await expandScenePromptText(continuityBlock, runtime)
+            : '';
+        const expandedPrevious = previousBlock
+            ? await expandScenePromptText(previousBlock, runtime)
             : '';
         const tagGuide = typeof modelGuide === 'string'
             ? modelGuide
@@ -314,7 +319,12 @@ async function buildScenePlannerRequest(options = {}) {
                 rules: buildScenePlannerRulesSection(promptConfig.sceneRules),
                 worldInfo: buildScenePlannerWorldInfoBlock(slots.worldInfo),
                 // 无锚点时槽位传空串，{{continuity}} 行整体移除，请求结构与上游完全一致。
-                content: buildScenePlannerContentBlock(slots.characterInfo, slots.lastMessage, continuityBlock ? slots.continuity : ''),
+                content: buildScenePlannerContentBlock(
+                    slots.characterInfo,
+                    slots.lastMessage,
+                    continuityBlock ? slots.continuity : '',
+                    previousBlock ? slots.previousMessages : '',
+                ),
                 limits: buildSessionLimitsLine(
                     effectiveMaxImages,
                     effectiveMaxCharactersPerImage,
@@ -330,6 +340,7 @@ async function buildScenePlannerRequest(options = {}) {
             [slots.worldInfo]: withoutMarker(expandedWorldInfo),
             [slots.characterInfo]: withoutMarker(expandedCharacterInfo),
             [slots.continuity]: withoutMarker(expandedContinuity),
+            [slots.previousMessages]: withoutMarker(expandedPrevious),
             [slots.lastMessage]: withoutMarker(expandedMessageText),
         };
         // Expand documents at their original layout positions, then insert narrative slots

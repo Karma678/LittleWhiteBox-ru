@@ -62,6 +62,7 @@ const NOVEL_DRAW_PROVIDER_SETTING_KEYS = new Set([
     'autoLearnMode',
     'autoLearnGroupId',
     'referenceNotice',
+    'contextMessages',
     'continuityEnabled',
     'continuityMaxFloors',
     'continuityMaxEntries',

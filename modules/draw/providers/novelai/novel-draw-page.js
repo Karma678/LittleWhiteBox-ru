@@ -153,6 +153,7 @@ let state = {
     autoLearnMode: 'new_only',
     autoLearnGroupId: '',
     referenceNotice: false,
+    contextMessages: 1,
     danbooruLocalDB: false,
     autoGenerateImages: true,
     showFloorButton: true,
@@ -3719,6 +3720,9 @@ function applyStateToUI() {
         $('nd_auto_learn_update').checked = (state.autoLearnMode || 'new_only') === 'auto_update';
         $('nd_auto_learn_sub').classList.toggle('hidden', !state.autoLearnCharacters);
         $('nd_reference_notice').checked = state.referenceNotice === true;
+        if ($('nd_context_messages') && document.activeElement !== $('nd_context_messages')) {
+            $('nd_context_messages').value = String(state.contextMessages ?? 1);
+        }
         renderAutoLearnGroupOptions();
         if ($('nd_planner_retries') && document.activeElement !== $('nd_planner_retries')) {
             $('nd_planner_retries').value = String(state.plannerMaxRetries ?? 3);
@@ -5900,6 +5904,13 @@ function initializePage() {
         const enabled = $('nd_reference_notice').checked;
         state.referenceNotice = enabled;
         postToParent({ type: 'SAVE_REFERENCE_NOTICE', enabled });
+    });
+    $('nd_context_messages').addEventListener('change', () => {
+        const raw = Math.floor(Number($('nd_context_messages').value));
+        const value = Number.isFinite(raw) ? Math.min(20, Math.max(1, raw)) : 1;
+        $('nd_context_messages').value = String(value);
+        state.contextMessages = value;
+        postToParent({ type: 'SAVE_CONTEXT_MESSAGES', value });
     });
     setupCharacterDragAndSelection();
     setupMgmtModules();

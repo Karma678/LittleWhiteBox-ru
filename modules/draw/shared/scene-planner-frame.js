@@ -32,14 +32,14 @@ export function buildScenePlannerFrameText(profile) {
     const { imageModelName, promptStyle } = normalizeScenePlannerProfile(profile);
     if (promptStyle === 'natural') return `## Source material
 - <worldInfo> contains setting and character reference information.
-- <content> contains character references followed by the narrative. Each available image placement is marked 【插图点 N】.
+- <content> contains character references followed by the narrative. Each available image placement is marked 【插图点 N】. Earlier messages, when present, are context only: never place images for them.
 - Generation requirements provide style preferences and image-count limits.
 
 ## Where your output goes
 The app combines your scene and character states with the selected characters' library appearances and the user's exact style text to build the request for ${imageModelName}. The supplied style helps you choose clothing and contact appropriate to the image service. Field meanings are described in submit_scene_plan.`;
     return `## 你收到的材料
 - <worldInfo>：世界书。其中的 tag 组合、同人角色资料、姿势库是写提示词时的参考来源；未知角色的外貌优先参考其中的数据。
-- <content>：本次唯一的叙事来源。开头是【已录入角色】列表；固定外貌由角色库自动写入，你只写本图中的状态，不要重复固定外貌里已有的 tag；正文里每个可插图的位置已标为【插图点 N】。
+- <content>：本次唯一的叙事来源。开头是【已录入角色】列表；固定外貌由角色库自动写入，你只写本图中的状态，不要重复固定外貌里已有的 tag；正文里每个可插图的位置已标为【插图点 N】。若材料里带【前文消息】，那只是上下文，不要为它安排插图。
 - 绘图要求中的数量约束：可用插图点数、images 数量、每图人数上限。
 
 ## 你的输出去哪
@@ -63,9 +63,9 @@ export function buildScenePlannerWorldInfoBlock(worldInfoSlot) {
     return spliceLiteral(WORLD_INFO_TEMPLATE, '{$worldInfo}', worldInfoSlot);
 }
 
-export function buildScenePlannerContentBlock(characterInfoSlot, lastMessageSlot, continuitySlot = '') {
+export function buildScenePlannerContentBlock(characterInfoSlot, lastMessageSlot, continuitySlot = '', previousSlot = '') {
     return spliceLiteral(
-        spliceLiteral(CONTENT_TEMPLATE, '{{characterInfo}}', [characterInfoSlot, continuitySlot].filter(Boolean).join('\n\n')),
+        spliceLiteral(CONTENT_TEMPLATE, '{{characterInfo}}', [characterInfoSlot, continuitySlot, previousSlot].filter(Boolean).join('\n\n')),
         '{{lastMessage}}',
         lastMessageSlot,
     );

@@ -5,7 +5,7 @@ import { DEFAULT_MESSAGE_FILTER_RULES } from './message-filter-rules.js';
 
 export const CONTEXT_MESSAGES_DEFAULT = 1;
 export const CONTEXT_MESSAGES_MAX = 20;
-export const PREVIOUS_MESSAGES_MAX_CHARS = 8000;
+export const PREVIOUS_MESSAGES_MAX_CHARS = 100000;
 
 /** 「最多把多少条消息交给规划器」：含当前消息；1 = 只有当前消息（旧行为）。 */
 export function normalizeContextMessages(value) {

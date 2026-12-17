@@ -193,6 +193,19 @@ const gallerySentinelObservers = new Map(); // charName -> { observer, sentinel 
 // DOM 里就没有展开状态了，后到的真实摘要只能画出全折叠的列表。
 const expandedGalleryChars = new Set();
 let editingCharId = null;
+// «Сколько последних сообщений передавать агенту»: ждём INIT_DATA после нажатия «Сохранить», чтобы показать «Сохранено».
+let contextSavePending = false;
+function saveContextMessages() {
+    const input = $('nd_context_messages');
+    const raw = Math.floor(Number(input.value));
+    const value = Number.isFinite(raw) ? Math.min(20, Math.max(1, raw)) : 1;
+    input.value = String(value);
+    state.contextMessages = value;
+    contextSavePending = true;
+    const status = $('nd_context_messages_status');
+    if (status) status.textContent = 'Сохранение…';
+    postToParent({ type: 'SAVE_CONTEXT_MESSAGES', value });
+}
 // 正在编辑的那张卡片的自动保存（同一时刻最多一张）：{ id, saver, status }，见下方“角色编辑区：展开 / 收起与自动保存”。
 let charAutoSave = null;
 // 正在编辑的卡片的表单内容快照：任何会重绘列表的操作（库操作、INIT_DATA 回包）前读回，重绘后恢复，
@@ -5364,6 +5377,16 @@ window.addEventListener('message', event => {
             // 宿主的先行 INIT_DATA 不带统计（要等 IndexedDB 算完由 CACHE_DATA 送来）：没带就保持画廊状态不动。
             if (data.gallerySummary) applyGallerySummary(data.gallerySummary);
             applyStateToUI();
+            if (contextSavePending) {
+                contextSavePending = false;
+                const status = $('nd_context_messages_status');
+                if (status) {
+                    status.textContent = 'Сохранено';
+                    setTimeout(() => {
+                        if (status.textContent === 'Сохранено') status.textContent = '';
+                    }, 2500);
+                }
+            }
             clearUndoIfStale();
             shuffleCredits();
             restoreInitialView();
@@ -5905,12 +5928,12 @@ function initializePage() {
         state.referenceNotice = enabled;
         postToParent({ type: 'SAVE_REFERENCE_NOTICE', enabled });
     });
-    $('nd_context_messages').addEventListener('change', () => {
-        const raw = Math.floor(Number($('nd_context_messages').value));
-        const value = Number.isFinite(raw) ? Math.min(20, Math.max(1, raw)) : 1;
-        $('nd_context_messages').value = String(value);
-        state.contextMessages = value;
-        postToParent({ type: 'SAVE_CONTEXT_MESSAGES', value });
+    $('nd_context_messages').addEventListener('change', saveContextMessages);
+    $('nd_context_messages_save').addEventListener('click', saveContextMessages);
+    $('nd_context_messages').addEventListener('keydown', event => {
+        if (event.key !== 'Enter') return;
+        event.preventDefault();
+        saveContextMessages();
     });
     setupCharacterDragAndSelection();
     setupMgmtModules();

@@ -3608,6 +3608,8 @@ async function sendInitData() {
             autoLearnCharacters: !!settings.autoLearnCharacters,
             autoLearnMode: settings.autoLearnMode || 'new_only',
             autoLearnGroupId: settings.autoLearnGroupId || '',
+            referenceNotice: settings.referenceNotice === true,
+            contextMessages: normalizeContextMessages(settings.contextMessages),
             danbooruLocalDB: !!settings.danbooruLocalDB,
             continuityEnabled: settings.continuityEnabled !== false,
             ...normalizeContinuityLimits(settings),

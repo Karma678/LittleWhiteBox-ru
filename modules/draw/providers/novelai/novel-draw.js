@@ -4646,10 +4646,11 @@ async function handleFrameMessage(event) {
 
         case 'SAVE_WARDROBE': {
             const requestId = typeof data.requestId === 'string' ? data.requestId : '';
+            const charId = typeof data.charId === 'string' ? data.charId : '';
             const ok = await updateSharedSettingsPersistent(settings => {
                 settings.wardrobe = normalizeWardrobe(data.wardrobe);
             }, '', { notify: false });
-            postStatus(ok ? 'success' : 'error', ok ? 'Сохранено' : 'Не удалось сохранить гардероб', 'wardrobe', { requestId });
+            postStatus(ok ? 'success' : 'error', ok ? 'Сохранено' : 'Не удалось сохранить гардероб', 'wardrobe', { requestId, charId });
             if (!ok) await sendInitData();
             break;
         }

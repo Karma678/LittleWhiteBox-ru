@@ -1,5 +1,5 @@
 {
-  "buildId": "93a69877323cecd2cadb",
+  "buildId": "674ee4bf0873053525a2",
   "entries": {
     "apps/assistant": {
       "file": "apps/assistant-Bjifmf0h.js",
@@ -26,7 +26,7 @@
       ]
     },
     "apps/novel-draw": {
-      "file": "apps/novel-draw-DVeirz5W.js",
+      "file": "apps/novel-draw-BtZTANKS.js",
       "css": []
     },
     "apps/story-outline": {
@@ -177,7 +177,7 @@
         "assets/settings-ui-BTCFlfxm.css"
       ]
     },
-    "apps/novel-draw-DVeirz5W.js": {
+    "apps/novel-draw-BtZTANKS.js": {
       "imports": [
         "shared/preload-helper-BdDHxvum.js",
         "shared/async-errors-C4kfchr9.js",
@@ -353,7 +353,7 @@
         "shared/var-commands-BRifpZGq.js",
         "shared/service-aa9EGe9A.js",
         "shared/service-DEoCeDBm.js",
-        "shared/novel-draw-CvdQL5hk.js",
+        "shared/novel-draw-D3Mc2wmM.js",
         "shared/compiler-DivaEfUo.js",
         "shared/agent-settings-surface-C7dUY1Ue.js",
         "shared/sd-draw-DUIgA35P.js",
@@ -1224,7 +1224,7 @@
       "dynamicImports": [],
       "css": []
     },
-    "shared/floating-panel-Cn3w88I2.js": {
+    "shared/floating-panel-A3Q6HcQB.js": {
       "imports": [
         "shared/async-errors-C4kfchr9.js",
         "shared/panel-escape-Barfg0x2.js",
@@ -1232,7 +1232,7 @@
         "shared/plan-contract-BY06fYP7.js",
         "shared/draw-common-Cf1QgcLT.js",
         "shared/floor-image-job-WJzH5OLe.js",
-        "shared/novel-draw-CvdQL5hk.js",
+        "shared/novel-draw-D3Mc2wmM.js",
         "shared/message-toolbar-DqDV3oLB.js",
         "shared/draw-run-ui-state-CvvZUPbT.js"
       ],
@@ -1577,7 +1577,7 @@
       "dynamicImports": [],
       "css": []
     },
-    "shared/novel-draw-CvdQL5hk.js": {
+    "shared/novel-draw-D3Mc2wmM.js": {
       "imports": [
         "shared/rolldown-runtime-W-g5d7YK.js",
         "shared/preload-helper-BdDHxvum.js",
@@ -1610,7 +1610,7 @@
         "shared/request-contract-Cwg-5ElW.js"
       ],
       "dynamicImports": [
-        "shared/floating-panel-Cn3w88I2.js",
+        "shared/floating-panel-A3Q6HcQB.js",
         "shared/msgpack-EEcozSlQ.js",
         "shared/gallery-cache-BGbDBPEO.js"
       ],

@@ -132,6 +132,10 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 #nd_char_list .char-card.editing:hover { background: var(--ct-edit-body); }
 #nd_char_list .char-card.editing > .char-card-summary { background: var(--ct-edit-bar); }
 #nd_char_list .char-form { background: var(--ct-form); }
+#nd_char_list .char-wardrobe { margin-top: 10px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--ct-form); }
+#nd_char_list .char-wardrobe-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#nd_char_list .char-wardrobe-head .form-label { margin: 0; }
+#nd_char_list .char-wardrobe-item { margin-top: 8px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--ct-item); }
 #nd_char_list .char-outfit-editor-item, #nd_char_list .char-dynstate-editor-item { background: var(--ct-item); }
 #nd_char_list .char-form .char-outfit-editor-item, #nd_char_list .char-form .char-dynstate-editor-item { background: var(--ct-item); }
 #nd_char_list .char-edit-section > .char-section-head { padding: 3px 8px; border-radius: 6px; background: var(--ct-band); }
@@ -1019,7 +1023,6 @@ button.nd-vibe-badge:disabled { cursor: default; }
             <div tabindex="0" role="button" class="nav-item" data-view="llm"><i class="fa-solid fa-robot"></i>Агент сцены</div>
             <div class="nav-divider"></div>
             <div tabindex="0" role="button" class="nav-item" data-view="characters"><i class="fa-solid fa-user-group"></i>Библиотека персонажей</div>
-            <div tabindex="0" role="button" class="nav-item" data-view="wardrobe"><i class="fa-solid fa-shirt"></i>Гардероб</div>
             <div tabindex="0" role="button" class="nav-item" data-view="gallery"><i class="fa-solid fa-images"></i>Управление картинками</div>
             <div class="nav-divider"></div>
             <div tabindex="0" role="button" class="nav-item nd-advanced-only" data-view="prompts"><i class="fa-solid fa-file-code"></i>Шаблоны промптов</div>
@@ -1250,6 +1253,7 @@ button.nd-vibe-badge:disabled { cursor: default; }
                         <span id="nd_reference_priority_status" class="status-text" role="status"></span>
                     </label>
                     <input type="file" id="nd_vibe_file" accept="image/*" multiple hidden>
+                <input type="file" id="nd_wardrobe_image_input" accept="image/png,image/jpeg,image/webp" hidden>
                     <div id="nd_vibe_status" class="status-text"></div>
                 </div>
 
@@ -1630,24 +1634,6 @@ button.nd-vibe-badge:disabled { cursor: default; }
             </div>
 
             <!-- ═══════════════════════════════════════════════════════════════
-                 Гардероб
-                 ═══════════════════════════════════════════════════════════════ -->
-            <div id="view-wardrobe" class="view">
-                <div class="view-header">
-                    <h2 class="view-title">Гардероб</h2>
-                </div>
-                <div class="card">
-                    <p class="form-hint">Одежда и причёски с фото. «Надеть» — вещь уходит в следующие картинки своего персонажа: описание в промпт, фото — референсом (NovelAI V5 — Outfit Reference, V4.5 — Character Reference). Фото-референс стоит 5 Anlas за каждую картинку. Без фото вещь работает только описанием.</p>
-                    <div class="input-row">
-                        <button id="nd_wardrobe_add" class="btn btn-primary" type="button"><i class="fa-solid fa-plus"></i> Добавить вещь</button>
-                        <span id="nd_wardrobe_status" class="status-text inline-status" role="status"></span>
-                    </div>
-                </div>
-                <div id="nd_wardrobe_list" class="preset-list" role="list"></div>
-                <input type="file" id="nd_wardrobe_image_input" accept="image/png,image/jpeg,image/webp" hidden>
-            </div>
-
-            <!-- ═══════════════════════════════════════════════════════════════
                  图片管理
                  ═══════════════════════════════════════════════════════════════ -->
             <div id="view-gallery" class="view wide">
@@ -1891,7 +1877,6 @@ button.nd-vibe-badge:disabled { cursor: default; }
             <div tabindex="0" role="button" class="mobile-nav-item" data-view="params"><i class="fa-solid fa-sliders"></i><span>Параметры</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item" data-view="llm"><i class="fa-solid fa-robot"></i><span>Agent</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item" data-view="characters"><i class="fa-solid fa-user-group"></i><span>Персонаж</span></div>
-            <div tabindex="0" role="button" class="mobile-nav-item" data-view="wardrobe"><i class="fa-solid fa-shirt"></i><span>Гардероб</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item" data-view="gallery"><i class="fa-solid fa-images"></i><span>Картинка</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item nd-advanced-only" data-view="prompts"><i class="fa-solid fa-file-code"></i><span>Промпт</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item" data-view="worldbook"><i class="fa-solid fa-book-atlas"></i><span>Лорбук</span></div>

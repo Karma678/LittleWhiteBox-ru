@@ -306,7 +306,6 @@ function switchView(viewId) {
         const charList = $('nd_char_list');
         if (charList) restoreGroupScroll(charList);
     }
-    if (viewId === 'wardrobe') renderWardrobe();
     if (viewId !== 'gallery' && modalData.slotId) closeGalleryModal();
     if (viewId !== 'gallery') galleryFeedback.clear();
     syncGalleryImages();
@@ -1631,40 +1630,42 @@ function receiveCharacterReferenceStatus(data) {
     refreshCharacterReference(id);
 }
 
-// ── Гардероб: одежда и причёски с фото, «надето» уходит в следующие картинки ─────────────
+// ── Гардероб персонажа: фото одежды/причёсок, «надето» уходит в его следующие картинки ──
 let wardrobeSaveTimer = null;
+let wardrobeLastCharId = '';
 let wardrobeImageTarget = '';
+let wardrobeImageOwner = '';
 let wardrobeImageRequest = '';
+const wardrobeStatus = new Map();
 
-function setWardrobeStatus(st, text) {
-    updateStatus($('nd_wardrobe_status'), st, text);
+function setWardrobeStatus(charId, st, text) {
+    if (!charId) return;
+    if (text) wardrobeStatus.set(charId, { st, text }); else wardrobeStatus.delete(charId);
+    const box = Array.from(document.querySelectorAll('.char-wardrobe')).find(el => el.dataset.charId === charId);
+    const status = box?.querySelector('.wardrobe-status');
+    if (status) updateStatus(status, st, text || '');
 }
 
-function wardrobeOwnerOptions(item) {
-    const chars = state.characterTags || [];
-    const own = chars.find(char => char.id === item.ownerId);
-    const empty = `<option value="">${own || chars.length ? '— выберите персонажа —' : '— сначала добавьте персонажа в библиотеку —'}</option>`;
-    return empty + chars.map(char => `<option value="${escapeHtml(char.id)}"${char.id === item.ownerId ? ' selected' : ''}>${escapeHtml(char.name || 'Без имени')}</option>`).join('');
+function wardrobeForCharacter(char) {
+    const id = char?.id || '';
+    const name = String(char?.name || '').trim().toLowerCase();
+    return (state.wardrobe || []).filter(item => item.ownerId === id
+        || (!item.ownerId && name && item.ownerName && String(item.ownerName).trim().toLowerCase() === name));
 }
 
-function renderWardrobe() {
-    const list = $('nd_wardrobe_list');
-    if (!list) return;
-    const items = state.wardrobe || [];
-    if (!items.length) {
-        list.innerHTML = '<p class="form-hint">Пока пусто. Добавьте вещь, выберите персонажа и отметьте «Надето».</p>';
-        return;
-    }
-    list.innerHTML = DOMPurify.sanitize(items.map(item => {
+function renderCharacterWardrobe(char) {
+    const charId = escapeHtml(char.id);
+    const items = wardrobeForCharacter(char);
+    const status = wardrobeStatus.get(char.id);
+    const rows = items.length ? items.map(item => {
         const strength = Number.isFinite(Number(item.strength)) ? Math.min(5, Math.max(0, Number(item.strength))) : 1;
         const photo = item.imageFile
             ? `<img src="${escapeHtml(characterReferenceUrl(item.imageFile))}" alt="Фото вещи" style="max-height:96px;max-width:140px;object-fit:contain;border-radius:6px;">`
             : '';
-        return `<section class="card wardrobe-card" data-id="${escapeHtml(item.id)}" role="listitem">
+        return `<section class="char-wardrobe-item" data-id="${escapeHtml(item.id)}">
             <div class="input-row">
-                <input type="text" class="input wardrobe-field" data-field="name" value="${escapeHtml(item.name || '')}" placeholder="Название вещи" aria-label="Название вещи">
-                <select class="input" data-field="ownerId" aria-label="Кому">${wardrobeOwnerOptions(item)}</select>
-                <button type="button" class="btn" data-action="remove" title="Удалить вещь">Убрать</button>
+                <input type="text" class="input" data-field="name" value="${escapeHtml(item.name || '')}" placeholder="Название вещи" aria-label="Название вещи">
+                <button type="button" class="btn btn-sm" data-wardrobe-action="remove" title="Удалить вещь">Убрать</button>
             </div>
             <div class="input-row">
                 <select class="input" data-field="kind" aria-label="Тип вещи">
@@ -1674,65 +1675,91 @@ function renderWardrobe() {
                 <label class="checkbox_label" title="Вещь уходит в следующие картинки этого персонажа"><input type="checkbox" data-field="worn"${item.worn ? ' checked' : ''}> Надето</label>
                 <span class="nd-ref-strength">
                     <span class="nd-ref-strength-label">Сила</span>
-                    <input type="range" class="wardrobe-strength" data-field="strength" min="0" max="5" step="0.1" value="${strength}" aria-label="Сила референса вещи" title="V5 — 0…5 (1 в середине), V4.5 — 0…1; выше 3 вещь начинает «залипать» вместе с позой.">
+                    <input type="range" data-field="strength" min="0" max="5" step="0.1" value="${strength}" aria-label="Сила референса вещи" title="V5 — 0…5 (1 в середине), V4.5 — 0…1; выше 3 вещь начинает «залипать» вместе с позой.">
                     <output data-strength-value>${strength.toFixed(1)}</output>
                 </span>
                 <small class="form-hint">+5 Anlas за референс на картинку</small>
             </div>
             <div class="form-group">
                 <label class="form-label">Описание (английские теги)</label>
-                <input type="text" class="input wardrobe-field" data-field="description" value="${escapeHtml(item.description || '')}" placeholder="white blouse, dark skirt, long dark hair">
+                <input type="text" class="input" data-field="description" value="${escapeHtml(item.description || '')}" placeholder="white blouse, dark skirt, long dark hair">
             </div>
             <div class="input-row">
                 ${photo}
-                <button type="button" class="btn" data-action="pick-image">${item.imageFile ? 'Заменить фото' : 'Загрузить фото'}</button>
+                <button type="button" class="btn btn-sm" data-wardrobe-action="pick-image">${item.imageFile ? 'Заменить фото' : 'Загрузить фото'}</button>
                 <small class="form-hint">${item.imageFile ? 'Фото уходит референсом: V5 — Outfit Reference, V4.5 — Character Reference.' : 'Без фото вещь работает только описанием.'}</small>
             </div>
         </section>`;
-    }).join(''));
+    }).join('') : '<p class="form-hint">Пока пусто. Добавьте вещь: описание уйдёт в промпт, фото — референсом.</p>';
+    return `<div class="char-wardrobe-head">
+            <span class="form-label">Гардероб (фото)</span>
+            <button type="button" class="btn btn-sm wardrobe-add" data-char-id="${charId}"><i class="fa-solid fa-plus"></i> Добавить вещь</button>
+            <span class="status-text inline-status wardrobe-status" role="status">${escapeHtml(status?.text || '')}</span>
+        </div>
+        <p class="form-hint">Текстовая одежда и формы выше задают, что на персонаже; гардероб добавляет фото, силу и ручное «Надето».</p>
+        ${rows}`;
 }
 
-function scheduleWardrobeSave(delay = 500) {
-    setWardrobeStatus('loading', 'Сохранение…');
+function refreshCharacterWardrobe(charId) {
+    const char = (state.characterTags || []).find(item => item.id === charId);
+    const box = Array.from(document.querySelectorAll('.char-wardrobe')).find(el => el.dataset.charId === charId);
+    if (!char || !box) return;
+    box.innerHTML = DOMPurify.sanitize(renderCharacterWardrobe(char));
+}
+
+function refreshAllCharacterWardrobes() {
+    document.querySelectorAll('.char-wardrobe').forEach(box => {
+        const char = (state.characterTags || []).find(item => item.id === box.dataset.charId);
+        if (char) box.innerHTML = DOMPurify.sanitize(renderCharacterWardrobe(char));
+    });
+}
+
+function scheduleWardrobeSave(charId, delay = 500) {
+    wardrobeLastCharId = charId || wardrobeLastCharId;
+    setWardrobeStatus(charId, 'loading', 'Сохранение…');
     clearTimeout(wardrobeSaveTimer);
-    wardrobeSaveTimer = setTimeout(saveWardrobe, delay);
+    wardrobeSaveTimer = setTimeout(() => saveWardrobe(wardrobeLastCharId), delay);
 }
 
-function saveWardrobe() {
+function saveWardrobe(charId = wardrobeLastCharId) {
     clearTimeout(wardrobeSaveTimer);
     wardrobeSaveTimer = null;
+    wardrobeLastCharId = charId || wardrobeLastCharId;
     postToParent({
         type: 'SAVE_WARDROBE',
         wardrobe: state.wardrobe || [],
+        charId: wardrobeLastCharId,
         requestId: `wardrobe-${Date.now()}-${Math.random().toString(36).slice(2)}`,
     });
 }
 
-function addWardrobeItem() {
-    const owner = (state.characterTags || []).find(char => char.enabled !== false) || (state.characterTags || [])[0];
+function addWardrobeItem(charId) {
+    const owner = (state.characterTags || []).find(char => char.id === charId);
+    if (!owner) return;
     state.wardrobe = [...(state.wardrobe || []), {
         id: `wardrobe-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
         name: 'Новая вещь',
-        ownerId: owner?.id || '',
-        ownerName: owner?.name || '',
+        ownerId: owner.id,
+        ownerName: owner.name || '',
         kind: 'outfit',
         description: '',
         strength: 1,
         worn: false,
     }];
-    renderWardrobe();
-    saveWardrobe();
+    refreshCharacterWardrobe(charId);
+    saveWardrobe(charId);
 }
 
-async function uploadWardrobeImage(id, file) {
+async function uploadWardrobeImage(id, file, charId) {
     const item = (state.wardrobe || []).find(entry => entry.id === id);
     if (!item) return;
     clearTimeout(wardrobeSaveTimer);
     wardrobeSaveTimer = null;
-    setWardrobeStatus('loading', 'Готовлю фото…');
+    setWardrobeStatus(charId, 'loading', 'Готовлю фото…');
     try {
         const bytes = await prepareCharacterReferenceFile(file);
         wardrobeImageRequest = `wardrobe-image-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        wardrobeImageOwner = charId;
         postToParent({
             type: 'SAVE_WARDROBE_IMAGE',
             itemId: id,
@@ -1742,20 +1769,25 @@ async function uploadWardrobeImage(id, file) {
             bytes,
         });
     } catch (error) {
-        setWardrobeStatus('error', error?.message || 'Не удалось подготовить фото');
+        setWardrobeStatus(charId, 'error', error?.message || 'Не удалось подготовить фото');
     }
 }
 
 function receiveWardrobeImageStatus(data) {
     if (data.requestId && wardrobeImageRequest && data.requestId !== wardrobeImageRequest) return;
     const item = (state.wardrobe || []).find(entry => entry.id === data.itemId);
+    const charId = item?.ownerId || wardrobeImageOwner;
     if (data.state === 'success') {
         if (item && data.filename) item.imageFile = data.filename;
-        setWardrobeStatus('success', 'Фото сохранено');
-        renderWardrobe();
+        setWardrobeStatus(charId, 'success', 'Фото сохранено');
+        refreshCharacterWardrobe(charId);
     } else {
-        setWardrobeStatus('error', data.text || 'Не удалось сохранить фото');
+        setWardrobeStatus(charId, 'error', data.text || 'Не удалось сохранить фото');
     }
+}
+
+function receiveWardrobeStatus(data) {
+    setWardrobeStatus(data.charId || wardrobeLastCharId, data.state, data.text);
 }
 
 // 发出保存并等宿主回执（STATUS，target: 'char-tags'）；失败或超时返回 false。
@@ -2253,6 +2285,7 @@ function renderCharList({ keepDraft = false } = {}) {
                     <div class="nd-character-reference">${renderCharacterReference(c)}</div>
                     ${aliasesHtml}
                     ${formsHtml}
+                    <div class="char-wardrobe" data-char-id="${charId}">${renderCharacterWardrobe(c)}</div>
                     ${renderCharacterEditorNote()}
                 </div>
             </div>`;
@@ -5506,7 +5539,7 @@ window.addEventListener('message', event => {
             // 宿主的先行 INIT_DATA 不带统计（要等 IndexedDB 算完由 CACHE_DATA 送来）：没带就保持画廊状态不动。
             if (data.gallerySummary) applyGallerySummary(data.gallerySummary);
             applyStateToUI();
-            if ($('view-wardrobe')?.classList.contains('active')) renderWardrobe();
+            refreshAllCharacterWardrobes();
             if (contextSavePending) {
                 contextSavePending = false;
                 const status = $('nd_context_messages_status');
@@ -5682,7 +5715,7 @@ window.addEventListener('message', event => {
                 break;
             }
             if (data.target === 'wardrobe') {
-                setWardrobeStatus(data.state, data.text);
+                receiveWardrobeStatus(data);
                 break;
             }
             if (data.target === 'wardrobe-image') {
@@ -6025,10 +6058,11 @@ function initializePage() {
             postToParent({ type: 'SAVE_CHARACTER_REFERENCE_STRENGTH', characterId: id, strength: value });
         }, 300));
     });
-    $('nd_wardrobe_add')?.addEventListener('click', addWardrobeItem);
-    $('nd_wardrobe_list')?.addEventListener('input', event => {
-        const input = event.target.closest?.('[data-field]');
-        const item = (state.wardrobe || []).find(entry => entry.id === input?.closest('.wardrobe-card')?.dataset.id);
+    $('nd_char_list').addEventListener('input', event => {
+        const input = event.target.closest?.('.char-wardrobe [data-field]');
+        const box = input?.closest('.char-wardrobe');
+        const charId = box?.dataset.charId;
+        const item = (state.wardrobe || []).find(entry => entry.id === input?.closest('.char-wardrobe-item')?.dataset.id);
         if (!input || !item || input.matches('select, input[type="checkbox"]')) return;
         const field = input.dataset.field;
         if (field === 'strength') {
@@ -6039,35 +6073,46 @@ function initializePage() {
         } else if (field === 'name' || field === 'description') {
             item[field] = input.value;
         }
-        scheduleWardrobeSave();
+        if (!item.ownerId && charId) {
+            item.ownerId = charId;
+            item.ownerName = (state.characterTags || []).find(char => char.id === charId)?.name || '';
+        }
+        scheduleWardrobeSave(charId);
     });
-    $('nd_wardrobe_list')?.addEventListener('change', event => {
-        const input = event.target.closest?.('[data-field]');
-        const card = input?.closest('.wardrobe-card');
-        const item = (state.wardrobe || []).find(entry => entry.id === card?.dataset.id);
+    $('nd_char_list').addEventListener('change', event => {
+        const input = event.target.closest?.('.char-wardrobe [data-field]');
+        const box = input?.closest('.char-wardrobe');
+        const charId = box?.dataset.charId;
+        const item = (state.wardrobe || []).find(entry => entry.id === input?.closest('.char-wardrobe-item')?.dataset.id);
         if (!input || !item || !input.matches('select, input[type="checkbox"]')) return;
         const field = input.dataset.field;
-        if (field === 'ownerId') {
-            item.ownerId = input.value;
-            item.ownerName = (state.characterTags || []).find(char => char.id === input.value)?.name || '';
-        } else if (field === 'worn') {
-            item.worn = input.checked;
-        } else if (field === 'kind') {
-            item.kind = input.value === 'hair' ? 'hair' : 'outfit';
+        if (field === 'worn') item.worn = input.checked;
+        else if (field === 'kind') item.kind = input.value === 'hair' ? 'hair' : 'outfit';
+        if (!item.ownerId && charId) {
+            item.ownerId = charId;
+            item.ownerName = (state.characterTags || []).find(char => char.id === charId)?.name || '';
         }
-        scheduleWardrobeSave(250);
+        scheduleWardrobeSave(charId, 250);
     });
-    $('nd_wardrobe_list')?.addEventListener('click', event => {
-        const button = event.target.closest?.('[data-action]');
-        const item = (state.wardrobe || []).find(entry => entry.id === button?.closest('.wardrobe-card')?.dataset.id);
+    $('nd_char_list').addEventListener('click', event => {
+        const add = event.target.closest?.('.wardrobe-add');
+        if (add) {
+            addWardrobeItem(add.dataset.charId || '');
+            return;
+        }
+        const button = event.target.closest?.('[data-wardrobe-action]');
+        const box = button?.closest('.char-wardrobe');
+        const charId = box?.dataset.charId || '';
+        const item = (state.wardrobe || []).find(entry => entry.id === button?.closest('.char-wardrobe-item')?.dataset.id);
         if (!button || !item) return;
-        if (button.dataset.action === 'remove') {
+        if (button.dataset.wardrobeAction === 'remove') {
             if (!confirm(`Удалить вещь «${item.name || 'Без названия'}» из гардероба?`)) return;
             state.wardrobe = state.wardrobe.filter(entry => entry.id !== item.id);
-            renderWardrobe();
-            saveWardrobe();
-        } else if (button.dataset.action === 'pick-image') {
+            refreshCharacterWardrobe(charId);
+            saveWardrobe(charId);
+        } else if (button.dataset.wardrobeAction === 'pick-image') {
             wardrobeImageTarget = item.id;
+            wardrobeImageOwner = charId;
             $('nd_wardrobe_image_input')?.click();
         }
     });
@@ -6075,8 +6120,9 @@ function initializePage() {
         const file = event.target.files?.[0];
         event.target.value = '';
         const id = wardrobeImageTarget;
+        const charId = wardrobeImageOwner;
         wardrobeImageTarget = '';
-        if (file && id) observeBackgroundTask(uploadWardrobeImage(id, file), { source: import.meta.url, operation: 'uploadWardrobeImage' });
+        if (file && id) observeBackgroundTask(uploadWardrobeImage(id, file, charId), { source: import.meta.url, operation: 'uploadWardrobeImage' });
     });
     $('nd_char_list').addEventListener('click', e => {
         const groupBtn = e.target.closest('[data-group-action]');

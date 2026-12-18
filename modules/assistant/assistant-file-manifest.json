@@ -10,6 +10,13 @@
     },
     {
       "source": "littlewhitebox",
+      "publicPath": "scripts/extensions/third-party/LittleWhiteBox/WLB-IMAGES-FOR-AI.md",
+      "relativePath": "WLB-IMAGES-FOR-AI.md",
+      "extension": ".md",
+      "sizeBytes": 25064
+    },
+    {
+      "source": "littlewhitebox",
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/WLB-UPDATE-RU.md",
       "relativePath": "WLB-UPDATE-RU.md",
       "extension": ".md",
@@ -4045,7 +4052,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/novel-prompts.js",
       "relativePath": "modules/draw/providers/novelai/novel-prompts.js",
       "extension": ".js",
-      "sizeBytes": 4692
+      "sizeBytes": 6006
     },
     {
       "source": "littlewhitebox",
@@ -4196,6 +4203,13 @@
     },
     {
       "source": "littlewhitebox",
+      "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/tests/physical-pov-preset.test.js",
+      "relativePath": "modules/draw/providers/novelai/tests/physical-pov-preset.test.js",
+      "extension": ".js",
+      "sizeBytes": 5348
+    },
+    {
+      "source": "littlewhitebox",
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/tests/quick-test-handler.test.js",
       "relativePath": "modules/draw/providers/novelai/tests/quick-test-handler.test.js",
       "extension": ".js",
@@ -4263,6 +4277,13 @@
       "relativePath": "modules/draw/providers/novelai/vibe.js",
       "extension": ".js",
       "sizeBytes": 2477
+    },
+    {
+      "source": "littlewhitebox",
+      "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/提示词编写指南-V5-physical.md",
+      "relativePath": "modules/draw/providers/novelai/提示词编写指南-V5-physical.md",
+      "extension": ".md",
+      "sizeBytes": 5519
     },
     {
       "source": "littlewhitebox",
@@ -5526,6 +5547,13 @@
     },
     {
       "source": "littlewhitebox",
+      "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/shared/prompts/opening-physical-pov.md",
+      "relativePath": "modules/draw/shared/prompts/opening-physical-pov.md",
+      "extension": ".md",
+      "sizeBytes": 1604
+    },
+    {
+      "source": "littlewhitebox",
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/shared/prompts/opening-pov.md",
       "relativePath": "modules/draw/shared/prompts/opening-pov.md",
       "extension": ".md",
@@ -5537,6 +5565,13 @@
       "relativePath": "modules/draw/shared/prompts/opening.md",
       "extension": ".md",
       "sizeBytes": 707
+    },
+    {
+      "source": "littlewhitebox",
+      "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/shared/prompts/scene-rules-physical.md",
+      "relativePath": "modules/draw/shared/prompts/scene-rules-physical.md",
+      "extension": ".md",
+      "sizeBytes": 8438
     },
     {
       "source": "littlewhitebox",
@@ -5746,7 +5781,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/shared/scene-planner-presets.js",
       "relativePath": "modules/draw/shared/scene-planner-presets.js",
       "extension": ".js",
-      "sizeBytes": 4108
+      "sizeBytes": 6166
     },
     {
       "source": "littlewhitebox",
@@ -22421,6 +22456,34 @@
       "relativePath": "plugin-entry.js",
       "extension": ".js",
       "sizeBytes": 61436
+    },
+    {
+      "source": "littlewhitebox",
+      "publicPath": "scripts/extensions/third-party/LittleWhiteBox/presets/README.md",
+      "relativePath": "presets/README.md",
+      "extension": ".md",
+      "sizeBytes": 2388
+    },
+    {
+      "source": "littlewhitebox",
+      "publicPath": "scripts/extensions/third-party/LittleWhiteBox/presets/pov-first-person-v5.json",
+      "relativePath": "presets/pov-first-person-v5.json",
+      "extension": ".json",
+      "sizeBytes": 17739
+    },
+    {
+      "source": "littlewhitebox",
+      "publicPath": "scripts/extensions/third-party/LittleWhiteBox/presets/pov-physical-v5-en.json",
+      "relativePath": "presets/pov-physical-v5-en.json",
+      "extension": ".json",
+      "sizeBytes": 15846
+    },
+    {
+      "source": "littlewhitebox",
+      "publicPath": "scripts/extensions/third-party/LittleWhiteBox/presets/wlb-pov-context.json",
+      "relativePath": "presets/wlb-pov-context.json",
+      "extension": ".json",
+      "sizeBytes": 129375
     },
     {
       "source": "littlewhitebox",

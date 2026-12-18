@@ -1,12 +1,17 @@
 import { updateScenePlannerPresetOpenings } from './scene-planner-opening-migration.js';
 
+export const PHYSICAL_POV_PRESET_NAME = 'Physical POV • Through Your Eyes | V5 Curated EN 1.0';
+
 export const SCENE_PLANNER_PRESET_NAMES = Object.freeze({
     normal: '新版-完整规则',
     pov: '新版-第一人称完整规则',
+    physicalPov: PHYSICAL_POV_PRESET_NAME,
 });
 
 export function isPovPromptPreset(name) {
-    return name === SCENE_PLANNER_PRESET_NAMES.pov || name === '默认-第一人称完整规则';
+    return name === SCENE_PLANNER_PRESET_NAMES.pov
+        || name === SCENE_PLANNER_PRESET_NAMES.physicalPov
+        || name === '默认-第一人称完整规则';
 }
 
 /**
@@ -19,9 +24,23 @@ function selectAfterInstall(existing, selectedId, added) {
     return isPovPromptPreset(current?.name) ? added[1].id : added[0].id;
 }
 
+function createPhysicalPovPreset(defaults) {
+    const topSystem = typeof defaults?.physicalTopSystem === 'string' ? defaults.physicalTopSystem.trim() : '';
+    const sceneRules = typeof defaults?.physicalSceneRules === 'string' ? defaults.physicalSceneRules.trim() : '';
+    const guide = typeof defaults?.physicalV5Guide === 'string' ? defaults.physicalV5Guide.trim() : '';
+    if (!topSystem || !sceneRules || !guide) return null;
+    return {
+        id: `prompt-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
+        name: PHYSICAL_POV_PRESET_NAME,
+        topSystem,
+        sceneRules,
+        modelGuideOverrides: { v5: guide },
+    };
+}
+
 /** Fresh editable copies; the provider supplies its own guide representation. */
 export function createScenePlannerDefaultPresets(defaults) {
-    return [false, true].map(pov => ({
+    const presets = [false, true].map(pov => ({
         id: `prompt-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
         name: pov ? SCENE_PLANNER_PRESET_NAMES.pov : SCENE_PLANNER_PRESET_NAMES.normal,
         topSystem: pov ? defaults.topSystemPov : defaults.topSystem,
@@ -30,6 +49,11 @@ export function createScenePlannerDefaultPresets(defaults) {
             ? { tagGuideContent: defaults.tagGuideContent }
             : { modelGuideOverrides: {} }),
     }));
+    // NovelAI also ships a complete English Physical POV preset (opening + rules + V5 guide).
+    // Other providers do not pass these defaults, so their two-preset lists stay unchanged.
+    const physicalPov = createPhysicalPovPreset(defaults);
+    if (physicalPov) presets.push(physicalPov);
+    return presets;
 }
 
 /**
@@ -38,6 +62,9 @@ export function createScenePlannerDefaultPresets(defaults) {
  * The marker, not preset names or presence, prevents deleted/renamed copies returning.
  * installVersion is the provider's initial scene-plan preset release. Later content
  * updates only replace untouched openings, without adding copies or changing selection.
+ *
+ * A later preset release may add a missing bundled copy without duplicating presets the
+ * user already has (matched by name) and without replacing the current selection.
  */
 export function installScenePlannerPresets(settings, defaults, targetVersion, { installVersion }) {
     if (!Number.isInteger(targetVersion) || targetVersion <= 0) {
@@ -68,14 +95,24 @@ export function installScenePlannerPresets(settings, defaults, targetVersion, { 
         };
     }
     const added = createScenePlannerDefaultPresets(defaults);
+    const existingNames = new Set(existing.map(preset => preset?.name));
+    const hasExistingDefaults = added.some(preset => existingNames.has(preset.name));
+    const missing = added.filter(preset => !existingNames.has(preset.name));
+    const selectedStillExists = existing.some(preset => preset?.id === source.selectedPromptPresetId);
+    const selectedPromptPresetId = hasExistingDefaults
+        ? (selectedStillExists
+            ? source.selectedPromptPresetId
+            : (existing.find(preset => added.some(item => item.name === preset?.name)) || existing[0])?.id
+                ?? selectAfterInstall(existing, source.selectedPromptPresetId, added))
+        : selectAfterInstall(existing, source.selectedPromptPresetId, added);
     return {
         settings: {
             ...source,
-            promptPresets: [...existing, ...added],
-            selectedPromptPresetId: selectAfterInstall(existing, source.selectedPromptPresetId, added),
+            promptPresets: [...existing, ...missing],
+            selectedPromptPresetId,
             _promptTemplateVersion: targetVersion,
         },
-        installed: true,
+        installed: !hasExistingDefaults,
         changed: true,
     };
 }

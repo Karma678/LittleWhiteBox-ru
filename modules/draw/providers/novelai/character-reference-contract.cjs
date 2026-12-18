@@ -34,16 +34,28 @@ function normalizeReferenceStrength(value, payload) {
     return Math.min(range.max, Math.max(range.min, Math.round(number * 100) / 100));
 }
 
-function withCharacterReference(payload, data, cacheKey, strength) {
+// Reference descriptions NovelAI understands; outfit is V5 Precise Reference, the rest are old names.
+const REFERENCE_DESCRIPTIONS = new Set(['character', 'style', 'costume', 'character&style', 'character_mainoutfit', 'character&style_anyoutfit']);
+
+function withReferences(payload, entries) {
+    const list = Array.isArray(entries) ? entries.filter(entry => entry?.data && entry?.cacheKey) : [];
+    if (!list.length) return payload;
     const parameters = { ...payload.parameters };
     // Only one reference type may reach NovelAI. Selection occurs per image.
     if (parameters.reference_image_multiple_cached) throw new Error('NovelAI reference modes are mutually exclusive');
-    parameters.director_reference_images_cached = [{ cache_secret_key: cacheKey, data }];
-    parameters.director_reference_descriptions = [{ caption: { base_caption: 'character', char_captions: [] }, legacy_uc: false }];
-    parameters.director_reference_information_extracted = [1];
-    parameters.director_reference_strength_values = [normalizeReferenceStrength(strength, payload)];
-    parameters.director_reference_secondary_strength_values = [0];
+    parameters.director_reference_images_cached = list.map(entry => ({ cache_secret_key: entry.cacheKey, data: entry.data }));
+    parameters.director_reference_descriptions = list.map(entry => ({
+        caption: { base_caption: REFERENCE_DESCRIPTIONS.has(entry.description) ? entry.description : 'character', char_captions: [] },
+        legacy_uc: false,
+    }));
+    parameters.director_reference_information_extracted = list.map(() => 1);
+    parameters.director_reference_strength_values = list.map(entry => normalizeReferenceStrength(entry.strength, payload));
+    parameters.director_reference_secondary_strength_values = list.map(() => 0);
     return { ...payload, parameters };
+}
+
+function withCharacterReference(payload, data, cacheKey, strength) {
+    return withReferences(payload, [{ data, cacheKey, strength, description: 'character' }]);
 }
 
 function splitMultipartCharacterReference(payload) {
@@ -62,5 +74,5 @@ function splitMultipartCharacterReference(payload) {
 module.exports = {
     DEFAULT_STRENGTH, LEGACY_STRENGTH_RANGE, MAX_BYTES, READ_ERROR, V5_STRENGTH_RANGE,
     isCharacterReferenceFile, isCharacterReferencePng, normalizeReferenceStrength, referenceStrengthRange,
-    splitMultipartCharacterReference, withCharacterReference,
+    splitMultipartCharacterReference, withCharacterReference, withReferences,
 };

@@ -3,6 +3,8 @@ import { createVibeEncodingService } from './vibe-encoding.js';
 import { projectGalleryPrompt } from '../../shared/gallery-prompt.js';
 import { createIdentifier } from '../../../../shared/common/identifier.js';
 import { clampVibeInfoExtracted, normalizeVibeEncodings, resolvePresetVibes } from './vibe.js';
+import { mergeSableStylePresets } from './sable-styles.js';
+import { formatNovelAccountStatus, normalizeNovelAccount } from './novel-account-status.js';
 import novelBackendTransport from './backend-transport-contract.cjs';
 // novel-draw.js
 
@@ -95,7 +97,7 @@ import {
 import { attachDrawAgentSettingsSurface } from "../../shared/agent-settings-surface.js";
 import { createSerialImageRequestQueue } from "../../shared/serial-image-request-queue.js";
 import { runSequentialImageBatch } from '../../shared/sequential-image-batch.js';
-import { characterLibraryFromSettings, selectEnabledCharacters } from "../../shared/character-library.js";
+import { characterLibraryFromSettings, normalizeWardrobe, normalizeWardrobeItem, selectEnabledCharacters } from "../../shared/character-library.js";
 import { markNewGroupsOff, restoreGroupPresetReferences } from "../../shared/character-group-presets.js";
 import {
     findApiPreset,
@@ -1079,6 +1081,7 @@ function normalizeSettings(saved = {}) {
         ];
         merged.selectedParamsPresetId = id1;
     }
+    merged.paramsPresets = mergeSableStylePresets(merged.paramsPresets, normalizeParamsPreset);
     if (!merged.selectedParamsPresetId) merged.selectedParamsPresetId = merged.paramsPresets[0]?.id;
     if (!Number.isFinite(Number(merged.updatedAt))) merged.updatedAt = 0;
 
@@ -1209,6 +1212,7 @@ function getRuntimeSettings() {
         useWorldInfo: sharedSettings.useWorldInfo,
         plannerMaxRetries: sharedSettings.plannerMaxRetries,
         characterTags: sharedSettings.characterTags,
+        wardrobe: sharedSettings.wardrobe,
         characterGroups: sharedSettings.characterGroups,
         characterGroupPresets: sharedSettings.characterGroupPresets,
         characterGroupPresetApplied: sharedSettings.characterGroupPresetApplied,
@@ -1739,6 +1743,28 @@ function imageBytesToBase64(bytes) {
     return formatImageBase64(btoa(binary), 'image/png');
 }
 
+// Plan and Anlas left for the token just tested. The subscription endpoint is on the same origin as the
+// image request; a proxy or another base may not have /user/subscription, so a miss is simply ignored.
+async function fetchNovelAccount(probeUrl, apiKey, signal) {
+    try {
+        const origin = new URL(probeUrl, globalThis.location?.href).origin;
+        const response = await fetch(`${origin}/user/subscription`, {
+            headers: { 'Authorization': `Bearer ${apiKey}` },
+            signal,
+            redirect: 'error',
+        });
+        if (!response.ok) {
+            await response.body?.cancel?.().catch((caughtError) => {
+                console.debug({ source: import.meta.url, operation: "fetchNovelAccount" }, caughtError);
+            });
+            return null;
+        }
+        return normalizeNovelAccount(await response.json());
+    } catch {
+        return null;
+    }
+}
+
 async function testApiConnection(apiKey, baseUrl, opts = {}) {
     if (!apiKey) throw new NovelDrawError('Укажите API-ключ', ErrorType.AUTH);
     const settings = getRuntimeSettings();
@@ -1792,7 +1818,9 @@ async function testApiConnection(apiKey, baseUrl, opts = {}) {
             }
             if (res.status === 404) throw new NovelDrawError(`Конечная точка серверного плагина не существует. ${SERVER_PLUGIN_COPY.install}`, ErrorType.NETWORK);
             const data = await res.json().catch(() => null);
-            if (data?.ok === true) return { success: true };
+            if (data?.ok === true) {
+                return { success: true, account: await fetchNovelAccount(probe.url, apiKey, controller.signal) };
+            }
             if (data?.status === 401) throw new NovelDrawError('Недействительный API-ключ', ErrorType.AUTH);
             if (data?.code === 'timeout') throw new NovelDrawError('Время запроса истекло', ErrorType.TIMEOUT);
             throw new NovelDrawError(data?.error || `Ответ: ${res.status}`, ErrorType.NETWORK);
@@ -1815,7 +1843,10 @@ async function testApiConnection(apiKey, baseUrl, opts = {}) {
         if (res.status === 401) throw new NovelDrawError('Недействительный API-ключ', ErrorType.AUTH);
         if (res.status === 400 || res.status === 402 || res.ok) {
             await res.body?.cancel?.().catch((caughtError) => { console.debug({ source: import.meta.url, operation: "testApiConnection" }, caughtError); });
-            return { success: true };
+            return {
+                success: true,
+                account: res.ok ? await fetchNovelAccount(probe.url, apiKey, controller.signal) : null,
+            };
         }
         throw new NovelDrawError(`Ответ: ${res.status}`, ErrorType.NETWORK);
     } catch (error) {
@@ -1872,6 +1903,7 @@ export function createNovelGenerationRecipe({
         ...(preset?.vibe?.preferCharacterReference === true ? { preferCharacterReference: true } : {}),
         // 只携带有效启用的角色（分组开着且角色自己开着），后台 500 条上限也按这个数计。
         knownCharacters: cloneSettingsObject(selectEnabledCharacters(characterLibraryFromSettings(settings))),
+        wardrobe: cloneSettingsObject(Array.isArray(settings.wardrobe) ? settings.wardrobe : []),
         autoLearnEnabled: settings.autoLearnCharacters === true,
         autoLearnMode: ['new_only', 'auto_update'].includes(settings.autoLearnMode)
             ? settings.autoLearnMode
@@ -1913,10 +1945,26 @@ async function executePreparedNovelRequest(prepared, requestConfig, signal) {
 
     try {
         if (signal?.aborted) throw new NovelDrawError('Отменено', ErrorType.ABORTED);
-        const payload = prepared.characterReferenceFile
-            ? characterReferenceContract.withCharacterReference(prepared.payload,
-                await loadCharacterReference(prepared.characterReferenceFile, controller.signal), createIdentifier(),
-                prepared.characterReferenceStrength)
+        const referenceEntries = [];
+        if (prepared.characterReferenceFile) {
+            referenceEntries.push({
+                data: await loadCharacterReference(prepared.characterReferenceFile, controller.signal),
+                cacheKey: createIdentifier(),
+                strength: prepared.characterReferenceStrength,
+                description: 'character',
+            });
+        }
+        for (const reference of prepared.additionalReferences || []) {
+            if (!characterReferenceContract.isCharacterReferenceFile(reference.file)) continue;
+            referenceEntries.push({
+                data: await loadCharacterReference(reference.file, controller.signal),
+                cacheKey: createIdentifier(),
+                strength: reference.strength,
+                description: reference.type,
+            });
+        }
+        const payload = referenceEntries.length
+            ? characterReferenceContract.withReferences(prepared.payload, referenceEntries)
             : prepared.payload;
         if (requestConfig.sendMode === 'backend') {
             if (prepared.isV5) {
@@ -2038,6 +2086,7 @@ async function runNovelImageBatch({
             payload: item.request.payload,
             characterReferenceFile: item.request.characterReferenceFile,
             characterReferenceStrength: item.request.characterReferenceStrength,
+            additionalReferences: item.request.additionalReferences,
             transport: item.request.transport,
             isV5: item.request.transport === 'msgpack-stream',
         }))
@@ -2075,7 +2124,7 @@ async function runNovelImageBatch({
             throw new NovelDrawError('Не удалось получить состояние серверного плагина NovelAI. Проверьте установку плагина и подключение к сети', ErrorType.NETWORK);
         }
         if (transportMode === 'backend-job') {
-            if (prepared.some(item => item.characterReferenceFile)) {
+            if (prepared.some(item => item.characterReferenceFile || item.additionalReferences?.length)) {
                 try { await prepareNovelReferenceBackend(getRequestHeaders, signal); }
                 catch (error) { detachScope.dispose(); throw error; }
             }
@@ -3599,6 +3648,7 @@ async function sendInitData() {
             useWorldInfo: settings.useWorldInfo,
             plannerMaxRetries: settings.plannerMaxRetries,
             characterTags: settings.characterTags,
+            wardrobe: settings.wardrobe || [],
             characterGroups: settings.characterGroups || [],
             // 分组预设：都是真实数据（不是占位），页面直接据此渲染预设行与“当前命中”徽标。
             characterGroupPresets: settings.characterGroupPresets || [],
@@ -4057,13 +4107,14 @@ async function handleFrameMessage(event) {
         case 'TEST_API': {
             try {
                 postStatus('loading', 'Тестирование...', 'api');
-                await testApiConnection(data.apiKey, data.apiBaseUrl, {
+                const result = await testApiConnection(data.apiKey, data.apiBaseUrl, {
                     sendMode: data.sendMode,
                     insecure: data.insecureTLS,
                     timeout: data.timeout,
                     model: data.model,
                 });
-                postStatus('success', 'Соединение установлено', 'api');
+                const accountLine = formatNovelAccountStatus(result.account);
+                postStatus('success', accountLine ? `Соединение установлено. ${accountLine}` : 'Соединение установлено', 'api');
             } catch (e) {
                 postStatus('error', e?.message, 'api');
             }
@@ -4590,6 +4641,45 @@ async function handleFrameMessage(event) {
             if (data.requestId) postStatus(ok ? 'success' : 'error', ok ? 'Сохранено' : 'Не удалось сохранить', 'char-tags', { requestId: data.requestId });
             // 页面已按同一规则恢复预设引用。成功只发保存状态，不用旧快照覆盖后续编辑。
             if (!ok && !data.requestId) await sendInitData();
+            break;
+        }
+
+        case 'SAVE_WARDROBE': {
+            const requestId = typeof data.requestId === 'string' ? data.requestId : '';
+            const ok = await updateSharedSettingsPersistent(settings => {
+                settings.wardrobe = normalizeWardrobe(data.wardrobe);
+            }, '', { notify: false });
+            postStatus(ok ? 'success' : 'error', ok ? 'Сохранено' : 'Не удалось сохранить гардероб', 'wardrobe', { requestId });
+            if (!ok) await sendInitData();
+            break;
+        }
+
+        case 'SAVE_WARDROBE_IMAGE': {
+            const { itemId, item: rawItem, wardrobe, requestId, bytes } = data;
+            try {
+                if (!characterReferenceContract.isCharacterReferencePng(bytes)) throw new Error(CHARACTER_REFERENCE_COPY.invalid);
+                const filename = `lwb-novel-character-ref-${createIdentifier()}.png`;
+                const response = await fetch('/api/files/upload', {
+                    method: 'POST', headers: getRequestHeaders(),
+                    signal: AbortSignal.timeout(10000),
+                    body: JSON.stringify({ name: filename, data: encodeReferenceBytes(bytes) }),
+                });
+                if (!response.ok) throw new Error(CHARACTER_REFERENCE_COPY.saveFailed);
+                const ok = await updateSharedSettingsPersistent(settings => {
+                    if (Array.isArray(wardrobe)) settings.wardrobe = normalizeWardrobe(wardrobe);
+                    let item = settings.wardrobe.find(entry => entry.id === itemId);
+                    if (!item) {
+                        item = normalizeWardrobeItem({ ...(rawItem || {}), id: itemId }, settings.wardrobe.length);
+                        settings.wardrobe.push(item);
+                    }
+                    item.imageFile = filename;
+                }, '', { notify: false });
+                if (!ok) throw new Error(CHARACTER_REFERENCE_COPY.saveFailed);
+                postStatus('success', '', 'wardrobe-image', { requestId, itemId, filename });
+            } catch (error) {
+                console.error('[NovelDraw] Не удалось сохранить фото гардероба', error);
+                postStatus('error', error?.message || CHARACTER_REFERENCE_COPY.saveFailed, 'wardrobe-image', { requestId, itemId });
+            }
             break;
         }
 

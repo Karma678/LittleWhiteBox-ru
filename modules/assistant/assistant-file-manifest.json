@@ -3898,7 +3898,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/character-reference-contract.cjs",
       "relativePath": "modules/draw/providers/novelai/character-reference-contract.cjs",
       "extension": ".cjs",
-      "sizeBytes": 3384
+      "sizeBytes": 4130
     },
     {
       "source": "littlewhitebox",
@@ -3926,7 +3926,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/compiler.js",
       "relativePath": "modules/draw/providers/novelai/compiler.js",
       "extension": ".js",
-      "sizeBytes": 16211
+      "sizeBytes": 19954
     },
     {
       "source": "littlewhitebox",
@@ -3958,6 +3958,13 @@
     },
     {
       "source": "littlewhitebox",
+      "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/novel-account-status.js",
+      "relativePath": "modules/draw/providers/novelai/novel-account-status.js",
+      "extension": ".js",
+      "sizeBytes": 1298
+    },
+    {
+      "source": "littlewhitebox",
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/novel-api-config.js",
       "relativePath": "modules/draw/providers/novelai/novel-api-config.js",
       "extension": ".js",
@@ -3982,21 +3989,21 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/novel-draw-page.js",
       "relativePath": "modules/draw/providers/novelai/novel-draw-page.js",
       "extension": ".js",
-      "sizeBytes": 334427
+      "sizeBytes": 344558
     },
     {
       "source": "littlewhitebox",
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/novel-draw.html",
       "relativePath": "modules/draw/providers/novelai/novel-draw.html",
       "extension": ".html",
-      "sizeBytes": 145500
+      "sizeBytes": 147536
     },
     {
       "source": "littlewhitebox",
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/novel-draw.js",
       "relativePath": "modules/draw/providers/novelai/novel-draw.js",
       "extension": ".js",
-      "sizeBytes": 272128
+      "sizeBytes": 277079
     },
     {
       "source": "littlewhitebox",
@@ -4084,6 +4091,13 @@
     },
     {
       "source": "littlewhitebox",
+      "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/sable-styles.js",
+      "relativePath": "modules/draw/providers/novelai/sable-styles.js",
+      "extension": ".js",
+      "sizeBytes": 3968
+    },
+    {
+      "source": "littlewhitebox",
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/tests/character-form-flow.test.js",
       "relativePath": "modules/draw/providers/novelai/tests/character-form-flow.test.js",
       "extension": ".js",
@@ -4123,6 +4137,13 @@
       "relativePath": "modules/draw/providers/novelai/tests/host-lib-hook.mjs",
       "extension": ".mjs",
       "sizeBytes": 452
+    },
+    {
+      "source": "littlewhitebox",
+      "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/tests/novel-account-status.test.js",
+      "relativePath": "modules/draw/providers/novelai/tests/novel-account-status.test.js",
+      "extension": ".js",
+      "sizeBytes": 789
     },
     {
       "source": "littlewhitebox",
@@ -4196,6 +4217,13 @@
     },
     {
       "source": "littlewhitebox",
+      "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/tests/sable-styles.test.js",
+      "relativePath": "modules/draw/providers/novelai/tests/sable-styles.test.js",
+      "extension": ".js",
+      "sizeBytes": 791
+    },
+    {
+      "source": "littlewhitebox",
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/tests/vibe-encoding.test.js",
       "relativePath": "modules/draw/providers/novelai/tests/vibe-encoding.test.js",
       "extension": ".js",
@@ -4207,6 +4235,13 @@
       "relativePath": "modules/draw/providers/novelai/tests/vibe.test.js",
       "extension": ".js",
       "sizeBytes": 2668
+    },
+    {
+      "source": "littlewhitebox",
+      "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/tests/wardrobe.test.js",
+      "relativePath": "modules/draw/providers/novelai/tests/wardrobe.test.js",
+      "extension": ".js",
+      "sizeBytes": 3936
     },
     {
       "source": "littlewhitebox",
@@ -4339,7 +4374,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/server/providers/novelai/adapter.js",
       "relativePath": "modules/draw/server/providers/novelai/adapter.js",
       "extension": ".js",
-      "sizeBytes": 3674
+      "sizeBytes": 5283
     },
     {
       "source": "littlewhitebox",
@@ -4668,7 +4703,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/shared/character-library.js",
       "relativePath": "modules/draw/shared/character-library.js",
       "extension": ".js",
-      "sizeBytes": 47730
+      "sizeBytes": 49291
     },
     {
       "source": "littlewhitebox",
@@ -4955,7 +4990,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/shared/draw-settings.js",
       "relativePath": "modules/draw/shared/draw-settings.js",
       "extension": ".js",
-      "sizeBytes": 13054
+      "sizeBytes": 13145
     },
     {
       "source": "littlewhitebox",
@@ -22980,7 +23015,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/scripts/build.mjs",
       "relativePath": "scripts/build.mjs",
       "extension": ".mjs",
-      "sizeBytes": 1998
+      "sizeBytes": 2168
     },
     {
       "source": "littlewhitebox",
@@ -23078,7 +23113,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/scripts/build/targets.mjs",
       "relativePath": "scripts/build/targets.mjs",
       "extension": ".mjs",
-      "sizeBytes": 442
+      "sizeBytes": 534
     },
     {
       "source": "littlewhitebox",

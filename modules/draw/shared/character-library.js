@@ -130,6 +130,40 @@ export function normalizeReferenceStrength(value) {
     return Math.min(5, Math.max(-5, Math.round(number * 10) / 10));
 }
 
+export const WARDROBE_KINDS = Object.freeze(['outfit', 'hair']);
+export const WARDROBE_MAX_ITEMS = 40;
+
+/** A wardrobe item: one piece of clothing or hair, owned by a character and optionally worn. */
+export function normalizeWardrobeItem(raw, index = 0, { makeId } = {}) {
+    const item = isPlainObject(raw) ? raw : {};
+    const id = String(item.id || (typeof makeId === 'function' ? makeId('wardrobe') : `wardrobe-${index}`));
+    const strength = normalizeReferenceStrength(item.strength);
+    return {
+        id,
+        name: String(item.name || `Вещь ${index + 1}`).slice(0, 80),
+        ownerId: String(item.ownerId || ''),
+        ownerName: String(item.ownerName || '').slice(0, 120),
+        kind: WARDROBE_KINDS.includes(item.kind) ? item.kind : 'outfit',
+        description: String(item.description || '').slice(0, 800),
+        ...(novelCharacterReference.isCharacterReferenceFile(item.imageFile) ? { imageFile: item.imageFile } : {}),
+        strength: strength === undefined ? 1 : strength,
+        worn: item.worn === true,
+    };
+}
+
+export function normalizeWardrobe(raw, { makeId } = {}) {
+    const used = new Set();
+    const list = [];
+    for (const [index, entry] of (Array.isArray(raw) ? raw : []).entries()) {
+        if (list.length >= WARDROBE_MAX_ITEMS) break;
+        const item = normalizeWardrobeItem(entry, index, { makeId });
+        if (used.has(item.id)) item.id = typeof makeId === 'function' ? makeId('wardrobe') : `${item.id}-${index}`;
+        used.add(item.id);
+        list.push(item);
+    }
+    return list;
+}
+
 /** 白名单规范化单个角色；groupId、locked 缺省时不保存该键。 */
 export function normalizeCharacter(raw, { id } = {}) {
     const char = isPlainObject(raw) ? raw : {};

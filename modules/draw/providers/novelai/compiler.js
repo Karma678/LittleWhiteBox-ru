@@ -298,6 +298,70 @@ export function getSelectedNovelReferenceFiles(tasks, recipe) {
     return [...new Set(tasks.map(task => selectImageReferences(withLibraryIdentity(task, recipe.knownCharacters), knownById, recipe).characterReferenceFile).filter(Boolean))];
 }
 
+// Worn wardrobe pieces of the characters this task actually shows. Owner = library id, or the name
+// when the item was saved before the character had an id. Text goes into that character's costume;
+// images go as extra Precise References (outfit on V5, character reference otherwise).
+function wardrobeGroupsForTask(task, recipe) {
+    const items = (Array.isArray(recipe.wardrobe) ? recipe.wardrobe : []).filter(item => item && item.worn);
+    if (!items.length) return [];
+    const knownById = new Map((recipe.knownCharacters || []).map(character => [character.id, character]));
+    const chars = withLibraryIdentity(task, recipe.knownCharacters);
+    const groups = [];
+    chars.forEach((character, index) => {
+        const needle = String(character.name || '').trim().toLowerCase();
+        const known = character.libraryCharacterId
+            ? knownById.get(character.libraryCharacterId)
+            : (recipe.knownCharacters || []).find(entry => [entry.name, ...(entry.aliases || [])]
+                .some(name => String(name || '').trim().toLowerCase() === needle));
+        const ids = new Set([character.libraryCharacterId, known?.id].filter(Boolean));
+        const names = new Set([character.name, known?.name, ...(known?.aliases || [])]
+            .map(name => String(name || '').trim().toLowerCase()).filter(Boolean));
+        const owned = items.filter(item => (item.ownerId && ids.has(item.ownerId))
+            || (item.ownerName && names.has(String(item.ownerName).trim().toLowerCase())));
+        if (owned.length) groups.push({ index, items: owned });
+    });
+    return groups;
+}
+
+function appendWardrobeText(task, groups) {
+    if (!groups.length) return task;
+    if (Array.isArray(task?.characterPrompts) && task.characterPrompts.length) {
+        const descriptions = [...new Set(groups.flatMap(group => group.items.map(item => item.description)).filter(Boolean))];
+        return descriptions.length ? { ...task, scene: joinTags(task.scene, ...descriptions) } : task;
+    }
+    if (!Array.isArray(task?.chars)) return task;
+    return {
+        ...task,
+        chars: task.chars.map((character, index) => {
+            const group = groups.find(entry => entry.index === index);
+            if (!group) return character;
+            const descriptions = [...new Set(group.items.map(item => item.description).filter(Boolean))];
+            return descriptions.length
+                ? { ...character, costume: joinTags(character.costume, ...descriptions) }
+                : character;
+        }),
+    };
+}
+
+function selectWardrobeReferences(groups, model, characterReferenceCount = 0) {
+    if (!groups.length) return [];
+    const v5 = isNovelV5Model(model);
+    const max = Math.max(0, (v5 ? 8 : 4) - characterReferenceCount);
+    const used = new Set();
+    const out = [];
+    for (const item of groups.flatMap(group => group.items)) {
+        if (out.length >= max) break;
+        if (!referenceContract.isCharacterReferenceFile(item.imageFile) || used.has(item.imageFile)) continue;
+        used.add(item.imageFile);
+        out.push({
+            file: item.imageFile,
+            strength: referenceContract.normalizeReferenceStrength(item.strength, { parameters: { model } }),
+            type: v5 && item.kind === 'outfit' ? 'costume' : 'character',
+        });
+    }
+    return out;
+}
+
 export function compile(scenePlan, generationRecipe) {
     const recipe = requireObject(generationRecipe, 'NovelAI generationRecipe');
     const tasks = Array.isArray(scenePlan) ? scenePlan : scenePlan?.tasks;
@@ -318,10 +382,13 @@ export function compile(scenePlan, generationRecipe) {
         throw new TypeError('NovelAI generationRecipe.autoLearnMode 无效');
     }
     const knownById = new Map((recipe.knownCharacters || []).map(character => [character.id, character]));
+    const modelName = recipe.params?.model ?? recipe.defaultParams?.model;
     const prepared = tasks.map((task, index) => {
-        const promptData = compileNovelPromptForTask(task, recipe);
+        const wardrobeGroups = wardrobeGroupsForTask(task, recipe);
+        const promptData = compileNovelPromptForTask(wardrobeGroups.length ? appendWardrobeText(task, wardrobeGroups) : task, recipe);
         const continuityChars = withLibraryIdentity(task, recipe.knownCharacters);
         const { vibeReferences, characterReferenceFile, characterReferenceStrength } = selectImageReferences(continuityChars, knownById, recipe);
+        const additionalReferences = selectWardrobeReferences(wardrobeGroups, modelName, characterReferenceFile ? 1 : 0);
         const image = compileNovelImageRequest({
             ...promptData, orientation: task.orientation, params: recipe.params, vibeReferences,
         }, recipe, normalizeSeed(recipe.seeds[index], index));
@@ -344,6 +411,7 @@ export function compile(scenePlan, generationRecipe) {
             ...(characterReferenceFile ? { characterReferenceFile } : {}),
             ...(characterReferenceFile && Number.isFinite(characterReferenceStrength)
                 ? { characterReferenceStrength } : {}),
+            ...(additionalReferences.length ? { additionalReferences } : {}),
         }, timeout } };
     });
     return {

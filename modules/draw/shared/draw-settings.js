@@ -1,7 +1,7 @@
 import { drawNotify } from './draw-toast.js';
 // 共享画图设置与 NovelAI Provider 设置共用现行 settings 根对象；此模块只拥有通用字段。
 import { normalizeGroupPresetState } from './character-group-presets.js';
-import { normalizeCharacterLibrary } from './character-library.js';
+import { normalizeCharacterLibrary, normalizeWardrobe } from './character-library.js';
 import { normalizePlannerRetry } from './planner-retry.js';
 import { API_PRESET_COPY } from './api-presets-copy.js';
 import { DEFAULT_MESSAGE_FILTER_RULES, normalizeMessageFilterRules } from './message-filter-rules.js';
@@ -28,6 +28,7 @@ const DEFAULT_SHARED_DRAW_SETTINGS = {
     imageTitleMode: DEFAULT_IMAGE_TITLE_MODE,
     plannerMaxRetries: 3,
     characterTags: [],
+    wardrobe: [],
     characterGroups: [],
     characterGroupPresets: [],
     characterGroupPresetApplied: null,
@@ -125,6 +126,7 @@ export function normalizeSharedDrawSettings(saved = {}) {
             : DEFAULT_SHARED_DRAW_SETTINGS.timeout,
         plannerMaxRetries: normalizePlannerRetry({ maxRetries: source.plannerMaxRetries }).maxRetries,
         characterTags: characterLibrary.characters,
+        wardrobe: normalizeWardrobe(source.wardrobe),
         characterGroups: characterLibrary.groups,
         characterGroupPresets: groupPresetState.presets,
         characterGroupPresetApplied: groupPresetState.applied,

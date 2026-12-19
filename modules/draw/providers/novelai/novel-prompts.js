@@ -1,4 +1,5 @@
 import physicalPov from '../../../../presets/pov-physical-v5-en.json' with { type: 'json' };
+import physicalStatsPov from '../../../../presets/pov-physical-v5-en-1.1.json' with { type: 'json' };
 import { extensionFolderPath } from "../../../../core/constants.js";
 import { buildScenePlannerChainPreview } from '../../shared/scene-planner-frame.js';
 import {
@@ -19,7 +20,7 @@ const GUIDE_PATHS = Object.freeze({
  * 首次升级安装新版预设；后续内容升级只替换未编辑的默认首段。
  */
 // v16 repairs v15 installations that missed an optional download. The JSON is now part of the build.
-const PROMPT_TEMPLATE_VERSION = 16;
+const PROMPT_TEMPLATE_VERSION = 17;
 
 /** 用户可编辑的默认值；内置骨架由 scene-planner-frame.js 生成，不在此列。 */
 let LLM_PROMPT_CONFIG = {
@@ -30,6 +31,9 @@ let LLM_PROMPT_CONFIG = {
     physicalTopSystem: physicalPov.topSystem,
     physicalSceneRules: physicalPov.sceneRules,
     physicalV5Guide: physicalPov.modelGuideOverrides.v5,
+    physicalStatsTopSystem: physicalStatsPov.topSystem,
+    physicalStatsSceneRules: physicalStatsPov.sceneRules,
+    physicalStatsV5Guide: physicalStatsPov.modelGuideOverrides.v5,
 };
 
 const promptGuides = new Map();

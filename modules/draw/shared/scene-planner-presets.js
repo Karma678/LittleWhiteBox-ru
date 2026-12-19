@@ -1,59 +1,77 @@
 import { updateScenePlannerPresetOpenings } from './scene-planner-opening-migration.js';
 
 export const PHYSICAL_POV_PRESET_NAME = 'Physical POV • Through Your Eyes | V5 Curated EN 1.0';
+export const PHYSICAL_STATS_POV_PRESET_NAME = 'Physical POV • Through Your Eyes | V5 Curated EN 1.1 • Stats';
+const PHYSICAL_POV_PROMPT_VERSION = 16;
+const PHYSICAL_STATS_POV_PROMPT_VERSION = 17;
 
 export const SCENE_PLANNER_PRESET_NAMES = Object.freeze({
     normal: '新版-完整规则',
     pov: '新版-第一人称完整规则',
     physicalPov: PHYSICAL_POV_PRESET_NAME,
+    physicalStatsPov: PHYSICAL_STATS_POV_PRESET_NAME,
 });
 
 export function isPovPromptPreset(name) {
     return name === SCENE_PLANNER_PRESET_NAMES.pov
         || name === SCENE_PLANNER_PRESET_NAMES.physicalPov
+        || name === SCENE_PLANNER_PRESET_NAMES.physicalStatsPov
         || name === '默认-第一人称完整规则';
 }
 
-/**
- * The initial scene-plan preset upgrade lands on a new copy: old rules do not match the tool
- * contract, so leaving any legacy or custom preset active would break drawing silently.
- * A first-person selection keeps its perspective; everything else gets the normal copy.
- */
 function selectAfterInstall(existing, selectedId, added) {
-    const physical = added.find(preset => preset.builtin === 'physicalPov');
+    const physical = added.find(preset => preset.builtin === 'physicalStatsPov')
+        || added.find(preset => preset.builtin === 'physicalPov');
     if (!existing.length && physical) return physical.id;
     const current = existing.find(preset => preset?.id === selectedId);
     return isPovPromptPreset(current?.name) ? added[1].id : added[0].id;
 }
 
 export function promptPresetKind(preset) {
-    if (['normal', 'pov', 'physicalPov'].includes(preset?.builtin)) return preset.builtin;
+    if (['normal', 'pov', 'physicalPov', 'physicalStatsPov'].includes(preset?.builtin)) return preset.builtin;
+    if (preset?.name === PHYSICAL_STATS_POV_PRESET_NAME || preset?.id === 'prompt-physical-pov-v5-en-1.1' || preset?.id === 'prompt-physical-stats-v5-en-1.1') return 'physicalStatsPov';
     if (preset?.name === PHYSICAL_POV_PRESET_NAME || preset?.id === 'prompt-physical-pov-v5-en') return 'physicalPov';
     if (isPovPromptPreset(preset?.name)) return 'pov';
     return preset?.name === SCENE_PLANNER_PRESET_NAMES.normal ? 'normal' : null;
 }
 
-/** Never override a valid saved choice. A missing selection uses the bundled first-person default. */
+/** Never override a valid saved choice. A missing selection uses the newest bundled POV. */
 export function resolveNovelPromptPreset({ promptPresets = [], selectedPromptPresetId } = {}) {
     return promptPresets.find(p => p.id === selectedPromptPresetId)
+        ?? promptPresets.find(p => p.name === PHYSICAL_STATS_POV_PRESET_NAME)
+        ?? promptPresets.find(p => promptPresetKind(p) === 'physicalStatsPov')
         ?? promptPresets.find(p => p.name === PHYSICAL_POV_PRESET_NAME)
         ?? promptPresets.find(p => promptPresetKind(p) === 'physicalPov')
         ?? promptPresets[0] ?? null;
 }
 
-function createPhysicalPovPreset(defaults) {
-    const topSystem = typeof defaults?.physicalTopSystem === 'string' ? defaults.physicalTopSystem.trim() : '';
-    const sceneRules = typeof defaults?.physicalSceneRules === 'string' ? defaults.physicalSceneRules.trim() : '';
-    const guide = typeof defaults?.physicalV5Guide === 'string' ? defaults.physicalV5Guide.trim() : '';
+function createPhysicalPreset(defaults, { kind, name, topKey, rulesKey, guideKey }) {
+    const topSystem = typeof defaults?.[topKey] === 'string' ? defaults[topKey].trim() : '';
+    const sceneRules = typeof defaults?.[rulesKey] === 'string' ? defaults[rulesKey].trim() : '';
+    const guide = typeof defaults?.[guideKey] === 'string' ? defaults[guideKey].trim() : '';
     if (!topSystem || !sceneRules || !guide) return null;
     return {
         id: `prompt-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
-        name: PHYSICAL_POV_PRESET_NAME,
-        builtin: 'physicalPov',
+        name,
+        builtin: kind,
         topSystem,
         sceneRules,
         modelGuideOverrides: { v5: guide },
     };
+}
+
+function createPhysicalPovPreset(defaults) {
+    return createPhysicalPreset(defaults, {
+        kind: 'physicalPov', name: PHYSICAL_POV_PRESET_NAME,
+        topKey: 'physicalTopSystem', rulesKey: 'physicalSceneRules', guideKey: 'physicalV5Guide',
+    });
+}
+
+function createPhysicalStatsPovPreset(defaults) {
+    return createPhysicalPreset(defaults, {
+        kind: 'physicalStatsPov', name: PHYSICAL_STATS_POV_PRESET_NAME,
+        topKey: 'physicalStatsTopSystem', rulesKey: 'physicalStatsSceneRules', guideKey: 'physicalStatsV5Guide',
+    });
 }
 
 /** Fresh editable copies; the provider supplies its own guide representation. */
@@ -67,23 +85,13 @@ export function createScenePlannerDefaultPresets(defaults) {
             ? { tagGuideContent: defaults.tagGuideContent }
             : { modelGuideOverrides: {} }),
     }));
-    // NovelAI also ships a complete English Physical POV preset (opening + rules + V5 guide).
-    // Other providers do not pass these defaults, so their two-preset lists stay unchanged.
     const physicalPov = createPhysicalPovPreset(defaults);
     if (physicalPov) presets.push(physicalPov);
+    const stats = createPhysicalStatsPovPreset(defaults);
+    if (stats) presets.push(stats);
     return presets;
 }
 
-/**
- * Configuration-load boundary only. Persist the returned settings as one snapshot so
- * the offered presets and the existing template-version marker commit together.
- * The marker, not preset names or presence, prevents deleted/renamed copies returning.
- * installVersion is the provider's initial scene-plan preset release. Later content
- * updates only replace untouched openings, without adding copies or changing selection.
- *
- * A later preset release may add a missing bundled copy without duplicating presets the
- * user already has (matched by name) and without replacing the current selection.
- */
 export function installScenePlannerPresets(settings, defaults, targetVersion, { installVersion }) {
     if (!Number.isInteger(targetVersion) || targetVersion <= 0) {
         throw new TypeError('targetVersion is required');
@@ -101,20 +109,26 @@ export function installScenePlannerPresets(settings, defaults, targetVersion, { 
         throw new Error('Шаблон промпта ещё не загружен: tagGuideContent');
     }
     const existing = Array.isArray(source.promptPresets) ? source.promptPresets : [];
-    if (existing.length && Number(source._promptTemplateVersion) >= installVersion) {
-        const promptPresets = updateScenePlannerPresetOpenings(existing, defaults);
-        // Add only this release's new template, never resurrect the original pair or change selection.
-        const physical = createPhysicalPovPreset(defaults);
-        if (physical && Number(source._promptTemplateVersion) < 16) {
-            const index = promptPresets.findIndex(p => promptPresetKind(p) === 'physicalPov'
-                || p?.topSystem === physical.topSystem || p?.sceneRules === physical.sceneRules);
-            if (index < 0) promptPresets.push(physical);
-            else promptPresets[index] = { ...promptPresets[index], builtin: 'physicalPov' };
-        }
+    const version = Number(source._promptTemplateVersion) || 0;
+    const ensurePhysical = list => {
+        let result = [...list];
+        const addOnce = preset => {
+            if (!preset) return;
+            const found = result.find(p => promptPresetKind(p) === preset.builtin
+                || p?.name === preset.name
+                || (p?.topSystem === preset.topSystem && p?.sceneRules === preset.sceneRules));
+            if (!found) result.push(preset);
+            else if (!found.builtin) result = result.map(p => p === found ? { ...p, builtin: preset.builtin } : p);
+        };
+        if (version < PHYSICAL_POV_PROMPT_VERSION) addOnce(createPhysicalPovPreset(defaults));
+        if (version < PHYSICAL_STATS_POV_PROMPT_VERSION) addOnce(createPhysicalStatsPovPreset(defaults));
+        return result;
+    };
+    if (existing.length && version >= installVersion) {
         return {
             settings: {
                 ...source,
-                promptPresets,
+                promptPresets: ensurePhysical(updateScenePlannerPresetOpenings(existing, defaults)),
                 _promptTemplateVersion: targetVersion,
             },
             installed: false,
@@ -141,6 +155,5 @@ export function installScenePlannerPresets(settings, defaults, targetVersion, { 
     };
 }
 
-/** Load-time toast after an install into existing settings. */
 export const SCENE_PLANNER_PRESET_INSTALL_NOTICE =
     `Пресеты промптов обновлены: сейчас используется серия «${SCENE_PLANNER_PRESET_NAMES.normal}»; старые пресеты остались в списке, и к ним можно вернуться в любой момент.`;

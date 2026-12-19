@@ -12,7 +12,7 @@ import { parseHTML } from 'linkedom';
 const host = {};
 globalThis.__paramsPresetDeleteTest = host;
 const stubs = {
-    'novel-prompts.js': 'exports.DEFAULT_PROMPT_CONFIG={topSystem:"fixture",topSystemPov:"fixture",sceneRules:"fixture",physicalTopSystem:"eyes",physicalSceneRules:"physics",physicalV5Guide:"guide"};exports.PROMPT_TEMPLATE_VERSION=16;exports.normalizeNovelPromptGuideOverrides=value=>value||{};',
+    'novel-prompts.js': 'exports.DEFAULT_PROMPT_CONFIG={topSystem:"fixture",topSystemPov:"fixture",sceneRules:"fixture",physicalTopSystem:"eyes",physicalSceneRules:"physics",physicalV5Guide:"guide",physicalStatsTopSystem:"eyes stats",physicalStatsSceneRules:"physics stats",physicalStatsV5Guide:"guide stats"};exports.PROMPT_TEMPLATE_VERSION=17;exports.normalizeNovelPromptGuideOverrides=value=>value||{};',
     'extensions.js': 'exports.getContext=()=>({chat:[],characters:[]});',
     'script.js': 'exports.getRequestHeaders=()=>({});',
     'utils.js': 'exports.uuidv4=()=>"fixture-id";',
@@ -92,8 +92,8 @@ test('new install pairs Physical POV with Curated; deleted Sable stays deleted o
     const h = await fixture(t, null);
     const initial = h.stored();
     const selected = initial.promptPresets.find(p => p.id === initial.selectedPromptPresetId);
-    assert.equal(selected.builtin, 'physicalPov');
-    assert.equal(selected.modelGuideOverrides.v5, 'guide');
+    assert.equal(selected.builtin, 'physicalStatsPov');
+    assert.equal(selected.modelGuideOverrides.v5, 'guide stats');
     assert.equal(h.api.getActiveParamsPreset().params.model, 'nai-diffusion-5-curated');
     assert.equal(h.api.getActiveParamsPreset().overrideSize, 'auto');
     assert.ok(initial.paramsPresets.some(p => p.id === 'sable-house-v5'));

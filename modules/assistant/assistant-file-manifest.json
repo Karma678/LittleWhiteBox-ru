@@ -4003,7 +4003,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/novel-draw-page.js",
       "relativePath": "modules/draw/providers/novelai/novel-draw-page.js",
       "extension": ".js",
-      "sizeBytes": 347257
+      "sizeBytes": 347682
     },
     {
       "source": "littlewhitebox",
@@ -4017,7 +4017,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/novel-draw.js",
       "relativePath": "modules/draw/providers/novelai/novel-draw.js",
       "extension": ".js",
-      "sizeBytes": 278095
+      "sizeBytes": 278096
     },
     {
       "source": "littlewhitebox",
@@ -4052,7 +4052,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/novel-prompts.js",
       "relativePath": "modules/draw/providers/novelai/novel-prompts.js",
       "extension": ".js",
-      "sizeBytes": 5158
+      "sizeBytes": 5441
     },
     {
       "source": "littlewhitebox",
@@ -4199,14 +4199,14 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/tests/params-preset-delete.test.js",
       "relativePath": "modules/draw/providers/novelai/tests/params-preset-delete.test.js",
       "extension": ".js",
-      "sizeBytes": 6764
+      "sizeBytes": 6886
     },
     {
       "source": "littlewhitebox",
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/tests/physical-pov-preset.test.js",
       "relativePath": "modules/draw/providers/novelai/tests/physical-pov-preset.test.js",
       "extension": ".js",
-      "sizeBytes": 6703
+      "sizeBytes": 7223
     },
     {
       "source": "littlewhitebox",
@@ -5781,7 +5781,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/shared/scene-planner-presets.js",
       "relativePath": "modules/draw/shared/scene-planner-presets.js",
       "extension": ".js",
-      "sizeBytes": 7616
+      "sizeBytes": 8013
     },
     {
       "source": "littlewhitebox",
@@ -22462,7 +22462,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/presets/README.md",
       "relativePath": "presets/README.md",
       "extension": ".md",
-      "sizeBytes": 3342
+      "sizeBytes": 3891
     },
     {
       "source": "littlewhitebox",
@@ -22470,6 +22470,13 @@
       "relativePath": "presets/pov-first-person-v5.json",
       "extension": ".json",
       "sizeBytes": 17739
+    },
+    {
+      "source": "littlewhitebox",
+      "publicPath": "scripts/extensions/third-party/LittleWhiteBox/presets/pov-physical-v5-en-1.1.json",
+      "relativePath": "presets/pov-physical-v5-en-1.1.json",
+      "extension": ".json",
+      "sizeBytes": 16246
     },
     {
       "source": "littlewhitebox",
@@ -23085,7 +23092,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/scripts/build.mjs",
       "relativePath": "scripts/build.mjs",
       "extension": ".mjs",
-      "sizeBytes": 1998
+      "sizeBytes": 1979
     },
     {
       "source": "littlewhitebox",
@@ -23183,7 +23190,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/scripts/build/targets.mjs",
       "relativePath": "scripts/build/targets.mjs",
       "extension": ".mjs",
-      "sizeBytes": 442
+      "sizeBytes": 488
     },
     {
       "source": "littlewhitebox",

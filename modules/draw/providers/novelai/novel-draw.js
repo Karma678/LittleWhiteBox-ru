@@ -273,7 +273,7 @@ const NAI_BACKEND_MIN_VERSION = SERVER_PLUGIN_VERSION;
 const NAI_BACKEND_STATUS_TIMEOUT = 5000;
 const NAI_BACKEND_STATUS_ATTEMPTS = 2;
 const NAI_BACKEND_STATUS_RETRY_DELAY_MS = 1000;
-const CONFIG_VERSION = 9;
+const CONFIG_VERSION = 10;
 
 function isVersionAtLeast(version, minimum) {
     const parse = value => String(value || '').split('.').map(part => Number.parseInt(part, 10) || 0);

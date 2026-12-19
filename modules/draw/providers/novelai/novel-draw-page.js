@@ -4993,11 +4993,12 @@ const PROMPT_PRESET_MENU_ITEMS = Object.freeze([
 function promptDefaults(preset) {
     const defaults = state._defaultPrompts || {};
     const kind = promptPresetKind(preset);
-    const physical = kind === 'physicalPov';
+    const physical = kind === 'physicalPov' || kind === 'physicalStatsPov';
+    const stats = kind === 'physicalStatsPov';
     return {
-        topSystem: (physical ? defaults.physicalTopSystem : kind === 'pov' ? defaults.topSystemPov : defaults.topSystem) ?? '',
-        sceneRules: (physical ? defaults.physicalSceneRules : defaults.sceneRules) ?? '',
-        guides: physical ? { ...state.modelGuideDefaults, v5: defaults.physicalV5Guide } : state.modelGuideDefaults,
+        topSystem: (stats ? defaults.physicalStatsTopSystem : physical ? defaults.physicalTopSystem : kind === 'pov' ? defaults.topSystemPov : defaults.topSystem) ?? '',
+        sceneRules: (stats ? defaults.physicalStatsSceneRules : physical ? defaults.physicalSceneRules : defaults.sceneRules) ?? '',
+        guides: physical ? { ...state.modelGuideDefaults, v5: stats ? defaults.physicalStatsV5Guide : defaults.physicalV5Guide } : state.modelGuideDefaults,
     };
 }
 
@@ -5028,7 +5029,8 @@ function resetActivePromptPresetToDefaults() {
 const PROMPT_LABELS = {
     normal: { name: 'Стандартный', detail: 'Свободный выбор ракурса и композиции' },
     pov: { name: 'От первого лица', detail: 'Сцена глазами игрока' },
-    physicalPov: { name: 'Physical POV', badge: 'V5 Curated · EN', detail: 'Учитывает наклон головы, направление взгляда и препятствия' },
+    physicalPov: { name: 'Physical POV 1.0', badge: 'V5 Curated · EN', detail: 'Учитывает наклон головы, направление взгляда и препятствия' },
+    physicalStatsPov: { name: 'Physical POV 1.1 • Stats', badge: 'V5 Curated · EN', detail: 'Берёт одежду и состояние {{user}} из <stats> RP-контекста' },
 };
 
 function describePromptPreset(preset) {
@@ -5410,7 +5412,7 @@ function updatePromptModelNotice(active) {
     const notice = $('nd_prompt_model_notice');
     if (!notice) return;
     const model = currentFormModel();
-    const mismatch = promptPresetKind(active) === 'physicalPov' && model !== NOVEL_MODEL_IDS.V5_CURATED;
+    const mismatch = ['physicalPov', 'physicalStatsPov'].includes(promptPresetKind(active)) && model !== NOVEL_MODEL_IDS.V5_CURATED;
     notice.hidden = !mismatch;
     notice.textContent = !mismatch ? '' : getModelCapability(model).family === 'v5'
         ? 'Physical POV настроен под V5 Curated. Сейчас выбрана другая модель V5.'

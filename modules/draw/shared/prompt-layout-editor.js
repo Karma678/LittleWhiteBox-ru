@@ -131,6 +131,7 @@ function blocksOf(layout) {
  * @param {function(): string} [options.getDisabledReason] 返回非空字符串 = 编辑器停用并显示这段说明（例如宿主版本太旧）
  * @param {function(object): Promise<{ok: boolean, message: string}>} [options.onTestTool] 工具块“试运行”：宿主在沙盒里读出这个块的工具定义，返回要显示的结果；不传则不显示按钮
  * @param {function(): number} [options.random] 自定义块 id 的随机源，默认 Math.random
+ * @param {boolean} [options.defaultCollapsed] Collapse when there is no saved preference.
  * @param {string} [options.collapseId] 面板折叠偏好的存储名（如 'prompt-layout'）；缺省则不记忆
  * @returns {{render: function(object=): void, setLayout: function(object): void, refreshSummaries: function(): void, refreshStatus: function(): void, getLayout: function(): object, isCollapsed: function(): boolean, setCollapsed: function(boolean): void, destroy: function(): void}}
  */
@@ -152,6 +153,7 @@ export function createPromptLayoutEditor({
     onTestTool = null,
     random = Math.random,
     collapseId = '',
+    defaultCollapsed = false,
 } = {}) {
     if (!document || !container || typeof onChange !== 'function') throw new TypeError('缺少 document / container / onChange');
 
@@ -176,7 +178,7 @@ export function createPromptLayoutEditor({
     let mounted = false;
     const toolDrafts = new Map(); // 预设与块 id → 本页面内取消勾选前的代码
     const listeners = [];
-    let collapsed = readCollapsed(document, collapseId, false); // 整个面板折叠（只剩标题行）；偏好存 localStorage，不进布局数据
+    let collapsed = readCollapsed(document, collapseId, defaultCollapsed); // 整个面板折叠（只剩标题行）；偏好存 localStorage，不进布局数据
 
     // ── 外壳：只建一次，列表在里面重建，状态行（aria-live）因此不会被换掉 ──
     const root = create(document, 'div', { className: 'lwb-ple', attrs: { 'data-ple': '' } });

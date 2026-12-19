@@ -12,7 +12,7 @@ import { parseHTML } from 'linkedom';
 const host = {};
 globalThis.__paramsPresetDeleteTest = host;
 const stubs = {
-    'novel-prompts.js': 'exports.DEFAULT_PROMPT_CONFIG={topSystem:"fixture",topSystemPov:"fixture",sceneRules:"fixture"};exports.PROMPT_TEMPLATE_VERSION=1;exports.normalizeNovelPromptGuideOverrides=()=>({});',
+    'novel-prompts.js': 'exports.DEFAULT_PROMPT_CONFIG={topSystem:"fixture",topSystemPov:"fixture",sceneRules:"fixture",physicalTopSystem:"eyes",physicalSceneRules:"physics",physicalV5Guide:"guide"};exports.PROMPT_TEMPLATE_VERSION=16;exports.normalizeNovelPromptGuideOverrides=value=>value||{};',
     'extensions.js': 'exports.getContext=()=>({chat:[],characters:[]});',
     'script.js': 'exports.getRequestHeaders=()=>({});',
     'utils.js': 'exports.uuidv4=()=>"fixture-id";',
@@ -45,12 +45,12 @@ const bundle = await build({
     } }],
 });
 
-async function fixture(t, selected, fails = false) {
+async function fixture(t, selected, fails = false, initial = null) {
     const { document, window } = parseHTML('<html><body><iframe id="xiaobaix-novel-draw-iframe"></iframe></body></html>');
     const previous = { document: globalThis.document, window: globalThis.window };
     Object.assign(globalThis, { document, window });
     t.after(() => Object.assign(globalThis, previous));
-    let stored = {};
+    let stored = initial ? { settings: structuredClone(initial) } : {};
     let failSave = false;
     host.messages = [];
     host.storage = {
@@ -67,6 +67,7 @@ async function fixture(t, selected, fails = false) {
     // eslint-disable-next-line no-unsanitized/method -- Only local source and fixed offline stubs enter this module.
     const api = await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text + `\n//# sourceURL=params-delete-${selected}-${fails}.mjs`).toString('base64')}`);
     await api.loadSettings();
+    if (!selected || initial) return { api, stored: () => stored.settings };
     await api.updateSettingsPersistent(settings => {
         const base = settings.paramsPresets[0];
         settings.paramsPresets = ['A', 'B', 'C'].map((id, index) => ({ ...base, id, name: id, params: { ...base.params, steps: 20 + index } }));
@@ -86,6 +87,21 @@ for (const [selected, deleted, expected] of [['A', 'B', 'A'], ['B', 'B', 'C'], [
         assert.equal(h.api.getActiveParamsPreset().params.steps, 20 + ['A', 'B', 'C'].indexOf(expected));
     });
 }
+
+test('new install pairs Physical POV with Curated; deleted Sable stays deleted on reload', async t => {
+    const h = await fixture(t, null);
+    const initial = h.stored();
+    const selected = initial.promptPresets.find(p => p.id === initial.selectedPromptPresetId);
+    assert.equal(selected.builtin, 'physicalPov');
+    assert.equal(selected.modelGuideOverrides.v5, 'guide');
+    assert.equal(h.api.getActiveParamsPreset().params.model, 'nai-diffusion-5-curated');
+    assert.equal(h.api.getActiveParamsPreset().overrideSize, 'auto');
+    assert.ok(initial.paramsPresets.some(p => p.id === 'sable-house-v5'));
+    await h.api.handleFrameMessage({ data: { type: 'DEL_PARAMS_PRESET', presetId: 'sable-house-v5' } });
+    const reloaded = await fixture(t, 'reload', false, h.stored());
+    assert.ok(!reloaded.api.getSettings().paramsPresets.some(p => p.id === 'sable-house-v5'));
+    assert.equal(reloaded.api.getSettings().selectedPromptPresetId, selected.id);
+});
 
 test('failed deletion preserves stored presets and active generation parameters', async t => {
     const h = await fixture(t, 'A', true);

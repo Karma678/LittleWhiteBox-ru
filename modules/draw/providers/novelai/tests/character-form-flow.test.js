@@ -302,7 +302,7 @@ test('form and item copies retain independent identities and enabled states when
     await flush();
     forms = Array.from(editing().querySelectorAll('.char-form'));
     assert.equal(forms.length, 3);
-    assert.deepEqual(forms.map(form => form.querySelector('.char-form-name').getAttribute('value')), ['', '兽形', '兽形 副本']);
+    assert.deepEqual(forms.map(form => form.querySelector('.char-form-name').getAttribute('value')), ['', '兽形', '兽形 (копия)']);
     assert.deepEqual(forms.map(form => form.dataset.enabled), ['true', 'false', 'true'], 'the copy is enabled even though the source is off');
     assert.equal(forms[2].dataset.expanded, 'true');
     assert.notEqual(forms[2].dataset.formKey, forms[1].dataset.formKey);
@@ -316,7 +316,7 @@ test('form and item copies retain independent identities and enabled states when
     await flush();
     const outfitRows = Array.from(forms[0].querySelectorAll('.char-outfit-editor-item'));
     assert.equal(outfitRows.length, 2);
-    assert.equal(outfitRows[1].querySelector('.char-outfit-name').getAttribute('value'), '白裙 副本');
+    assert.equal(outfitRows[1].querySelector('.char-outfit-name').getAttribute('value'), '白裙 (копия)');
     assert.equal(outfitRows[1].dataset.expanded, 'true');
     click(outfitRows[1].querySelector('[data-action="toggle-named-enabled"]'));
     assert.equal(outfitRows[1].dataset.enabled, 'false');
@@ -324,9 +324,9 @@ test('form and item copies retain independent identities and enabled states when
     await closeEditor();
     const saved = lastSaved();
     assert.equal(saved.formDisabled, true, 'the first form flag is stored on the character itself');
-    assert.deepEqual(saved.forms.map(form => [form.name, form.enabled]), [['兽形', false], ['兽形 副本', undefined]]);
+    assert.deepEqual(saved.forms.map(form => [form.name, form.enabled]), [['兽形', false], ['兽形 (копия)', undefined]]);
     assert.notEqual(saved.forms[0].id, saved.forms[1].id, 'the copy gets its own id');
-    assert.deepEqual(saved.outfits.map(item => [item.name, item.enabled]), [['白裙', undefined], ['白裙 副本', false]]);
+    assert.deepEqual(saved.outfits.map(item => [item.name, item.enabled]), [['白裙', undefined], ['白裙 (копия)', false]]);
     assert.equal(saved.forms[1].type, 'other', 'the copied form retains its type');
     assert.equal(saved.forms[1].appearance, 'fur', 'the copied form retains its content');
 });
@@ -369,7 +369,7 @@ test('resetting a prompt preset requires confirmation and does not save over the
     assert.equal(posted.filter(message => message.type === 'SAVE_PROMPT_PRESET').length, savesBefore, 'needs 保存 to persist');
 });
 
-test('group names, 绘图参数 presets and 提示词模板 presets are renamed in place: no 重命名 button or menu item, same validation and save path as before', async () => {
+test('groups rename inline; preset menus rename without changing selection', async () => {
     window.dispatchEvent(Object.assign(new window.Event('message'), {
         origin: window.location.origin, source: window.parent,
         data: {
@@ -383,7 +383,7 @@ test('group names, 绘图参数 presets and 提示词模板 presets are renamed 
     }));
     await flush();
     assert.equal(document.querySelector('[data-group-action="rename"]'), null);
-    assert.equal(document.querySelector('[data-preset-action="rename"]'), null);
+    assert.ok(document.querySelector('#nd_prompt_list [data-preset-action="rename"]'));
     const edit = (input, value) => {
         const fire = type => input.dispatchEvent(new window.Event(type, { bubbles: true, cancelable: true }));
         fire('focusin');
@@ -412,7 +412,11 @@ test('group names, 绘图参数 presets and 提示词模板 presets are renamed 
     assert.equal(alerts.length, 1);
 
     // 参数预设：本地改名后整份保存
-    const rowName = (listId, id) => document.querySelector(`#${listId} .preset-row[data-preset-id="${id}"] .preset-row-name`);
+    const rowName = (listId, id) => {
+        const row = document.querySelector(`#${listId} .preset-row[data-preset-id="${id}"]`);
+        click(row.querySelector('[data-preset-action="rename"]'));
+        return row.querySelector('.preset-row-name');
+    };
     posted.length = 0;
     edit(rowName('nd_params_list', 'q2'), '参数二改');
     await flush();
@@ -422,15 +426,52 @@ test('group names, 绘图参数 presets and 提示词模板 presets are renamed 
 
     // 提示词模板预设：交给宿主改名
     posted.length = 0;
-    const promptList = document.querySelector('#nd_prompt_list');
-    promptList.querySelector('.preset-row-name').dispatchEvent(new window.Event('focusin', { bubbles: true }));
-    const promptName = promptList.querySelector('.preset-row-name');
-    promptName.value = '预设一改';
-    promptName.dispatchEvent(new window.Event('focusout', { bubbles: true }));
+    edit(rowName('nd_prompt_list', 'p1'), '预设一改');
     assert.deepEqual(posted.find(message => message.type === 'RENAME_PROMPT_PRESET'), { source: 'NovelDraw-Frame', type: 'RENAME_PROMPT_PRESET', id: 'p1', name: '预设一改' });
 });
 
 // ── 角色行点击展开 + 编辑区自动保存（真实页面：输入 → 等一会儿 → 已落盘）──────────────────────────
+test('Physical POV selects from its title; all reset paths use its originals and receipts stay scoped', async () => {
+    const send = data => window.dispatchEvent(Object.assign(new window.Event('message'), {
+        origin: window.location.origin, source: window.parent, data: { source: 'LittleWhiteBox-NovelDraw', ...data },
+    }));
+    const el = id => document.getElementById(id);
+    const physical = { id: 'p3', builtin: 'physicalPov', name: 'Переименованный POV', topSystem: 'edited', sceneRules: 'edited', modelGuideOverrides: { v5: 'edited' } };
+    const model = 'nai-diffusion-5-curated';
+    send({ type: 'INIT_DATA', defaultPrompts: { topSystem: 'ordinary', sceneRules: 'ordinary', physicalTopSystem: 'eyes', physicalSceneRules: 'physics', physicalV5Guide: 'guide' }, settings: {
+        promptPresets: [{ id: 'p0', name: '新版-完整规则' }, physical], selectedPromptPresetId: 'p0',
+        modelCapabilities: { [model]: { family: 'v5', promptGuide: 'v5' } }, modelGuideDefaults: { v5: 'ordinary guide' },
+        paramsPresets: [{ id: 'curated', name: 'Curated', params: { model } }], selectedParamsPresetId: 'curated',
+    } });
+    await flush();
+    const row = el('nd_prompt_list').querySelector('[data-preset-id="p3"]');
+    assert.equal(el('nd_prompt_list').querySelector('.preset-pick-title').textContent, 'Стандартный');
+    click(row.querySelector('.preset-pick-title'));
+    assert.equal(row.querySelector('.preset-pick').getAttribute('aria-pressed'), 'true');
+    assert.equal(el('nd_prompt_model_notice').hidden, true);
+    for (const id of ['system', 'format', 'guide']) click(el('nd_prompt_reset_' + id));
+    const fields = () => ['system', 'format', 'guide'].map(id => el('nd_prompt_' + id).value);
+    assert.deepEqual(fields(), ['eyes', 'physics', 'guide']);
+    el('nd_prompt_guide').value = 'changed';
+    click(row.querySelector('[data-preset-action="reset-defaults"]'));
+    assert.deepEqual(fields(), ['eyes', 'physics', 'guide']);
+    click(el('nd_prompt_preset_save'));
+    click(el('nd_filter_save'));
+    const saved = posted.findLast(m => m.type === 'SAVE_PROMPT_PRESET');
+    assert.equal(saved.promptDraft.modelGuideOverrides.v5, 'guide');
+    send({ type: 'STATUS', target: 'prompt-preset', state: 'success', text: 'renamed' });
+    assert.ok(el('nd_prompt_preset_save').disabled);
+    send({ type: 'STATUS', target: 'filter', requestId: posted.findLast(m => m.type === 'SAVE_MESSAGE_FILTER_RULES').requestId, state: 'success' });
+    assert.ok(el('nd_prompt_preset_save').disabled);
+    assert.equal(el('nd_filter_save').disabled, false);
+    send({ type: 'STATUS', target: 'prompt-preset', requestId: saved.requestId, state: 'error', text: 'error' });
+    assert.ok(el('nd_prompt_preset_save').classList.contains('save-failed'));
+    assert.ok(el('nd_prompt_preset_status').classList.contains('inline-status'));
+    el('nd_model_sel').value = 'nai-diffusion-4-5-full';
+    el('nd_model_sel').dispatchEvent(new window.Event('change'));
+    assert.equal(el('nd_prompt_model_notice').hidden, false);
+});
+
 const saves = () => posted.filter(message => message.type === 'SAVE_CHARACTER_TAGS' && message.requestId);
 const typeInto = (input, value) => {
     input.value = value;

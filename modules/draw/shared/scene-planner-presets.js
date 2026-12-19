@@ -20,8 +20,25 @@ export function isPovPromptPreset(name) {
  * A first-person selection keeps its perspective; everything else gets the normal copy.
  */
 function selectAfterInstall(existing, selectedId, added) {
+    const physical = added.find(preset => preset.builtin === 'physicalPov');
+    if (!existing.length && physical) return physical.id;
     const current = existing.find(preset => preset?.id === selectedId);
     return isPovPromptPreset(current?.name) ? added[1].id : added[0].id;
+}
+
+export function promptPresetKind(preset) {
+    if (['normal', 'pov', 'physicalPov'].includes(preset?.builtin)) return preset.builtin;
+    if (preset?.name === PHYSICAL_POV_PRESET_NAME || preset?.id === 'prompt-physical-pov-v5-en') return 'physicalPov';
+    if (isPovPromptPreset(preset?.name)) return 'pov';
+    return preset?.name === SCENE_PLANNER_PRESET_NAMES.normal ? 'normal' : null;
+}
+
+/** Never override a valid saved choice. A missing selection uses the bundled first-person default. */
+export function resolveNovelPromptPreset({ promptPresets = [], selectedPromptPresetId } = {}) {
+    return promptPresets.find(p => p.id === selectedPromptPresetId)
+        ?? promptPresets.find(p => p.name === PHYSICAL_POV_PRESET_NAME)
+        ?? promptPresets.find(p => promptPresetKind(p) === 'physicalPov')
+        ?? promptPresets[0] ?? null;
 }
 
 function createPhysicalPovPreset(defaults) {
@@ -32,6 +49,7 @@ function createPhysicalPovPreset(defaults) {
     return {
         id: `prompt-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
         name: PHYSICAL_POV_PRESET_NAME,
+        builtin: 'physicalPov',
         topSystem,
         sceneRules,
         modelGuideOverrides: { v5: guide },
@@ -83,11 +101,20 @@ export function installScenePlannerPresets(settings, defaults, targetVersion, { 
         throw new Error('Шаблон промпта ещё не загружен: tagGuideContent');
     }
     const existing = Array.isArray(source.promptPresets) ? source.promptPresets : [];
-    if (Number(source._promptTemplateVersion) >= installVersion) {
+    if (existing.length && Number(source._promptTemplateVersion) >= installVersion) {
+        const promptPresets = updateScenePlannerPresetOpenings(existing, defaults);
+        // Add only this release's new template, never resurrect the original pair or change selection.
+        const physical = createPhysicalPovPreset(defaults);
+        if (physical && Number(source._promptTemplateVersion) < 16) {
+            const index = promptPresets.findIndex(p => promptPresetKind(p) === 'physicalPov'
+                || p?.topSystem === physical.topSystem || p?.sceneRules === physical.sceneRules);
+            if (index < 0) promptPresets.push(physical);
+            else promptPresets[index] = { ...promptPresets[index], builtin: 'physicalPov' };
+        }
         return {
             settings: {
                 ...source,
-                promptPresets: updateScenePlannerPresetOpenings(existing, defaults),
+                promptPresets,
                 _promptTemplateVersion: targetVersion,
             },
             installed: false,
@@ -98,12 +125,9 @@ export function installScenePlannerPresets(settings, defaults, targetVersion, { 
     const existingNames = new Set(existing.map(preset => preset?.name));
     const hasExistingDefaults = added.some(preset => existingNames.has(preset.name));
     const missing = added.filter(preset => !existingNames.has(preset.name));
-    const selectedStillExists = existing.some(preset => preset?.id === source.selectedPromptPresetId);
+    const selected = existing.find(p => p?.id === source.selectedPromptPresetId);
     const selectedPromptPresetId = hasExistingDefaults
-        ? (selectedStillExists
-            ? source.selectedPromptPresetId
-            : (existing.find(preset => added.some(item => item.name === preset?.name)) || existing[0])?.id
-                ?? selectAfterInstall(existing, source.selectedPromptPresetId, added))
+        ? (selected?.id ?? existing.find(p => added.some(item => item.name === p?.name))?.id)
         : selectAfterInstall(existing, source.selectedPromptPresetId, added);
     return {
         settings: {

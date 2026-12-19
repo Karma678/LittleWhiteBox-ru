@@ -204,7 +204,7 @@ export function migrateLegacyNovelPromptSettings(saved, currentDefaults, targetV
     const installation = installScenePlannerPresets({
         ...source,
         promptPresets: result.presets,
-    }, currentDefaults, targetVersion, { installVersion: 15 });
+    }, currentDefaults, targetVersion, { installVersion: 13 });
     return {
         ...result,
         settings: installation.settings,

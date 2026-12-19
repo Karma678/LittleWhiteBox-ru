@@ -64,6 +64,7 @@ const DEFAULT_MENU_ITEMS = [
  * @param {function(): (Element|null)} [options.getToggle] 折叠 / 展开按钮；点击切换，状态同步到 aria-expanded 和 .collapsed
  * @param {boolean} [options.defaultCollapsed] 尚无折叠偏好时的初始状态
  * @param {string} [options.variant] 'grid' = 网格卡片（缩略图在上、名称在下、“…”浮在右上、缩略图即拖拽把手）；缺省 = 纵向行
+ * @param {function(object): object} [options.describePreset] Selectable title and optional detail/badge; rename through the menu.
  * @param {string} [options.thumbnailKey] 网格卡片取缩略图数据的字段名（缺省 'thumbnail'；值应为 dataURL 或 URL）
  * @returns {{render: function(): void, syncSelection: function(): void, refresh: function(): void, ensureSortable: function(): void, bind: function(): void, destroy: function(): void, isCollapsed: function(): boolean, setCollapsed: function(boolean): void, toggle: function(): void}}
  */
@@ -89,6 +90,7 @@ export function createPresetListView({
     defaultCollapsed = false,
     variant = 'rows',
     thumbnailKey = 'thumbnail',
+    describePreset = null,
 } = {}) {
     if (!document || typeof getList !== 'function' || typeof getPresets !== 'function' || typeof escapeHtml !== 'function') {
         throw new TypeError('缺少 document / getList / getPresets / escapeHtml');
@@ -108,29 +110,27 @@ export function createPresetListView({
 
     function rowMarkup(preset, current, withHandle) {
         const pid = escapeHtml(preset.id);
-        const pname = escapeHtml(preset.name || preset.id);
+        const info = describePreset?.(preset);
+        const pname = escapeHtml(info?.name || preset.name || preset.id);
         const selected = preset.id === current;
-        const items = menuItems.map(item => `
+        const actions = info && onRename ? [{ action: 'rename', label: 'Переименовать', icon: 'fa-pen' }, ...menuItems] : menuItems;
+        const items = actions.map(item => `
                     <button type="button" role="menuitem" class="char-menu-item${item.danger ? ' danger' : ''}" data-preset-action="${escapeHtml(item.action)}" data-preset-id="${pid}" title="${escapeHtml(item.label)}"><i class="fa-solid ${escapeHtml(item.icon)}" aria-hidden="true"></i><span class="char-menu-label">${escapeHtml(item.label)}</span></button>`).join('');
-        if (variant === 'grid') {
-            const thumb = String(preset[thumbnailKey] || '').trim();
-            return `
-        <div class="preset-row preset-card-grid${selected ? ' selected' : ''}" role="listitem" tabindex="0" data-preset-id="${pid}"${selected ? ' aria-current="true"' : ''}>
-            <span class="preset-thumb" role="button" tabindex="0" data-preset-drag="${pid}" title="Удерживайте и перетаскивайте, чтобы изменить порядок; также можно выбрать элемент и нажимать ↑ / ↓" aria-label="Перетащите, чтобы изменить порядок: ${escapeHtml(noun)} ${pname}">${thumb
+        const grid = variant === 'grid';
+        const thumb = String(preset[thumbnailKey] || '').trim();
+        const handle = grid ? `<span class="preset-thumb" role="button" tabindex="0" data-preset-drag="${pid}" title="Удерживайте и перетаскивайте, чтобы изменить порядок; также можно выбрать элемент и нажимать ↑ / ↓" aria-label="Перетащите, чтобы изменить порядок: ${escapeHtml(noun)} ${pname}">${thumb
                 ? `<img src="${escapeHtml(thumb)}" alt="" draggable="false">`
-                : ''}</span>
-            <input type="text" class="preset-row-name inline-name" value="${pname}" placeholder="Название (${escapeHtml(noun)})" title="Нажмите, чтобы переименовать (Enter — подтвердить, Esc — вернуть)" aria-label="Название (${escapeHtml(noun)})" autocomplete="off">
-            <span class="char-menu-wrap" data-card-menu>
-                <button type="button" class="char-action-button char-menu-button" data-preset-action="menu" data-preset-id="${pid}" title="Другие действия" aria-label="Другие действия: ${pname}" aria-haspopup="menu" aria-expanded="false"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button>
-                <div class="char-menu" role="menu" aria-label="Другие действия: ${pname}" hidden>${items}
-                </div>
-            </span>
-        </div>`;
-        }
+                : ''}</span>`
+            : withHandle ? `<span class="char-drag-handle" role="button" tabindex="0" data-preset-drag="${pid}" title="Перетащите, чтобы изменить порядок, или выберите элемент и нажимайте ↑ / ↓" aria-label="Перетащите, чтобы изменить порядок: ${escapeHtml(noun)} ${pname}">⋮⋮</span>` : '';
+        const name = info ? `<button type="button" class="preset-pick" aria-pressed="${selected}">
+                <span class="preset-pick-title">${pname}</span>
+                ${info.badge ? `<span class="preset-pick-badge">${escapeHtml(info.badge)}</span>` : ''}
+                ${info.detail ? `<span class="preset-pick-detail">${escapeHtml(info.detail)}</span>` : ''}
+            </button>` : `<input type="text" class="preset-row-name inline-name" value="${pname}" placeholder="Название (${escapeHtml(noun)})" title="Нажмите, чтобы переименовать (Enter — подтвердить, Esc — вернуть)" aria-label="Название (${escapeHtml(noun)})" autocomplete="off">`;
         return `
-        <div class="preset-row${selected ? ' selected' : ''}" role="listitem" tabindex="0" data-preset-id="${pid}"${selected ? ' aria-current="true"' : ''}>
-            ${withHandle ? `<span class="char-drag-handle" role="button" tabindex="0" data-preset-drag="${pid}" title="Перетащите, чтобы изменить порядок, или выберите элемент и нажимайте ↑ / ↓" aria-label="Перетащите, чтобы изменить порядок: ${escapeHtml(noun)} ${pname}">⋮⋮</span>` : ''}
-            <input type="text" class="preset-row-name inline-name" value="${pname}" placeholder="Название (${escapeHtml(noun)})" title="Нажмите, чтобы переименовать (Enter — подтвердить, Esc — вернуть)" aria-label="Название (${escapeHtml(noun)})" autocomplete="off">
+        <div class="preset-row${grid ? ' preset-card-grid' : ''}${selected ? ' selected' : ''}" role="listitem"${info ? '' : ' tabindex="0"'} data-preset-id="${pid}"${selected ? ' aria-current="true"' : ''}>
+            ${handle}
+            ${name}
             <span class="char-menu-wrap" data-card-menu>
                 <button type="button" class="char-action-button char-menu-button" data-preset-action="menu" data-preset-id="${pid}" title="Другие действия" aria-label="Другие действия: ${pname}" aria-haspopup="menu" aria-expanded="false"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button>
                 <div class="char-menu" role="menu" aria-label="Другие действия: ${pname}" hidden>${items}
@@ -140,6 +140,22 @@ export function createPresetListView({
     }
 
     // 行里除名称输入框、拖动手柄、菜单浮层之外的地方点一下 = 选中；带 data-preset-action 的按钮（“…”与菜单项）各走各的。
+    function runMenuAction(action, id, preset) {
+        if (action !== 'rename' || !describePreset) return onAction?.(action, id, preset);
+        const row = Array.from(getList().querySelectorAll('.preset-row')).find(el => el.dataset.presetId === id);
+        const pick = row?.querySelector('.preset-pick');
+        if (!pick) return;
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'preset-row-name inline-name';
+        input.setAttribute('aria-label', 'Новое название пресета');
+        input.value = describePreset(preset).name || preset.name || preset.id;
+        pick.hidden = true;
+        pick.after(input);
+        input.focus();
+        input.select?.();
+    }
+
     function handleClick(event) {
         const list = getList();
         const target = event.target;
@@ -159,7 +175,7 @@ export function createPresetListView({
         const preset = getPresets().find(item => item.id === id);
         if (!preset) return;
         if (action === 'select') onSelect?.(id, preset);
-        else onAction?.(action, id, preset);
+        else runMenuAction(action, id, preset);
     }
 
     // 键盘：焦点在行本身时 Enter / 空格 = 选中（名称输入框里的按键归它自己）。
@@ -184,7 +200,7 @@ export function createPresetListView({
         const preset = getPresets().find(item => String(item.id) === String(id));
         closeMenu?.({ restoreFocus: true });
         if (!preset) return;
-        onAction?.(button.dataset.presetAction, id, preset);
+        runMenuAction(button.dataset.presetAction, id, preset);
     }
 
     function handleRename(input, name) {
@@ -197,6 +213,18 @@ export function createPresetListView({
         return undefined;
     }
 
+    // Delegated inline rename commits before this listener, even for Enter/Escape.
+    function finishRename(event) {
+        const input = event.target;
+        if (!input.matches?.('.preset-row-name')) return;
+        const pick = input.closest('.preset-row')?.querySelector('.preset-pick');
+        if (!pick) return;
+        pick.querySelector('.preset-pick-title').textContent = input.value;
+        pick.hidden = false;
+        input.remove();
+        if (!event.relatedTarget) pick.focus();
+    }
+
     function bind() {
         const list = getList();
         if (!list || bound === list) return;
@@ -204,6 +232,7 @@ export function createPresetListView({
         list.addEventListener('click', handleClick);
         list.addEventListener('keydown', handleKeydown);
         unbindRename = bindInlineRename(list, { onCommit: handleRename });
+        if (describePreset) list.addEventListener('focusout', finishRename);
         bound = list;
         if (!boundDoc) {
             boundDoc = list.ownerDocument;
@@ -214,6 +243,7 @@ export function createPresetListView({
     function destroyBindings() {
         bound?.removeEventListener('click', handleClick);
         bound?.removeEventListener('keydown', handleKeydown);
+        bound?.removeEventListener('focusout', finishRename);
         unbindRename?.();
         unbindRename = null;
         bound = null;
@@ -301,12 +331,22 @@ export function createPresetListView({
         list.querySelectorAll('.preset-row').forEach((row) => {
             const selected = row.dataset.presetId === current;
             row.classList.toggle('selected', selected);
+            row.querySelector('.preset-pick')?.setAttribute('aria-pressed', String(selected));
             if (selected) row.setAttribute('aria-current', 'true'); else row.removeAttribute('aria-current');
         });
     }
 
     // 数据可能在外面变了（保存回执、重命名、增删、排序）：显示的行（id、名称、顺序）与现在不一致就重绘，
     // 一致则只刷新高亮，不动 DOM，焦点不丢。
+    function matchesName(row, preset) {
+        const info = describePreset?.(preset);
+        const name = String(info?.name || preset.name || preset.id);
+        if (!info) return row.querySelector('.preset-row-name')?.value === name;
+        return row.querySelector('.preset-pick-title')?.textContent === name
+            && (row.querySelector('.preset-pick-badge')?.textContent || '') === (info.badge || '')
+            && (row.querySelector('.preset-pick-detail')?.textContent || '') === (info.detail || '');
+    }
+
     function refresh() {
         const list = getList();
         if (!list) return;
@@ -319,10 +359,10 @@ export function createPresetListView({
             && list.classList.contains('preset-list-collapsed') === folded
             && rows.length === shown.length
             && rows.every((row, index) => row.dataset.presetId === String(shown[index].id)
-                && row.querySelector('.preset-row-name')?.value === String(shown[index].name || shown[index].id)
-                && (variant !== 'grid' || row.querySelector('.preset-thumb img')?.getAttribute('src') === String(shown[index][thumbnailKey] || '').trim()));
-        if (same) syncSelection();
-        else render();
+                && matchesName(row, shown[index])
+                && (variant !== 'grid' || (row.querySelector('.preset-thumb img')?.getAttribute('src') || '') === String(shown[index][thumbnailKey] || '').trim()));
+        if (!same) render();
+        else if (!folded) syncSelection();
     }
 
     function destroy() {

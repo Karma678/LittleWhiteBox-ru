@@ -80,19 +80,11 @@
 .lwb-ple-stage { min-width: 0; }
 /* 程序预先构建的固定消息行（只读）与内联预览 */
 .lwb-ple-fixed { background: var(--lwb-ple-builtin-bg); border-bottom: 1px solid var(--border); }
-/* 分组靠左侧竖排的组名区分：组名文字和右边的粗竖线用同一个颜色（相邻两组在青绿 / 紫之间交替），
-   竖线向右带一点同色的渐变（约 64px 淡出）；右边的行不再另外加底色（行与行之间仍是细分隔线）。不支持 color-mix 时只有粗竖线。 */
-.lwb-ple-group { --lwb-ple-grp-c: var(--border-focus, rgba(212, 165, 116, 0.5)); display: grid; grid-template-columns: 2.7em minmax(0, 1fr); gap: 0; align-items: stretch; }
-.lwb-ple-group.alt { --lwb-ple-grp-c: #8f7fe0; }
-/* 最后一行吃掉竖排组名可能撑出的高度，分隔线总是贴着组的底边。 */
-.lwb-ple-group-rows { min-width: 0; display: flex; flex-direction: column; }
-.lwb-ple-group-rows > :last-child { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
-@supports (background: color-mix(in srgb, red, blue)) {
-    .lwb-ple-group-rows { background: linear-gradient(to right, color-mix(in srgb, var(--lwb-ple-grp-c) 16%, transparent), transparent 64px); }
-}
-.lwb-ple-group-label { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 0; writing-mode: vertical-rl; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; color: var(--lwb-ple-grp-c); border-right: 4px solid var(--lwb-ple-grp-c); white-space: nowrap; }
-/* 组名上的拖动把手：字号、粗细、字距都和自定义消息行首的把手（.lwb-ple-handle）一致，只是颜色随色块文字色；组名是 14px 加粗，两列点会糊成一团，所以这里单独恢复。 */
-.lwb-ple-group-grip { writing-mode: horizontal-tb; font-size: 14px; font-weight: 400; letter-spacing: -2px; line-height: 1; }
+/* A horizontal stage header leaves the full width for translated labels and actions. */
+.lwb-ple-group { --lwb-ple-grp-c: var(--border-focus); min-width: 0; margin-top: 12px; }
+.lwb-ple-group-rows { min-width: 0; }
+.lwb-ple-group-label { display: flex; align-items: center; gap: 10px; padding: 9px 12px; font-size: 13px; font-weight: 600; color: var(--text-primary); background: var(--accent-soft); border-left: 3px solid var(--lwb-ple-grp-c); border-radius: 4px; overflow-wrap: anywhere; }
+.lwb-ple-group-grip { font-size: 14px; font-weight: 400; letter-spacing: -2px; line-height: 1; }
 .lwb-ple-group-label[data-ple-drag] { cursor: grab; touch-action: none; user-select: none; }
 .lwb-ple-group-label[data-ple-drag]:hover { filter: brightness(1.15); }
 .lwb-ple-stage.drop-before { box-shadow: 0 -2px var(--accent); }
@@ -204,7 +196,7 @@ body.lwb-ple-dragging, body.lwb-ple-dragging * { cursor: grabbing !important; us
 .lwb-ple-builtin .lwb-ple-label, .lwb-ple-fixed .lwb-ple-label { flex: 0 1 156px; min-width: 0; }
 /* 可编辑行的标题是按钮（字号随继承、左右还有内边距），用 px 定宽并去掉内边距，摘要才和只读行对在同一条竖线上。 */
 .lwb-ple-builtin .lwb-ple-main.lwb-ple-label { padding-inline: 0; }
-.lwb-ple-slot { display: flex; align-items: center; justify-content: center; flex: 0 0 64px; min-width: 0; }
+.lwb-ple-slot { display: flex; align-items: center; justify-content: center; flex: 0 0 90px; min-width: 0; }
 .lwb-ple-slot:nth-last-child(2) { margin-left: auto; }
 .lwb-ple-slot .lwb-ple-btn { min-width: 56px; }
 @media (min-width: 769px) {
@@ -296,14 +288,12 @@ body.lwb-ple-dragging, body.lwb-ple-dragging * { cursor: grabbing !important; us
 @media (max-width: 768px) {
     .lwb-ple-row, .lwb-ple-line { max-width: 100%; }
     .lwb-ple-summary { flex-basis: 100%; padding-left: 40px; white-space: nowrap; }
-    .lwb-ple-btn { min-height: 44px; }
-    .lwb-ple-main { min-height: 44px; }
-    .lwb-ple-handle { width: 32px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-    .lwb-ple-toggle { min-width: 44px; min-height: 44px; }
-    .lwb-ple-select-box { min-width: 44px; min-height: 44px; }
-    .lwb-ple-input, .lwb-ple-select { min-height: 44px; }
+    .lwb-ple-headline { flex-wrap: wrap; }
+    .lwb-ple-slot:empty { display: none; }
+    .lwb-ple-actions .lwb-ple-btn { white-space: normal; max-width: 100%; }
+    .lwb-ple-group-label { min-height: 44px; }
 }
-@media (hover: none) and (pointer: coarse) {
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
     .lwb-ple-btn, .lwb-ple-btn-small, .lwb-ple-main { min-height: 44px; }
     .lwb-ple-handle { width: 32px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
     .lwb-ple-toggle { min-width: 44px; min-height: 44px; }

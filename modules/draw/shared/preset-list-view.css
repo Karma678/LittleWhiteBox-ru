@@ -22,9 +22,25 @@
 .preset-list.is-grid .preset-row.preset-card-grid.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 /* 卡片不再 overflow: hidden（会裁掉弹出的“…”菜单）；圆角裁切交给缩略图自己。 */
 .preset-list.is-grid .preset-thumb { display: flex; align-items: center; justify-content: center; width: 100%; height: 132px; background: rgba(128,128,128,.28); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; overflow: hidden; border-radius: 7px 7px 0 0; }
-/* absolute 菜单随卡片布局，浮到相邻卡片之上 */
-.preset-list.is-grid .char-menu-wrap { position: absolute; top: 4px; right: 4px; }
-.char-menu { z-index: 200; }
+/* Selectable preset names; inline editing is entered from the menu. */
+.preset-row:has(.preset-pick) { flex-wrap: nowrap; gap: 8px; padding: 6px 10px; background: var(--bg-secondary); }
+.preset-row:has(.preset-pick):hover { border-color: var(--border-focus); }
+.preset-row.selected:has(.preset-pick) { background: var(--accent-soft); border-color: var(--border-focus); box-shadow: inset 3px 0 var(--border-focus); }
+.preset-pick { flex: 1; min-width: 0; min-height: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; padding: 4px; border: 0; border-radius: 6px; background: transparent; color: var(--text-primary); text-align: left; }
+.preset-pick-title { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.preset-pick[aria-pressed="true"] .preset-pick-title::before { content: '✓'; color: var(--border-focus); margin-right: 6px; }
+.preset-pick-detail { flex-basis: 100%; color: var(--text-secondary); font-size: 12px; overflow-wrap: anywhere; }
+.preset-pick-badge { border-radius: 5px; background: var(--bg-tertiary); padding: 2px 6px; font-size: 11px; color: var(--text-secondary); }
+.preset-pick + .inline-name { flex: 1; min-width: 0; }
+.preset-list.is-grid .preset-pick { width: 100%; justify-content: center; text-align: center; padding: 7px; }
+.preset-list.is-grid .preset-pick-title { font-size: 12px; }
+.preset-list.is-grid .preset-row:has(.preset-pick) { height: 100%; }
+.preset-list.is-grid .preset-row.selected:has(.preset-pick) { box-shadow: 0 0 0 1px var(--border-focus); }
+.preset-list.is-grid .preset-row:has(.preset-pick) .char-menu-button { width: 34px; height: 34px; font-size: 15px; background: rgba(0,0,0,.68); }
+@media (max-width: 768px), (pointer: coarse) {
+    .preset-list.is-grid .preset-row:has(.preset-pick) .char-menu-button, .preset-list-card .preset-list-toggle, .preset-row:has(.preset-pick) .char-menu-button { width: 44px; height: 44px; flex-shrink: 0; }
+    .preset-row:has(.preset-pick) .char-drag-handle { width: 26px; padding-block: 12px; }
+}
 .preset-list.is-grid .preset-thumb:active { cursor: grabbing; }
 .preset-list.is-grid .preset-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
 .preset-list.is-grid .preset-row-name { display: block; width: 100%; flex: none; min-width: 0; max-width: 100%; height: 28px; line-height: 18px; text-align: center; padding: 4px 6px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -1,5 +1,6 @@
 import { getVibeModelKey as getVibeModelKeyLocal, clampVibeInfoExtracted as clampVibeInfoLocal, vibeEncodingKey as vibeEncodingKeyLocal, normalizeVibeEncodings as sanitizeVibeEncodings, clampVibeStrength, resolvePresetVibes } from './vibe.js';
-import { isNovelV45Model } from './novel-model-capabilities.js';
+import { isNovelV45Model, NOVEL_MODEL_IDS } from './novel-model-capabilities.js';
+import { promptPresetKind, resolveNovelPromptPreset, SCENE_PLANNER_PRESET_NAMES } from '../../shared/scene-planner-presets.js';
 import { CHARACTER_REFERENCE_COPY as REF_COPY, CHARACTER_REFERENCE_FORMATS, CHARACTER_REFERENCE_SAVE_ACK_MS, characterReferenceUrl, prepareCharacterReferenceFile } from './character-reference-files.js';
 import { GALLERY_JPEG_COPY } from '../../shared/gallery-image-codec.js';
 import { DOMPurify } from '../../../../../../../../lib.js';
@@ -194,18 +195,15 @@ const gallerySentinelObservers = new Map(); // charName -> { observer, sentinel 
 // DOM 里就没有展开状态了，后到的真实摘要只能画出全折叠的列表。
 const expandedGalleryChars = new Set();
 let editingCharId = null;
-// «Сколько последних сообщений передавать агенту»: ждём INIT_DATA после нажатия «Сохранить», чтобы показать «Сохранено».
-let contextSavePending = false;
 function saveContextMessages() {
     const input = $('nd_context_messages');
     const raw = Math.floor(Number(input.value));
     const value = Number.isFinite(raw) ? Math.min(20, Math.max(1, raw)) : 1;
     input.value = String(value);
     state.contextMessages = value;
-    contextSavePending = true;
     const status = $('nd_context_messages_status');
     if (status) status.textContent = 'Сохранение…';
-    postToParent({ type: 'SAVE_CONTEXT_MESSAGES', value });
+    postSave('nd_context_messages_save', { type: 'SAVE_CONTEXT_MESSAGES', value });
 }
 // 正在编辑的那张卡片的自动保存（同一时刻最多一张）：{ id, saver, status }，见下方“角色编辑区：展开 / 收起与自动保存”。
 let charAutoSave = null;
@@ -218,7 +216,8 @@ const editorSections = createEditorSectionState();
 // 点“添加角色”得到、尚未点“保存”的空白草稿（id → 角色对象）：只存在于本页，不写入持久化，
 // 也不参与撤销快照 / 指纹 / 导出，直到用户保存。
 const draftCharacters = new Map();
-const saveBtnStates = new WeakMap();
+const pendingSaves = new Map();
+let saveSequence = 0;
 const promptTextDraftsByPreset = new Map();
 const modelGuideDraftsByPreset = new Map();
 // 请求结构的未保存草稿：presetId -> 布局。与上面两个不同，草稿与已保存版本一致时会被丢弃（见 pruneLayoutDrafts）。
@@ -321,7 +320,7 @@ function switchView(viewId) {
 }
 
 function requestPromptChainPreview() {
-    const model = $('nd_model_sel')?.value === 'custom' ? $('nd_model')?.value : $('nd_model_sel')?.value;
+    const model = currentFormModel();
     const requestId = ++promptChainRequestId;
     postToParent({
         type: 'GET_PROMPT_CHAIN',
@@ -394,7 +393,7 @@ function renderBackendPluginStatus() {
         setBackendStatusUI('bad', reasonText);
         return;
     }
-    const model = $('nd_model_sel')?.value === 'custom' ? $('nd_model')?.value : $('nd_model_sel')?.value;
+    const model = currentFormModel();
     const isV5 = getModelCapability(model).family === 'v5';
     const capabilities = Array.isArray(st.capabilities) ? st.capabilities : [];
     const usesBackgroundJobs = getSendMode() === 'backend' && $('nd_use_backend_jobs')?.checked === true;
@@ -440,39 +439,42 @@ function updateBadge(enabled) {
 function updateStatus(el, st, text) {
     if (!el) return;
     el.textContent = text || '';
-    el.className = 'status-text' + (st ? ' ' + st : '');
+    el.classList.remove('loading', 'pending', 'success', 'error');
+    el.classList.add('status-text');
+    if (st) el.classList.add(st);
 }
 
-function setSavingState(btn) {
-    if (!btn) return;
-    saveBtnStates.set(btn, true);
-    const i = btn.querySelector('i');
-    if (i) { btn._origIcon = i.className; i.className = 'fa-solid fa-spinner fa-spin'; }
+function postSave(buttonId, payload) {
+    const btn = $(buttonId);
+    const requestId = `nd-save-${Date.now()}-${++saveSequence}`;
+    if (btn.dataset.requestId) pendingSaves.delete(btn.dataset.requestId);
+    pendingSaves.set(requestId, btn);
+    btn.dataset.requestId = requestId;
+    clearTimeout(btn._feedbackTimer);
+    btn.classList.remove('save-success', 'save-failed');
     btn.classList.add('saving');
+    btn.disabled = true;
+    const icon = btn.querySelector('i');
+    if (icon) { btn._origIcon ??= icon.className; icon.className = 'fa-solid fa-spinner fa-spin'; }
+    postToParent({ ...payload, requestId });
 }
 
-function handleSaveResult(success, targetBtn) {
-    const btn = targetBtn || Array.from(document.querySelectorAll('.saving')).find(b => saveBtnStates.has(b));
+function finishSave(data) {
+    const btn = pendingSaves.get(data.requestId);
     if (!btn) return;
-    saveBtnStates.delete(btn);
+    pendingSaves.delete(data.requestId);
+    delete btn.dataset.requestId;
+    btn.disabled = false;
     btn.classList.remove('saving');
-    const i = btn.querySelector('i');
-
-    if (success && i) {
-        i.className = 'fa-solid fa-check';
-        btn.classList.add('save-success');
-        setTimeout(() => {
-            btn.classList.remove('save-success');
-            i.className = btn._origIcon || 'fa-solid fa-floppy-disk';
-        }, 1500);
-    } else if (i) {
-        i.className = 'fa-solid fa-xmark';
-        btn.classList.add('save-failed');
-        setTimeout(() => {
-            btn.classList.remove('save-failed');
-            i.className = btn._origIcon || 'fa-solid fa-floppy-disk';
-        }, 2000);
-    }
+    const icon = btn.querySelector('i');
+    const success = data.state === 'success';
+    const feedback = success ? 'save-success' : 'save-failed';
+    if (icon) icon.className = success ? 'fa-solid fa-check' : 'fa-solid fa-xmark';
+    btn.classList.add(feedback);
+    btn._feedbackTimer = setTimeout(() => {
+        btn.classList.remove(feedback);
+        if (icon) icon.className = btn._origIcon;
+    }, success ? 1500 : 2000);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1675,7 +1677,7 @@ function renderCharacterWardrobe(char) {
                 <label class="checkbox_label" title="Вещь уходит в следующие картинки этого персонажа"><input type="checkbox" data-field="worn"${item.worn ? ' checked' : ''}> Надето</label>
                 <span class="nd-ref-strength">
                     <span class="nd-ref-strength-label">Сила</span>
-                    <input type="range" data-field="strength" min="0" max="5" step="0.1" value="${strength}" aria-label="Сила референса вещи" title="V5 — 0…5 (1 в середине), V4.5 — 0…1; выше 3 вещь начинает «залипать» вместе с позой.">
+                    <input type="range" data-field="strength" min="0" max="5" step="0.1" value="${strength}" aria-label="Сила референса вещи" title="V5: от 0 до 5. В V4.5 значения выше 1 ограничены единицей.">
                     <output data-strength-value>${strength.toFixed(1)}</output>
                 </span>
                 <small class="form-hint">+5 Anlas за референс на картинку</small>
@@ -1687,14 +1689,14 @@ function renderCharacterWardrobe(char) {
             <div class="input-row">
                 ${photo}
                 <button type="button" class="btn btn-sm" data-wardrobe-action="pick-image">${item.imageFile ? 'Заменить фото' : 'Загрузить фото'}</button>
-                <small class="form-hint">${item.imageFile ? 'Фото уходит референсом: V5 — Outfit Reference, V4.5 — Character Reference.' : 'Без фото вещь работает только описанием.'}</small>
+                <small class="form-hint">${item.imageFile ? 'Одежда в V5 — Outfit Reference. Причёска и все фото в V4.5 — Character Reference.' : 'Без фото вещь работает только описанием.'}</small>
             </div>
         </section>`;
     }).join('') : '<p class="form-hint">Пока пусто. Добавьте вещь: описание уйдёт в промпт, фото — референсом.</p>';
     return `<div class="char-wardrobe-head">
             <span class="form-label">Гардероб (фото)</span>
             <button type="button" class="btn btn-sm wardrobe-add" data-char-id="${charId}"><i class="fa-solid fa-plus"></i> Добавить вещь</button>
-            <span class="status-text inline-status wardrobe-status" role="status">${escapeHtml(status?.text || '')}</span>
+            <span class="status-text inline-status wardrobe-status ${escapeHtml(status?.st || '')}" role="status">${escapeHtml(status?.text || '')}</span>
         </div>
         <p class="form-hint">Текстовая одежда и формы выше задают, что на персонаже; гардероб добавляет фото, силу и ручное «Надето».</p>
         ${rows}`;
@@ -1705,13 +1707,6 @@ function refreshCharacterWardrobe(charId) {
     const box = Array.from(document.querySelectorAll('.char-wardrobe')).find(el => el.dataset.charId === charId);
     if (!char || !box) return;
     box.innerHTML = DOMPurify.sanitize(renderCharacterWardrobe(char));
-}
-
-function refreshAllCharacterWardrobes() {
-    document.querySelectorAll('.char-wardrobe').forEach(box => {
-        const char = (state.characterTags || []).find(item => item.id === box.dataset.charId);
-        if (char) box.innerHTML = DOMPurify.sanitize(renderCharacterWardrobe(char));
-    });
 }
 
 function scheduleWardrobeSave(charId, delay = 500) {
@@ -3590,9 +3585,7 @@ function applyGalleryImageDeleted(imgId) {
 // 提示词模板始终可见
 // ═══════════════════════════════════════════════════════════════════════════
 
-function applyAdvancedMode() {
-    state.advancedMode = true;
-    document.body.classList.add('advanced-mode');
+function applyWorldbookSettings() {
 
     // 世界书
     const wb = state.worldbooks || {};
@@ -3880,11 +3873,11 @@ function applyStateToUI() {
         if (titleModeSel) titleModeSel.value = ['none', 'overlay', 'collapse'].includes(state.imageTitleMode)
             ? state.imageTitleMode : 'none';
 
-        renderParamsPresetList();
+        getParamsListView()?.refresh();
         applyParamsPreset();
 
         pruneLayoutDrafts();
-        renderPromptPresetList();
+        getPromptListView()?.refresh();
         applyPromptPreset();
 
         renderCharList();
@@ -3912,11 +3905,11 @@ function applyStateToUI() {
     } catch (e) {
         console.error('[ND-UI] applyStateToUI 部分失败:', e);
     }
-    // applyAdvancedMode 必须执行，不受上面异常影响
+    // applyWorldbookSettings 必须执行，不受上面异常影响
     try {
-        applyAdvancedMode();
+        applyWorldbookSettings();
     } catch (e) {
-        console.error('[ND-UI] applyAdvancedMode 失败:', e);
+        console.error('[ND-UI] applyWorldbookSettings 失败:', e);
     }
 }
 
@@ -3942,6 +3935,7 @@ function getParamsListView() {
     if (!paramsListView && presetListKit) {
         paramsListView = createPresetListView({
             listId: 'novel-params',
+            describePreset: preset => ({ name: preset.name }),
             getToggle: () => $('nd_params_collapse'),
             getList: () => $('nd_params_list'),
             getPresets: () => state.paramsPresets || [],
@@ -3978,6 +3972,7 @@ function selectParamsPreset(id) {
     // 保存要带新选中的 id 发出，否则宿主存下旧选中并回推 INIT_DATA，几秒后高亮会跳回旧预设
     flushVibeBinding(false);
     state.selectedParamsPresetId = id;
+    updateStatus($('nd_params_status'), '', '');
     applyParamsPreset();
     syncParamsPresetSelection();
     postToParent({ type: 'SAVE_PARAMS_PRESET', selectedParamsPresetId: id, paramsPresets: state.paramsPresets, silent: true });
@@ -4769,18 +4764,6 @@ async function handleVibeFiles(fileList) {
 // ═══════════════════════════════════════════════════════════════════════════
 // Vibe / 组 的导出导入（JSON，含原图与各模型编码，换机可免重新花点数）
 // ═══════════════════════════════════════════════════════════════════════════
-function downloadJson(filename, obj) {
-    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-}
-
 function safeFileName(name) {
     return String(name || 'vibe').replace(/[\\/:*?"<>|]+/g, '_').slice(0, 60) || 'vibe';
 }
@@ -4788,7 +4771,7 @@ function safeFileName(name) {
 function exportVibeSingle(id) {
     const item = getLibItem(id);
     if (!item) return;
-    downloadJson(`${safeFileName(item.name)}.vibe.json`, {
+    downloadJsonFile(`${safeFileName(item.name)}.vibe.json`, {
         type: 'lwb-novel-vibe',
         version: 1,
         kind: 'single',
@@ -4825,7 +4808,7 @@ function exportVibeGroup(groupId) {
         })
         .filter(Boolean);
     if (!members.length) return;
-    downloadJson(`${safeFileName(group.name)}.vibegroup.json`, {
+    downloadJsonFile(`${safeFileName(group.name)}.vibegroup.json`, {
         type: 'lwb-novel-vibe',
         version: 1,
         kind: 'group',
@@ -4992,8 +4975,7 @@ function applyPromptPreset({ collapseLayout = false } = {}) {
 
 // 当前真正显示的预设 id：和 getActivePromptPresetForForm 的回退一致，但不改 state。
 function currentPromptPresetId() {
-    const presets = state.promptPresets || [];
-    return (presets.find(p => p.id === state.selectedPromptPresetId) || presets[0])?.id ?? null;
+    return resolveNovelPromptPreset(state)?.id ?? null;
 }
 
 // 预设行的“…”菜单：通用的复制 / 导出 / 删除，外加“全部恢复默认”（原先在页面底部的独立按钮）。
@@ -5008,16 +4990,24 @@ const PROMPT_PRESET_MENU_ITEMS = Object.freeze([
  * 把当前正在编辑的提示词预设的全部文本（开场、场景规则、各模型指南）与请求结构恢复为默认值。
  * 只改表单与草稿，点保存才落盘。
  */
-function resetActivePromptPresetToDefaults() {
+function promptDefaults(preset) {
     const defaults = state._defaultPrompts || {};
+    const kind = promptPresetKind(preset);
+    const physical = kind === 'physicalPov';
+    return {
+        topSystem: (physical ? defaults.physicalTopSystem : kind === 'pov' ? defaults.topSystemPov : defaults.topSystem) ?? '',
+        sceneRules: (physical ? defaults.physicalSceneRules : defaults.sceneRules) ?? '',
+        guides: physical ? { ...state.modelGuideDefaults, v5: defaults.physicalV5Guide } : state.modelGuideDefaults,
+    };
+}
+
+function resetActivePromptPresetToDefaults() {
     const activePreset = getActivePromptPresetForForm();
     if (!activePreset) {
         alert('Нет пресетов промптов для восстановления');
         return;
     }
-    const isPov = ['默认-第一人称完整规则', '新版-第一人称完整规则'].includes(activePreset.name);
-    const topSystemVal = isPov ? (defaults.topSystemPov || '') : (defaults.topSystem || '');
-    const sceneRulesVal = defaults.sceneRules || '';
+    const { topSystem: topSystemVal, sceneRules: sceneRulesVal, guides } = promptDefaults(activePreset);
     $('nd_prompt_system').value = topSystemVal;
     $('nd_prompt_format').value = sceneRulesVal;
     promptTextDraftsByPreset.set(activePreset.id, new Map([
@@ -5025,7 +5015,7 @@ function resetActivePromptPresetToDefaults() {
         ['sceneRules', sceneRulesVal],
     ]));
     modelGuideDraftsByPreset.set(activePreset.id, new Map(
-        Object.entries(state.modelGuideDefaults || {})
+        Object.entries(guides || {})
             .filter(([, content]) => typeof content === 'string'),
     ));
     applyModelGuideForCurrentModel();
@@ -5035,12 +5025,24 @@ function resetActivePromptPresetToDefaults() {
     refreshLayoutSummaries();
 }
 
+const PROMPT_LABELS = {
+    normal: { name: 'Стандартный', detail: 'Свободный выбор ракурса и композиции' },
+    pov: { name: 'От первого лица', detail: 'Сцена глазами игрока' },
+    physicalPov: { name: 'Physical POV', badge: 'V5 Curated · EN', detail: 'Учитывает наклон головы, направление взгляда и препятствия' },
+};
+
+function describePromptPreset(preset) {
+    const kind = promptPresetKind(preset);
+    const original = preset.name === SCENE_PLANNER_PRESET_NAMES[kind] || preset.name === '默认-第一人称完整规则';
+    return { ...PROMPT_LABELS[kind], name: original && kind ? PROMPT_LABELS[kind].name : preset.name };
+}
+
 let promptListView = null;
 function getPromptListView() {
     if (!promptListView && presetListKit) {
         promptListView = createPresetListView({
             listId: 'novel-prompts',
-            defaultCollapsed: true,
+            describePreset: describePromptPreset,
             getToggle: () => $('nd_prompt_collapse'),
             getList: () => $('nd_prompt_list'),
             getPresets: () => state.promptPresets || [],
@@ -5066,6 +5068,7 @@ function renderPromptPresetList() {
 function selectPromptPreset(id) {
     if (!id || id === currentPromptPresetId()) return; // 再点已选中的一行什么也不做
     state.selectedPromptPresetId = id;
+    updateStatus($('nd_prompt_preset_status'), '', '');
     applyPromptPreset({ collapseLayout: true });
     getPromptListView()?.syncSelection();
     requestPromptChainPreview();
@@ -5080,7 +5083,7 @@ function reorderPromptPresets(orderedIds) {
 }
 
 function handlePromptPresetAction(action, id, preset) {
-    const label = preset.name || preset.id;
+    const label = describePromptPreset(preset).name || preset.id;
     if (action === 'duplicate') {
         postToParent({ type: 'ADD_PROMPT_PRESET', sourcePresetId: id, name: `${label} (копия)` });
     } else if (action === 'export') {
@@ -5114,19 +5117,11 @@ function exportPromptPreset(preset) {
         modelGuideOverrides: collectModelGuideOverrides(preset, { fromForm: isActive }),
     };
     if (layout) data.layout = layout;
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `${preset.name || 'Пресет промптов'}.json`;
-    a.click();
-    URL.revokeObjectURL(a.href);
+    downloadJsonFile(`${preset.name || 'Пресет промптов'}.json`, data);
 }
 
 function getActivePromptPresetForForm() {
-    const presets = state.promptPresets || [];
-    const active = presets.find(preset => preset.id === state.selectedPromptPresetId)
-        || presets[0]
-        || null;
+    const active = resolveNovelPromptPreset(state);
     if (active && state.selectedPromptPresetId !== active.id) {
         state.selectedPromptPresetId = active.id;
     }
@@ -5193,8 +5188,7 @@ function savePromptPreset(buttonId, statusTarget, statusId) {
         updateStatus($(statusId), 'error', error.message);
         return;
     }
-    setSavingState($(buttonId));
-    postToParent({ type: 'SAVE_PROMPT_PRESET', selectedPromptPresetId: state.selectedPromptPresetId, promptDraft: {
+    postSave(buttonId, { type: 'SAVE_PROMPT_PRESET', selectedPromptPresetId: state.selectedPromptPresetId, promptDraft: {
         topSystem: $('nd_prompt_system').value,
         sceneRules: $('nd_prompt_format').value,
         modelGuideOverrides: collectModelGuideOverridesFromForm(),
@@ -5315,6 +5309,7 @@ function getLayoutEditor() {
             getDisabledReason: () => (state.promptLayoutSupported === true ? '' : LAYOUT_UNSUPPORTED_REASON),
             onTestTool: testBlockTool,
             collapseId: 'prompt-layout',
+            defaultCollapsed: true,
         });
     }
     return layoutEditor;
@@ -5388,7 +5383,7 @@ function setCurrentModelGuideDraft(content) {
 }
 
 function getCurrentModelGuideId() {
-    const model = $('nd_model_sel')?.value === 'custom' ? $('nd_model')?.value : $('nd_model_sel')?.value;
+    const model = currentFormModel();
     return getModelCapability(model).promptGuide || 'v4.5';
 }
 
@@ -5405,15 +5400,21 @@ function applyModelGuideForCurrentModel() {
         ? active.modelGuideOverrides
         : {};
     const drafts = active.id ? modelGuideDraftsByPreset.get(active.id) : null;
-    const content = drafts?.has(guideId)
-        ? drafts.get(guideId)
-        : Object.prototype.hasOwnProperty.call(overrides, guideId)
-            && typeof overrides[guideId] === 'string'
-            ? overrides[guideId]
-            : defaultContent;
-
+    const content = drafts?.get(guideId) ?? overrides[guideId] ?? defaultContent;
+    updatePromptModelNotice(active);
     $('nd_prompt_guide').value = content;
     refreshLayoutSummaries();
+}
+
+function updatePromptModelNotice(active) {
+    const notice = $('nd_prompt_model_notice');
+    if (!notice) return;
+    const model = currentFormModel();
+    const mismatch = promptPresetKind(active) === 'physicalPov' && model !== NOVEL_MODEL_IDS.V5_CURATED;
+    notice.hidden = !mismatch;
+    notice.textContent = !mismatch ? '' : getModelCapability(model).family === 'v5'
+        ? 'Physical POV настроен под V5 Curated. Сейчас выбрана другая модель V5.'
+        : 'Для Physical POV выберите V5 Curated в «Параметрах рисования». Сейчас руководство V5 не используется.';
 }
 
 function setSelectOrCustom(kind, value) {
@@ -5436,7 +5437,7 @@ function updateSizePreset() {
 }
 
 function updateModelOptions() {
-    const model = $('nd_model_sel').value === 'custom' ? $('nd_model').value : $('nd_model_sel').value;
+    const model = currentFormModel();
     const capability = getModelCapability(model);
     const isV3 = model.includes('nai-diffusion-3') || model.includes('furry-3');
     const isV5 = capability.family === 'v5';
@@ -5479,7 +5480,7 @@ function collectParamsPreset() {
     p.negativePrefix = $('nd_negative').value;
     p.maxImages = Math.max(0, Number($('nd_max_images').value) || 0);
     // 缩略图不再走表单：由“…”菜单里的「更换缩略图」（画廊选图 / 本地上传）直接写进对应预设。
-    const model = $('nd_model_sel').value === 'custom' ? $('nd_model').value : $('nd_model_sel').value;
+    const model = currentFormModel();
     const characterLimit = getModelCapability(model).maxCharactersPerImage || 10;
     p.maxCharactersPerImage = Math.min(characterLimit, Math.max(0, Number($('nd_max_chars').value) || 0));
     p.params = p.params || {};
@@ -5539,17 +5540,6 @@ window.addEventListener('message', event => {
             // 宿主的先行 INIT_DATA 不带统计（要等 IndexedDB 算完由 CACHE_DATA 送来）：没带就保持画廊状态不动。
             if (data.gallerySummary) applyGallerySummary(data.gallerySummary);
             applyStateToUI();
-            refreshAllCharacterWardrobes();
-            if (contextSavePending) {
-                contextSavePending = false;
-                const status = $('nd_context_messages_status');
-                if (status) {
-                    status.textContent = 'Сохранено';
-                    setTimeout(() => {
-                        if (status.textContent === 'Сохранено') status.textContent = '';
-                    }, 2500);
-                }
-            }
             clearUndoIfStale();
             shuffleCredits();
             restoreInitialView();
@@ -5681,6 +5671,18 @@ window.addEventListener('message', event => {
 
             
         case 'STATUS':
+            if (String(data.requestId || '').startsWith('nd-save-')) {
+                if (!pendingSaves.has(data.requestId)) break;
+                finishSave(data);
+            }
+            if (data.target === 'context') {
+                updateStatus($('nd_context_messages_status'), data.state, data.text);
+                break;
+            }
+            if (data.presetId && data.state === 'success' && (
+                (data.target === 'prompt-preset' && data.presetId !== currentPromptPresetId())
+                || (data.target === 'params' && data.presetId !== currentParamsPresetId())
+            )) break;
             if (data.target === 'gallery-delete') {
                 galleryFeedback.show(data.state, data.text);
                 break;
@@ -5736,7 +5738,6 @@ window.addEventListener('message', event => {
             }
             if (data.target === 'worldbook') {
                 updateStatus($('nd_wb_status'), data.state, data.text);
-                if (data.state === 'success' || data.state === 'error') handleSaveResult(data.state === 'success');
                 break;
             }
             if (data.target === 'vibe') {
@@ -5755,7 +5756,6 @@ window.addEventListener('message', event => {
             } else {
                 updateStatus($('nd_status'), data.state, data.text);
             }
-            if (data.state === 'success' || data.state === 'error') handleSaveResult(data.state === 'success');
             break;
 
         case 'REQUEST_CLOSE':
@@ -5943,7 +5943,7 @@ function initializePage() {
         sendMode: getSendMode(),
         insecureTLS: $('nd_insecure_tls').checked,
         timeout: Number($('nd_timeout').value) * 1000 || DEFAULTS.timeout,
-        model: $('nd_model_sel').value === 'custom' ? $('nd_model').value : $('nd_model_sel').value,
+        model: currentFormModel(),
     }));
     
     $('nd_test_single').addEventListener('click', () => postToParent({ type: 'TEST_SINGLE', tags: $('nd_test_tags').value }));
@@ -5958,6 +5958,7 @@ function initializePage() {
         });
     });
     $('nd_model').addEventListener('change', updateModelOptions);
+    $('nd_model').addEventListener('input', () => updatePromptModelNotice(getActivePromptPresetForForm()));
     
     // ═══════════════════════════════════════════════════════════════════════
     // 尺寸预设
@@ -5981,9 +5982,8 @@ function initializePage() {
     // ═══════════════════════════════════════════════════════════════════════
     // 列表里的点击（点选 / “…”菜单）由 preset-list-view.js 在第一次绘制时挂上委托。
     $('nd_params_save').addEventListener('click', () => {
-        setSavingState($('nd_params_save'));
         collectParamsPreset();
-        postToParent({ type: 'SAVE_PARAMS_PRESET', selectedParamsPresetId: state.selectedParamsPresetId, paramsPresets: state.paramsPresets });
+        postSave('nd_params_save', { type: 'SAVE_PARAMS_PRESET', selectedParamsPresetId: state.selectedParamsPresetId, paramsPresets: state.paramsPresets });
     });
     
     // 宿主只在“保存”时才知道页面选中了哪个预设，所以新建要带上页面当前显示的那个作为底板。
@@ -6275,10 +6275,9 @@ function initializePage() {
         renderFilterRuleRow({ start: '', end: '' }, $('nd_filter_rules_list'));
     });
     $('nd_filter_save').addEventListener('click', () => {
-        setSavingState($('nd_filter_save'));
         const rules = collectFilterRules();
         state.messageFilterRules = rules;
-        postToParent({ type: 'SAVE_MESSAGE_FILTER_RULES', rules });
+        postSave('nd_filter_save', { type: 'SAVE_MESSAGE_FILTER_RULES', rules });
     });
     $('nd_filter_sync').addEventListener('click', () => {
         postToParent({ type: 'SYNC_SUMMARY_FILTER_RULES' });
@@ -6292,8 +6291,7 @@ function initializePage() {
     // 图片管理
     // ═══════════════════════════════════════════════════════════════════════
     $('nd_save_cache_days').addEventListener('click', () => {
-        setSavingState($('nd_save_cache_days'));
-        postToParent({ type: 'SAVE_CACHE_DAYS', cacheDays: Number($('nd_cache_days').value) || 3 });
+        postSave('nd_save_cache_days', { type: 'SAVE_CACHE_DAYS', cacheDays: Number($('nd_cache_days').value) || 3 });
     });
 
     // 图片标题显示模式：切换即保存（所有 provider 共用）
@@ -6459,25 +6457,24 @@ function initializePage() {
 
     // 恢复默认只改表单；点保存才落盘
     $('nd_prompt_reset_system').addEventListener('click', () => {
-        const activePreset = (state.promptPresets || []).find(p => p.id === state.selectedPromptPresetId);
-        const isPov = ['默认-第一人称完整规则', '新版-第一人称完整规则'].includes(activePreset?.name);
-        const defaultTopSystem = isPov ? (state._defaultPrompts?.topSystemPov || '') : (state._defaultPrompts?.topSystem || '');
+        const defaultTopSystem = promptDefaults(getActivePromptPresetForForm()).topSystem;
         $('nd_prompt_system').value = defaultTopSystem;
         setCurrentPromptTextDraft('topSystem', defaultTopSystem);
         refreshLayoutSummaries();
     });
     $('nd_prompt_reset_format').addEventListener('click', () => {
-        const defaultSceneRules = state._defaultPrompts?.sceneRules || '';
+        const defaultSceneRules = promptDefaults(getActivePromptPresetForForm()).sceneRules;
         $('nd_prompt_format').value = defaultSceneRules;
         setCurrentPromptTextDraft('sceneRules', defaultSceneRules);
         refreshLayoutSummaries();
     });
     $('nd_prompt_reset_guide').addEventListener('click', () => {
-        const defaultContent = state.modelGuideDefaults?.[getCurrentModelGuideId()] ?? '';
+        const defaultContent = promptDefaults(getActivePromptPresetForForm()).guides?.[getCurrentModelGuideId()] ?? '';
         $('nd_prompt_guide').value = defaultContent;
         setCurrentModelGuideDraft(defaultContent);
         refreshLayoutSummaries();
     });
+    $('nd_prompt_import_button').addEventListener('click', () => $('nd_prompt_preset_import').click());
     $('nd_prompt_preset_import').addEventListener('change', observeAsyncCallback(async (e) => {
         const input = e.target; // await 之后事件对象可能已被重置，先留住输入框
         const file = input.files?.[0];
@@ -6531,9 +6528,8 @@ function initializePage() {
     });
 
     $('nd_wb_save').addEventListener('click', () => {
-        setSavingState($('nd_wb_save'));
         const uploaded = state.worldbooks?.uploadedBooks || [];
-        postToParent({ type: 'SAVE_WORLDBOOK_CONFIG', worldbooks: {
+        postSave('nd_wb_save', { type: 'SAVE_WORLDBOOK_CONFIG', worldbooks: {
             enabled: $('nd_wb_enabled').checked,
             uploadedBooks: uploaded,
             keywordFilterMode: $('nd_wb_filter_mode').value || 'auto',

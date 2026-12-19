@@ -149,9 +149,10 @@ import { parseNovelPromptPresetImport } from "./novel-prompt-import.js";
 import { layoutForStorage, normalizeLayout } from "../../shared/scene-planner-layout.js";
 import { collectToolBlocks } from "../../shared/custom-tools.js";
 import { createSandboxToolHost } from "../../shared/custom-tool-sandbox.js";
-import { createScenePlannerDefaultPresets, isPovPromptPreset, SCENE_PLANNER_PRESET_INSTALL_NOTICE } from "../../shared/scene-planner-presets.js";
+import { createScenePlannerDefaultPresets, promptPresetKind, resolveNovelPromptPreset, SCENE_PLANNER_PRESET_INSTALL_NOTICE } from "../../shared/scene-planner-presets.js";
 import {
     getNovelModelCapability,
+    NOVEL_MODEL_IDS,
     getNovelModelCapabilitiesForUi,
     isNovelV5Model,
     NOVEL_PROMPT_GUIDES,
@@ -272,7 +273,7 @@ const NAI_BACKEND_MIN_VERSION = SERVER_PLUGIN_VERSION;
 const NAI_BACKEND_STATUS_TIMEOUT = 5000;
 const NAI_BACKEND_STATUS_ATTEMPTS = 2;
 const NAI_BACKEND_STATUS_RETRY_DELAY_MS = 1000;
-const CONFIG_VERSION = 8;
+const CONFIG_VERSION = 9;
 
 function isVersionAtLeast(version, minimum) {
     const parse = value => String(value || '').split('.').map(part => Number.parseInt(part, 10) || 0);
@@ -1073,15 +1074,17 @@ function normalizeSettings(saved = {}) {
     };
 
     if (!merged.paramsPresets?.length) {
-        const id1 = generateSlotId();
-        const id2 = generateSlotId();
+        const curated = {
+            ...DEFAULT_PARAMS_PRESET, id: 'slot-physical-pov-v5-curated', name: 'Physical POV — V5 Curated',
+            overrideSize: 'auto', params: { ...DEFAULT_PARAMS_PRESET.params, model: NOVEL_MODEL_IDS.V5_CURATED },
+        };
         merged.paramsPresets = [
-            normalizeParamsPreset({ ...cloneSettingsObject(DEFAULT_PARAMS_PRESET), id: id1 }, 0),
-            normalizeParamsPreset({ ...cloneSettingsObject(DEFAULT_PARAMS_PRESET_2), id: id2 }, 1),
+            normalizeParamsPreset(curated, 0),
+            normalizeParamsPreset({ ...DEFAULT_PARAMS_PRESET, id: generateSlotId() }, 1),
+            normalizeParamsPreset({ ...DEFAULT_PARAMS_PRESET_2, id: generateSlotId() }, 2),
         ];
-        merged.selectedParamsPresetId = id1;
+        merged.selectedParamsPresetId = curated.id;
     }
-    merged.paramsPresets = mergeSableStylePresets(merged.paramsPresets, normalizeParamsPreset);
     if (!merged.selectedParamsPresetId) merged.selectedParamsPresetId = merged.paramsPresets[0]?.id;
     if (!Number.isFinite(Number(merged.updatedAt))) merged.updatedAt = 0;
 
@@ -1113,12 +1116,13 @@ function normalizeSettings(saved = {}) {
     // 提示词预设存储实际值，不使用 null-means-default。
     if (!merged.promptPresets.length) {
         merged.promptPresets = createScenePlannerDefaultPresets(DEFAULT_PROMPT_CONFIG);
-        merged.selectedPromptPresetId = merged.promptPresets[0].id;
     }
     merged.promptPresets = merged.promptPresets.map((preset, index) => {
-        const isPov = isPovPromptPreset(preset.name);
+        const builtin = promptPresetKind(preset);
+        const isPov = builtin === 'pov' || builtin === 'physicalPov';
         const normalized = {
             id: String(preset.id || `prompt-${Date.now()}-${index}`),
+            ...(builtin ? { builtin } : {}),
             name: String(preset.name || `Пресет промптов ${index + 1}`),
             topSystem: typeof preset.topSystem === 'string'
                 ? preset.topSystem
@@ -1133,10 +1137,7 @@ function normalizeSettings(saved = {}) {
         if (layout) normalized.layout = layout;
         return normalized;
     });
-    if (!merged.selectedPromptPresetId
-        || !merged.promptPresets.some(preset => preset.id === merged.selectedPromptPresetId)) {
-        merged.selectedPromptPresetId = merged.promptPresets[0]?.id || null;
-    }
+    merged.selectedPromptPresetId = resolveNovelPromptPreset(merged)?.id ?? null;
     // ── 消息过滤规则规范化 ──
     merged.messageFilterRules = normalizeMessageFilterRules(merged.messageFilterRules);
 
@@ -1152,6 +1153,10 @@ async function loadSettings() {
             saved?.autoLearnCharacters, saved?.advancedMode);
         const promptUpgrade = migrateLegacyNovelPromptSettings(saved || {}, DEFAULT_PROMPT_CONFIG, PROMPT_TEMPLATE_VERSION);
         settingsCache = normalizeSettings(promptUpgrade.settings);
+        // Seed once, not on every save: removing a bundled style must stick.
+        if (settingsCache.configVersion < 9) {
+            settingsCache.paramsPresets = mergeSableStylePresets(settingsCache.paramsPresets, normalizeParamsPreset);
+        }
 
         if (!saved
             || saved.configVersion !== CONFIG_VERSION
@@ -1165,7 +1170,7 @@ async function loadSettings() {
             if (!savedMigration) throw new Error(API_PRESET_COPY.saveFailed);
         }
         settingsLoaded = true;
-        if (saved && promptUpgrade.installed) {
+        if (saved?.promptPresets?.length && promptUpgrade.installed) {
             drawNotify.info(SCENE_PLANNER_PRESET_INSTALL_NOTICE, undefined, { timeOut: 8000 });
         }
         if (promptUpgrade.upstreamPresetCount > 0) {
@@ -1193,7 +1198,7 @@ function getSettings() {
     if (!settingsCache.promptPresets?.length) {
         console.warn('[NovelDraw] promptPresets 为空，重新创建');
         settingsCache.promptPresets = createScenePlannerDefaultPresets(DEFAULT_PROMPT_CONFIG);
-        settingsCache.selectedPromptPresetId = settingsCache.promptPresets[0].id;
+        settingsCache.selectedPromptPresetId = resolveNovelPromptPreset(settingsCache)?.id ?? null;
     }
     return settingsCache;
 }
@@ -1410,7 +1415,7 @@ function getActiveParamsPreset() {
 }
 
 function getActivePromptPreset(s = getSettings()) {
-    return s.promptPresets.find(p => p.id === s.selectedPromptPresetId) || s.promptPresets[0] || null;
+    return resolveNovelPromptPreset(s);
 }
 
 function compactPromptGuideOverrides(value) {
@@ -4021,7 +4026,7 @@ async function handleFrameMessage(event) {
             const ok = await updateSharedDrawSettingsPersistent((settings) => {
                 settings.cacheDays = nextDays;
             }, 'Сохранено', { notify: false, silent: false });
-            postStatus(ok ? 'success' : 'error', ok ? 'Сохранено' : 'Не удалось сохранить', 'gallery');
+            postStatus(ok ? 'success' : 'error', ok ? 'Сохранено' : 'Не удалось сохранить', 'gallery', { requestId: data.requestId });
             if (ok) observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
             break;
         }
@@ -4200,7 +4205,9 @@ async function handleFrameMessage(event) {
                         }),
                     } : preset);
                 }
-            }, 'Сохранено', { target: 'params', notify: data.silent !== true });
+            }, 'Сохранено', { target: 'params', notify: false });
+            if (!data.silent) postStatus(ok ? 'success' : 'error', ok ? 'Сохранено' : 'Не удалось сохранить', 'params',
+                { requestId: data.requestId, presetId: data.selectedParamsPresetId });
             if (!ok && data.silent) postStatus('error', 'Не удалось сохранить пресет параметров, повторите попытку', 'params');
             if (ok) {
                 if (!data.silent) observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
@@ -4425,7 +4432,7 @@ async function handleFrameMessage(event) {
                 postStatus(
                     selected ? 'success' : 'error',
                     selected ? 'Пресет переключён' : ok ? 'Целевой пресет промптов больше не существует' : 'Не удалось сохранить',
-                    'prompt-preset',
+                    'prompt-preset', { presetId: data.id },
                 );
                 if (!selected) {
                     observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
@@ -4445,6 +4452,7 @@ async function handleFrameMessage(event) {
                 const newPreset = {
                     id,
                     name: (typeof data.name === 'string' && data.name.trim()) ? data.name.trim() : `Промпты-${settings.promptPresets.length + 1}`,
+                    ...(current.builtin ? { builtin: current.builtin } : {}),
                     topSystem: current?.topSystem ?? DEFAULT_PROMPT_CONFIG.topSystem,
                     sceneRules: current?.sceneRules ?? DEFAULT_PROMPT_CONFIG.sceneRules,
                     modelGuideOverrides: normalizeNovelPromptGuideOverrides(current?.modelGuideOverrides),
@@ -4588,7 +4596,7 @@ async function handleFrameMessage(event) {
                 postStatus(
                     saved ? 'success' : 'error',
                     saved ? 'Пресет промптов сохранён' : ok ? 'Целевой пресет промптов больше не существует' : 'Не удалось сохранить',
-                    statusTarget,
+                    statusTarget, { requestId: data.requestId, presetId },
                 );
             }
             observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
@@ -4607,7 +4615,7 @@ async function handleFrameMessage(event) {
                     if (!Array.isArray(settings.worldbooks.uploadedBooks)) settings.worldbooks.uploadedBooks = [];
                 }
             }, 'Настройки лорбука сохранены', { notify: false });
-            postStatus(ok ? 'success' : 'error', ok ? 'Настройки лорбука сохранены' : 'Не удалось сохранить настройки лорбука', 'worldbook');
+            postStatus(ok ? 'success' : 'error', ok ? 'Настройки лорбука сохранены' : 'Не удалось сохранить настройки лорбука', 'worldbook', { requestId: data.requestId });
             observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
             break;
         }
@@ -4801,9 +4809,10 @@ async function handleFrameMessage(event) {
 
         case 'SAVE_CONTEXT_MESSAGES': {
             const value = normalizeContextMessages(data.value);
-            await updateSettingsPersistent((settings) => {
+            const ok = await updateSettingsPersistent(settings => {
                 settings.contextMessages = value;
-            }, value > 1 ? `В контекст агента: сообщений — ${value}` : 'В контекст агента: только текущее сообщение');
+            }, '', { notify: false });
+            postStatus(ok ? 'success' : 'error', ok ? 'Сохранено' : 'Не удалось сохранить контекст', 'context', { requestId: data.requestId });
             observeBackgroundTask(sendInitData(), { source: import.meta.url, operation: 'handleFrameMessage' });
             break;
         }
@@ -4897,9 +4906,10 @@ async function handleFrameMessage(event) {
             break;
 
         case 'SAVE_MESSAGE_FILTER_RULES': {
-            await updateSharedSettingsPersistent((settings) => {
+            const ok = await updateSharedSettingsPersistent(settings => {
                 settings.messageFilterRules = Array.isArray(data.rules) ? data.rules : [];
-            }, 'Правила фильтрации сохранены', { target: 'filter' });
+            }, '', { notify: false });
+            postStatus(ok ? 'success' : 'error', ok ? 'Правила фильтрации сохранены' : 'Не удалось сохранить', 'filter', { requestId: data.requestId });
             break;
         }
 

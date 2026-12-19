@@ -5,6 +5,7 @@ import {
     PHYSICAL_POV_PRESET_NAME,
     createScenePlannerDefaultPresets,
     installScenePlannerPresets,
+    resolveNovelPromptPreset,
 } from '../../../shared/scene-planner-presets.js';
 import { migrateLegacyNovelPromptSettings } from '../novel-prompt-migration.js';
 
@@ -37,13 +38,16 @@ test('default presets include Physical POV only when the provider supplies its c
     assert.deepEqual(other.map(item => item.name), ['新版-完整规则', '新版-第一人称完整规则']);
 });
 
-test('fresh NovelAI install offers all three prompt presets and selects the normal one', () => {
+test('fresh NovelAI install offers all three prompt presets and selects Physical POV', () => {
     const upgrade = migrateLegacyNovelPromptSettings({}, DEFAULTS, 15);
     const names = upgrade.settings.promptPresets.map(item => item.name);
     assert.deepEqual(names, ['新版-完整规则', '新版-第一人称完整规则', PHYSICAL_POV_PRESET_NAME]);
     assert.equal(upgrade.settings._promptTemplateVersion, 15);
-    assert.equal(byName(upgrade.settings.promptPresets, '新版-完整规则').id, upgrade.settings.selectedPromptPresetId);
+    assert.equal(byName(upgrade.settings.promptPresets, PHYSICAL_POV_PRESET_NAME).id, upgrade.settings.selectedPromptPresetId);
     assert.equal(upgrade.installed, true);
+    const { promptPresets } = upgrade.settings;
+    assert.equal(resolveNovelPromptPreset({ promptPresets, selectedPromptPresetId: 'missing' }).builtin, 'physicalPov');
+    assert.equal(resolveNovelPromptPreset({ promptPresets, selectedPromptPresetId: promptPresets[0].id }), promptPresets[0]);
 });
 
 test('upgrade from template v14 adds Physical POV without touching presets or selection', () => {
@@ -85,6 +89,19 @@ test('bundled Physical POV markdown sources match the published importable prese
     assert.equal((await read('../../../shared/prompts/opening-physical-pov.md')).trim(), published.topSystem.trim());
     assert.equal((await read('../../../shared/prompts/scene-rules-physical.md')).trim(), published.sceneRules.trim());
     assert.equal((await read('../提示词编写指南-V5-physical.md')).trim(), published.modelGuideOverrides.v5.trim());
+});
+
+test('upgrading a custom-only list preserves selection, deleted defaults and renamed Physical POV', () => {
+    const custom = preset('my', 'Мой ракурс');
+    const old = { _promptTemplateVersion: 14, promptPresets: [custom], selectedPromptPresetId: 'my' };
+    const upgraded = migrateLegacyNovelPromptSettings(old, DEFAULTS, 16).settings;
+    assert.equal(upgraded.selectedPromptPresetId, 'my');
+    assert.deepEqual(upgraded.promptPresets.map(p => p.name), ['Мой ракурс', PHYSICAL_POV_PRESET_NAME]);
+    const renamed = { ...upgraded.promptPresets[1], name: 'Мой POV' };
+    const retry = list => migrateLegacyNovelPromptSettings({ ...old, _promptTemplateVersion: 15, promptPresets: list }, DEFAULTS, 16).settings;
+    assert.equal(retry([custom]).promptPresets.length, 2);
+    assert.deepEqual(retry([custom, renamed]).promptPresets, [custom, renamed]);
+    assert.deepEqual(migrateLegacyNovelPromptSettings({ ...upgraded, promptPresets: [custom] }, DEFAULTS, 17).settings.promptPresets, [custom]);
 });
 
 test('incremental install keeps a valid selection and drops the old default notice', () => {

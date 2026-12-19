@@ -1,3 +1,4 @@
+import physicalPov from '../../../../presets/pov-physical-v5-en.json' with { type: 'json' };
 import { extensionFolderPath } from "../../../../core/constants.js";
 import { buildScenePlannerChainPreview } from '../../shared/scene-planner-frame.js';
 import {
@@ -14,16 +15,11 @@ const GUIDE_PATHS = Object.freeze({
     [NOVEL_PROMPT_GUIDES.V5]: `${extensionFolderPath}/modules/draw/providers/novelai/提示词编写指南-V5.md`,
 });
 
-const PHYSICAL_POV_FILES = Object.freeze({
-    physicalTopSystem: `${extensionFolderPath}/modules/draw/shared/prompts/opening-physical-pov.md`,
-    physicalSceneRules: `${extensionFolderPath}/modules/draw/shared/prompts/scene-rules-physical.md`,
-});
-const PHYSICAL_POV_V5_GUIDE_PATH = `${extensionFolderPath}/modules/draw/providers/novelai/提示词编写指南-V5-physical.md`;
-
 /**
  * 首次升级安装新版预设；后续内容升级只替换未编辑的默认首段。
  */
-const PROMPT_TEMPLATE_VERSION = 15;
+// v16 repairs v15 installations that missed an optional download. The JSON is now part of the build.
+const PROMPT_TEMPLATE_VERSION = 16;
 
 /** 用户可编辑的默认值；内置骨架由 scene-planner-frame.js 生成，不在此列。 */
 let LLM_PROMPT_CONFIG = {
@@ -31,9 +27,9 @@ let LLM_PROMPT_CONFIG = {
     topSystemPov: '',
     sceneRules: '',
     // Bundled Physical POV preset: its own opening, scene rules and V5 guide override.
-    physicalTopSystem: '',
-    physicalSceneRules: '',
-    physicalV5Guide: '',
+    physicalTopSystem: physicalPov.topSystem,
+    physicalSceneRules: physicalPov.sceneRules,
+    physicalV5Guide: physicalPov.modelGuideOverrides.v5,
 };
 
 const promptGuides = new Map();
@@ -104,16 +100,9 @@ export function getPromptChainPreview(customPrompts, model) {
 }
 
 export async function loadTagGuide() {
-    const [{ texts, ok }, physical] = await Promise.all([
-        fetchPromptTemplateFiles(GUIDE_PATHS, '[NovelDraw Prompts]'),
-        fetchPromptTemplateFiles({ physicalV5Guide: PHYSICAL_POV_V5_GUIDE_PATH }, '[NovelDraw Prompts]'),
-    ]);
+    const { texts, ok } = await fetchPromptTemplateFiles(GUIDE_PATHS, '[NovelDraw Prompts]');
     promptGuides.clear();
     for (const [guideId, text] of Object.entries(texts)) promptGuides.set(guideId, text);
-    // Physical POV ships its own V5 guide as a preset override; a missing optional file must not
-    // stop the rest of the presets from loading (the bundled Physical POV preset is then skipped).
-    LLM_PROMPT_CONFIG.physicalV5Guide = physical.texts.physicalV5Guide || '';
-    if (physical.ok) console.log('[NovelDraw Prompts] Physical POV V5 指南已加载');
     if (ok) console.log('[NovelDraw Prompts] V4.5 / V5 模型提示词指南已加载');
     return ok;
 }
@@ -123,12 +112,8 @@ export async function loadTagGuide() {
  * 必须在 loadSettings() 之前调用。
  */
 export async function loadPromptTemplates() {
-    const [{ texts, ok }, physical] = await Promise.all([
-        fetchPromptTemplateFiles(SHARED_PROMPT_TEMPLATE_FILES, '[NovelDraw Prompts]'),
-        fetchPromptTemplateFiles(PHYSICAL_POV_FILES, '[NovelDraw Prompts]'),
-    ]);
-    Object.assign(LLM_PROMPT_CONFIG, texts, physical.texts);
-    if (physical.ok) console.log('[NovelDraw Prompts] Physical POV 模板已加载');
+    const { texts, ok } = await fetchPromptTemplateFiles(SHARED_PROMPT_TEMPLATE_FILES, '[NovelDraw Prompts]');
+    Object.assign(LLM_PROMPT_CONFIG, texts);
     if (ok) {
         console.log('[NovelDraw Prompts] 提示词模板已加载 (topSystem, topSystemPov, sceneRules)');
     } else {

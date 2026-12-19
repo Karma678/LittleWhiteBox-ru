@@ -4003,21 +4003,21 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/novel-draw-page.js",
       "relativePath": "modules/draw/providers/novelai/novel-draw-page.js",
       "extension": ".js",
-      "sizeBytes": 347007
+      "sizeBytes": 347257
     },
     {
       "source": "littlewhitebox",
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/novel-draw.html",
       "relativePath": "modules/draw/providers/novelai/novel-draw.html",
       "extension": ".html",
-      "sizeBytes": 146071
+      "sizeBytes": 148089
     },
     {
       "source": "littlewhitebox",
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/novel-draw.js",
       "relativePath": "modules/draw/providers/novelai/novel-draw.js",
       "extension": ".js",
-      "sizeBytes": 277166
+      "sizeBytes": 278095
     },
     {
       "source": "littlewhitebox",
@@ -4052,7 +4052,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/novel-prompts.js",
       "relativePath": "modules/draw/providers/novelai/novel-prompts.js",
       "extension": ".js",
-      "sizeBytes": 6006
+      "sizeBytes": 5158
     },
     {
       "source": "littlewhitebox",
@@ -4115,7 +4115,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/tests/character-form-flow.test.js",
       "relativePath": "modules/draw/providers/novelai/tests/character-form-flow.test.js",
       "extension": ".js",
-      "sizeBytes": 41091
+      "sizeBytes": 43941
     },
     {
       "source": "littlewhitebox",
@@ -4199,14 +4199,14 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/tests/params-preset-delete.test.js",
       "relativePath": "modules/draw/providers/novelai/tests/params-preset-delete.test.js",
       "extension": ".js",
-      "sizeBytes": 5564
+      "sizeBytes": 6764
     },
     {
       "source": "littlewhitebox",
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/providers/novelai/tests/physical-pov-preset.test.js",
       "relativePath": "modules/draw/providers/novelai/tests/physical-pov-preset.test.js",
       "extension": ".js",
-      "sizeBytes": 5348
+      "sizeBytes": 6703
     },
     {
       "source": "littlewhitebox",
@@ -5494,14 +5494,14 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/shared/preset-list-view.css",
       "relativePath": "modules/draw/shared/preset-list-view.css",
       "extension": ".css",
-      "sizeBytes": 10183
+      "sizeBytes": 12025
     },
     {
       "source": "littlewhitebox",
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/shared/preset-list-view.js",
       "relativePath": "modules/draw/shared/preset-list-view.js",
       "extension": ".js",
-      "sizeBytes": 20261
+      "sizeBytes": 22011
     },
     {
       "source": "littlewhitebox",
@@ -5529,14 +5529,14 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/shared/prompt-layout-editor.css",
       "relativePath": "modules/draw/shared/prompt-layout-editor.css",
       "extension": ".css",
-      "sizeBytes": 20014
+      "sizeBytes": 18753
     },
     {
       "source": "littlewhitebox",
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/shared/prompt-layout-editor.js",
       "relativePath": "modules/draw/shared/prompt-layout-editor.js",
       "extension": ".js",
-      "sizeBytes": 70082
+      "sizeBytes": 70214
     },
     {
       "source": "littlewhitebox",
@@ -5781,7 +5781,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/modules/draw/shared/scene-planner-presets.js",
       "relativePath": "modules/draw/shared/scene-planner-presets.js",
       "extension": ".js",
-      "sizeBytes": 6166
+      "sizeBytes": 7616
     },
     {
       "source": "littlewhitebox",
@@ -22462,7 +22462,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/presets/README.md",
       "relativePath": "presets/README.md",
       "extension": ".md",
-      "sizeBytes": 2388
+      "sizeBytes": 3342
     },
     {
       "source": "littlewhitebox",
@@ -23085,7 +23085,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/scripts/build.mjs",
       "relativePath": "scripts/build.mjs",
       "extension": ".mjs",
-      "sizeBytes": 2168
+      "sizeBytes": 1998
     },
     {
       "source": "littlewhitebox",
@@ -23183,7 +23183,7 @@
       "publicPath": "scripts/extensions/third-party/LittleWhiteBox/scripts/build/targets.mjs",
       "relativePath": "scripts/build/targets.mjs",
       "extension": ".mjs",
-      "sizeBytes": 534
+      "sizeBytes": 442
     },
     {
       "source": "littlewhitebox",

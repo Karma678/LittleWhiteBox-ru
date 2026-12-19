@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="lwb-draw-ui" lang="zh-CN">
+<html class="lwb-draw-ui" lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -135,7 +135,7 @@ loadBuildEntry('runtime/draw-settings').catch(reportBuildFailure);
 #nd_char_list .char-wardrobe { margin-top: 10px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--ct-form); }
 #nd_char_list .char-wardrobe-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 #nd_char_list .char-wardrobe-head .form-label { margin: 0; }
-#nd_char_list .char-wardrobe-item { margin-top: 8px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--ct-item); }
+#nd_char_list .char-wardrobe-item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 8px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--ct-item); }
 #nd_char_list .char-outfit-editor-item, #nd_char_list .char-dynstate-editor-item { background: var(--ct-item); }
 #nd_char_list .char-form .char-outfit-editor-item, #nd_char_list .char-form .char-dynstate-editor-item { background: var(--ct-item); }
 #nd_char_list .char-edit-section > .char-section-head { padding: 3px 8px; border-radius: 6px; background: var(--ct-band); }
@@ -587,9 +587,29 @@ body:has(#view-gallery.active #nd_batch.btn-primary) .gallery-notice { top: calc
     .char-edit-add-form { padding-inline: 10px; }
 }
 
-/* ── 提示词模板始终可见 ── */
-.nd-advanced-only { display: flex !important; }
-.nd-simple-only { display: none !important; }
+/* Preset controls share the active drawing theme. */
+:is(#view-prompts, #view-params, .char-wardrobe) .btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+#nd_prompt_list { max-height: min(420px, 55vh); gap: 8px; }
+#nd_prompt_list.preset-list-collapsed { max-height: none; }
+#nd_prompt_model_notice { color: var(--warning); border-left: 3px solid currentColor; padding: 6px 12px; margin-top: 12px; }
+#nd_params_list.is-grid:not(.preset-list-collapsed) { grid-template-columns: repeat(auto-fill, minmax(min(136px, 100%), 1fr)); }
+#nd_params_list .preset-thumb:empty::after { content: ''; width: 32px; height: 24px; border: 2px solid currentColor; border-radius: 5px; background: linear-gradient(135deg, transparent 55%, currentColor 56%); opacity: .35; }
+.char-wardrobe .input-row { align-items: center; flex-wrap: wrap; }
+.char-wardrobe .input-row .input { flex: 1 1 9rem; }
+.char-wardrobe .input-row .form-hint { flex: 1 1 12rem; margin: 0; }
+.char-wardrobe .checkbox_label { display: inline-flex; gap: 6px; align-items: center; min-height: 36px; }
+.char-wardrobe .nd-ref-strength { flex: 1 1 13rem; }
+.char-wardrobe .nd-ref-strength input[type="range"] { min-width: 0; width: 100%; }
+@media (max-width: 768px) {
+    .preset-list-header .btn-group { width: 100%; }
+    .preset-list-header .btn-group > .btn { flex: 1 1 7rem; padding: 8px; }
+    .prompt-card-header .btn { width: 100%; }
+    .app-container .nd-thumbpick-overlay { padding: 10px; }
+    .nd-thumbpick-head { flex-wrap: wrap; }
+    .nd-thumbpick-head .nd-thumbpick-title { flex-basis: calc(100% - 60px); }
+    .nd-thumbpick-head .nd-thumbpick-close { order: 1; width: 44px; height: 44px; }
+    .nd-thumbpick-head .nd-thumbpick-toggle { order: 2; flex: 1 1 7rem; min-height: 44px; }
+}
 
 /* ── 从画廊选缩略图弹层 ──
    不用 position: fixed：TT 的 WKWebView 里 iframe 内的 fixed 浮层（以及 body 直挂元素）不可见。
@@ -1025,7 +1045,7 @@ button.nd-vibe-badge:disabled { cursor: default; }
             <div tabindex="0" role="button" class="nav-item" data-view="characters"><i class="fa-solid fa-user-group"></i>Библиотека персонажей</div>
             <div tabindex="0" role="button" class="nav-item" data-view="gallery"><i class="fa-solid fa-images"></i>Управление картинками</div>
             <div class="nav-divider"></div>
-            <div tabindex="0" role="button" class="nav-item nd-advanced-only" data-view="prompts"><i class="fa-solid fa-file-code"></i>Шаблоны промптов</div>
+            <div tabindex="0" role="button" class="nav-item" data-view="prompts"><i class="fa-solid fa-file-code"></i>Шаблоны промптов</div>
             <div tabindex="0" role="button" class="nav-item" data-view="worldbook"><i class="fa-solid fa-book-atlas"></i>Лорбук</div>
         </nav>
 
@@ -1167,7 +1187,7 @@ button.nd-vibe-badge:disabled { cursor: default; }
                         </div>
                     </div>
                     <div id="nd_params_list" class="preset-list" role="list"></div>
-                    <div id="nd_params_status" class="status-text inline-status"></div>
+                    <div id="nd_params_status" class="status-text inline-status" role="status"></div>
                 </div>
 
                 <div class="card">
@@ -1722,6 +1742,7 @@ button.nd-vibe-badge:disabled { cursor: default; }
             <div id="view-prompts" class="view">
                 <div class="view-header">
                     <h2 class="view-title">Шаблоны промптов</h2>
+                    <p class="view-desc">Нажмите на название, чтобы выбрать ракурс. Переименование и сброс — в меню «⋯».</p>
 
                 </div>
 
@@ -1733,12 +1754,14 @@ button.nd-vibe-badge:disabled { cursor: default; }
                         </div>
                         <div class="btn-group">
                             <button id="nd_prompt_add" class="btn" title="Создать новый на основе выбранного пресета"><i class="fa-solid fa-plus"></i> Создать</button>
-                            <label class="btn" title="Импортировать как новый пресет" style="cursor:pointer;"><i class="fa-solid fa-download"></i> Импортировать<input type="file" id="nd_prompt_preset_import" accept=".json" style="display:none;"></label>
+                            <button type="button" class="btn" id="nd_prompt_import_button" title="Импортировать как новый пресет"><i class="fa-solid fa-download"></i> Импортировать</button>
+                            <input type="file" id="nd_prompt_preset_import" accept=".json" hidden>
                             <button id="nd_prompt_preset_save" class="btn btn-primary" title="Сохранить текущий пресет"><i class="fa-solid fa-floppy-disk"></i> Сохранить</button>
                         </div>
                     </div>
                     <div id="nd_prompt_list" class="preset-list" role="list"></div>
-                    <div id="nd_prompt_preset_status" class="status-text inline-status"></div>
+                    <div id="nd_prompt_model_notice" class="form-hint" role="status" hidden></div>
+                    <div id="nd_prompt_preset_status" class="status-text inline-status" role="status"></div>
                 </div>
 
                 <div class="card prompt-layout-card" id="nd_prompt_layout_card">
@@ -1766,13 +1789,7 @@ button.nd-vibe-badge:disabled { cursor: default; }
                     <p class="form-hint">Что и как рисовать: рейтинг, композиция, внешность и одежда персонажей, действия, освещение, физические ограничения и предпочтения по содержанию.</p>
                     <textarea aria-label="Правила сцены" id="nd_prompt_format" class="prompt-textarea" rows="8"></textarea>
                 </div></div>
-</div>
-
-
-
-
-
-
+                </div>
 
                 <details class="card prompt-advanced-card">
                     <summary class="prompt-card-header">
@@ -1878,7 +1895,7 @@ button.nd-vibe-badge:disabled { cursor: default; }
             <div tabindex="0" role="button" class="mobile-nav-item" data-view="llm"><i class="fa-solid fa-robot"></i><span>Agent</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item" data-view="characters"><i class="fa-solid fa-user-group"></i><span>Персонаж</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item" data-view="gallery"><i class="fa-solid fa-images"></i><span>Картинка</span></div>
-            <div tabindex="0" role="button" class="mobile-nav-item nd-advanced-only" data-view="prompts"><i class="fa-solid fa-file-code"></i><span>Промпт</span></div>
+            <div tabindex="0" role="button" class="mobile-nav-item" data-view="prompts"><i class="fa-solid fa-file-code"></i><span>Промпт</span></div>
             <div tabindex="0" role="button" class="mobile-nav-item" data-view="worldbook"><i class="fa-solid fa-book-atlas"></i><span>Лорбук</span></div>
         </div>
     </nav>
